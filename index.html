@@ -15,7 +15,7 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261204hw"></script>
+<script src="data/pools.js?v=20261204arenamerge"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PK_LOCAL_PREVIEW = (function () {
@@ -487,6 +487,7 @@ if (typeof module !== 'undefined') module.exports = PKVote;
     background:var(--paper);font-weight:800;font-size:13px;white-space:nowrap}
   .swaprow.changed button{background:var(--lime)}
   .swapwarn{font-size:12px;color:#8d302b;margin:8px 0 0}
+
 </style>
 <style id="pk-visual-style">
 :root{--primary:#2F5BEA;--accent:#F7D548;--secondary:#F4A6C8;--text:#FFFFFF;--paper:#FBF7F2;--ink:#111111;--muted:#55504A;--rule:#C6BEB4}
@@ -603,6 +604,23 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 @keyframes fxspin{to{transform:rotate(360deg)}}
 /* 減少動態：只保留舞台的淡入淡出（不擴散、不灑紙屑、不旋轉） */
 @media(prefers-reduced-motion:reduce){#fxBg,#fxSpread,#fxBg i{transition:opacity .3s linear!important}#fxBg .c4{animation:none!important}}
+
+/* 擂台上下兩張卡：左側小海報、右側片名，失敗時恢復純文字。 */
+#vArena{max-width:640px;margin:auto;color:#111111}
+#vArena .fcard{display:flex;align-items:center;justify-content:center;width:100%;min-height:132px;padding:24px;background:#FBF7F2;color:#111111;border:3px solid #111111;border-radius:24px;overflow-wrap:anywhere}
+#vArena .fcard.with-poster{--pw:84px;min-height:154px;padding:12px 12px 12px 112px;flex-direction:column;align-items:flex-start;text-align:left;gap:6px}
+#vArena .poster.ready-slot{left:12px;width:var(--pw)}
+#vArena .fcard .m{font-size:13px;margin:0;color:inherit}
+#vArena .fcard:after{content:none}
+#vArena .fcard .t{font-size:clamp(22px,5vw,32px);line-height:1.4}
+#vArena .fcard.pick{background:var(--primary);color:var(--text);transform:none}
+#vArena button,#vArena summary,#pArena{min-height:48px}
+#vArena .bhead{flex-wrap:wrap;gap:8px}
+.arena-label{font-weight:800;margin:12px 0 8px}.arena-vs{text-align:center;font-weight:900;margin:12px 0}
+#vArena #aNotice{min-height:48px;padding:12px 16px;background:#111111;color:#FFFFFF;border-radius:12px;pointer-events:none;font-weight:800}
+.arena-rules{padding:12px;background:#FBF7F2;border:2px solid #111111;border-radius:16px;line-height:1.7}
+.arena-rules summary{display:flex;align-items:center;cursor:pointer;font-weight:800}
+#vArena.on~#fxBg,#vArena.on~#fxSpread{opacity:1}
 </style>
 </head>
 <body>
@@ -617,6 +635,7 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
     </div><div class="art" aria-hidden="true"><div class="slate"><div class="hero-bk" id="heroBk"></div></div><span class="hero-circle"></span></div></div>
     <p class="visual-kicker">2026 COLLECTION / #001</p><h2 class="section-title">選擇場次</h2>
     <div id="cats"></div>
+    <p class="sm">每一場都可以選擂台模式：勝者留台，下一部接著挑戰。</p>
     <p class="xs dim" id="homeOrder">最多人看過的那場排在最前面。想快點玩完，就選部數最少的那場。</p>
     <section class="fbx" id="feedback" aria-labelledby="fbHomeH" hidden>
       <h2 class="fbx-h" id="fbHomeH">給站方一句話</h2>
@@ -635,7 +654,7 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
     <div class="bhead"><button class="x" id="pBack">← 換一場</button><span class="pn" id="pPool"></span></div>
     <h2 class="section-title">這一場的賽程</h2>
     <div class="pv-facts" id="pFacts"></div>
-    <button class="btn go" id="pGo">開打</button>
+    <div class="row2"><button class="btn go" id="pGo">開打（淘汰賽）</button><button class="btn go" id="pArena">擂台模式</button></div><p class="sm dim">擂台模式先隨機抽兩部，勝者留台，其餘依隨機順序挑戰；共選 N−1 次。</p>
     <div class="row2"><button class="btn" id="pShuffle">換個對陣</button><button class="btn" id="pBack2">換一場</button></div>
     <p class="bk-note" id="pNote">第一輪的對陣已經排好。打完一輪就少一半，直到只剩一部。</p>
     <div id="pBracket"></div>
@@ -645,6 +664,19 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
       <p class="sm dim" id="swapHint"></p>
       <div class="swaplist" id="swapList"></div>
     </details>
+  </section>
+
+  <section class="view" id="vArena" aria-labelledby="aPool">
+    <div class="bhead"><button class="x" id="aQuit">✕ 離開</button><span class="pn" id="aPool"></span><span class="rd" id="aRound"></span></div>
+    <p class="ask">選你比較喜歡的那部，勝者留在擂台。</p>
+    <div class="arena-label" id="aHolderLabel"></div>
+    <button class="fcard" id="arenaA"><span class="poster" aria-hidden="true"></span><span class="t"></span><span class="m"></span></button>
+    <div class="arena-vs" aria-hidden="true">VS</div>
+    <div class="arena-label">挑戰者</div>
+    <button class="fcard" id="arenaB"><span class="poster" aria-hidden="true"></span><span class="t"></span><span class="m"></span></button>
+    <p id="aNotice" role="status" aria-live="polite"></p>
+    <button class="undo" id="aUndo" disabled>↶ 退回上一場</button>
+    <details class="arena-rules"><summary>擂台怎麼算？</summary><p>連勝 N 場：目前擂主從上台那一場起一路贏的場數，含奪下擂台那一場。擊敗 M 部：冠軍總共贏了幾部，等於冠軍的連勝場數。連續守擂 K 場：成為擂主後守住的場數，等於連勝 − 1；0 場寫「最後一場攻下擂台」。亞軍是最後一場輸給冠軍的那一部。</p><p>結果卡的「擊敗」先列冠軍在亞軍之前擊敗的最近兩部；不足時補最近被拉下台的前擂主，再不足就少畫。</p></details>
   </section>
 
   <section class="view" id="vBattle">
@@ -936,6 +968,63 @@ var PKEngine = (function () {
   return { validatePool: validatePool, seedOrder: seedOrder, roundName: roundName, create: create, SIZES: SIZES };
 })();
 if (typeof module !== 'undefined') module.exports = PKEngine;
+</script>
+
+<script id="pk-arena">
+(function (root) {
+  'use strict';
+  function create(pool, opts) {
+    var engine = root.PKEngine;
+    if (!engine) throw new Error('缺少 PKEngine');
+    var errors = engine.validatePool(pool);
+    if (errors.length) throw new Error(errors.join('；'));
+    var rng = opts && opts.rng || Math.random, order = pool.entries.slice(), picks = [];
+    // 先洗完整片單：第一場兩部也隨機，其餘每部只上台挑戰一次。
+    for (var i = order.length - 1; i > 0; i--) {
+      var value = rng();
+      if (typeof value !== 'number' || !isFinite(value) || value < 0 || value >= 1) throw new Error('亂數必須介於 0（含）和 1（不含）');
+      var j = Math.floor(value * (i + 1)), tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+    var holder, streak, records;
+    function replay() {
+      holder = order[0]; streak = 0; records = [];
+      picks.forEach(function (winner, index) {
+        var challenger = order[index + 1], swapped = winner !== holder, loser = swapped ? holder : challenger;
+        records.push({ match: index + 1, holder: holder, challenger: challenger, winner: winner, loser: loser, swapped: swapped, holderStreak: streak });
+        streak = swapped ? 1 : streak + 1; holder = winner;
+      });
+    }
+    replay();
+    function done() { return picks.length === order.length - 1; }
+    function result() {
+      if (!done()) return null;
+      var runnerUp = records[records.length - 1].loser;
+      var beaten = records.filter(function (r) { return r.winner === holder && r.loser !== runnerUp; }).map(function (r) { return r.loser; }).reverse().slice(0, 2);
+      // 不足兩部：依最近順序補前擂主；排除冠亞軍和已列出的片。
+      records.slice().reverse().forEach(function (r) {
+        if (beaten.length < 2 && r.swapped && r.holderStreak > 0 && r.loser !== runnerUp && r.loser !== holder && beaten.indexOf(r.loser) < 0) beaten.push(r.loser);
+      });
+      // 連勝：從上台那場起一路贏，含奪下擂台那場。擊敗數＝冠軍連勝。
+      // 連續守擂＝連勝 − 1；0 場寫「最後一場攻下擂台」。亞軍＝最後一場輸的片。
+      return { champion: holder, runnerUp: runnerUp, streak: streak, defeatedCount: streak, defenses: streak - 1,
+        defeated: beaten, order: order.slice(), records: records.map(function (r) { return Object.assign({}, r); }) };
+    }
+    return { pool: pool, size: pool.size, mode: 'arena',
+      current: function () { return done() ? null : { holder: holder, challenger: order[picks.length + 1], match: picks.length + 1, total: order.length - 1, streak: streak }; },
+      pick: function (entry) {
+        if (done()) throw new Error('這場已經結束');
+        var c = this.current();
+        if (entry !== c.holder && entry !== c.challenger) throw new Error('請選本場上台的片');
+        var swapped = entry !== holder; picks.push(entry); replay(); return { done: done(), swapped: swapped };
+      },
+      undo: function () { if (!picks.length) return false; picks.pop(); replay(); return true; },
+      canUndo: function () { return picks.length > 0; }, picksCount: function () { return picks.length; },
+      done: done, result: result
+    };
+  }
+  root.PKArena = { create: create };
+  if (typeof module !== 'undefined') module.exports = root.PKArena;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 
 <!-- ===== 畫面與分享 ===== -->
@@ -1545,6 +1634,75 @@ PKVisual.motifs = [
     }
   }
 
+  /* 擂台整合：狀態只留在記憶體；選片和結果都不進收集流程。 */
+  $('pArena').addEventListener('click', function () {
+    if (!preGame) return;
+    game = PKArena.create(preGame.pool);
+    preSel = preGame = null; busy = false;
+    if (!(history.state && history.state.pk)) history.pushState({ pk: 'game' }, '');
+    $('aNotice').textContent = '第一場：隨機兩部，選出第一部擂主。';
+    renderArena(); show('vArena');
+  });
+  function renderArena() {
+    var c = game.current();
+    $('aPool').textContent = game.pool.display_name + '・擂台模式';
+    $('aRound').textContent = '第 ' + c.match + '／' + c.total + ' 場';
+    $('aHolderLabel').textContent = '擂主・連勝 ' + c.streak + ' 場';
+    [['arenaA', c.holder], ['arenaB', c.challenger]].forEach(function (pair) {
+      fillCard($(pair[0]), pair[1]);
+    });
+    $('aUndo').disabled = !game.canUndo();
+    try { FX.arena(c, game); } catch (e) { /* 裝飾失敗仍能選片 */ }
+  }
+  function chooseArena(btn) {
+    if (busy || !game || game.mode !== 'arena' || game.done()) return;
+    busy = true;
+    var g = game, entry = btn._entry;
+    btn.classList.add('pick');
+    try { FX.pick(btn, null); } catch (e) { /* 只擴散，不灑紙屑 */ }
+    setTimeout(function () {
+      if (game !== g) return;
+      var r;
+      try { r = g.pick(entry); } catch (e) { busy = false; renderArena(); return; }
+      busy = false;
+      if (r.done) return showChampion();
+      renderArena();
+      var notice = $('aNotice');
+      notice.textContent = r.swapped ? '換人守擂！' : '擂主守住了！繼續挑戰。';
+      if (r.swapped) {
+        try { FX.champion(); } catch (e) { /* 裝飾失敗仍能繼續 */ }
+        if (notice.animate) notice.animate(window.matchMedia('(prefers-reduced-motion: reduce)').matches ?
+          [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'translateY(12px) scale(.96)', opacity: 0 }, { transform: 'translateY(0) scale(1)', opacity: 1 }], { duration: 480, easing: 'ease-out' });
+      }
+    }, 300);
+  }
+  $('arenaA').addEventListener('click', function () { chooseArena($('arenaA')); });
+  $('arenaB').addEventListener('click', function () { chooseArena($('arenaB')); });
+  $('aUndo').addEventListener('click', function () {
+    if (busy || !game || game.mode !== 'arena') return;
+    if (game.undo()) { $('aNotice').textContent = '已退回上一場。'; renderArena(); }
+  });
+  $('aQuit').addEventListener('click', function () {
+    if (quitBattle() && history.state && history.state.pk) history.back();
+  });
+  function arenaDefense(R) { return R.defenses === 0 ? '最後一場攻下擂台' : '連續守擂 ' + R.defenses + ' 場'; }
+  function showArenaChampion(R) {
+    ['statsTitle', 'statsLive', 'statsPreview'].forEach(function (id) { $(id).hidden = true; });
+    $('cPool').textContent = R.pool.display_name + '・擂台模式';
+    displayPoster($('cTitle').parentNode, R.champion);
+    $('cShuffle').textContent = '再打一次擂台';
+    $('cTitle').textContent = q(R.champion.title);
+    $('cNote').textContent = '擊敗 ' + R.defeatedCount + ' 部・' + arenaDefense(R);
+    var rows = $('cRows'); rows.textContent = '';
+    [['亞軍', q(R.runnerUp.title)], ['連勝', R.streak + ' 場']].forEach(function (pair) {
+      var row = el('div', 'r'); row.appendChild(el('span', 'k', pair[0])); row.appendChild(el('span', '', pair[1])); rows.appendChild(row);
+    });
+    R.semis.forEach(function (entry) { var row = el('div', 'r'); row.appendChild(el('span', 'k', '擊敗')); row.appendChild(el('span', '', q(entry.title))); rows.appendChild(row); });
+    $('cStat').textContent = '亞軍是最後一場輸給冠軍的那一部。';
+    try { FX.champion(); } catch (e) { /* 裝飾失敗不影響結果 */ }
+    show('vChamp');
+  }
+
   $('pGo').addEventListener('click', function () {
     if (preSel) start(preSel.pool, preSel.mode, preGame);
   });
@@ -1602,7 +1760,7 @@ PKVisual.motifs = [
         var timer = setTimeout(function () { finish(false); }, 3000);
         img.onload = function () { finish(true); };
         img.onerror = function () { finish(false); };
-        img.src = 'https://image.tmdb.org/t/p/w185' + path;
+        img.src = PKVisual.poster(entry, 'w185');
       }));
     }
     return posters.get(path);
@@ -1732,6 +1890,10 @@ PKVisual.motifs = [
     return {
       stageOf: stageOf, alphas: alphas,
       battle: function (c, g) { stage(c, g); },
+      arena: function (c, g) {
+        stage({ round: 0 }, g);
+        root.setAttribute('data-fx-stage', String(c.streak >= 7 ? 3 : c.streak >= 4 ? 2 : c.streak >= 2 ? 1 : 0));
+      },
       pick: function (btn, c) {
         spread(btn);
         if (c && c.match === c.matchCount && c.roundSize > 2) {   // 每輪最後一場；決賽交給 champion()，不重複灑
@@ -1849,7 +2011,7 @@ PKVisual.motifs = [
     if (game.undo()) renderBattle();
   });
   function quitBattle() {
-    if (game && game.picksCount() > 0 && !game.done() &&
+    if (game && !game.done() && (game.mode === 'arena' || game.picksCount() > 0) &&
         !window.confirm('離開這場？你的選擇不會被保存，下次要從頭開始。')) return false;
     game = null;
     renderHome();
@@ -1867,7 +2029,7 @@ PKVisual.motifs = [
 
   /* 手機的「上一頁」：對戰中先問一次，避免誤觸就整場不見（不存任何資料，只是記憶體裡的狀態） */
   window.addEventListener('popstate', function () {
-    if ($('vBattle').classList.contains('on')) {
+    if ($('vBattle').classList.contains('on') || $('vArena').classList.contains('on')) {
       if (!quitBattle()) history.pushState({ pk: 'game' }, '');
     } else if (!$('vHome').classList.contains('on')) {
       game = null; renderHome(); show('vHome');
@@ -1906,6 +2068,10 @@ PKVisual.motifs = [
     return '約 ' + Math.round(n).toLocaleString('en-US') + ' 元';
   }
   function resultInfo() {
+    if (game.mode === 'arena') {
+      var ar = game.result();
+      return Object.assign({ pool: game.pool, mode: 'arena', semis: ar.defeated, path: [], stat: '' }, ar);
+    }
     var ch = game.champion(), ru = game.runnerUp(), sf = game.semifinalLosers(), up = game.upsets();
     var stat = '';
     // 站長 2026-12-03：結果頁不放票數相關說明。upsets 仍由引擎計算，只是不寫到畫面上。
@@ -2038,6 +2204,8 @@ PKVisual.motifs = [
   }
   function showChampion() {
     var R = resultInfo();
+    if (R.mode === 'arena') return showArenaChampion(R);
+    $('cShuffle').textContent = '換個對陣再打';
     try { FX.champion(); } catch (e) { /* 動態失敗不影響結果 */ }
     showStats(R);
     $('cPool').textContent = R.pool.display_name + '・' + R.pool.size + ' 強' +
@@ -2059,7 +2227,13 @@ PKVisual.motifs = [
   }
   $('cToCard').addEventListener('click', function () { renderCard(); fbResultPool(); show('vCard'); });
   $('cOther').addEventListener('click', leaveToHome);
-  $('cShuffle').addEventListener('click', function () { preview(game.pool, 'shuffle'); });
+  function replayChampion() {
+    if (game.mode !== 'arena') return preview(game.pool, 'shuffle');
+    game = PKArena.create(game.pool); busy = false;
+    $('aNotice').textContent = '第一場：隨機兩部，選出第一部擂主。';
+    renderArena(); show('vArena');
+  }
+  $('cShuffle').addEventListener('click', replayChampion);
 
   /* ---------- 6. 結果卡（在手機上用畫布畫，不載入外部字型） ---------- */
   var CHAMP_LABEL = {"boxoffice-32": "我的年度電影冠軍", "taiwan-8": "我的年度台灣電影冠軍", "hollywood-16": "我的年度好萊塢電影冠軍", "horror-16": "我的年度恐怖片冠軍", "anime-16": "我的年度動畫電影冠軍", "cinephile-16": "我的年度電影冠軍", "tw-drama-16": "我的年度台劇冠軍", "series-all-16": "我的年度影集冠軍", "series-west-16": "我的年度歐美劇冠軍", "series-kr-16": "我的年度韓劇冠軍", "series-jp-16": "我的年度日劇冠軍", "series-cn-16": "我的年度陸劇冠軍", "series-anime-16": "我的年度動漫冠軍"};
@@ -2115,6 +2289,7 @@ PKVisual.motifs = [
       'pending' ＝ 統計開著，但還沒回或未滿 30 局（few）：圖卡上什麼都不畫（2026-12-03 起不出現「統計累積中」）；失敗或資料不完整則整塊不畫
       'ok'      ＝ 後台回了這部冠軍的 yours，而且前三名都對得上片單：才畫標籤、百分比 */
   function cardStats(R) {
+    if (R.mode === 'arena') return { mode: 'off' };
     if (PK_LOCAL_PREVIEW && previewCardStats) return previewCardStats;
     if (!V.stats || !game || game.swapped) return { mode: 'off' };
     var s = lastStats && lastStats.game === game ? lastStats.res : null;
@@ -2162,7 +2337,7 @@ PKVisual.motifs = [
         img.referrerPolicy = 'no-referrer';
         img.onload = function () { finish(!!img.naturalWidth); };
         img.onerror = function () { finish(false); };
-        img.src = 'https://image.tmdb.org/t/p/' + size + path;
+        img.src = PKVisual.poster(entry, size);
       });
     }
     // 樣式 B 海報要鋪滿 1080 寬：先試原圖（通常 ≥1280 寬，縮小才不糊），失敗再退 w780 → w342。
@@ -2184,9 +2359,11 @@ PKVisual.motifs = [
     const ctx=cv.getContext('2d');
     ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
     if (opt) opt.out={posMax:0};
-    const heading=champLabel(R.pool);
+    const isArena=R.mode==='arena';
+    const defense=isArena ? (R.defenses===0 ? '最後一場攻下擂台' : '連續守擂 '+R.defenses+' 場') : '';
+    const heading=champLabel(R.pool); 
     const statsLine=(S.tag ? S.tag.text+' · ' : '')+(S.pct===0 ? '不到 1% 的局選它當冠軍' : '有 '+S.pct+'% 的局選它當冠軍');
-    const c={pool:R.pool.display_name, champion:R.champion.title, runnerUp:R.runnerUp.title,
+    const c={pool:R.pool.display_name+(isArena ? '・擂台模式' : ''), champion:R.champion.title, runnerUp:R.runnerUp.title,
       semis:R.semis.map(e=>e.title), theme:PKVisual.themes[R.pool.id] || PKVisual.themes['boxoffice-32']};
     function textOn(bg, T) { return bg === T.primary ? T.text : INK; }
     /** 想用某色當「有字的底」：墨黑字對比不到 4.5 就退回米白紙（例如台劇的紅色 secondary）。 */
@@ -2283,9 +2460,13 @@ PKVisual.motifs = [
     }
     
     // Reserve footer height before allocating flexible artwork. Draft notice is last.
-    const FOOT_H = D.is_draft ? 210 : 174;
+    const FOOT_H = (D.is_draft ? 210 : 174) + (isArena ? 88 : 0);
     function footer(x0, x1, bottom, bg, hasPoster) {
       let y = bottom - FOOT_H;
+      if (isArena) {
+        y = txt(one('擊敗 '+R.defeatedCount+' 部', 30, 800), x0, y) + 10;
+        y = txt(one(defense, 30, 800), x0, y) + 10;
+      }
       y = txt(fit('這是我的冠軍，換你選。', x1-x0, 1, 36, 30, 800), x0, y) + 10;
       y = txt(fit(D.brand + ' / ' + D.site_url, x1-x0, 1, 25, 18, 600), x0, y) + 10;
       if (hasPoster) y = txt(one('海報來源：TMDB', 22, 500), x0, y) + 8;
@@ -2295,7 +2476,7 @@ PKVisual.motifs = [
         txt(fit(D.draft_notice, x1-x0, 1, 20, 18, 700), x0, y, {color:PAPER});
       }
     }
-    function items(c) { return [{ n: '02', label: '亞軍', t: c.runnerUp }, { n: '03', label: '四強', t: c.semis[0] }, { n: '04', label: '四強', t: c.semis[1] }]; }
+    function items(c) { return [{ n: isArena ? '' : '02', label: '亞軍', t: c.runnerUp }].concat(c.semis.map((t,i)=>({ n: isArena ? '' : '0'+(i+3), label: isArena ? '擊敗' : '四強', t }))); }
     /** 三部片一起決定字級（整塊一致），每部最多 maxLines 行，放不下整塊一起縮，最小 24px。 */
     function listFits(c, widths, big, maxLines) {
       const its = items(c), ws = Array.isArray(widths) ? widths : its.map(() => widths);
@@ -2367,14 +2548,14 @@ PKVisual.motifs = [
       const lf = listFits(c, rw, 36, 3);
       const blocks = lf.map(f => 64 + 16 + 50 + 14 + th(f, 1.2));
       const free = Math.max(0, ph - blocks.reduce((a, b) => a + b, 0));
-      let yy = py + free / 6;
+      let yy = py + free / (items(c).length * 2);
       items(c).forEach((it, i) => {
-        txt(one(it.n, 64, 800), rx, yy, { decor: true, lh: 1 });
+        if (it.n) txt(one(it.n, 64, 800), rx, yy, { decor: true, lh: 1 });
         labelPill(rx + 96, yy + 34, it.label, i === 0 ? T.accent : PAPER, T);
         let ty = yy + 64 + 16 + 14;
         txt(lf[i], rx, ty + 10, { lh: 1.2 });
-        yy += blocks[i] + free / 3;
-        if (i < 2) hline(rx, W - M, yy - free / 6 - 4, 3);
+        yy += blocks[i] + free / items(c).length;
+        if (i < items(c).length - 1) hline(rx, W - M, yy - free / (items(c).length * 2) - 4, 3);
       });
       hline(M, W - M, footTop - 26, 3);
       footer(M, W - M, H - 60, PAPER, !!img);
@@ -2387,7 +2568,7 @@ PKVisual.motifs = [
       const head = one(heading, 36, 800), pool = fit(c.pool, W - 2 * M - 120, 2, 32, 24, 700);
       const champ = fitTitle(c.champion, W - 2 * M, 120);
       const bandH = 56 + 45 + 4 + th(pool, 1.12) + 26 + th(champ, 1.1) + 50;
-      const colGap = 36, colW = (W - 2 * M - colGap * 2) / 3;
+      const colGap = 36, colW = (W - 2 * M - colGap * (items(c).length - 1)) / items(c).length;
       const lf = listFits(c, colW, 34, 3);
       const colH = 72 + 14 + 50 + 18 + Math.max(...lf.map(f => th(f, 1.2)));
       const sH = stats ? statsH(W - 2 * M) + 30 : 0;
@@ -2418,7 +2599,7 @@ PKVisual.motifs = [
       items(c).forEach((it, i) => {
         const x = M + i * (colW + colGap);
         if (i) rect(x - colGap / 2 - 1.5, y, 3, colH, INK);
-        txt(one(it.n, 72, 800), x, y, { decor: true, lh: 1 });
+        if (it.n) txt(one(it.n, 72, 800), x, y, { decor: true, lh: 1 });
         labelPill(x, y + 72 + 14 + 25, it.label, i === 0 ? T.accent : PAPER, T);
         txt(lf[i], x, y + 72 + 14 + 50 + 18, { lh: 1.2 });
       });
@@ -2441,7 +2622,7 @@ PKVisual.motifs = [
       const ruBg = safeBg(T.accent, T), sfBg = safeBg(T.secondary, T);
       const ruF = listFits(c, [IW - 64 - 120, (IW - G) / 2 - 56, (IW - G) / 2 - 56], 36, 3);
       const ruH = Math.max(50, th(ruF[0], 1.2)) + 56;
-      const sfH = 30 + 50 + 18 + Math.max(th(ruF[1], 1.2), th(ruF[2], 1.2)) + 34;
+      const sfH = c.semis.length ? 30 + 50 + 18 + Math.max(...ruF.slice(1).map(f=>th(f,1.2))) + 34 : -G;
       const sH = stats ? statsH(IW) + G : 0;
       const footH = 34 + FOOT_H + 34;
       let y = O;
@@ -2487,10 +2668,11 @@ PKVisual.motifs = [
       txt(ruF[0], O + 28 + 120, y + ruH / 2 - th(ruF[0], 1.2) / 2 + ruF[0].size * 0.08, { lh: 1.2, bg: ruBg });
       y += ruH + G;
       // 四強兩格
-      [1, 2].forEach(k => {
-        const x = O + (k - 1) * ((IW - G) / 2 + G), w = (IW - G) / 2;
+      c.semis.forEach((_,i) => {
+        const k=i+1;
+        const w = (IW - G * (c.semis.length - 1)) / c.semis.length, x = O + (k - 1) * (w + G);
         rr(x, y, w, sfH, R, sfBg, INK, LW);
-        labelPill(x + 28, y + 30 + 25, '四強', PAPER, T);
+        labelPill(x + 28, y + 30 + 25, isArena ? '擊敗' : '四強', PAPER, T);
         txt(ruF[k], x + 28, y + 30 + 50 + 18, { lh: 1.2, bg: sfBg, color: textOn(sfBg, T) });
       });
       y += sfH + G;
@@ -2505,10 +2687,10 @@ PKVisual.motifs = [
       const head = one(heading, 38, 800), pool = fit(c.pool, W - 2 * M - 80, 2, 32, 24, 700);
       const champ = fitTitle(c.champion, W - 2 * M, 120), champH = 34 + th(champ, 1.1) + 34;
       const sfBg = safeBg(T.secondary, T);
-      const half = (W - 2 * M - 24) / 2;
+      const half = (W - 2 * M - 24 * (Math.max(1,c.semis.length) - 1)) / Math.max(1,c.semis.length);
       const lf = listFits(c, [W - 2 * M - 56 - 124, half - 56, half - 56], 36, 3);
       const ruH = Math.max(50, th(lf[0], 1.2)) + 50;
-      const sfH = 28 + 50 + 16 + Math.max(th(lf[1], 1.2), th(lf[2], 1.2)) + 30;
+      const sfH = c.semis.length ? 28 + 50 + 16 + Math.max(...lf.slice(1).map(f=>th(f,1.2))) + 30 : -22;
       const sH = stats ? statsH(W - 2 * M) + 26 : 0;
       // 頂端：標題（墨框膠囊）＋場次（主色大貼紙）
       F(38, 800);
@@ -2554,16 +2736,17 @@ PKVisual.motifs = [
       labelPill(M + 26, y + ruH / 2, '亞軍', PAPER, T);
       txt(lf[0], M + 26 + 124, y + ruH / 2 - th(lf[0], 1.2) / 2 + lf[0].size * 0.08, { lh: 1.2, bg: safeBg(T.accent, T) });
       y += ruH + 22;
-      [1, 2].forEach(k => {
+      c.semis.forEach((_,i) => {
+        const k=i+1;
         const x = M + (k - 1) * (half + 24);
         rr(x, y, half, sfH, 30, sfBg, INK, 5);
-        labelPill(x + 26, y + 28 + 25, '四強', PAPER, T);
+        labelPill(x + 26, y + 28 + 25, isArena ? '擊敗' : '四強', PAPER, T);
         txt(lf[k], x + 28, y + 28 + 50 + 16, { lh: 1.2, bg: sfBg, color: textOn(sfBg, T) });
       });
       hline(M, W - M, footTop - 26, 3);
       footer(M, W - M, H - 60, PAPER, !!img);
     }
-    ({a:A2,b:B2,c:C1,d:C2}[style] || A2)(c, S.mode==='ok', img);
+    ({a:A2,b:B2,c:C1,d:C2}[style] || A2)(c, !isArena && S.mode==='ok', img);
   }
 
 
@@ -2621,6 +2804,7 @@ PKVisual.motifs = [
   /* ---------- 7. 分享 ---------- */
   function shareText() {
     var R = resultInfo();
+    if (R.mode === 'arena') return champLabel(R.pool) + '（擂台模式）：' + q(R.champion.title) + '\n' + arenaDefense(R) + '・亞軍' + q(R.runnerUp.title) + '\n你的冠軍是哪一部？ ' + siteUrl('share');
     return (D.is_draft ? '【原型測試・片單暫定】\n' : '') +
       champLabel(R.pool) + '：' + q(R.champion.title) + '\n' +
       '亞軍 ' + q(R.runnerUp.title) + '・四強 ' + R.semis.map(function (e) { return q(e.title); }).join('、') + '\n' +
@@ -2761,6 +2945,12 @@ PKVisual.motifs = [
   /* ---------- 鍵盤（桌機預覽用）：↑／1 選上面，↓／2 選下面，Backspace 退回 ---------- */
   document.addEventListener('keydown', function (e) {
     if ($('adv').classList.contains('on')) { closeAdvance(); return; }
+    if ($('vArena').classList.contains('on')) {
+      if (e.key === 'ArrowUp' || e.key === '1') { e.preventDefault(); chooseArena($('arenaA')); }
+      else if (e.key === 'ArrowDown' || e.key === '2') { e.preventDefault(); chooseArena($('arenaB')); }
+      else if (e.key === 'Backspace') { e.preventDefault(); $('aUndo').click(); }
+      return;
+    }
     if (!$('vBattle').classList.contains('on')) return;
     if (e.key === 'ArrowUp' || e.key === '1') choose($('cardA'));
     else if (e.key === 'ArrowDown' || e.key === '2') choose($('cardB'));
