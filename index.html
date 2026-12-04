@@ -625,8 +625,11 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 
 <style id="pk-entry-style">
 .entry-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:12px 0 48px}
-.entry-choice{min-height:128px;background:#F7D548;color:#111111;border:2px solid #111111;border-radius:24px;padding:24px;font:900 30px/1.4 system-ui;text-align:left;cursor:pointer}
-.entry-choice span{display:block;font-size:15px;font-weight:600;margin-top:8px}
+.entry-choice{min-height:128px;background:#F7D548;color:#111111;border:2px solid #111111;border-radius:24px;padding:24px 18px;font:900 clamp(19px,5.4vw,30px)/1.3 system-ui;text-align:left;cursor:pointer;white-space:nowrap}
+.entry-choice span{display:block;font-size:clamp(12px,3.4vw,15px);font-weight:600;margin-top:8px;white-space:nowrap}
+.entry-note{margin:-36px 0 40px;font-size:14px;color:#555}
+#vHome .entry-switch{margin:0 0 14px}
+.soon-note{margin:0 0 10px}
 .entry-switch{display:flex;gap:6px;padding:6px;border:2px solid #111111;border-radius:18px;width:fit-content;background:#FBF7F2}
 .entry-switch button{min-height:48px;min-width:100px;border:0;border-radius:10px;padding:10px 22px;font:800 16px/1.4 system-ui;background:#FBF7F2;color:#111111;cursor:pointer}
 .entry-switch button[aria-pressed="true"]{background:#111111;color:#FFFFFF}
@@ -647,7 +650,7 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 @keyframes clashImpact{0%,26%{transform:translate(-50%,-50%) scale(.9);opacity:0}32%{transform:translate(-50%,-50%) scale(1.12);opacity:1}39%,82%{transform:translate(-50%,-50%) scale(1);opacity:1}96%,100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 @keyframes clashSpark{0%,30%{transform:translate(0,0) rotate(0);opacity:0}33%{opacity:1}46%,100%{transform:translate(var(--sx),var(--sy)) rotate(45deg);opacity:0}}
 @media (prefers-reduced-motion: reduce){.view.on .clash-card,.view.on .clash-vs,.view.on .clash-spark{animation:none}}
-@media(max-width:700px){.clash{width:min(100%,300px);height:220px}.entry-choices{gap:12px}.entry-choice{padding:20px 14px;font-size:28px}.entry-choice span{font-size:13px}}
+@media(max-width:700px){.clash{width:min(100%,300px);height:220px}.entry-choices{gap:12px}.entry-choice{padding:20px 14px}}
 </style>
 </head>
 <body>
@@ -658,18 +661,19 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
   <section class="view on" id="vEntry" aria-labelledby="entryTitle">
     <div class="hero"><div><h1 id="entryTitle">2026 影視 PK 賽</h1><p>選出你今年的最愛</p></div><div class="clash" aria-hidden="true"><span class="clash-card clash-left"></span><span class="clash-card clash-right"></span><b class="clash-vs">VS</b><i class="clash-spark s1"></i><i class="clash-spark s2"></i><i class="clash-spark s3"></i></div></div>
     <div class="entry-choices">
-      <button type="button" class="entry-choice" id="entryMovie">電影<span id="movieCount"></span></button>
-      <button type="button" class="entry-choice" id="entrySeries">影集<span id="seriesCount"></span></button>
+      <button type="button" class="entry-choice" id="entryMovie">你是電影派<span id="movieCount"></span></button>
+      <button type="button" class="entry-choice" id="entrySeries">你是影集派<span id="seriesCount"></span></button>
     </div>
+    <p class="entry-note">進入後可以隨時切換另一邊。</p>
   </section>
   <section class="view" id="vHome">
+    <div class="entry-switch" role="group" aria-label="選擇電影或影集">
+      <button type="button" id="switchMovie" aria-pressed="false">電影</button><button type="button" id="switchSeries" aria-pressed="false">影集</button>
+    </div>
     <div class="hero"><div>
     <h1 id="evName">2026 影視 PK 賽</h1>
     <p class="dim sm" id="homeSub">選出你今年的最愛</p><p class="home-detail">兩部挑一部，一路打到冠軍。免登入，不留任何資料。</p>
     </div><div class="clash" aria-hidden="true"><span class="clash-card clash-left"></span><span class="clash-card clash-right"></span><b class="clash-vs">VS</b><i class="clash-spark s1"></i><i class="clash-spark s2"></i><i class="clash-spark s3"></i></div></div>
-    <div class="entry-switch" role="group" aria-label="選擇電影或影集">
-      <button type="button" id="switchMovie" aria-pressed="false">電影</button><button type="button" id="switchSeries" aria-pressed="false">影集</button>
-    </div>
     <p class="visual-kicker">2026 COLLECTION / #001</p><h2 class="section-title">選擇場次</h2>
     <div id="cats"></div>
     <p class="sm">每一場都可以選擂台模式：勝者留台，下一部接著挑戰。</p>
@@ -1427,7 +1431,7 @@ PKVisual.motifs = [
     ['film', 'series'].forEach(function (category) {
       var movie = category === 'film';
       var count = D.pools.filter(function (p) { return p.visible !== false && p.category === category; }).length;
-      $(movie ? 'movieCount' : 'seriesCount').textContent = (movie ? '電影' : '影集') + ' PK：' + count + ' 個賽程';
+      $(movie ? 'movieCount' : 'seriesCount').textContent = '進入' + (movie ? '電影' : '影集') + ' PK 賽';
       $(movie ? 'switchMovie' : 'switchSeries').setAttribute('aria-pressed', String(currentCategory === category));
     });
     renderHome();
@@ -1452,31 +1456,15 @@ PKVisual.motifs = [
       var pools = D.pools.filter(function (p) {
         return p.visible !== false && (p.category || 'film') === cat.id;
       });
-      var ready = pools.length > 0;
-      var wrap = el('div', 'cat on' + (ready ? '' : ' soon'));
-      wrap.dataset.cat = cat.id;
-      var hd = el('div', 'hd');
-      var icbox = el('span', 'ic');
-      icbox.appendChild(catIcon(cat.id, true));
-      hd.appendChild(icbox);
-      var ttl = el('div', 'ttl');
-      ttl.appendChild(el('b', '', cat.display_name));
-      ttl.appendChild(el('span', '', ready
-        ? cat.tagline + '・' + pools.length + ' 場'
-        : (cat.tagline || '準備中')));
-      hd.appendChild(ttl);
-      if (!ready) hd.appendChild(el('span', 'soon-tag', '準備中'));
-      wrap.appendChild(hd);
-      var body = el('div', 'body');
-      if (ready) {
-        body.appendChild(poolList(pools));
+      // 已經在最上面選過電影／影集了，這裡不用再包一張分類卡佔版面，直接把場次列出來
+      if (pools.length) {
+        box.appendChild(poolList(pools));
+        $('homeOrder').hidden = false;
       } else {
-        // 還沒有場次的那一類：說清楚在準備什麼，不要留一塊空白
-        body.appendChild(el('p', 'sm dim', cat.soon_text
+        box.appendChild(el('p', 'sm dim soon-note', cat.soon_text
           || '片單整理中。影集沒有票房數字可以排名次，所以開賽後的對陣會是隨機抽的。'));
+        $('homeOrder').hidden = true;
       }
-      wrap.appendChild(body);
-      box.appendChild(wrap);
     });
   }
 
