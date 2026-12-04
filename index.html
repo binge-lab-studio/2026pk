@@ -15,7 +15,7 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261204arenamerge"></script>
+<script src="data/pools.js?v=20261204entry"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PK_LOCAL_PREVIEW = (function () {
@@ -622,17 +622,54 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 .arena-rules summary{display:flex;align-items:center;cursor:pointer;font-weight:800}
 #vArena.on~#fxBg,#vArena.on~#fxSpread{opacity:1}
 </style>
+
+<style id="pk-entry-style">
+.entry-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:12px 0 48px}
+.entry-choice{min-height:128px;background:#F7D548;color:#111111;border:2px solid #111111;border-radius:24px;padding:24px;font:900 30px/1.4 system-ui;text-align:left;cursor:pointer}
+.entry-choice span{display:block;font-size:15px;font-weight:600;margin-top:8px}
+.entry-switch{display:flex;gap:6px;padding:6px;border:2px solid #111111;border-radius:18px;width:fit-content;background:#FBF7F2}
+.entry-switch button{min-height:48px;min-width:100px;border:0;border-radius:10px;padding:10px 22px;font:800 16px/1.4 system-ui;background:#FBF7F2;color:#111111;cursor:pointer}
+.entry-switch button[aria-pressed="true"]{background:#111111;color:#FFFFFF}
+.hero .home-detail{font-size:13px;margin-top:10px;color:#55504A}
+.clash{position:relative;justify-self:center;width:min(100%,340px);height:230px;overflow:hidden;isolation:isolate;pointer-events:none}
+.clash-card{position:absolute;top:48px;width:42%;height:142px;border:3px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 var(--ink)}
+.clash-left{left:8%;background:#E8553A;transform:translateX(0) rotate(-12deg)}
+.clash-right{right:8%;background:#F7D548;transform:translateX(0) rotate(10deg)}
+.clash-vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:8px;border:2px solid #111111;border-radius:50%;background:#111111;color:#FFFFFF;font:900 24px/1.2 system-ui}
+.clash-spark{position:absolute;left:49%;top:32px;width:9px;height:9px;background:#111111;opacity:0}
+.clash-spark.s2{left:60%;top:195px;--sx:22px;--sy:20px}.clash-spark.s3{left:38%;top:200px;--sx:-28px;--sy:18px}.clash-spark.s1{--sx:12px;--sy:-22px}
+.view.on .clash-left{animation:clashLeft 5s ease-in-out infinite}
+.view.on .clash-right{animation:clashRight 5s ease-in-out infinite}
+.view.on .clash-vs{animation:clashImpact 5s ease-in-out infinite}
+.view.on .clash-spark{animation:clashSpark 5s ease-out infinite}
+@keyframes clashLeft{0%,10%{transform:translateX(-120%) rotate(-12deg);opacity:0}18%{opacity:1}32%{transform:translateX(4%) rotate(-12deg)}38%,82%{transform:translateX(0) rotate(-12deg);opacity:1}96%,100%{transform:translateX(0) rotate(-12deg);opacity:0}}
+@keyframes clashRight{0%,10%{transform:translateX(120%) rotate(10deg);opacity:0}18%{opacity:1}32%{transform:translateX(-4%) rotate(10deg)}38%,82%{transform:translateX(0) rotate(10deg);opacity:1}96%,100%{transform:translateX(0) rotate(10deg);opacity:0}}
+@keyframes clashImpact{0%,26%{transform:translate(-50%,-50%) scale(.9);opacity:0}32%{transform:translate(-50%,-50%) scale(1.12);opacity:1}39%,82%{transform:translate(-50%,-50%) scale(1);opacity:1}96%,100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@keyframes clashSpark{0%,30%{transform:translate(0,0) rotate(0);opacity:0}33%{opacity:1}46%,100%{transform:translate(var(--sx),var(--sy)) rotate(45deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){.view.on .clash-card,.view.on .clash-vs,.view.on .clash-spark{animation:none}}
+@media(max-width:700px){.clash{width:min(100%,300px);height:220px}.entry-choices{gap:12px}.entry-choice{padding:20px 14px;font-size:28px}.entry-choice span{font-size:13px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <header class="mast"><div class="brand" id="brand">影視追劇研究所</div></header>
 
   <!-- ===== 1. 首頁／選類別 ===== -->
-  <section class="view on" id="vHome">
+  <section class="view on" id="vEntry" aria-labelledby="entryTitle">
+    <div class="hero"><div><h1 id="entryTitle">2026 影視 PK 賽</h1><p>選出你今年的最愛</p></div><div class="clash" aria-hidden="true"><span class="clash-card clash-left"></span><span class="clash-card clash-right"></span><b class="clash-vs">VS</b><i class="clash-spark s1"></i><i class="clash-spark s2"></i><i class="clash-spark s3"></i></div></div>
+    <div class="entry-choices">
+      <button type="button" class="entry-choice" id="entryMovie">電影<span id="movieCount"></span></button>
+      <button type="button" class="entry-choice" id="entrySeries">影集<span id="seriesCount"></span></button>
+    </div>
+  </section>
+  <section class="view" id="vHome">
     <div class="hero"><div>
-    <h1 id="evName">2026 影視 PK</h1>
-    <p class="dim sm" id="homeSub">兩部挑一部，一路打到冠軍。免登入，不留任何資料。</p>
-    </div><div class="art" aria-hidden="true"><div class="slate"><div class="hero-bk" id="heroBk"></div></div><span class="hero-circle"></span></div></div>
+    <h1 id="evName">2026 影視 PK 賽</h1>
+    <p class="dim sm" id="homeSub">選出你今年的最愛</p><p class="home-detail">兩部挑一部，一路打到冠軍。免登入，不留任何資料。</p>
+    </div><div class="clash" aria-hidden="true"><span class="clash-card clash-left"></span><span class="clash-card clash-right"></span><b class="clash-vs">VS</b><i class="clash-spark s1"></i><i class="clash-spark s2"></i><i class="clash-spark s3"></i></div></div>
+    <div class="entry-switch" role="group" aria-label="選擇電影或影集">
+      <button type="button" id="switchMovie" aria-pressed="false">電影</button><button type="button" id="switchSeries" aria-pressed="false">影集</button>
+    </div>
     <p class="visual-kicker">2026 COLLECTION / #001</p><h2 class="section-title">選擇場次</h2>
     <div id="cats"></div>
     <p class="sm">每一場都可以選擂台模式：勝者留台，下一部接著挑戰。</p>
@@ -1293,7 +1330,6 @@ PKVisual.motifs = [
 
   /* ---------- 收票／建議開關（data/pools.js；預設都關，關著時完全不連線） ---------- */
   var V = PKVote.config(D);
-  if (V.collect || V.suggest || V.views) $('homeSub').textContent = '選一場就開打：兩部挑一部，一路打到冠軍。免登入，不收個人資料。';
   // 收建議關著時整塊收起來：留著只會讓人填完才發現送不出去（UX-AUDIT-1128 H3）
   $('feedback').hidden = !V.suggest;
 
@@ -1370,23 +1406,56 @@ PKVisual.motifs = [
     return svg;
   }
 
-  /** 首頁：電影與電視並列，兩邊的場次都直接看得到（不收合、沒有主從） */
+  /* ---------- 入口與類別路由：僅記在網址與記憶體 ---------- */
+  var currentCategory = null;
+  function categoryFromHash() {
+    return window.location.hash === '#movie' ? 'film' : window.location.hash === '#series' ? 'series' : null;
+  }
+  function selectCategory(category) {
+    if (game) return;
+    window.location.hash = category === 'film' ? '#movie' : '#series';
+    routeEntry();
+  }
+  function routeEntry() {
+    // 對戰的 pushState 保留原 hash；手動改 hash 時也不切斷正在進行的局。
+    if (game) {
+      if (categoryFromHash() !== currentCategory) history.replaceState(history.state, '',
+        window.location.pathname + window.location.search + (currentCategory === 'series' ? '#series' : '#movie'));
+      return;
+    }
+    currentCategory = categoryFromHash();
+    ['film', 'series'].forEach(function (category) {
+      var movie = category === 'film';
+      var count = D.pools.filter(function (p) { return p.visible !== false && p.category === category; }).length;
+      $(movie ? 'movieCount' : 'seriesCount').textContent = (movie ? '電影' : '影集') + ' PK：' + count + ' 個賽程';
+      $(movie ? 'switchMovie' : 'switchSeries').setAttribute('aria-pressed', String(currentCategory === category));
+    });
+    renderHome();
+    show(currentCategory ? 'vHome' : 'vEntry');
+  }
+  $('entryMovie').addEventListener('click', function () { selectCategory('film'); });
+  $('entrySeries').addEventListener('click', function () { selectCategory('series'); });
+  $('switchMovie').addEventListener('click', function () { selectCategory('film'); });
+  $('switchSeries').addEventListener('click', function () { selectCategory('series'); });
+  window.addEventListener('hashchange', routeEntry);
+
+  /** 首頁只渲染網址選定的類別。 */
   function renderHome() {
     $('brand').textContent = D.brand;
-    $('evName').textContent = D.event_name;
+    $('evName').textContent = '2026 影視 PK 賽';
     var cats = D.categories && D.categories.length
       ? D.categories
       : [{ id: 'film', display_name: '場次', tagline: '', status: 'ready' }];
     var box = $('cats');
     box.textContent = '';
-    cats.forEach(function (cat) {
+    cats.filter(function (cat) { return cat.id === currentCategory; }).forEach(function (cat) {
       var pools = D.pools.filter(function (p) {
         return p.visible !== false && (p.category || 'film') === cat.id;
       });
       var ready = pools.length > 0;
       var wrap = el('div', 'cat on' + (ready ? '' : ' soon'));
       wrap.dataset.cat = cat.id;
-      var hd = el('div', 'hd');          // 不再是按鈕：兩類一直都是展開的
+      var hd = el('div', 'hd');
       var icbox = el('span', 'ic');
       icbox.appendChild(catIcon(cat.id, true));
       hd.appendChild(icbox);
@@ -1456,46 +1525,6 @@ PKVisual.motifs = [
   }
 
   /* ---------- 2. 封面上的賽程縮圖（左右往中間收） ---------- */
-  function renderHeroBracket() {
-    var NS = 'http://www.w3.org/2000/svg', W = 300, H = 62, CX = W / 2;
-    var COLS = 2, GAP = 5, PAD = 4, CUP = 8, TOP = 4;     // 每邊 4 → 2，中間冠軍（塞進場記板只有約 90px 寬，線太多會糊掉）
-    var span = (CX - CUP - 4 - PAD) / COLS;                // 一欄佔多寬
-    var d = '';
-    for (var r = 0; r < COLS; r++) {
-      var n = TOP >> r, x0 = PAD + r * span, x1 = x0 + span - GAP;
-      for (var i = 0; i < n; i++) {
-        var y = (i + 0.5) * H / n;
-        d += 'M' + x0.toFixed(1) + ' ' + y.toFixed(1) + 'H' + x1.toFixed(1);
-        if (i % 2 === 0) {                                  // 這一對往中間接起來
-          var y2 = (i + 1.5) * H / n;
-          d += 'M' + x1.toFixed(1) + ' ' + y.toFixed(1) + 'V' + y2.toFixed(1);
-        }
-      }
-    }
-    d += 'M' + (PAD + COLS * span - GAP).toFixed(1) + ' ' + (H / 2) + 'H' + (CX - CUP - 2);
-
-    var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    svg.setAttribute('role', 'presentation');
-    ['', 'translate(' + W + ',0) scale(-1,1)'].forEach(function (tf) {   // 右邊是左邊的鏡像
-      var p = document.createElementNS(NS, 'path');
-      p.setAttribute('d', d);
-      p.setAttribute('fill', 'none');
-      p.setAttribute('stroke', '#F7D548');
-      p.setAttribute('stroke-width', '2.4');
-      p.setAttribute('stroke-linecap', 'round');
-      if (tf) p.setAttribute('transform', tf);
-      svg.appendChild(p);
-    });
-    var c = document.createElementNS(NS, 'circle');
-    c.setAttribute('cx', CX); c.setAttribute('cy', H / 2); c.setAttribute('r', CUP);
-    c.setAttribute('fill', '#FBF7F2'); c.setAttribute('stroke', '#F7D548'); c.setAttribute('stroke-width', '2.5');
-    svg.appendChild(c);
-    var box = $('heroBk');
-    box.textContent = '';
-    box.appendChild(svg);
-  }
-
   /* ---------- 2.5 開打前：先看完整賽程 ---------- */
   var preSel = null, preGame = null;   // 正在預覽、還沒開打的場次與對陣
 
@@ -2029,10 +2058,11 @@ PKVisual.motifs = [
 
   /* 手機的「上一頁」：對戰中先問一次，避免誤觸就整場不見（不存任何資料，只是記憶體裡的狀態） */
   window.addEventListener('popstate', function () {
+    if (categoryFromHash() !== currentCategory) { routeEntry(); return; }
     if ($('vBattle').classList.contains('on') || $('vArena').classList.contains('on')) {
       if (!quitBattle()) history.pushState({ pk: 'game' }, '');
-    } else if (!$('vHome').classList.contains('on')) {
-      game = null; renderHome(); show('vHome');
+    } else if (!$('vHome').classList.contains('on') && !$('vEntry').classList.contains('on')) {
+      game = null; routeEntry();
     }
   });
 
@@ -2957,8 +2987,7 @@ PKVisual.motifs = [
     else if (e.key === 'Backspace') { e.preventDefault(); $('bUndo').click(); }
   });
 
-  renderHeroBracket();
-  renderHome();
+  routeEntry();
   renderFooter();
   // 僅本機可用的結果卡預覽。config 已停用所有收票／建議／計數，不會送出測試票。
   if (PK_LOCAL_PREVIEW) {
