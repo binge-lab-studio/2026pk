@@ -15,7 +15,7 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261205posters"></script>
+<script src="data/pools.js?v=20261206feedback"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PK_LOCAL_PREVIEW = (function () {
@@ -728,11 +728,11 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
     <p class="sm">每一場都可以選擂台模式：勝者留台，下一部接著挑戰。</p>
     <p class="xs dim" id="homeOrder">最多人看過的那場排在最前面。想快點玩完，就選部數最少的那場。</p>
     <section class="fbx" id="feedback" aria-labelledby="fbHomeH" hidden>
-      <h2 class="fbx-h" id="fbHomeH">給站方一句話</h2>
-      <p class="sm dim">想看哪些片、哪裡不好玩，都可以說。只有站方看得到，不會公開，也不會一一回覆。</p>
-      <div class="fbx-l"><label for="fbHomeMsg">你的建議</label><span class="fbx-warn">請勿填個人資料</span></div>
+      <h2 class="fbx-h" id="fbHomeH">意見回饋</h2>
+      <p class="sm dim">操作問題、功能建議或遊玩感受，都歡迎告訴我們。只有站方看得到，不會公開，也不會一一回覆。</p>
+      <div class="fbx-l"><label for="fbHomeMsg">你的意見</label><span class="fbx-warn">請勿填個人資料</span></div>
       <textarea id="fbHomeMsg" maxlength="100" rows="3" placeholder="最多 100 字" autocomplete="off" aria-describedby="fbHomeCount fbHomeStatus"></textarea>
-      <div class="fbx-row"><span class="sm dim" id="fbHomeCount">0／100 字</span><button type="button" class="btn fbx-btn" id="fbHomeBtn" disabled>送出建議</button></div>
+      <div class="fbx-row"><span class="sm dim" id="fbHomeCount">0／100 字</span><button type="button" class="btn fbx-btn" id="fbHomeBtn" disabled>送出回饋</button></div>
       <p class="sm dim fbx-st" id="fbHomeStatus" role="status"></p>
     </section>
     <div class="err-box" id="dataErr" style="display:none"></div>
@@ -744,6 +744,7 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
     <div class="bhead"><button class="x" id="pBack">← 換一場</button><span class="pn" id="pPool"></span></div>
     <h2 class="section-title">這一場的賽程</h2>
     <div class="pv-facts" id="pFacts"></div>
+    <a class="link" id="pSuggestLink" href="#feedbackP" hidden>片單增加建議 →</a>
     <div class="row2"><button class="btn go" id="pGo">淘汰賽</button><button class="btn go" id="pArena">擂台模式</button></div><p class="sm dim">擂台模式先隨機抽兩部，勝者留台，其餘依隨機順序挑戰；共選 N−1 次。</p>
     <div class="row2"><button class="btn" id="pShuffle">換個對陣</button><button class="btn" id="pBack2">換一場</button></div>
     <p class="bk-note" id="pNote">第一輪的對陣已經排好。打完一輪就少一半，直到只剩一部。</p>
@@ -756,6 +757,15 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
       <p class="sm dim" id="swapHint"></p>
       <div class="swaplist" id="swapList"></div>
     </details>
+    <section class="fbx" id="feedbackP" aria-labelledby="fbPreH" hidden>
+      <h2 class="fbx-h" id="fbPreH">片單增加建議</h2>
+      <p class="sm dim">這個類型少了你想選的作品？告訴我們想新增的片名，也可以補充推薦理由。</p>
+      <p class="sm">建議加入的場次：<span class="fbx-tag" id="fbPrePool"></span></p>
+      <div class="fbx-l"><label for="fbPreMsg">想新增的作品與理由</label><span class="fbx-warn">請勿填個人資料</span></div>
+      <textarea id="fbPreMsg" maxlength="100" rows="3" placeholder="例如：想加入《作品名稱》，因為……（最多 100 字）" autocomplete="off" aria-describedby="fbPreCount fbPreStatus"></textarea>
+      <div class="fbx-row"><span class="sm dim" id="fbPreCount">0／100 字</span><button type="button" class="btn fbx-btn" id="fbPreBtn" disabled>送出片單建議</button></div>
+      <p class="sm dim fbx-st" id="fbPreStatus" role="status"></p>
+    </section>
   </section>
 
   <section class="view" id="vArena" aria-labelledby="aPool">
@@ -864,11 +874,11 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
       <p class="sm dim" style="text-align:center">下一步預告：「年度回顧」（今年票房前 100 名你看了幾部）準備中。</p>
     </div>
     <section class="fbx" id="feedbackR" aria-labelledby="fbResH" hidden>
-      <h2 class="fbx-h" id="fbResH">對這一場有話想說？</h2>
-      <p class="sm dim">少了哪部、哪部不該在這裡，都可以說。會附上場次名稱 <span class="fbx-tag" id="fbResPool"></span>，只有站方看得到。</p>
-      <div class="fbx-l"><label for="fbResMsg">你的建議</label><span class="fbx-warn">請勿填個人資料</span></div>
+      <h2 class="fbx-h" id="fbResH">意見回饋</h2>
+      <p class="sm dim">這一場的片單、操作或遊玩體驗有什麼建議？會附上場次名稱 <span class="fbx-tag" id="fbResPool"></span>，只有站方看得到。</p>
+      <div class="fbx-l"><label for="fbResMsg">你的意見</label><span class="fbx-warn">請勿填個人資料</span></div>
       <textarea id="fbResMsg" maxlength="100" rows="3" placeholder="最多 100 字" autocomplete="off" aria-describedby="fbResCount fbResStatus"></textarea>
-      <div class="fbx-row"><span class="sm dim" id="fbResCount">0／100 字</span><button type="button" class="btn fbx-btn" id="fbResBtn" disabled>送出建議</button></div>
+      <div class="fbx-row"><span class="sm dim" id="fbResCount">0／100 字</span><button type="button" class="btn fbx-btn" id="fbResBtn" disabled>送出回饋</button></div>
       <p class="sm dim fbx-st" id="fbResStatus" role="status"></p>
     </section>
   </section>
@@ -1500,6 +1510,8 @@ PKVisual.motifs = [
      開關沿用 suggestions_enabled；關著時兩處都整塊隱藏，也不會連網（PKVote.sendFeedback 回 null）。
      只有按下「送出建議」才送；成功後只在這個分頁記得「已送過」（不寫進瀏覽器儲存）。 */
   $('feedbackR').hidden = !V.suggest;
+  $('feedbackP').hidden = !V.suggest;
+  $('pSuggestLink').hidden = !V.suggest;
   var FB_ERR = {
     closed: '目前暫停收建議。', full: '今天的建議已收滿，明天再來。', content: '請不要留網址或聯絡方式。',
     rate: '剛剛已經送過一則，請過一分鐘再試。', invalid: '內容格式不對；可能是頁面版本太舊，重新整理後再試。',
@@ -1507,7 +1519,8 @@ PKVisual.motifs = [
   };
   function setupFeedback(k, poolOf, hint) {
     var box = $('fb' + k + 'Msg'), btn = $('fb' + k + 'Btn'), st = $('fb' + k + 'Status'), cnt = $('fb' + k + 'Count');
-    var state = { sent: false, busy: false };
+    var state = { sent: false, busy: false }, requestId = 0;
+    var buttonLabel = btn.textContent;
     function say(t, err) { st.textContent = t; st.classList.toggle('err', !!err); }
     function count() { return Array.from(box.value.replace(/\s+/g, ' ').trim()).length; }
     function refresh() {
@@ -1522,21 +1535,30 @@ PKVisual.motifs = [
       if (problem) { say(problem, true); return; }
       var pending = PKVote.sendFeedback(D, poolOf(), box.value);
       if (!pending) { say(FB_ERR.closed, true); return; }
+      var activeRequest = ++requestId;
       state.busy = true; btn.textContent = '送出中…'; say(''); refresh();
       pending.then(function (r) {
+        if (activeRequest !== requestId) return;
         state.busy = false;
         if (r.ok) { state.sent = true; btn.textContent = '已收到，謝謝'; box.readOnly = true; say('只有站方看得到，不會公開顯示。'); }
-        else { btn.textContent = '送出建議'; say(FB_ERR[r.reason] || FB_ERR.unavailable, true); }
+        else { btn.textContent = buttonLabel; say(FB_ERR[r.reason] || FB_ERR.unavailable, true); }
         refresh();
       });
     });
     say(hint); refresh();
     return {
-      reset: function () { if (state.busy) return; state.sent = false; box.readOnly = false; box.value = ''; btn.textContent = '送出建議'; say(hint); refresh(); }
+      reset: function () { requestId++; state.busy = false; state.sent = false; box.readOnly = false; box.value = ''; btn.textContent = buttonLabel; say(hint); refresh(); }
     };
   }
-  setupFeedback('Home', function () { return null; }, '按下「送出建議」才會送出這段話。');
-  var fbRes = setupFeedback('Res', function () { return game ? game.pool : null; }, '按下「送出建議」才會送出這段話和場次名稱。');
+  setupFeedback('Home', function () { return null; }, '按下「送出回饋」才會送出，只有站方看得到。');
+  var fbRes = setupFeedback('Res', function () { return game ? game.pool : null; }, '按下「送出回饋」才會送出，並附上場次名稱。');
+  var fbPre = setupFeedback('Pre', function () { return preSel ? preSel.pool : null; }, '建議會附上場次名稱供站方評估，不會立即更動片單。');
+  var fbPrePoolId = null;
+  $('pSuggestLink').addEventListener('click', function (event) {
+    event.preventDefault();
+    $('feedbackP').scrollIntoView({ block: 'start' });
+    $('fbPreMsg').focus({ preventScroll: true });
+  });
   /** 進結果頁時換成這一局的場次；換了一局就清空重來 */
   var fbResPoolId = null;
   function fbResultPool() {
@@ -1686,6 +1708,8 @@ PKVisual.motifs = [
 
   function preview(pool, mode, keep) {
     preSel = { pool: pool, mode: mode };
+    $('fbPrePool').textContent = pool.display_name;
+    if (pool.id !== fbPrePoolId) { fbPrePoolId = pool.id; fbPre.reset(); }
     if (!keep) {
       preEntries = (pool.entries || []).slice();
       preBench = (pool.alternates || []).slice();
@@ -3326,7 +3350,7 @@ PKVisual.motifs = [
         '重新整理可能重複計算，所以這個數字是瀏覽次數，不是人數。計數失敗不影響遊戲。');
     }
     if (V.suggest) {
-      items.push('只有按下「送出建議」才會送出你寫的那段話（從結果頁送出時會附上場次名稱），不收姓名、email、電話；建議只有站方看得到，不會公開顯示，也不會一一回覆。');
+      items.push('只有按下「送出回饋」或「送出片單建議」才會送出你寫的內容（從片單或結果頁送出時會附上場次名稱），不收姓名、email、電話；建議只有站方看得到，不會公開顯示，也不會一一回覆。');
     }
     items.push('三張動漫主視覺由本站載入，來源為 CD PROJEKT RED、Re:Zero 與 BLEACH 官方網站。');
     items.push('其餘海報縮圖從 TMDB（image.tmdb.org）載入；載入圖片時，TMDB 會看到你的連線來源（IP），這是網頁載入外部圖片都會發生的事。');
