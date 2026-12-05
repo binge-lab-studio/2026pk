@@ -15,7 +15,7 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261204lineup"></script>
+<script src="data/pools.js?v=20261204seedsc"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PK_LOCAL_PREVIEW = (function () {
@@ -474,6 +474,20 @@ if (typeof module !== 'undefined') module.exports = PKVote;
   .s.tap:focus-visible{outline:3px solid #111111;outline-offset:2px}
   .swap-hint{font-size:12px;color:var(--muted);margin:0 0 8px;display:flex;gap:6px;align-items:baseline}
   .swap-hint b{color:var(--ink)}
+  #vPreview .s.tap{flex-direction:row;justify-content:space-between;gap:4px;min-height:44px;
+    margin:3px 0;padding:5px;border:1px solid var(--rule);background:var(--paper);
+    color:var(--ink);text-align:left;font-size:12px}
+  #vPreview .bk.fit .s.tap .tx{flex:1;min-width:0;white-space:normal;
+    overflow-wrap:anywhere;font-size:11px;line-height:1.2;max-height:2.4em}
+  #vPreview .s.tap .swap-tag{flex:none;white-space:nowrap;font-size:10px;font-weight:700;line-height:1.3;
+    border:1px solid var(--rule);border-radius:4px;padding:3px;background:#F1ECE6;color:var(--muted)}
+  #vPreview .s.tap.just{background:#F1ECE6;outline:2px solid var(--ink);outline-offset:1px}
+  @media(hover:hover){#vPreview .s.tap:hover{background:#F1ECE6;border-color:var(--ink)}}
+  #vPreview .swap-hint{display:block;padding:10px 12px;border-radius:10px;
+    background:var(--accent);color:var(--ink);font-size:13px;font-weight:700;line-height:1.6}
+  #vPreview .swap-hint[hidden]{display:none}
+  .swap-status{font-size:13px;font-weight:700;line-height:1.5;margin:8px 0}
+  .swap-status:empty{display:none}
   /* ---------- 開打前換片的清單（賽程圖上的片名會被截斷，這裡放完整片名） ---------- */
   .swapbox{margin-top:14px;border-block:1px dashed var(--rule)}
   .swapbox>summary{font-size:14px;font-weight:800}
@@ -565,11 +579,36 @@ button:focus-visible,.s.tap:focus-visible{outline:3px solid #111111;outline-offs
   @keyframes pathIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){.path-list li{animation:none;opacity:1;transform:none}}
-/* ---------- 設計細節 3：結果卡樣式按鈕的選中態用場次主色 ----------
-   底色＝主色、字色＝同一場配好的 --text（13 場都檢查過對比 ≥4.5，淺主色配深字），
-   另外保留黑框＋「✓」，不靠顏色也看得出選了哪一個。 */
-#vCard .seg button.on{background:var(--primary);color:var(--text);border:2px solid #111111}
-#vCard .seg button.on:before{content:"✓ "}
+/* 分享回顧：原生橫向捲動與置中吸附，保留長按存圖與直向捲頁。 */
+.share-heading{text-align:center;margin:22px 0 4px;font-size:30px;letter-spacing:-.04em;line-height:1.2}
+.share-sub{text-align:center;margin-bottom:18px}
+.share-carousel{--card-width:clamp(190px,72vw,290px);display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:12px calc((100% - var(--card-width))/2) 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.share-carousel::-webkit-scrollbar{display:none}
+.share-carousel:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.share-slide{margin:0;flex:0 0 var(--card-width);min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
+.share-slide img{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:var(--paper);border:1px solid var(--ink);box-shadow:0 5px 14px #11111118}
+.share-slide figcaption{text-align:center;font-size:13px;font-weight:700;margin-top:10px}
+.share-dots{display:flex;justify-content:center;gap:9px;margin:2px 0 12px}
+.share-dots span{width:7px;height:7px;border-radius:50%;background:var(--rule)}
+.share-dots .on{background:var(--ink);width:20px;border-radius:5px}
+#styleHint{text-align:center;min-height:22px}
+.champions-home{margin:22px 0;padding:20px;border:1.5px solid var(--ink);border-radius:16px;background:var(--paper)}
+.champions-top{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:18px;align-items:center}
+.champions-home h2{margin:6px 0 12px;font-size:clamp(22px,4vw,32px);line-height:1.2;letter-spacing:-.04em}
+.champions-home .btn{width:100%;margin-top:10px}
+.champions-thumb{width:100%;aspect-ratio:9/16;display:block;border:1px solid var(--ink);object-fit:contain;background:var(--paper)}
+.champions-home details{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
+.champions-home summary{min-height:44px;cursor:pointer;font-weight:800;display:flex;align-items:center}
+.champions-home summary:after{content:'＋';margin-left:auto}
+.champions-home details[open] summary:after{content:'−'}
+.champions-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.champions-item{min-width:0;padding:10px 0;border-top:1px solid var(--rule)}
+.champions-item strong{display:block;font-size:14px}.champions-item span{display:block;overflow-wrap:anywhere;margin-top:5px;font-size:14px}
+#vCollection{max-width:640px;margin:auto;padding-bottom:20px}
+#collectionPreview{display:block;width:min(100%,340px);height:auto;margin:18px auto;border:1px solid var(--ink)}
+#collectionMsg{min-height:24px}
+.champions-clear{display:block;margin:20px auto;border:0;background:none;text-decoration:underline;min-height:44px}
+@media(max-width:360px){.champions-top{grid-template-columns:minmax(0,1fr) 88px;gap:10px}.champions-home{padding:14px}.champions-list{grid-template-columns:minmax(0,1fr)}}
 #posAdj[hidden]{display:none}#posAdj{margin-top:10px}#posAdj .btn{min-height:48px;margin-bottom:0}#posAdj .btn:disabled{opacity:.45}
 /* ---------- 設計細節 4：換片後在那一列標「已換上」並閃一下主色框 ----------
    框線是 :after 疊在列上（不佔位置），小標是行內文字，原本的提示不會位移。 */
@@ -665,6 +704,11 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
       <button type="button" class="entry-choice" id="entrySeries">你是影集派<span id="seriesCount"></span></button>
     </div>
     <p class="entry-note">進入後可以隨時切換另一邊。</p>
+    <section class="champions-home" aria-labelledby="entryChampionsTitle">
+      <div class="champions-top"><div><p class="xs dim">MY 2026 / 我的年度最愛</p><h2 id="entryChampionsTitle">我的各類冠軍</h2><p class="sm" id="entryChampionsProgress">玩完一場，留下你的第一個年度冠軍。</p><button class="btn" id="entryChampionsOpen" disabled>分享冠軍合輯</button></div><img class="champions-thumb" id="entryChampionsThumb" alt="我的各類冠軍清單預覽"></div>
+      <p class="xs dim" id="entryChampionsStorage"></p>
+      <details><summary>查看所有類別的冠軍</summary><div class="champions-list" id="entryChampionsList"></div></details>
+    </section>
   </section>
   <section class="view" id="vHome">
     <div class="entry-switch" role="group" aria-label="選擇電影或影集">
@@ -672,8 +716,13 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
     </div>
     <div class="hero"><div>
     <h1 id="evName">2026 影視 PK 賽</h1>
-    <p class="dim sm" id="homeSub">選出你今年的最愛</p><p class="home-detail">兩部挑一部，一路打到冠軍。免登入，不留任何資料。</p>
+    <p class="dim sm" id="homeSub">選出你今年的最愛</p><p class="home-detail">兩部挑一部，一路打到冠軍。免登入，冠軍只保存在這個瀏覽器。</p>
     </div><div class="clash" aria-hidden="true"><span class="clash-card clash-left"></span><span class="clash-card clash-right"></span><b class="clash-vs">VS</b><i class="clash-spark s1"></i><i class="clash-spark s2"></i><i class="clash-spark s3"></i></div></div>
+    <section class="champions-home" aria-labelledby="homeChampionsTitle">
+      <div class="champions-top"><div><p class="xs dim">MY 2026 / 我的年度最愛</p><h2 id="homeChampionsTitle">我的各類冠軍</h2><p class="sm" id="homeChampionsProgress">玩完一場，留下你的第一個年度冠軍。</p><button class="btn" id="homeChampionsOpen" disabled>分享冠軍合輯</button></div><img class="champions-thumb" id="homeChampionsThumb" alt="我的各類冠軍清單預覽"></div>
+      <p class="xs dim" id="homeChampionsStorage"></p>
+      <details><summary>查看所有類別的冠軍</summary><div class="champions-list" id="homeChampionsList"></div></details>
+    </section>
     <p class="visual-kicker">2026 COLLECTION / #001</p><h2 class="section-title">選擇場次</h2>
     <div id="cats"></div>
     <p class="sm">每一場都可以選擂台模式：勝者留台，下一部接著挑戰。</p>
@@ -695,13 +744,15 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
     <div class="bhead"><button class="x" id="pBack">← 換一場</button><span class="pn" id="pPool"></span></div>
     <h2 class="section-title">這一場的賽程</h2>
     <div class="pv-facts" id="pFacts"></div>
-    <div class="row2"><button class="btn go" id="pGo">開打（淘汰賽）</button><button class="btn go" id="pArena">擂台模式</button></div><p class="sm dim">擂台模式先隨機抽兩部，勝者留台，其餘依隨機順序挑戰；共選 N−1 次。</p>
+    <div class="row2"><button class="btn go" id="pGo">淘汰賽</button><button class="btn go" id="pArena">擂台模式</button></div><p class="sm dim">擂台模式先隨機抽兩部，勝者留台，其餘依隨機順序挑戰；共選 N−1 次。</p>
     <div class="row2"><button class="btn" id="pShuffle">換個對陣</button><button class="btn" id="pBack2">換一場</button></div>
     <p class="bk-note" id="pNote">第一輪的對陣已經排好。打完一輪就少一半，直到只剩一部。</p>
+    <p class="swap-hint" id="pSwapHint" hidden></p>
+    <p class="swap-status" id="swapStatus" role="status" aria-live="polite"></p>
     <div id="pBracket"></div>
     <p class="swapwarn" id="swapWarn" hidden>換過片單的這一局不會計入參加者投票統計。</p>
     <details class="swapbox" id="swapBox" hidden>
-      <summary id="swapSum">換掉沒看過的片</summary>
+      <summary id="swapSum">查看完整片單</summary>
       <p class="sm dim" id="swapHint"></p>
       <div class="swaplist" id="swapList"></div>
     </details>
@@ -775,21 +826,23 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
       <button class="x" id="kBack">← 冠軍</button>
       <span class="pn">結果卡（在你的手機上產生，不會上傳）</span>
     </div>
-    <!-- 四種樣式，玩家自己選；只提供直式限動圖片；下載／分享的 PNG 就是預覽這張 -->
-    <div class="seg seg3" role="tablist" aria-label="卡片樣式">
-      <button id="styA" class="on">樣式 A</button>
-      <button id="styB">樣式 B</button>
-      <button id="styC">樣式 C</button>
-      <button id="styD">樣式 D</button>
+    <h2 class="share-heading">留下你的年度最愛</h2>
+    <p class="sm dim share-sub">左右滑動，挑一張最想分享的回顧。</p>
+    <div class="share-carousel" id="shareCarousel" role="region" aria-roledescription="輪播" aria-label="年度回顧分享卡，使用左右方向鍵切換" tabindex="0">
+      <figure class="share-slide" data-share="a"><img id="galleryA" alt="我的年度冠軍" draggable="false"><figcaption>年度冠軍</figcaption></figure>
+      <figure class="share-slide" data-share="b"><img id="galleryB" alt="年度冠軍海報版" draggable="false"><figcaption>海報珍藏</figcaption></figure>
+      <figure class="share-slide" data-share="c"><img id="galleryC" alt="年度冠軍宣言版" draggable="false"><figcaption>年度宣言</figcaption></figure>
+      <figure class="share-slide" data-share="d"><img id="galleryD" alt="年度冠軍與決選作品" draggable="false"><figcaption>決選名單</figcaption></figure>
     </div>
-    <p id="styleHint" class="sm dim" aria-live="polite">有 A／B／C／D 四種樣式可以選，現在是樣式 A。</p>
+    <div class="share-dots" id="shareDots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+    <p id="styleHint" class="sm dim" aria-live="polite">1 / 4 · 年度冠軍</p>
     <!-- 樣式 B 專用：海報上下微調（每按一次移海報高度 5%，到底就停；不是動畫，沒有動態效果） -->
     <div class="row2" id="posAdj" hidden>
       <button class="btn" id="posUp" aria-label="海報往上移，多看海報下面一點">▲ 海報往上</button>
       <button class="btn" id="posDown" aria-label="海報往下移，多看海報上面一點">▼ 海報往下</button>
     </div>
     <p class="xs dim">直式限動圖片（1080×1920）</p>
-    <div class="cvbox"><img class="cv" id="cardPreview" alt="可長按儲存的結果卡"><canvas hidden style="display:none" class="cv" id="cv" width="1080" height="1920"></canvas></div>
+    <div hidden><img id="cardPreview" alt=""><canvas hidden style="display:none" class="cv" id="cv" width="1080" height="1920"></canvas></div>
     <p class="xs dim">如果按了沒反應，請長按圖片儲存，或用右上角選單『用瀏覽器開啟』</p>
     <div class="msg" id="kMsg" role="status"></div>
     <button class="btn go" id="kShareImg">分享圖片</button>
@@ -818,6 +871,19 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
       <div class="fbx-row"><span class="sm dim" id="fbResCount">0／100 字</span><button type="button" class="btn fbx-btn" id="fbResBtn" disabled>送出建議</button></div>
       <p class="sm dim fbx-st" id="fbResStatus" role="status"></p>
     </section>
+  </section>
+
+  <section class="view" id="vCollection" aria-labelledby="collectionTitle">
+    <div class="bhead"><button class="x" id="collectionBack">← 首頁</button><span class="pn">我的年度最愛</span></div>
+    <h2 class="share-heading" id="collectionTitle">我的各類冠軍</h2>
+    <p class="sm dim share-sub" id="collectionProgress"></p>
+    <img id="collectionPreview" alt="我的年度影視冠軍合輯，可長按儲存">
+    <p class="sm" id="collectionMsg" role="status" aria-live="polite"></p>
+    <button class="btn go" id="collectionShare" disabled>分享這張合輯</button>
+    <button class="btn" id="collectionDownload" disabled>下載圖片</button>
+    <p class="xs dim">圖片在你的裝置產生，不會上傳；也可以直接長按圖片儲存。</p>
+    <p class="xs dim">每個類別保留最新選出的冠軍。想換一部，就回到該類別再玩一次。</p>
+    <button class="champions-clear" id="collectionClear">清除我的冠軍清單</button>
   </section>
 
   <!-- ===== 8. 來源與授權 ===== -->
@@ -1010,6 +1076,43 @@ var PKEngine = (function () {
 })();
 if (typeof module !== 'undefined') module.exports = PKEngine;
 </script>
+<script id="pk-podium">
+// 季軍賽獨立包裝；原淘汰賽引擎與收票格式維持原樣。
+var PKPodium = {
+  create: function (pool, opts) {
+    var base = PKEngine.create(pool, opts), bronze = null;
+    var api = Object.assign({}, base);
+    function bronzeMatch() {
+      var c = base.current();
+      if (!c || c.roundSize !== 2 || bronze) return null;
+      var semis = base.results()[c.round - 1];
+      var a = semis[0].loser, b = semis[1].loser;
+      return { round: c.round, roundSize: 2, roundName: '季軍賽', match: 1, matchCount: 1,
+        top: a, bottom: b, a: a, b: b, bronze: true };
+    }
+    api.totalMatches = base.totalMatches + 1;
+    api.current = function () { return bronzeMatch() || base.current(); };
+    api.picksCount = function () { return base.picksCount() + (bronze ? 1 : 0); };
+    api.survivors = function () { var c = bronzeMatch(); return c ? [c.a, c.b] : base.survivors(); };
+    api.pick = function (entry) {
+      var c = bronzeMatch();
+      if (!c) return base.pick(entry);
+      if (entry !== c.a && entry !== c.b) throw new Error('這部不在季軍賽');
+      bronze = { winner: entry, loser: entry === c.a ? c.b : c.a };
+      return { done: false, roundEnded: true };
+    };
+    api.undo = function () {
+      var c = base.current();
+      if (bronze && c && c.roundSize === 2) { bronze = null; return true; }
+      return base.undo();
+    };
+    api.thirdPlace = function () { return bronze ? bronze.winner : null; };
+    api.fourthPlace = function () { return bronze ? bronze.loser : null; };
+    return api;
+  }
+};
+</script>
+
 
 <script id="pk-arena">
 (function (root) {
@@ -1065,6 +1168,56 @@ if (typeof module !== 'undefined') module.exports = PKEngine;
   }
   root.PKArena = { create: create };
   if (typeof module !== 'undefined') module.exports = root.PKArena;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+
+<!-- ===== 本機冠軍清單：只保存類別、片單版本與作品編號，不與收票串接 ===== -->
+<script id="pk-champions">
+(function (root) {
+  'use strict';
+  var KEY = 'pk2026.champions.v1';
+  function browserStore() { try { return root.localStorage || null; } catch (e) { return null; } }
+  function create(data, storage) {
+    var records = Object.create(null), available = !!storage, revision = 0;
+    var pools = data.pools.filter(function (p) { return p.visible !== false; });
+    function version(pool) { return String(pool.lineup_version || data.lineup_version || ''); }
+    function canonical(pool, filmId) {
+      return (pool.entries || []).concat(pool.alternates || []).find(function (e) { return e.film_id === filmId; }) || null;
+    }
+    function restore(input) {
+      if (!Array.isArray(input)) return;
+      input.slice(0, pools.length).forEach(function (r) {
+        if (!r || typeof r.pool !== 'string' || typeof r.film !== 'string' || typeof r.version !== 'string') return;
+        var pool = pools.find(function (p) { return p.id === r.pool; });
+        if (pool && r.version === version(pool) && canonical(pool, r.film)) records[pool.id] = {pool:pool.id,film:r.film,version:r.version};
+      });
+    }
+    function values() { return pools.filter(function (p) { return !!records[p.id]; }).map(function (p) { return records[p.id]; }); }
+    var raw = null;
+    try { if (storage) raw = storage.getItem(KEY); } catch (e) { available = false; }
+    if (raw && raw.length <= 16000) { try { restore(JSON.parse(raw)); } catch (e) { /* 壞資料視為空清單，下次完成後可以覆寫修復。 */ } }
+    return {
+      record:function (pool, entry) {
+        var original = pools.find(function (p) { return p.id === pool.id; });
+        if (!original || !entry || !canonical(original, entry.film_id)) return false;
+        if (records[original.id] && records[original.id].film === entry.film_id && records[original.id].version === version(original)) return true;
+        records[original.id] = {pool:original.id,film:entry.film_id,version:version(original)}; revision++;
+        try { if (available) storage.setItem(KEY, JSON.stringify(values())); } catch (e) { available = false; }
+        return true;
+      },
+      slots:function () { return pools.map(function (pool) { var r = records[pool.id]; return {pool:pool,entry:r ? canonical(pool,r.film) : null}; }); },
+      count:function () { return values().length; },
+      revision:function () { return revision; },
+      persistent:function () { return available; },
+      clear:function () {
+        // 先清除這一個清單，絕不清除此來源的其他資料；失敗時保留目前清單供重試。
+        try { if (storage) storage.removeItem(KEY); } catch (e) { return false; }
+        records = Object.create(null); revision++; return true;
+      }
+    };
+  }
+  root.PKChampions = {create:create,browserStore:browserStore};
+  if (typeof module !== 'undefined') module.exports = root.PKChampions;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 
@@ -1151,6 +1304,7 @@ PKVisual.motifs = [
   var $ = function (id) { return document.getElementById(id); };
   var FONT = '"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei",-apple-system,system-ui,sans-serif';
   var game = null, busy = false, lastView = 'vHome', advTimer = null;
+  var myChampions = PKChampions.create(D, PK_LOCAL_PREVIEW ? null : PKChampions.browserStore());
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -1164,6 +1318,7 @@ PKVisual.motifs = [
     document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('on', v.id === id); });
     if (id !== 'vAbout') lastView = id;
     window.scrollTo(0, 0);
+    if (id === 'vCard') requestAnimationFrame(alignShareCarousel);
   }
   function siteUrl(src) {
     var u = String(D.site_url || '');
@@ -1282,7 +1437,11 @@ PKVisual.motifs = [
         if (entry) slot.title = entry.title;
         slot.dataset.pos = r + '-' + j;
         if (swappable) {
-          slot.setAttribute('aria-label', '換掉《' + entry.title + '》');
+          slot.type = 'button';
+          slot.setAttribute('aria-label', '換掉《' + entry.title + '》，隨機換上候補片');
+          slot.setAttribute('aria-describedby', 'pSwapHint');
+          slot.appendChild(el('span', 'swap-tag', '換 ↻'));
+          if (opts.justSwapped === j) slot.classList.add('just');
           slot.addEventListener('click', function () { opts.onSwap(entry, j); });
         }
         cell.appendChild(slot);
@@ -1445,6 +1604,7 @@ PKVisual.motifs = [
 
   /** 首頁只渲染網址選定的類別。 */
   function renderHome() {
+    renderChampionsHome();
     $('brand').textContent = D.brand;
     $('evName').textContent = '2026 影視 PK 賽';
     var cats = D.categories && D.categories.length
@@ -1521,7 +1681,7 @@ PKVisual.motifs = [
   function defaultMode(pool) { return isRandomPool(pool) ? 'shuffle' : 'seeded'; }
 
   /** 這一場目前的片單（可能被換過）與還沒用到的候補片 */
-  var preEntries = null, preBench = null, preSwaps = 0;
+  var preEntries = null, preBench = null, preSwaps = 0, preDrawSeed = 1;
   var justSwapped = -1;   // 換片清單裡「剛剛換上」的那一列（-1＝沒有）
 
   function preview(pool, mode, keep) {
@@ -1531,9 +1691,16 @@ PKVisual.motifs = [
       preBench = (pool.alternates || []).slice();
       preSwaps = 0;
       justSwapped = -1;
+      $('swapStatus').textContent = '';
+      preDrawSeed = Math.floor(Math.random() * 4294967296);
     }
     var working = workingPool(pool);
-    var g = PKEngine.create(working, { mode: mode });
+    // 重畫時沿用抽籤亂數，換一部只更新原本那一格。
+    var drawState = preDrawSeed;
+    var g = PKPodium.create(working, { mode: mode, rng: function () {
+      drawState = (Math.imul(drawState, 1664525) + 1013904223) >>> 0;
+      return drawState / 4294967296;
+    } });
     g.swapped = preSwaps > 0;      // 換過片單的那一局不送統計（種子對應的片已經不是官方片單）
     preGame = g;
     $('pPool').textContent = pool.display_name +
@@ -1541,27 +1708,27 @@ PKVisual.motifs = [
     var facts = $('pFacts');
     facts.textContent = '';
     [[String(pool.size) + ' 部', 1], [Math.round(Math.log(pool.size) / Math.LN2) + ' 輪', 0],
-     ['每場 2 選 1', 0], ['共選 ' + (pool.size - 1) + ' 次', 1]].forEach(function (x) {
+     ['每場 2 選 1', 0], ['共選 ' + pool.size + ' 次（含季軍賽）', 1]].forEach(function (x) {
       facts.appendChild(el('span', x[1] ? 'hi' : '', x[0]));
     });
-    // 圖現在一眼看得完、不用左右滑了，說明也要短，不然會把賽程圖往下擠出第一個螢幕
+    // 換片規則另放在圖前；這裡只解釋對陣。
     $('pNote').textContent = isRandomPool(pool)
-      ? '這一場的對陣每次都重抽。'
+      ? '對陣隨機安排；換片時其他位置不變。'
       : (mode === 'shuffle'
         ? '隨機對陣：第一輪誰碰誰是抽的。'
-        : '第 1 名對最後 1 名，前兩名最快在冠軍戰碰頭。');
+        : (pool.seed_basis === 'editorial' ? '這一場的對陣由站方安排。' : '第 1 名對最後 1 名，前兩名最快在冠軍戰碰頭。'));
     $('pShuffle').textContent = isRandomPool(pool) ? '重抽對陣' : '換個對陣';
     var box = $('pBracket');
     box.textContent = '';
     box.appendChild(bracketEl(roundsOf(g), {
-      // 預覽圖是純示意：列高壓到整張圖一個螢幕看得完（兩邊式每一欄只放一半的部數）。
-      // 換片不在圖上點（那樣列高會被 44px 的點擊目標綁住），改用下面的清單。
-      rowH: Math.max(22, Math.min(52, Math.round(375 / (pool.size / 2)))),
+      onSwap: preBench.length ? swapAt : null,
+      justSwapped: justSwapped >= 0 ? roundsOf(g)[0].indexOf(preEntries[justSwapped]) : -1,
+      rowH: preBench.length ? 52 : Math.max(22, Math.min(52, Math.round(375 / (pool.size / 2)))),
       fit: fitCols(previewWidth(), Math.round(Math.log(pool.size) / Math.LN2))
     }));
     renderSwap();
     if (!(history.state && history.state.pk)) history.pushState({ pk: 'game' }, '');
-    show('vPreview');
+    if (!keep) show('vPreview');
   }
   /**
    * 算出預覽賽程圖每一欄要多寬，讓整張圖剛好塞進容器、兩半邊同時看得到。
@@ -1577,7 +1744,7 @@ PKVisual.motifs = [
   }
 
   function fitCols(w, rounds) {
-    var MID = 24, CUP = 30;
+    var MID = w < 380 ? 16 : 24, CUP = w < 380 ? 24 : 30;
     var mids = Math.max(0, rounds - 2);          // 兩邊各有幾個被壓窄的欄
     var first = Math.floor((w - CUP - mids * 2 * MID - 6) / 2);
     return { first: Math.max(72, Math.min(240, first)), mid: MID, cup: CUP };
@@ -1591,14 +1758,16 @@ PKVisual.motifs = [
     return w;
   }
 
-  /** 換片的提示與警語（換片本身是直接點賽程圖上的片名） */
+  /** 賽程圖換片提示；完整片單保留為輔助入口。 */
   function renderSwap() {
     var box = $('swapBox'), list = $('swapList'), warn = $('swapWarn');
     var n = preBench ? preBench.length : 0;
+    $('pSwapHint').hidden = !n;
+    $('pSwapHint').textContent = '不想比這部？點賽程圖上的「換 ↻」，隨機換上 1 部候補。換下的片可能再次抽到。';
     warn.hidden = !preSwaps;
     box.hidden = !n && !preSwaps;
     if (box.hidden) return;
-    $('swapSum').textContent = '換掉沒看過的片' + (preSwaps ? '（已換 ' + preSwaps + ' 部）' : '');
+    $('swapSum').textContent = '查看完整片單';
     $('swapHint').textContent = n
       ? '還有 ' + n + ' 部候補。換下來的片會回到候補，可以再換回來。'
       : '候補都用完了。';
@@ -1640,9 +1809,10 @@ PKVisual.motifs = [
     preBench.push(back);
     preSwaps++;
     justSwapped = i;
+    $('swapStatus').textContent = '已將《' + out.title + '》換成《' + ne.title + '》。';
     preview(preSel.pool, preSel.mode, true);    // 重畫賽程（對陣會依新片單重算）
     var again = $('pBracket').querySelector('[data-pos="0-' + (pos == null ? i : pos) + '"]');
-    if (again) { again.classList.add('pop'); if (again.focus) again.focus(); }
+    if (again) { again.classList.add('pop'); if (again.focus) again.focus({ preventScroll: true }); }
     else {
       // 預覽圖不能點，換片是在清單裡按的：把焦點放回剛換上的那一列，
       // 重畫後頁面跳回頂端時，這一步也會把那一列帶回畫面裡，讓人看到「已換上」。
@@ -1725,8 +1895,10 @@ PKVisual.motifs = [
   });
   $('pShuffle').addEventListener('click', function () {
     if (!preSel) return;
-    if (isRandomPool(preSel.pool)) return preview(preSel.pool, 'shuffle');   // 重抽一次，不切回種子對陣
-    preview(preSel.pool, preSel.mode === 'shuffle' ? 'seeded' : 'shuffle');
+    preDrawSeed = Math.floor(Math.random() * 4294967296);
+    justSwapped = -1;
+    if (isRandomPool(preSel.pool)) return preview(preSel.pool, 'shuffle', true);
+    preview(preSel.pool, preSel.mode === 'shuffle' ? 'seeded' : 'shuffle', true);
   });
   function backToPools() { preSel = preGame = null; preEntries = preBench = null; preSwaps = 0; leaveToHome(); }
   $('pBack').addEventListener('click', backToPools);
@@ -1735,7 +1907,7 @@ PKVisual.motifs = [
   /* ---------- 3. 對戰 ---------- */
   function start(pool, mode, prepared) {
     // 預覽畫面已經建好同一場（對陣一模一樣），直接沿用，避免開打後對陣和剛剛看到的不同
-    game = prepared || PKEngine.create(pool, { mode: mode });
+    game = prepared || PKPodium.create(pool, { mode: mode });
     preSel = preGame = null;
     busy = false;
     $('bPool').textContent = pool.display_name + (mode === 'shuffle' ? '・隨機對陣' : '');
@@ -1947,11 +2119,11 @@ PKVisual.motifs = [
     $('ladSum').textContent = '賽程：' + c.roundName + ' ' + c.match + '／' + c.matchCount +
       '・還剩 ' + left + ' 次選擇';
     if (!$('ladBox').open) return;        // 收著就不用畫
-    $('ladNote').textContent = '畫掉的是已經出局的片；亮起來的那一組就是現在這一場。';
+    $('ladNote').textContent = c.bronze ? '季軍賽：' + c.a.title + ' vs ' + c.b.title + '。選出第三名後進入冠軍戰。' : '畫掉的是已經出局的片；亮起來的那一組就是現在這一場。';
     var box = $('ladBracket');
     box.textContent = '';
     var bk = bracketEl(roundsOf(game), {
-      cur: { round: c.round, match: c.match },
+      cur: c.bronze ? null : { round: c.round, match: c.match },
       rowH: 30
     });
     box.appendChild(bk);
@@ -1969,11 +2141,16 @@ PKVisual.motifs = [
     for (var s2 = size; s2 >= 2; s2 = s2 >> 1, r++) {
       if (r) box.appendChild(el('span', 'sep', '›'));
       var g = el('div', 'g');
+      if (s2 === 2) {
+        var bg = el('div', 'g'); bg.dataset.r = '季';
+        bg.appendChild(el('b', c.bronze ? 'now' : game.thirdPlace() ? 'done' : ''));
+        box.appendChild(bg); box.appendChild(el('span', 'sep', '›'));
+      }
       g.dataset.r = s2 === 2 ? '決' : String(s2);
       for (var m = 0; m < s2 / 2; m++) {
         var cls = '';
         if (r < c.round || (r === c.round && m < c.match - 1)) cls = 'done';
-        else if (r === c.round && m === c.match - 1) cls = 'now';
+        else if (r === c.round && m === c.match - 1 && !c.bronze) cls = 'now';
         g.appendChild(el('b', cls));
       }
       box.appendChild(g);
@@ -2058,8 +2235,8 @@ PKVisual.motifs = [
   function showAdvance() {
     var c = game.current();
     var adv = $('adv');
-    $('advBig').textContent = c.roundSize === 2 ? '冠軍戰！' : '晉級 ' + c.roundName + '！';
-    $('advSub').textContent = c.roundSize === 2 ? '最後一場，選出你的年度冠軍' : '還剩 ' + (c.roundSize - 1) + ' 次選擇';
+    $('advBig').textContent = c.bronze ? '季軍賽！' : c.roundSize === 2 ? '冠軍戰！' : '晉級 ' + c.roundName + '！';
+    $('advSub').textContent = c.bronze ? '先選出第三名，接著冠軍戰壓軸' : c.roundSize === 2 ? '最後一場，選出你的年度冠軍' : '還剩 ' + (game.totalMatches - game.picksCount()) + ' 次選擇';
     var chips = $('advChips');
     chips.textContent = '';
     if (c.roundSize <= 8) game.survivors().forEach(function (e) { chips.appendChild(el('span', '', e.title)); });
@@ -2093,7 +2270,7 @@ PKVisual.motifs = [
     var ch = game.champion(), ru = game.runnerUp(), sf = game.semifinalLosers(), up = game.upsets();
     var stat = '';
     // 站長 2026-12-03：結果頁不放票數相關說明。upsets 仍由引擎計算，只是不寫到畫面上。
-    return { pool: game.pool, mode: game.mode, champion: ch, runnerUp: ru, semis: sf, path: game.path(), upsets: up, stat: stat };
+    return { pool: game.pool, mode: game.mode, champion: ch, runnerUp: ru, thirdPlace: game.thirdPlace(), fourthPlace: game.fourthPlace(), semis: sf, path: game.path(), upsets: up, stat: stat };
   }
   /* ---------- 參加者投票結果（冠軍畫面；結果卡另由 cardStats() 決定畫不畫，分享文字不放） ---------- */
   var voteSeq = 0, votedGame = null;
@@ -2222,6 +2399,7 @@ PKVisual.motifs = [
   }
   function showChampion() {
     var R = resultInfo();
+    myChampions.record(R.pool, R.champion);
     if (R.mode === 'arena') return showArenaChampion(R);
     $('cShuffle').textContent = '換個對陣再打';
     try { FX.champion(); } catch (e) { /* 動態失敗不影響結果 */ }
@@ -2238,7 +2416,8 @@ PKVisual.motifs = [
     function addRow(k, v) { var r = el('div', 'r'); r.appendChild(el('span', 'k', k)); r.appendChild(el('span', '', v)); rows.appendChild(r); }
     var ruAmt = amountText(R.runnerUp.total_amounts);
     addRow('亞軍', q(R.runnerUp.title) + (ruAmt ? '・累計票房 ' + ruAmt + (!chAmt && D.amounts_cutoff ? '（截至 ' + D.amounts_cutoff + '）' : '') : ''));
-    addRow('四強', R.semis.map(function (e) { return q(e.title); }).join('、'));
+    if (R.thirdPlace) { addRow('季軍', q(R.thirdPlace.title)); addRow('第四名', q(R.fourthPlace.title)); }
+    else addRow('四強', R.semis.map(function (e) { return q(e.title); }).join('、'));
     rows.appendChild(pathRow(R.path));
     $('cStat').textContent = R.stat;
     show('vChamp');
@@ -2297,10 +2476,15 @@ PKVisual.motifs = [
   // 活動年份只取活動名稱，不從作品上映日期推測。
   var cardYear = (String(D.event_name || '').match(/\b(20\d{2})\b/) || ['2026'])[0];
   var cardStyle = 'a', previewCardStats = null, previewNoPoster = false;
+  var SHARE_PAGES = [
+    { key:'a', image:'galleryA', label:'年度冠軍' },
+    { key:'b', image:'galleryB', label:'海報珍藏' },
+    { key:'c', image:'galleryC', label:'年度宣言' },
+    { key:'d', image:'galleryD', label:'決選名單' }
+  ];
   // 樣式 B 海報位置：0 ＝ 靠上對齊（海報頂端不裁，海報上方常印片名）；單位是「海報高度的比例」，每次 ±0.05。
   // 換一局就回到 0；上限由海報實際可移動的範圍決定（cardPosMax），不會移出空白。
   var cardPosY = 0, cardPosMax = 0, cardPosGame = null, POS_STEP = 0.05;
-  var STYLE_HINTS = { a: '有 A／B／C／D 四種樣式可以選，現在是樣式 A。', b: '有 A／B／C／D 四種樣式可以選，現在是樣式 B。', c: '有 A／B／C／D 四種樣式可以選，現在是樣式 C。', d: '有 A／B／C／D 四種樣式可以選，現在是樣式 D。' };
 
   /** 決定結果卡上的群體結果要怎麼畫：
       'off'     ＝ 統計開關關著、或這局開打前換過片單：整塊不畫（沒有統計可言）
@@ -2382,7 +2566,7 @@ PKVisual.motifs = [
     const heading=champLabel(R.pool); 
     const statsLine=(S.tag ? S.tag.text+' · ' : '')+(S.pct===0 ? '不到 1% 的局選它當冠軍' : '有 '+S.pct+'% 的局選它當冠軍');
     const c={pool:R.pool.display_name+(isArena ? '・擂台模式' : ''), champion:R.champion.title, runnerUp:R.runnerUp.title,
-      semis:R.semis.map(e=>e.title), theme:PKVisual.themes[R.pool.id] || PKVisual.themes['boxoffice-32']};
+      thirdPlace:R.thirdPlace && R.thirdPlace.title, semis:(R.thirdPlace ? [R.thirdPlace,R.fourthPlace] : R.semis).map(e=>e.title), theme:PKVisual.themes[R.pool.id] || PKVisual.themes['boxoffice-32']};
     function textOn(bg, T) { return bg === T.primary ? T.text : INK; }
     /** 想用某色當「有字的底」：墨黑字對比不到 4.5 就退回米白紙（例如台劇的紅色 secondary）。 */
     function safeBg(bg, T) { return bg === T.primary || PKVisual.contrast(INK, bg) >= 4.5 ? bg : PAPER; }
@@ -2494,7 +2678,7 @@ PKVisual.motifs = [
         txt(fit(D.draft_notice, x1-x0, 1, 20, 18, 700), x0, y, {color:PAPER});
       }
     }
-    function items(c) { return [{ n: isArena ? '' : '02', label: '亞軍', t: c.runnerUp }].concat(c.semis.map((t,i)=>({ n: isArena ? '' : '0'+(i+3), label: isArena ? '擊敗' : '四強', t }))); }
+    function items(c) { return [{ n: isArena ? '' : '02', label: '亞軍', t: c.runnerUp }].concat(c.semis.map((t,i)=>({ n: isArena ? '' : '0'+(i+3), label: isArena ? '擊敗' : c.thirdPlace ? (i === 0 ? '季軍' : '第四名') : '四強', t }))); }
     /** 三部片一起決定字級（整塊一致），每部最多 maxLines 行，放不下整塊一起縮，最小 24px。 */
     function listFits(c, widths, big, maxLines) {
       const its = items(c), ws = Array.isArray(widths) ? widths : its.map(() => widths);
@@ -2690,7 +2874,7 @@ PKVisual.motifs = [
         const k=i+1;
         const w = (IW - G * (c.semis.length - 1)) / c.semis.length, x = O + (k - 1) * (w + G);
         rr(x, y, w, sfH, R, sfBg, INK, LW);
-        labelPill(x + 28, y + 30 + 25, isArena ? '擊敗' : '四強', PAPER, T);
+        labelPill(x + 28, y + 30 + 25, isArena ? '擊敗' : c.thirdPlace ? (i === 0 ? '季軍' : '第四名') : '四強', PAPER, T);
         txt(ruF[k], x + 28, y + 30 + 50 + 18, { lh: 1.2, bg: sfBg, color: textOn(sfBg, T) });
       });
       y += sfH + G;
@@ -2758,7 +2942,7 @@ PKVisual.motifs = [
         const k=i+1;
         const x = M + (k - 1) * (half + 24);
         rr(x, y, half, sfH, 30, sfBg, INK, 5);
-        labelPill(x + 26, y + 28 + 25, isArena ? '擊敗' : '四強', PAPER, T);
+        labelPill(x + 26, y + 28 + 25, isArena ? '擊敗' : c.thirdPlace ? (i === 0 ? '季軍' : '第四名') : '四強', PAPER, T);
         txt(lf[k], x + 28, y + 28 + 50 + 16, { lh: 1.2, bg: sfBg, color: textOn(sfBg, T) });
       });
       hline(M, W - M, footTop - 26, 3);
@@ -2768,6 +2952,162 @@ PKVisual.motifs = [
   }
 
 
+
+  // 冠軍合輯只呈現每一類別的最新冠軍，不把賽程／四強推論成喜好排名。
+  function drawChampionsCard(cv, slots, photos) {
+    cv.width=1080; cv.height=1920;
+    var c=cv.getContext('2d'), ink='#111111', paper='#FBF7F2';
+    photos=photos || {};
+    function fill(x,y,w,h,color) { c.fillStyle=color;c.fillRect(x,y,w,h); }
+    function text(value,x,y,w,h,big,color,weight) {
+      var f;
+      for(var size=big;size>=10;size-=2) {
+        c.font=(weight || 800)+' '+size+'px '+FONT;
+        var lines=wrapLines(c,String(value),w);f={size:size,lines:lines};
+        if(lines.length*size*1.2<=h) break;
+      }
+      drawLines(c,f,x,y+f.size,1.2,color || ink,weight || 800,'left');
+    }
+    fill(0,0,1080,1920,paper);fill(0,0,1080,18,ink);
+    text('MY '+cardYear+' / 我的年度最愛',64,60,952,50,30,ink,700);
+    text('我的年度影視冠軍',64,148,952,120,88,ink,950);
+    var completed=slots.filter(function (s) { return !!s.entry; }).length;
+    text('已選出 '+completed+' / '+slots.length+' 個類別的冠軍',64,286,952,55,34,ink,700);
+    var columns=[slots.filter(function (s) { return (s.pool.category || 'film')==='film'; }),slots.filter(function (s) { return s.pool.category==='series'; })];
+    var rows=Math.max(1,columns[0].length,columns[1].length),rh=Math.min(190,1320/rows);
+    columns.forEach(function (column,ci) {
+      var x=64+ci*488;
+      text(ci===0?'電影 FILM':'影集 SERIES',x,365,464,45,26,ink,900);
+      column.forEach(function (slot,i) {
+        var y=430+i*rh, theme=PKVisual.themes[slot.pool.id] || PKVisual.themes['boxoffice-32'];
+        fill(x,y,464,rh-12,'#F1ECE6');fill(x,y,464,34,theme.primary);
+        text(slot.pool.display_name.replace(/^今年的/,''),x+14,y+3,436,28,22,theme.text,800);
+        if (!slot.entry) { text('還沒選出冠軍',x+18,y+70,428,rh-85,30,'#55504A',500);return; }
+        var image=photos[slot.pool.id], px=x+14, py=y+47, pw=82, ph=rh-72;
+        fill(px,py,pw,ph,paper);
+        if(image) {
+          var scale=Math.max(pw/image.naturalWidth,ph/image.naturalHeight),sw=pw/scale,sh=ph/scale;
+          c.drawImage(image,(image.naturalWidth-sw)/2,0,sw,sh,px,py,pw,ph);
+        } else { text('最愛',px+8,py+ph/2-20,pw-16,60,22,ink,900); }
+        text(slot.entry.title,x+112,y+48,336,rh-72,38,ink,900);
+      });
+      if(ci===0 && column.length<rows) text('每個類別，只留一部最愛。',x,430+column.length*rh+38,464,110,32,ink,800);
+    });
+    if(Object.keys(photos).some(function (key) { return !!photos[key]; })) text('海報來源：TMDB',64,1770,952,30,20,ink,500);
+    fill(64,1820,952,3,ink);
+    text('@tw.binge.lab',64,1850,400,40,24,ink,800);
+    text(D.site_url,500,1850,516,40,21,ink,700);
+  }
+  var championsHomeRevision=-1, championsHomeURL='', collectionCanvas=null, collectionSeq=0;
+  function renderChampionsHome() {
+    var slots=myChampions.slots(),count=myChampions.count();
+    if(championsHomeRevision!==myChampions.revision()) {
+      var cv=document.createElement('canvas');drawChampionsCard(cv,slots,{});
+      championsHomeURL=cv.toDataURL('image/png');championsHomeRevision=myChampions.revision();
+    }
+    ['entry','home'].forEach(function (prefix) {
+      $(prefix+'ChampionsProgress').textContent=count?'已選出 '+count+' / '+slots.length+' 個類別。電影與影集，一張分享。':'玩完一場，留下你的第一個年度冠軍。';
+      $(prefix+'ChampionsOpen').disabled=count===0;
+      $(prefix+'ChampionsThumb').src=championsHomeURL;
+      $(prefix+'ChampionsStorage').textContent=PK_LOCAL_PREVIEW?'本機預覽不保存示範冠軍。':myChampions.persistent()?'只保存在這個瀏覽器，回來可以繼續累積；每類保留最新冠軍。':'這個瀏覽器目前無法保存，冠軍只會保留到關閉或重新整理這個分頁。';
+      var list=$(prefix+'ChampionsList');list.textContent='';
+      slots.forEach(function (slot) {
+        var item=el('div','champions-item');item.appendChild(el('strong','',slot.pool.display_name));
+        item.appendChild(el('span',slot.entry?'':'dim',slot.entry?slot.entry.title:'還沒選出冠軍'));list.appendChild(item);
+      });
+    });
+  }
+  function collectionStatus(text, error) { $('collectionMsg').textContent=text;$('collectionMsg').classList.toggle('err',!!error); }
+  function publishCollection(cv,seq) {
+    if(seq!==collectionSeq) return false;
+    var url=cv.toDataURL('image/png');collectionCanvas=cv;$('collectionPreview').src=url;
+    $('collectionShare').disabled=$('collectionDownload').disabled=myChampions.count()===0;
+    championsHomeURL=url;championsHomeRevision=myChampions.revision();
+    ['entry','home'].forEach(function (prefix) { $(prefix+'ChampionsThumb').src=url; });
+    return true;
+  }
+  function openChampions() {
+    if(!myChampions.count()) return;
+    var seq=++collectionSeq,revision=myChampions.revision(),slots=myChampions.slots(),plain=document.createElement('canvas');
+    collectionCanvas=null;$('collectionShare').disabled=$('collectionDownload').disabled=true;
+    $('collectionProgress').textContent='已選出 '+myChampions.count()+' / '+slots.length+' 個類別；還沒完成的類別會保留空位。';
+    drawChampionsCard(plain,slots,{});publishCollection(plain,seq);
+    collectionStatus('正在補上冠軍海報，現在也可以分享文字版。');show('vCollection');
+    Promise.all(slots.map(function (slot) { return slot.entry?loadCardPoster(slot.entry,false):Promise.resolve(null); })).then(function (images) {
+      if(seq!==collectionSeq || revision!==myChampions.revision()) return;
+      var photos={};slots.forEach(function (s,i) { photos[s.pool.id]=images[i]; });
+      var cv=document.createElement('canvas');
+      try { drawChampionsCard(cv,slots,photos);publishCollection(cv,seq);collectionStatus('合輯好了，可以分享或下載。'); }
+      catch(e) { publishCollection(plain,seq);collectionStatus('海報無法載入，仍可分享文字版。'); }
+    });
+  }
+  function collectionText() {
+    return '我的 '+cardYear+' 影視最愛\n'+myChampions.slots().filter(function (s) { return !!s.entry; }).map(function (s) { return s.pool.display_name+'：'+q(s.entry.title); }).join('\n')+'\n你的年度冠軍呢？ '+siteUrl('share');
+  }
+  function downloadCollection() {
+    var cv=collectionCanvas;if(!cv || !myChampions.count()) return;
+    cv.toBlob(function (blob) {
+      if(!blob) { collectionStatus('請長按上方圖片，選擇儲存影像。',true);return; }
+      var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pk2026-my-champions-1080x1920.png';
+      document.body.appendChild(a);a.click();a.remove();setTimeout(function () { URL.revokeObjectURL(url); },30000);
+      collectionStatus('已下載；若沒有看到檔案，請長按上方圖片儲存。');
+    },'image/png');
+  }
+  ['entryChampionsOpen','homeChampionsOpen'].forEach(function (id) { $(id).addEventListener('click',openChampions); });
+  $('collectionBack').addEventListener('click',function () { ++collectionSeq;renderHome();show(currentCategory?'vHome':'vEntry'); });
+  $('collectionDownload').addEventListener('click',downloadCollection);
+  $('collectionShare').addEventListener('click',function () {
+    var cv=collectionCanvas,text=collectionText();if(!cv || !myChampions.count()) return;
+    cv.toBlob(function (blob) {
+      var file;
+      try { if(blob && typeof File==='function') file=new File([blob],'pk2026-my-champions-1080x1920.png',{type:'image/png'}); } catch(e) { file=null; }
+      if(file && navigator.canShare && navigator.canShare({files:[file]})) navigator.share({files:[file],text:text}).then(function () { collectionStatus('已開啟分享。'); }).catch(function (e) { if(e.name!=='AbortError') collectionStatus('分享未成功，可以改用下載圖片。',true); });
+      else downloadCollection();
+    },'image/png');
+  });
+  $('collectionClear').addEventListener('click',function () {
+    if(!window.confirm('清除這個瀏覽器保存的所有類別冠軍？清除後需要重新玩，已下載的圖片不受影響。')) return;
+    if(!myChampions.clear()) { collectionStatus('目前無法清除保存資料，請稍後重試。',true);return; }
+    ++collectionSeq;collectionCanvas=null;renderHome();show(currentCategory?'vHome':'vEntry');
+  });
+
+  function currentShareIndex() {
+    var key=cardStyle;
+    return Math.max(0,SHARE_PAGES.findIndex(function (p) { return p.key===key; }));
+  }
+  function updateShareSelection() {
+    var index=currentShareIndex();
+    var label=SHARE_PAGES[index].label;
+    $('styleHint').textContent=(index+1)+' / '+SHARE_PAGES.length+' · '+label;
+    var dots=$('shareDots');
+    if (dots.children) Array.from(dots.children).forEach(function (dot,i) { dot.classList.toggle('on',i===index); });
+  }
+  function alignShareCarousel() {
+    var rail=$('shareCarousel');
+    if (!rail.querySelectorAll || !rail.clientWidth) return;
+    var slide=rail.querySelectorAll('.share-slide')[currentShareIndex()];
+    rail.scrollLeft=slide.offsetLeft-rail.offsetLeft-(rail.clientWidth-slide.clientWidth)/2;
+  }
+  var galleryBuild=0, galleryCachedGame=null, galleryCachedState='';
+  function renderGalleryPreviews(R,g,seq) {
+    var rail=$('shareCarousel');
+    if (!rail.querySelectorAll) return; // 畫布測試環境沒有瀏覽器版面。
+    var state=JSON.stringify(cardStats(R))+'|'+cardPosY+'|'+previewNoPoster;
+    if (galleryCachedGame===g && galleryCachedState===state) return;
+    Promise.all([loadCardPoster(R.champion,false)]).then(function (images) {
+      if (galleryBuild!==seq || game!==g) return;
+      SHARE_PAGES.forEach(function (p) {
+        if (p.key===SHARE_PAGES[currentShareIndex()].key) return;
+        var cv=document.createElement('canvas'), url;
+        try {
+          drawCard(cv,p.key,R,cardStats(R),images[0],{posY:cardPosY});
+          url=cv.toDataURL('image/png');
+        } catch (e) { return; }
+        $(p.image).src=url;
+      });
+      galleryCachedGame=g; galleryCachedState=state;
+    });
+  }
 
   /* 產生預覽：先等海報（最多約 6＋6 秒），再畫。每次都用新的畫布，
      因為畫布一旦被汙染（海報 CORS 出問題）就永遠不能匯出，換新畫布、改畫無海報版才救得回來。 */
@@ -2791,28 +3131,65 @@ PKVisual.motifs = [
   }
   function renderCard() {
     var seq = ++cardSeq, g = game, R = resultInfo();
-    ['a', 'b', 'c', 'd'].forEach(function (s) { $('sty' + s.toUpperCase()).classList.toggle('on', cardStyle === s); });
-    $('styleHint').textContent = STYLE_HINTS[cardStyle];
+    updateShareSelection();
     if (cardPosGame !== g) { cardPosGame = g; cardPosY = 0; }   // 換一局：海報回到靠上
     $('posAdj').hidden = cardStyle !== 'b';
     $('kImgBox').classList.remove('on');
     $('kTextBox').classList.remove('on');
     setCardBusy(true);
-    loadCardPoster(R.champion, cardStyle === 'b').then(function (img) {
+    Promise.all([loadCardPoster(R.champion, cardStyle === 'b')]).then(function (images) {
       if (seq !== cardSeq || game !== g) return;
+      var img=images[0];
       var url;
       try { url = paintCard(R, img); } catch (e) { url = null; }
       if (!url) { try { url = paintCard(R, null); } catch (e2) { url = null; } }   // 退回無海報版
-      if (url) $('cardPreview').src = url;
-      setCardBusy(false);
+      if (url) {
+        $('cardPreview').src = url;
+        $(SHARE_PAGES[currentShareIndex()].image).src=url;
+      }
+      setCardBusy(!url);
+      galleryBuild=seq;
+      renderGalleryPreviews(R,g,seq);
       // 成功就用同一個提示區說一聲（不另畫一次畫布）；失敗訊息維持原樣
       if (url) msg('結果卡好了，可以分享或下載 ✓');
       else msg('結果卡產生失敗，可以換一種卡片樣式再試，或用『複製文字』分享。', true);
     });
   }
-  ['a', 'b', 'c', 'd'].forEach(function (s) {
-    $('sty' + s.toUpperCase()).addEventListener('click', function () { cardStyle = s; renderCard(); });
+  var shareScrollTimer=null;
+  function selectSharePage(index) {
+    var p=SHARE_PAGES[Math.max(0,Math.min(SHARE_PAGES.length-1,index))];
+    cardStyle=p.key;
+    renderCard();
+  }
+  $('shareCarousel').addEventListener('scroll',function () {
+    var rail=this;
+    if (!$('vCard').classList.contains('on')) return;
+    setCardBusy(true);
+    clearTimeout(shareScrollTimer);
+    shareScrollTimer=setTimeout(function () {
+      if (!$('vCard').classList.contains('on') || !game || !game.done()) return;
+      var slides=rail.querySelectorAll('.share-slide'),center=rail.scrollLeft+rail.clientWidth/2;
+      var nearest=0,distance=Infinity;
+      Array.from(slides).forEach(function (s,i) {
+        var d=Math.abs(s.offsetLeft-rail.offsetLeft+s.clientWidth/2-center);
+        if (d<distance) { distance=d; nearest=i; }
+      });
+      selectSharePage(nearest);
+    },140);
+  },{passive:true});
+  $('shareCarousel').addEventListener('keydown',function (e) {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+    e.preventDefault();
+    var index=e.key==='Home'?0:e.key==='End'?SHARE_PAGES.length-1:currentShareIndex()+(e.key==='ArrowRight'?1:-1);
+    selectSharePage(index); alignShareCarousel();
   });
+  $('shareCarousel').addEventListener('click',function (e) {
+    var slide=e.target.closest('.share-slide');
+    if (!slide) return;
+    var index=SHARE_PAGES.findIndex(function (p) { return p.key===slide.dataset.share; });
+    if (index!==currentShareIndex()) { selectSharePage(index); alignShareCarousel(); }
+  });
+  if (typeof window!=='undefined') window.addEventListener('resize',function () { if ($('vCard').classList.contains('on')) alignShareCarousel(); });
   // ▲ 海報往上＝看海報下面多一點（位置加 5%）；▼ 海報往下＝回頭看上面（減 5%）。範圍 0～cardPosMax。
   $('posUp').addEventListener('click', function () { cardPosY = Math.min(cardPosMax, Math.round((cardPosY + POS_STEP) * 100) / 100); renderCard(); });
   $('posDown').addEventListener('click', function () { cardPosY = Math.max(0, Math.round((cardPosY - POS_STEP) * 100) / 100); renderCard(); });
@@ -2825,7 +3202,7 @@ PKVisual.motifs = [
     if (R.mode === 'arena') return champLabel(R.pool) + '（擂台模式）：' + q(R.champion.title) + '\n' + arenaDefense(R) + '・亞軍' + q(R.runnerUp.title) + '\n你的冠軍是哪一部？ ' + siteUrl('share');
     return (D.is_draft ? '【原型測試・片單暫定】\n' : '') +
       champLabel(R.pool) + '：' + q(R.champion.title) + '\n' +
-      '亞軍 ' + q(R.runnerUp.title) + '・四強 ' + R.semis.map(function (e) { return q(e.title); }).join('、') + '\n' +
+      '亞軍 ' + q(R.runnerUp.title) + '・' + (R.thirdPlace ? '季軍 ' + q(R.thirdPlace.title) + '・第四名 ' + q(R.fourthPlace.title) : '四強 ' + R.semis.map(function (e) { return q(e.title); }).join('、')) + '\n' +
       '你的冠軍是哪一部？ ' + siteUrl('share');
   }
   function msg(t, err) { var m = $('kMsg'); m.textContent = t; m.classList.toggle('err', !!err); }
@@ -2837,9 +3214,10 @@ PKVisual.motifs = [
   }
 
   $('kShareImg').addEventListener('click', function () {
+    var exportName=fileName();
     toBlob(function (blob) {
       var file = null;
-      try { if (blob && typeof File === 'function') file = new File([blob], fileName(), { type: 'image/png' }); } catch (e) { file = null; }
+      try { if (blob && typeof File === 'function') file = new File([blob], exportName, { type: 'image/png' }); } catch (e) { file = null; }
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
         navigator.share({ files: [file], text: shareText() }).then(function () { msg('已開啟分享。'); })
           .catch(function (e) { if (e && e.name !== 'AbortError') msg('分享沒成功，改用「下載圖片」試試。', true); });
@@ -2851,14 +3229,15 @@ PKVisual.motifs = [
 
   // lead 是前綴（例如從「分享圖片」退回下載時要說明原因）。沒有就不加。
   function download(lead) {
+    var exportName=fileName();
     toBlob(function (blob) {
       var a = document.createElement('a');
       var url = blob ? URL.createObjectURL(blob) : $('cv').toDataURL('image/png');
       var pre = (typeof lead === 'string' && lead) ? lead + ' ' : '';
       if ('download' in a) {
-        a.href = url; a.download = fileName();
+        a.href = url; a.download = exportName;
         document.body.appendChild(a); a.click(); a.remove();
-        msg(pre + '已下載 ' + fileName() + '。沒看到檔案的話，請長按下面的圖片儲存。');
+        msg(pre + '已下載 ' + exportName + '。沒看到檔案的話，請長按下面的圖片儲存。');
       } else {
         // 真的不能下載時才說不能下載；成功時下面那句中性提示不會自相矛盾
         msg(pre + '這個瀏覽器不能直接下載，請長按下面的圖片，選「儲存影像」。', true);
@@ -2928,9 +3307,9 @@ PKVisual.motifs = [
     // 文字依 data/pools.js 的開關決定：開關關著就不能說有送資料，開著就不能說「不會傳到任何地方」。
     var items = ['不用登入，不收姓名、email，也不收任何個人資料。'];
     if (!V.collect && !V.suggest) {
-      items.push('你的選擇只留在這個分頁的記憶體裡，不會送出到任何地方；重新整理或關掉頁面就消失。');
+      items.push('逐場對戰的選擇只留在分頁記憶體，不會送出。每類最新冠軍另外保存在這個瀏覽器，讓你下次回來繼續累積合輯，不會因此額外上傳。');
     } else {
-      items.push('你每一場的選擇只留在這個分頁的記憶體裡，不會送出；重新整理或關掉頁面就消失。');
+      items.push('逐場對戰的選擇只留在分頁記憶體。各類最新冠軍另外保存在這個瀏覽器，供你下次繼續累積合輯；這份個人清單不會送到收票服務。');
     }
     if (V.collect) {
       items.push('打完一場時，會送出「場次、冠軍編號、片單版號」到本測驗的收票小程式做匿名加總；' +
@@ -2943,14 +3322,14 @@ PKVisual.motifs = [
     if (V.views) {
       // 隱私說明草稿（待站長核准）：依 Codex 提案第六節改寫，計數開關打開時才顯示
       items.push('本站以不記名方式累計每日瀏覽次數，只保存日期、網站類別、來源分類（例如從 Threads 或 LINE 點進來）及加總次數。' +
-        '不使用 cookie 或瀏覽器儲存，不保存 IP、瀏覽器資訊、完整網址或任何識別碼，也不和投票資料連在一起。' +
+        '瀏覽計數不使用 cookie 或瀏覽器識別，不保存 IP、瀏覽器資訊、完整網址或任何識別碼，也不和個人冠軍清單或投票資料連在一起。' +
         '重新整理可能重複計算，所以這個數字是瀏覽次數，不是人數。計數失敗不影響遊戲。');
     }
     if (V.suggest) {
       items.push('只有按下「送出建議」才會送出你寫的那段話（從結果頁送出時會附上場次名稱），不收姓名、email、電話；建議只有站方看得到，不會公開顯示，也不會一一回覆。');
     }
     items.push('海報縮圖從 TMDB（image.tmdb.org）載入；載入圖片時，TMDB 會看到你的連線來源（IP），這是網頁載入外部圖片都會發生的事。');
-    items.push('不使用 cookie 或任何瀏覽器儲存功能，不放廣告、追蹤或第三方分析程式。');
+    items.push('冠軍清單只保存類別、作品編號與片單版本，不保存身分識別或逐場對戰紀錄。可在合輯頁清除；清除瀏覽器資料也會失去清單，換裝置不會自動同步。不使用 cookie，不放廣告、追蹤或第三方分析程式。');
     var sentKinds = [V.collect ? '投票' : '', V.suggest ? '建議' : '', V.views ? '瀏覽次數' : ''].filter(Boolean);
     if (sentKinds.length) items.push('上面提到的' + sentKinds.join('、') + '都送到同一個收票小程式，由 Cloudflare 代管。');
     items.push('結果卡圖片在你的手機上產生，不會上傳。');
@@ -2983,7 +3362,7 @@ PKVisual.motifs = [
     var pp = D.pools.find(function (p) { return p.id === params.get('pool'); }) || D.pools[0];
     var seed = Number(params.get('champion')) || 1;
     var winner = pp.entries.find(function (e) { return e.seed === seed; }) || pp.entries[0];
-    game = PKEngine.create(pp, { mode: defaultMode(pp) });
+    game = PKPodium.create(pp, { mode: defaultMode(pp) });
     while (!game.done()) {
       var pair = game.current();
       game.pick(pair.a.seed === winner.seed ? pair.a : pair.b.seed === winner.seed ? pair.b : pair.top);
