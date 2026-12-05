@@ -9,13 +9,13 @@
      2. 下面 id 為 pk-vote 的程式段依 data/pools.js 的開關再加一道 connect-src：
         收票、建議、瀏覽計數都關或網址空白 → 'none'（不連到小程式）；任一打開且網址是 https 的收票小程式
         → 只放行那一個網址（收票 /vote、建議 /suggest 與 /feedback、計數 /view 都在同一個小程式）。
-        圖片沒有用到本機檔（分享預覽圖只寫在 meta，頁面本身不載入），所以 img-src 不需要 'self'。 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data: https://image.tmdb.org; connect-src https://*.workers.dev; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+        三張官方主視覺由本站載入，其餘海報由 TMDB 載入。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://image.tmdb.org; connect-src https://*.workers.dev; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261204seedsc"></script>
+<script src="data/pools.js?v=20261205posters"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PK_LOCAL_PREVIEW = (function () {
@@ -1250,7 +1250,7 @@ var PKPodium = {
   function pool(id) { return pools().find(p=>p.id===id)||pools().find(p=>p.id==='boxoffice-32'); }
   function entries(p) { return [...p.entries].sort((a,b)=>a.seed-b.seed); }
   function apply(el,id) { const t=themes[id]; for(const [k,v] of Object.entries(t)) el.style.setProperty('--'+k,v); }
-  function poster(entry,size='w185') { return /^\/[a-zA-Z0-9_.-]+$/.test(entry.poster||'') ? 'https://image.tmdb.org/t/p/'+size+entry.poster : ''; }
+  function poster(entry,size='w185') { var p=entry.poster||''; if (/^\/pk-official-(edgerunners-ii|rezero-s4|bleach-calamity)\.jpg$/.test(p)) return 'assets/posters'+p; return /^\/[a-zA-Z0-9_.-]+$/.test(p) ? 'https://image.tmdb.org/t/p/'+size+p : ''; }
   root.PKVisual = {themes,contrast,pools,pool,entries,apply,poster};
 })(typeof window === 'undefined' ? globalThis : window);
 
@@ -1479,7 +1479,7 @@ PKVisual.motifs = [
   function renderFooter() {
     var f = $('foot');
     f.textContent = '';
-    f.appendChild(el('p', '', '海報來源：TMDB。本產品使用 TMDB API，但未經 TMDB 背書或認證。'));
+    f.appendChild(el('p', '', '海報來源：TMDB、作品官方。本產品使用 TMDB API，但未經 TMDB 背書或認證。'));
     f.appendChild(el('p', '', '資料截止日 ' + D.data_cutoff));
     f.appendChild(el('p', '', D.scope_text + ' 結果只代表你自己的選擇，不是任何排名。'));
     var p = el('p', '');
@@ -3328,7 +3328,8 @@ PKVisual.motifs = [
     if (V.suggest) {
       items.push('只有按下「送出建議」才會送出你寫的那段話（從結果頁送出時會附上場次名稱），不收姓名、email、電話；建議只有站方看得到，不會公開顯示，也不會一一回覆。');
     }
-    items.push('海報縮圖從 TMDB（image.tmdb.org）載入；載入圖片時，TMDB 會看到你的連線來源（IP），這是網頁載入外部圖片都會發生的事。');
+    items.push('三張動漫主視覺由本站載入，來源為 CD PROJEKT RED、Re:Zero 與 BLEACH 官方網站。');
+    items.push('其餘海報縮圖從 TMDB（image.tmdb.org）載入；載入圖片時，TMDB 會看到你的連線來源（IP），這是網頁載入外部圖片都會發生的事。');
     items.push('冠軍清單只保存類別、作品編號與片單版本，不保存身分識別或逐場對戰紀錄。可在合輯頁清除；清除瀏覽器資料也會失去清單，換裝置不會自動同步。不使用 cookie，不放廣告、追蹤或第三方分析程式。');
     var sentKinds = [V.collect ? '投票' : '', V.suggest ? '建議' : '', V.views ? '瀏覽次數' : ''].filter(Boolean);
     if (sentKinds.length) items.push('上面提到的' + sentKinds.join('、') + '都送到同一個收票小程式，由 Cloudflare 代管。');

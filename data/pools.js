@@ -5198,9 +5198,10 @@ window.PK_DATA = {
      "source": "lineup_review",
      "film_id": "fe55844e386",
      "title_id": "t2492",
-     "poster": "",
+     "poster": "/pk-official-edgerunners-ii.jpg",
      "seed": 12,
-     "seed_label": "12"
+     "seed_label": "12",
+     "poster_for": "電馭叛客：邊緣行者II"
     },
     {
      "title": "相反的你和我 S2",
@@ -5250,9 +5251,10 @@ window.PK_DATA = {
      "note": "",
      "source": "lineup_review",
      "film_id": "f7197194d79",
-     "poster": "",
+     "poster": "/pk-official-rezero-s4.jpg",
      "seed": 15,
-     "seed_label": "15"
+     "seed_label": "15",
+     "poster_for": "Re：從零開始的異世界生活 第4季"
     },
     {
      "title": "BLEACH 千年血戰篇－禍進譚－",
@@ -5266,9 +5268,10 @@ window.PK_DATA = {
      "note": "",
      "source": "lineup_review",
      "film_id": "f60529c5f7e",
-     "poster": "",
+     "poster": "/pk-official-bleach-calamity.jpg",
      "seed": 16,
-     "seed_label": "16"
+     "seed_label": "16",
+     "poster_for": "BLEACH 千年血戰篇－禍進譚－"
     }
    ],
    "alternates": [
