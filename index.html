@@ -15,7 +15,7 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261207policy"></script>
+<script src="data/pools.js?v=20261207pick"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PK_LOCAL_PREVIEW = (function () {
@@ -500,6 +500,8 @@ if (typeof module !== 'undefined') module.exports = PKVote;
   .swaprow button{min-height:44px;padding:10px 16px;border:1.5px solid var(--ink);border-radius:9px;
     background:var(--paper);font-weight:800;font-size:13px;white-space:pre-line;line-height:1.5}
   .swaprow.changed button{background:var(--lime)}
+  .swapq{font:inherit;width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;margin:6px 0;
+    border:1.5px solid var(--ink);border-radius:9px;background:var(--paper)}
   .swapwarn{font-size:12px;color:#8d302b;margin:8px 0 0}
 
 .preview-schedule{margin:16px 0}
@@ -1834,6 +1836,7 @@ var PKPreferences = (function () {
   /** 這一場目前的片單（可能被換過）與還沒用到的候補片 */
   var preEntries = null, preBench = null, preSwaps = 0, preDrawSeed = 1;
   var justSwapped = -1;   // 換片清單裡「剛剛換上」的那一列（-1＝沒有）
+  var swapTarget = null;  // 玩家點了第一輪哪一部、準備換掉（null＝還沒點）
 
   function preview(pool, mode, keep) {
     preSel = { pool: pool, mode: mode };
@@ -1844,6 +1847,7 @@ var PKPreferences = (function () {
       preBench = (pool.alternates || []).slice();
       preSwaps = 0;
       justSwapped = -1;
+      swapTarget = null;
       preDrawSeed = Math.floor(Math.random() * 4294967296);
     }
     var working = workingPool(pool);
@@ -1912,24 +1916,53 @@ var PKPreferences = (function () {
     box.hidden = !n;
     list.textContent = '';
     $('swapSum').textContent = '查看備選（' + n + ' 部）';
-    $('swapHint').textContent = '換下的作品會回到備選。';
+    $('swapHint').textContent = swapTarget
+      ? '要把《' + swapTarget.entry.title + '》換成哪一部？從下面挑一部。'
+      : '想換片：先點賽程第一輪的片名，再從這裡挑要換上的。換下的作品會回到備選。';
     if (!n) return;
-    preBench.forEach(function (e) {
+    // 備選可能上百部：加搜尋框，只隱藏不符合的列
+    var q = el('input', 'swapq');
+    q.type = 'search'; q.placeholder = '搜尋備選片名';
+    if (q.setAttribute) q.setAttribute('aria-label', '搜尋備選片名');
+    list.appendChild(q);
+    var rows = [];
+    preBench.forEach(function (e, k) {
       var row = el('div', 'swaprow');
       var title = el('div', 't2', e.title);
       var sub = e.wildcard ? '' : subText(e);
       if (sub) title.appendChild(el('em', '', sub));
       row.appendChild(title);
+      if (swapTarget) {
+        var b = el('button', '', '換上');
+        b.setAttribute('aria-label', '把《' + swapTarget.entry.title + '》換成《' + e.title + '》');
+        b.addEventListener('click', function () { swapAt(swapTarget.entry, swapTarget.pos, k); });
+        row.appendChild(b);
+      }
+      rows.push([row, e.title.toLocaleLowerCase()]);
       list.appendChild(row);
+    });
+    if (q.addEventListener) q.addEventListener('input', function () {
+      var t = q.value.trim().toLocaleLowerCase();
+      rows.forEach(function (r) { r[0].hidden = !!t && r[1].indexOf(t) < 0; });
     });
   }
 
-  function swapAt(entry, pos) {
+  function swapAt(entry, pos, benchIdx) {
     if (!preBench.length) return;
     var i = preEntries.indexOf(entry);
     if (i < 0) return;
+    if (!(benchIdx >= 0 && benchIdx < preBench.length)) {
+      // 點賽程上的片：先記下要換哪一部，打開備選讓玩家自己挑
+      swapTarget = { entry: entry, pos: pos };
+      renderSwap();
+      var box = $('swapBox');
+      box.open = true;
+      if (box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    swapTarget = null;
     var out = preEntries[i];
-    var pick = preBench.splice(Math.floor(Math.random() * preBench.length), 1)[0];
+    var pick = preBench.splice(benchIdx, 1)[0];
     var ne = {};
     Object.keys(pick).forEach(function (k) { ne[k] = pick[k]; });
     ne.seed = out.seed;            // 位置不動，只換片；種子序號維持 1..N 不重複
