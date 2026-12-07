@@ -4872,24 +4872,6 @@ window.PK_DATA = {
     {
      "seed": 4,
      "seed_label": "4",
-     "film_id": "ff51d4b0ed0",
-     "poster": "/9Gy0oP1oTSRkhdg0gEjqjSvyskw.jpg",
-     "title": "咒術迴戰 死滅迴游 前篇",
-     "season": "",
-     "country": "",
-     "release": "",
-     "meta_text": "Netflix",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "",
-     "source": "series_pk_v3",
-     "title_id": "t1954",
-     "poster_for": "咒術迴戰 死滅迴游 前篇"
-    },
-    {
-     "seed": 5,
-     "seed_label": "5",
      "film_id": "f56ca983d32",
      "poster": "/7pnQfXj2O1Z21I40EMwFbWBERuT.jpg",
      "title": "Doctor X：白色黑手黨時代",
@@ -4906,8 +4888,8 @@ window.PK_DATA = {
      "poster_for": "Doctor X：白色黑手黨時代"
     },
     {
-     "seed": 6,
-     "seed_label": "6",
+     "seed": 5,
+     "seed_label": "5",
      "film_id": "f55577a613f",
      "poster": "/615uMhVmkplHhiaPqzdtaZGaOrz.jpg",
      "title": "毛骨悚然的戀愛",
@@ -4924,8 +4906,8 @@ window.PK_DATA = {
      "poster_for": "毛骨悚然的戀愛"
     },
     {
-     "seed": 7,
-     "seed_label": "7",
+     "seed": 6,
+     "seed_label": "6",
      "film_id": "fdaa351627a",
      "poster": "/1ZjaTxLcQsTZ9XmU5Nzpd3pBMHW.jpg",
      "title": "鐵拳教育",
@@ -4942,8 +4924,8 @@ window.PK_DATA = {
      "poster_for": "鐵拳教育"
     },
     {
-     "seed": 8,
-     "seed_label": "8",
+     "seed": 7,
+     "seed_label": "7",
      "film_id": "ff5969988d5",
      "poster": "/nLWFbYv1r99Yy7dWvjoxMRegoe0.jpg",
      "title": "早春晴朗",
@@ -4960,26 +4942,8 @@ window.PK_DATA = {
      "poster_for": "早春晴朗"
     },
     {
-     "seed": 9,
-     "seed_label": "9",
-     "film_id": "f8f96769569",
-     "poster": "/pi4Lb0nRcGiVelbSXa5uvwoOltF.jpg",
-     "title": "葬送的芙莉蓮 S2",
-     "season": "",
-     "country": "",
-     "release": "",
-     "meta_text": "Netflix",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "",
-     "source": "series_pk_v3",
-     "title_id": "t1971",
-     "poster_for": "葬送的芙莉蓮 S2"
-    },
-    {
-     "seed": 10,
-     "seed_label": "10",
+     "seed": 8,
+     "seed_label": "8",
      "film_id": "fdc9593f88a",
      "poster": "/vdulPvBCv3RzH4smvp4hu2n78i8.jpg",
      "title": "直到T恤乾了為止",
@@ -4996,8 +4960,8 @@ window.PK_DATA = {
      "poster_for": "直到T恤乾了為止"
     },
     {
-     "seed": 11,
-     "seed_label": "11",
+     "seed": 9,
+     "seed_label": "9",
      "film_id": "f3c98b5d775",
      "poster": "/d3XRbqZOn0KybvGv9K1XaYyenKV.jpg",
      "title": "莎拉的真偽人生",
@@ -5014,8 +4978,8 @@ window.PK_DATA = {
      "poster_for": "莎拉的真偽人生"
     },
     {
-     "seed": 12,
-     "seed_label": "12",
+     "seed": 10,
+     "seed_label": "10",
      "film_id": "fc6e8480ba3",
      "poster": "/47T6il9NGTvqm9I58GtPt9eNGTv.jpg",
      "title": "臥底洪小姐",
@@ -5032,8 +4996,8 @@ window.PK_DATA = {
      "poster_for": "臥底洪小姐"
     },
     {
-     "seed": 13,
-     "seed_label": "13",
+     "seed": 11,
+     "seed_label": "11",
      "film_id": "f9ae6a4d9c8",
      "poster": "/nKhiK99WZohc3fJsTXJLf4SrSEY.jpg",
      "title": "嫁金釵",
@@ -5050,8 +5014,8 @@ window.PK_DATA = {
      "poster_for": "嫁金釵"
     },
     {
-     "seed": 14,
-     "seed_label": "14",
+     "seed": 12,
+     "seed_label": "12",
      "film_id": "f5d740418ea",
      "poster": "/bZs0ZU3vTm9A6jcVJV9ce2VqQDc.jpg",
      "title": "愛情怎麼翻譯？",
@@ -5068,24 +5032,6 @@ window.PK_DATA = {
      "poster_for": "愛情怎麼翻譯？"
     },
     {
-     "seed": 15,
-     "seed_label": "15",
-     "film_id": "f02df18585f",
-     "poster": "/H2FBRsTfyEeOTqlKWeD4SJyizT.jpg",
-     "title": "黃泉使者",
-     "season": "",
-     "country": "",
-     "release": "",
-     "meta_text": "Netflix",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "",
-     "source": "series_pk_v3",
-     "title_id": "t2053",
-     "poster_for": "黃泉使者"
-    },
-    {
      "title": "秒殺愛情",
      "season": "S1",
      "country": "韓國",
@@ -5100,12 +5046,12 @@ window.PK_DATA = {
      "title_id": "t2067",
      "poster": "/q4r2Qcv5ZIgtjwA2HUmY4vAS5p4.jpg",
      "poster_for": "秒殺愛情",
-     "seed": 16,
-     "seed_label": "16"
+     "seed": 13,
+     "seed_label": "13"
     },
     {
-     "seed": 17,
-     "seed_label": "17",
+     "seed": 14,
+     "seed_label": "14",
      "film_id": "f52e25a2d52",
      "poster": "/rJvlEtFLeQbjr56fPXh0zzNdrgr.jpg",
      "title": "百日謊言",
@@ -5122,8 +5068,8 @@ window.PK_DATA = {
      "poster_for": "百日謊言"
     },
     {
-     "seed": 18,
-     "seed_label": "18",
+     "seed": 15,
+     "seed_label": "15",
      "film_id": "f00cb257c04",
      "poster": "/t9uq0A7luhtnbzLcp0jCQu8f6Ii.jpg",
      "title": "唐宮奇案之青霧風鳴",
@@ -5140,8 +5086,8 @@ window.PK_DATA = {
      "poster_for": "唐宮奇案之青霧風鳴"
     },
     {
-     "seed": 19,
-     "seed_label": "19",
+     "seed": 16,
+     "seed_label": "16",
      "film_id": "f63bf1dc158",
      "poster": "/9U2RDUFx2WA4bIC2gGkVbrb9E0c.jpg",
      "title": "乩身",
@@ -5170,8 +5116,8 @@ window.PK_DATA = {
      "title_id": "t2089",
      "poster": "/spUnPbpdCkcc5nMq2Y5tj9UTKS8.jpg",
      "poster_for": "超能路人甲",
-     "seed": 20,
-     "seed_label": "20"
+     "seed": 17,
+     "seed_label": "17"
     },
     {
      "title": "我的荒糖戀愛",
@@ -5188,8 +5134,8 @@ window.PK_DATA = {
      "title_id": "t2195",
      "poster": "/8aZBsrpZdjp4Ikppmo4ijIzUXPJ.jpg",
      "poster_for": "我的荒糖戀愛",
-     "seed": 21,
-     "seed_label": "21"
+     "seed": 18,
+     "seed_label": "18"
     },
     {
      "title": "四手聯彈，兩首奏鳴曲",
@@ -5206,12 +5152,12 @@ window.PK_DATA = {
      "title_id": "t2224",
      "poster": "/xfFQHHyyw4Bmo2lq3TouBEohIEN.jpg",
      "poster_for": "四手聯彈，兩首奏鳴曲",
-     "seed": 22,
-     "seed_label": "22"
+     "seed": 19,
+     "seed_label": "19"
     },
     {
-     "seed": 23,
-     "seed_label": "23",
+     "seed": 20,
+     "seed_label": "20",
      "film_id": "f044ec9d41b",
      "poster": "/yeQpLBIXgSyobIGR5CbMOfnNJGR.jpg",
      "title": "欠妳的那場婚禮",
@@ -5226,8 +5172,8 @@ window.PK_DATA = {
      "poster_for": "欠妳的那場婚禮"
     },
     {
-     "seed": 24,
-     "seed_label": "24",
+     "seed": 21,
+     "seed_label": "21",
      "film_id": "ff57fd6254f",
      "poster": "/mZ0rPTMe9XfrWRUAeoJzr62cyIa.jpg",
      "title": "黑白清道夫",
@@ -5242,26 +5188,8 @@ window.PK_DATA = {
      "poster_for": "黑白清道夫"
     },
     {
-     "seed": 25,
-     "seed_label": "25",
-     "film_id": "fdab5203eac",
-     "poster": "/woiIhg5ccepHROYWRjy9A0f562A.jpg",
-     "title": "藥師少女的獨語 S3",
-     "season": "",
-     "country": "",
-     "release": "",
-     "meta_text": "Netflix",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "",
-     "source": "series_pk_v3",
-     "title_id": "t2481",
-     "poster_for": "藥師少女的獨語 S3"
-    },
-    {
-     "seed": 26,
-     "seed_label": "26",
+     "seed": 22,
+     "seed_label": "22",
      "film_id": "f65eb50ff8a",
      "poster": "/mv8H84GK5RZKr2ZWuAdNyqCWY0D.jpg",
      "title": "驕陽似我",
@@ -5276,6 +5204,76 @@ window.PK_DATA = {
      "source": "series_pk_v3",
      "title_id": "t1937",
      "poster_for": "驕陽似我"
+    },
+    {
+     "title": "公寓黑風暴",
+     "season": "S1",
+     "country": "韓國",
+     "release": "",
+     "meta_text": "Netflix",
+     "total_tickets": 0,
+     "tickets_text": "0",
+     "wildcard": false,
+     "note": "",
+     "source": "lineup_review",
+     "film_id": "f58864ef56b",
+     "title_id": "t2154",
+     "poster": "/8RhQ45VVBsWz9ywXAGU0CtU6YSz.jpg",
+     "poster_for": "公寓黑風暴",
+     "seed": 23,
+     "seed_label": "23"
+    },
+    {
+     "seed": 24,
+     "seed_label": "24",
+     "film_id": "fdf18d2a7d3",
+     "poster": "/mq771zpLnlT4EYdrz2eAwQxuISZ.jpg",
+     "title": "訂閱男友",
+     "season": "",
+     "country": "韓國",
+     "release": "",
+     "meta_text": "Netflix",
+     "total_tickets": 0,
+     "tickets_text": "0",
+     "wildcard": false,
+     "note": "",
+     "source": "series_pk_v3",
+     "title_id": "t2010",
+     "poster_for": "訂閱男友"
+    },
+    {
+     "seed": 25,
+     "seed_label": "25",
+     "film_id": "f13c70ef245",
+     "poster": "/bEUIoWHzkcxkrIEAqDZtVSKCuyS.jpg",
+     "title": "百萬人推理",
+     "country": "台灣",
+     "release": "2026-02-12",
+     "meta_text": "Netflix",
+     "total_tickets": 0,
+     "tickets_text": "0",
+     "wildcard": false,
+     "note": "",
+     "source": "wikipedia_zh",
+     "poster_for": "百萬人推理"
+    },
+    {
+     "seed": 26,
+     "seed_label": "26",
+     "film_id": "fdfa823503a",
+     "poster": "/vcU56Dw1aKxTTlhrVr0qvPnljDV.jpg",
+     "title": "翹楚",
+     "season": "",
+     "country": "中國大陸",
+     "release": "2026-06-02",
+     "meta_text": "Netflix、優酷",
+     "total_tickets": 0,
+     "tickets_text": "0",
+     "wildcard": false,
+     "note": "",
+     "source": "series_pk_v3",
+     "title_id": "t2111",
+     "poster_for": "翹楚"
     },
     {
      "title": "無可替代",
@@ -5400,76 +5398,6 @@ window.PK_DATA = {
      "source": "series_pk_v3",
      "title_id": "t2129",
      "poster_for": "我會找到你"
-    },
-    {
-     "title": "公寓黑風暴",
-     "season": "S1",
-     "country": "韓國",
-     "release": "",
-     "meta_text": "Netflix",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "",
-     "source": "lineup_review",
-     "film_id": "f58864ef56b",
-     "title_id": "t2154",
-     "poster": "/8RhQ45VVBsWz9ywXAGU0CtU6YSz.jpg",
-     "poster_for": "公寓黑風暴",
-     "seed": null,
-     "seed_label": "候補"
-    },
-    {
-     "seed": null,
-     "seed_label": "候補",
-     "film_id": "fdf18d2a7d3",
-     "poster": "/mq771zpLnlT4EYdrz2eAwQxuISZ.jpg",
-     "title": "訂閱男友",
-     "season": "",
-     "country": "韓國",
-     "release": "",
-     "meta_text": "Netflix",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "",
-     "source": "series_pk_v3",
-     "title_id": "t2010",
-     "poster_for": "訂閱男友"
-    },
-    {
-     "seed": null,
-     "seed_label": "候補",
-     "film_id": "f13c70ef245",
-     "poster": "/bEUIoWHzkcxkrIEAqDZtVSKCuyS.jpg",
-     "title": "百萬人推理",
-     "country": "台灣",
-     "release": "2026-02-12",
-     "meta_text": "Netflix",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "",
-     "source": "wikipedia_zh",
-     "poster_for": "百萬人推理"
-    },
-    {
-     "seed": null,
-     "seed_label": "候補",
-     "film_id": "fdfa823503a",
-     "poster": "/vcU56Dw1aKxTTlhrVr0qvPnljDV.jpg",
-     "title": "翹楚",
-     "season": "",
-     "country": "中國大陸",
-     "release": "2026-06-02",
-     "meta_text": "Netflix、優酷",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "",
-     "source": "series_pk_v3",
-     "title_id": "t2111",
-     "poster_for": "翹楚"
     },
     {
      "title": "Girigo：奪命許願",
@@ -5903,7 +5831,7 @@ window.PK_DATA = {
      "seed_label": "2",
      "film_id": "f2bc21b53e6",
      "poster": "/c6JXvZBJ3MnGx7005mEUtreMIsH.jpg",
-     "title": "匹茲堡醫魂",
+     "title": "匹茲堡醫魂 S2",
      "season": "S2",
      "country": "",
      "release": "2026-01-08",
@@ -5913,14 +5841,14 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "series_pk_v3",
-     "poster_for": "匹茲堡醫魂"
+     "poster_for": "匹茲堡醫魂 S2"
     },
     {
      "seed": 3,
      "seed_label": "3",
      "film_id": "f8d63c992d9",
      "poster": "/laZcaAXraBbBu6hgmwqJDLUXX3r.jpg",
-     "title": "龍族前傳",
+     "title": "龍族前傳 S3",
      "season": "S3",
      "country": "",
      "release": "",
@@ -5930,7 +5858,7 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "series_pk_v3",
-     "poster_for": "龍族前傳"
+     "poster_for": "龍族前傳 S3"
     },
     {
      "seed": 4,
@@ -6094,7 +6022,7 @@ window.PK_DATA = {
      "seed_label": "13",
      "film_id": "f697b864cb9",
      "poster": "/lV4wuzl0XRbUwJsbJPErlgmc3pw.jpg",
-     "title": "波西傑克森與奧林帕斯神族",
+     "title": "波西傑克森與奧林帕斯神族 S2–S3",
      "season": "S2＋S3（窗內有兩季）",
      "country": "",
      "release": "",
@@ -6104,14 +6032,14 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "series_pk_v3",
-     "poster_for": "波西傑克森與奧林帕斯神族"
+     "poster_for": "波西傑克森與奧林帕斯神族 S2–S3"
     },
     {
      "seed": 14,
      "seed_label": "14",
      "film_id": "feb194fc5a7",
      "poster": "/p3af2hq94mBavcJi2buRDzZEmhr.jpg",
-     "title": "大熊餐廳（The Bear）",
+     "title": "大熊餐廳 S5",
      "season": "S5（最終季）",
      "country": "",
      "release": "2026-06-26",
@@ -6121,7 +6049,7 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "series_pk_v3",
-     "poster_for": "大熊餐廳（The Bear）"
+     "poster_for": "大熊餐廳 S5"
     },
     {
      "title": "幻視任務",
@@ -7615,8 +7543,8 @@ window.PK_DATA = {
    "description": "2026 年在台灣 Disney+ 有播新集的影集與動畫 16 部（以 TMDB／JustWatch 台灣資料查證）。",
    "seed_basis": "random",
    "seed_basis_text": "隨機抽籤對陣，每次開打都不一樣。",
-   "lineup_version": "big3-2026-12-07a",
-   "lineup_version_date": "2026-12-07",
+   "lineup_version": "big3-2026-12-07b",
+   "lineup_version_date": "2026-12-04",
    "data_cutoff": "2026-12-07",
    "draft_key": "三大平台建議片單 2026-12-07",
    "entries": [
@@ -7625,7 +7553,7 @@ window.PK_DATA = {
      "seed_label": "1",
      "film_id": "f5b5362ee9c",
      "poster": "/szB3HjMtaStIWL7ofx4ggysRfM8.jpg",
-     "title": "辛普森家庭",
+     "title": "辛普森家庭 S38",
      "season": "S38",
      "country": "",
      "release": "2026-09-27",
@@ -7635,14 +7563,14 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tmdb_verify",
-     "poster_for": "辛普森家庭"
+     "poster_for": "辛普森家庭 S38"
     },
     {
      "seed": 2,
      "seed_label": "2",
      "film_id": "feb194fc5a7",
      "poster": "/p3af2hq94mBavcJi2buRDzZEmhr.jpg",
-     "title": "大熊餐廳（The Bear）",
+     "title": "大熊餐廳 S5",
      "season": "S5（最終季）",
      "country": "",
      "release": "2026-06-26",
@@ -7652,7 +7580,7 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "series_pk_v3",
-     "poster_for": "大熊餐廳（The Bear）"
+     "poster_for": "大熊餐廳 S5"
     },
     {
      "seed": 3,
@@ -7676,7 +7604,7 @@ window.PK_DATA = {
      "seed_label": "4",
      "film_id": "f697b864cb9",
      "poster": "/lV4wuzl0XRbUwJsbJPErlgmc3pw.jpg",
-     "title": "波西傑克森與奧林帕斯神族",
+     "title": "波西傑克森與奧林帕斯神族 S2–S3",
      "season": "S2＋S3（窗內有兩季）",
      "country": "",
      "release": "",
@@ -7686,7 +7614,7 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "series_pk_v3",
-     "poster_for": "波西傑克森與奧林帕斯神族"
+     "poster_for": "波西傑克森與奧林帕斯神族 S2–S3"
     },
     {
      "title": "幻視任務",
@@ -7708,27 +7636,26 @@ window.PK_DATA = {
     {
      "seed": 6,
      "seed_label": "6",
-     "film_id": "fb4b9c06986",
-     "poster": "/lClb48G6aYT3au7SBPyCk5b9dap.jpg",
-     "title": "關於我轉生變成史萊姆這檔事 S4",
-     "season": "",
+     "film_id": "fde059f55eb",
+     "poster": "/d2HIxRHlBRVyL74e24oXDeuZq3N.jpg",
+     "title": "韓國製造 S2",
+     "season": "S2",
      "country": "",
-     "release": "",
-     "meta_text": "Disney+",
+     "release": "2026-09-09",
+     "meta_text": "Disney+・第2季",
      "total_tickets": 0,
      "tickets_text": "0",
      "wildcard": false,
      "note": "",
-     "source": "series_pk_v3",
-     "title_id": "t2205",
-     "poster_for": "關於我轉生變成史萊姆這檔事 S4"
+     "source": "tmdb_verify",
+     "poster_for": "韓國製造 S2"
     },
     {
      "seed": 7,
      "seed_label": "7",
      "film_id": "fea97ad5255",
      "poster": "/cHfQQKZqJs4fwLrbn5RgfGsIoWt.jpg",
-     "title": "夜魔俠：重生",
+     "title": "夜魔俠：重生 S2",
      "season": "S2",
      "country": "",
      "release": "2026-03-24",
@@ -7738,14 +7665,14 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tmdb_verify",
-     "poster_for": "夜魔俠：重生"
+     "poster_for": "夜魔俠：重生 S2"
     },
     {
      "seed": 8,
      "seed_label": "8",
      "film_id": "f536f75e7e9",
      "poster": "/i2odJ7r3z5u7h6azjWMnbntTqfV.jpg",
-     "title": "X戰警'97",
+     "title": "X戰警'97 S2",
      "season": "S2",
      "country": "",
      "release": "2026-07-01",
@@ -7755,14 +7682,14 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tmdb_verify",
-     "poster_for": "X戰警'97"
+     "poster_for": "X戰警'97 S2"
     },
     {
      "seed": 9,
      "seed_label": "9",
      "film_id": "fc230f33fc8",
      "poster": "/uYSZGYvrREzGD2VJlr0Cdni5zBO.jpg",
-     "title": "金牌得主",
+     "title": "金牌得主 S2",
      "season": "S2",
      "country": "",
      "release": "2026-01-25",
@@ -7772,7 +7699,7 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tmdb_verify",
-     "poster_for": "金牌得主"
+     "poster_for": "金牌得主 S2"
     },
     {
      "seed": 10,
@@ -7796,7 +7723,7 @@ window.PK_DATA = {
      "seed_label": "11",
      "film_id": "f1b9cec0226",
      "poster": "/ndZbao6ZU63Lz7OPXoUh5SyOQGG.jpg",
-     "title": "成年大朋友",
+     "title": "成年大朋友 S2",
      "season": "S2",
      "country": "",
      "release": "2026-08-27",
@@ -7806,7 +7733,7 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tmdb_verify",
-     "poster_for": "成年大朋友"
+     "poster_for": "成年大朋友 S2"
     },
     {
      "seed": 12,
@@ -7949,22 +7876,22 @@ window.PK_DATA = {
    ]
   },
   {
-   "id": "series-hbo-16",
+   "id": "series-hbo-8",
    "category": "series",
    "display_name": "今年的 HBO Max 影集",
    "name_candidates": [
     "今年的 HBO Max 影集"
    ],
-   "size": 16,
+   "size": 8,
    "visible": true,
    "status": "ready",
    "status_note": "",
    "tagline": "HBO Max 影集，只能留一部",
-   "description": "2026 年在台灣 HBO Max 有播新集的影集與動畫 16 部（以 TMDB／JustWatch 台灣資料查證）。",
+   "description": "2026 年在台灣 HBO Max 有播新集、最具代表性的影集 8 部（以 TMDB／JustWatch 台灣資料查證）。",
    "seed_basis": "random",
    "seed_basis_text": "隨機抽籤對陣，每次開打都不一樣。",
-   "lineup_version": "big3-2026-12-07a",
-   "lineup_version_date": "2026-12-07",
+   "lineup_version": "big3-2026-12-07b",
+   "lineup_version_date": "2026-12-04",
    "data_cutoff": "2026-12-07",
    "draft_key": "三大平台建議片單 2026-12-07",
    "entries": [
@@ -7973,7 +7900,7 @@ window.PK_DATA = {
      "seed_label": "1",
      "film_id": "f2ef3febcf2",
      "poster": "/jvJ4d2KYNk7RH8zVcj4oiBTBtif.jpg",
-     "title": "鍍金年代",
+     "title": "鍍金年代 S4",
      "season": "S4",
      "country": "",
      "release": "2026-11-01",
@@ -7983,14 +7910,14 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tmdb_verify",
-     "poster_for": "鍍金年代"
+     "poster_for": "鍍金年代 S4"
     },
     {
      "seed": 2,
      "seed_label": "2",
      "film_id": "f0a0c7bd96c",
      "poster": "/6C4s7OQX4TsacA8jFATBkCiCY87.jpg",
-     "title": "瑞克和莫蒂",
+     "title": "瑞克和莫蒂 S9",
      "season": "S9",
      "country": "",
      "release": "2026-05-24",
@@ -8000,14 +7927,14 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tmdb_verify",
-     "poster_for": "瑞克和莫蒂"
+     "poster_for": "瑞克和莫蒂 S9"
     },
     {
      "seed": 3,
      "seed_label": "3",
      "film_id": "f8d63c992d9",
      "poster": "/laZcaAXraBbBu6hgmwqJDLUXX3r.jpg",
-     "title": "龍族前傳",
+     "title": "龍族前傳 S3",
      "season": "S3",
      "country": "",
      "release": "",
@@ -8017,14 +7944,14 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "series_pk_v3",
-     "poster_for": "龍族前傳"
+     "poster_for": "龍族前傳 S3"
     },
     {
      "seed": 4,
      "seed_label": "4",
      "film_id": "f2bc21b53e6",
      "poster": "/c6JXvZBJ3MnGx7005mEUtreMIsH.jpg",
-     "title": "匹茲堡醫魂",
+     "title": "匹茲堡醫魂 S2",
      "season": "S2",
      "country": "",
      "release": "2026-01-08",
@@ -8034,14 +7961,14 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "series_pk_v3",
-     "poster_for": "匹茲堡醫魂"
+     "poster_for": "匹茲堡醫魂 S2"
     },
     {
      "seed": 5,
      "seed_label": "5",
      "film_id": "f80512acef3",
      "poster": "/2AwVjzFMUWilaYNLoAGyWbGoCA4.jpg",
-     "title": "高校十八禁",
+     "title": "高校十八禁 S3",
      "season": "S3",
      "country": "",
      "release": "2026-04-12",
@@ -8051,14 +7978,14 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tmdb_verify",
-     "poster_for": "高校十八禁"
+     "poster_for": "高校十八禁 S3"
     },
     {
      "seed": 6,
      "seed_label": "6",
      "film_id": "fa1346f065f",
      "poster": "/tliDpLH9xS794ryyRwFpNocMaqJ.jpg",
-     "title": "天后與草莓",
+     "title": "天后與草莓 S5",
      "season": "S5",
      "country": "",
      "release": "2026-04-09",
@@ -8068,7 +7995,7 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tmdb_verify",
-     "poster_for": "天后與草莓"
+     "poster_for": "天后與草莓 S5"
     },
     {
      "seed": 7,
@@ -8092,7 +8019,7 @@ window.PK_DATA = {
      "seed_label": "8",
      "film_id": "f2086f8ea85",
      "poster": "/hRb7r0JRGiYKYGucndrI05zH0Uk.jpg",
-     "title": "投行風雲",
+     "title": "投行風雲 S4",
      "season": "S4",
      "country": "",
      "release": "2026-01-11",
@@ -8102,144 +8029,7 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tmdb_verify",
-     "poster_for": "投行風雲"
-    },
-    {
-     "seed": 9,
-     "seed_label": "9",
-     "film_id": "f79fe3fc5cd",
-     "poster": "/seQEW2jIAWK4gfCcUL83NFiLjk7.jpg",
-     "title": "七王國的騎士",
-     "season": "S1",
-     "country": "",
-     "release": "2026-01-18",
-     "meta_text": "HBO Max・第1季",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "",
-     "source": "series_pk_v3",
-     "poster_for": "七王國的騎士"
-    },
-    {
-     "seed": 10,
-     "seed_label": "10",
-     "film_id": "fb186dd7ecc",
-     "poster": "/nFZF0ljINGUEa0wAW5d22Iqxjii.jpg",
-     "title": "The Comeback",
-     "season": "S3",
-     "country": "",
-     "release": "2026-03-22",
-     "meta_text": "HBO Max・第3季",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "",
-     "source": "tmdb_verify",
-     "poster_for": "The Comeback"
-    },
-    {
-     "seed": 11,
-     "seed_label": "11",
-     "film_id": "fdb3eeff87b",
-     "poster": "/rFKgeJwVJxcCLTNcnSbqvsoJlGN.jpg",
-     "title": "VIVANT（2026）",
-     "season": "S2",
-     "country": "日本",
-     "release": "2026-07-26",
-     "meta_text": "HBO Max",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "",
-     "source": "series_pk_v3",
-     "title_id": "t2391",
-     "poster_for": "VIVANT（2026）"
-    },
-    {
-     "seed": 12,
-     "seed_label": "12",
-     "film_id": "f62261f78e8",
-     "poster": "/tvdmK8cVVuYS6QGMNoFDXUOIncO.jpg",
-     "title": "柔美的細胞小將 S3",
-     "season": "S3",
-     "country": "",
-     "release": "2026-04-13",
-     "meta_text": "HBO Max・第3季",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "",
-     "source": "tmdb_verify",
-     "poster_for": "柔美的細胞小將 S3"
-    },
-    {
-     "seed": 13,
-     "seed_label": "13",
-     "film_id": "f6edd6ac692",
-     "poster": "/bmXYbyx1vhf7L5y6f4ODCgwbdPQ.jpg",
-     "title": "DTF聖路易日記",
-     "season": "S1",
-     "country": "",
-     "release": "2026-03-01",
-     "meta_text": "HBO Max・第1季",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "",
-     "source": "tmdb_verify",
-     "poster_for": "DTF聖路易日記"
-    },
-    {
-     "seed": 14,
-     "seed_label": "14",
-     "film_id": "f1195093235",
-     "poster": "/rF06QkyBEu7TbuJAKPVmg1vXcYC.jpg",
-     "title": "秘戀稽核中",
-     "season": "S1",
-     "country": "",
-     "release": "2026-04-25",
-     "meta_text": "HBO Max・第1季",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "",
-     "source": "tmdb_verify",
-     "poster_for": "秘戀稽核中"
-    },
-    {
-     "seed": 15,
-     "seed_label": "15",
-     "film_id": "f7af2483969",
-     "poster": "/A4FPreXNVIdYq5HkEOhP0SzWfa7.jpg",
-     "title": "給你宇宙",
-     "season": "S1",
-     "country": "",
-     "release": "2026-02-04",
-     "meta_text": "HBO Max・第1季",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "",
-     "source": "tmdb_verify",
-     "poster_for": "給你宇宙"
-    },
-    {
-     "seed": 16,
-     "seed_label": "16",
-     "film_id": "f707e3fd77b",
-     "poster": "/2DiDiDzFv5EeBvOF0tSCHH9dUNW.jpg",
-     "title": "新撰組鎮魂歌",
-     "season": "S1",
-     "country": "",
-     "release": "2026-03-26",
-     "meta_text": "HBO Max・江戶青春篇＋京都決戰篇",
-     "total_tickets": 0,
-     "tickets_text": "0",
-     "wildcard": false,
-     "note": "TMDB 分兩部：江戶青春篇（TBS，2 集）、京都決戰篇（U-NEXT，6 集），台灣 HBO Max 皆有",
-     "source": "tmdb_verify",
-     "poster_for": "新撰組鎮魂歌"
+     "poster_for": "投行風雲 S4"
     }
    ],
    "alternates": []

@@ -1288,7 +1288,7 @@ var PKPodium = {
     'series-cn-16': ['#C8261F','#F2B632','#181412','#FFFFFF'],
     'series-anime-16': ['#F7D548','#2F5BEA','#F4A6C8','#111111'],
     'series-disney-16': ['#14224F','#5CB8E6','#F7D548','#FFFFFF'],
-    'series-hbo-16': ['#3D2A7A','#F4A6C8','#FBF7F2','#FFFFFF']
+    'series-hbo-8': ['#181412','#F7D548','#5CB8E6','#FFFFFF']
   };
   const themes = Object.fromEntries(Object.entries(colors).map(([id,c]) => [id, {primary:c[0],accent:c[1],secondary:c[2],text:c[3]}]));
   function luminance(hex) {
@@ -1781,7 +1781,7 @@ var PKPreferences = (function () {
       'tw-drama-16': '台劇', 'series-all-32': 'Netflix 影集',
       'series-west-16': '歐美影集', 'series-kr-16': '韓劇',
       'series-jp-16': '日劇', 'series-cn-16': '陸劇', 'series-anime-16': '動漫',
-      'series-disney-16': 'Disney+ 影集', 'series-hbo-16': 'HBO Max 影集'
+      'series-disney-16': 'Disney+ 影集', 'series-hbo-8': 'HBO Max 影集'
     };
     list.forEach(function (pool) {
       var errs = PKEngine.validatePool(pool);
@@ -1790,7 +1790,7 @@ var PKPreferences = (function () {
       var index = D.pools.filter(function (p) { return p.visible !== false; }).indexOf(pool);
       b.dataset.pool = pool.id;
       PKVisual.apply(b, pool.id);
-      if ([0, 5, 6].indexOf(index) >= 0) b.classList.add('pool-wide');
+      if ([0, 5, 6, 13, 14].indexOf(index) >= 0) b.classList.add('pool-wide');
       b.setAttribute('aria-pressed', 'false');
       b.appendChild(el('span', 'pool-number', '#' + String(index + 1).padStart(3, '0')));
       var art = el('span', 'pool-art');
@@ -2598,7 +2598,7 @@ var PKPreferences = (function () {
   $('cShuffle').addEventListener('click', replayChampion);
 
   /* ---------- 6. 結果卡（在手機上用畫布畫，不載入外部字型） ---------- */
-  var CHAMP_LABEL = {"boxoffice-32": "我的年度電影冠軍", "taiwan-8": "我的年度台灣電影冠軍", "hollywood-16": "我的年度好萊塢電影冠軍", "horror-16": "我的年度恐怖片冠軍", "anime-16": "我的年度日本動畫電影冠軍", "cinephile-16": "我的年度電影冠軍", "tw-drama-16": "我的年度台劇冠軍", "series-all-32": "我的年度Netflix影集冠軍", "series-west-16": "我的年度歐美影集冠軍", "series-kr-16": "我的年度韓劇冠軍", "series-jp-16": "我的年度日劇冠軍", "series-cn-16": "我的年度陸劇冠軍", "series-anime-16": "我的年度動漫冠軍", "series-disney-16": "我的年度Disney+影集冠軍", "series-hbo-16": "我的年度HBO Max影集冠軍"};
+  var CHAMP_LABEL = {"boxoffice-32": "我的年度電影冠軍", "taiwan-8": "我的年度台灣電影冠軍", "hollywood-16": "我的年度好萊塢電影冠軍", "horror-16": "我的年度恐怖片冠軍", "anime-16": "我的年度日本動畫電影冠軍", "cinephile-16": "我的年度電影冠軍", "tw-drama-16": "我的年度台劇冠軍", "series-all-32": "我的年度Netflix影集冠軍", "series-west-16": "我的年度歐美影集冠軍", "series-kr-16": "我的年度韓劇冠軍", "series-jp-16": "我的年度日劇冠軍", "series-cn-16": "我的年度陸劇冠軍", "series-anime-16": "我的年度動漫冠軍", "series-disney-16": "我的年度Disney+影集冠軍", "series-hbo-8": "我的年度HBO Max影集冠軍"};
   function champLabel(pool) { return CHAMP_LABEL[pool.id] || (pool.category === 'series' ? '我的年度影集冠軍' : '我的年度電影冠軍'); }
   var NO_LINE_START = '，。、：；！？）」』》〉…%,.:;!?)';   // 這些標點不放在行首（避頭點）
   function wrapLines(ctx, text, maxW) {
