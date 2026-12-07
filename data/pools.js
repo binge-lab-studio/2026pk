@@ -726,7 +726,9 @@ window.PK_DATA = {
      "tickets_text": "110,829",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/xPYHFCmiz9Oc4ZrIxpxIqGuzWF0.jpg",
+     "poster_for": "劇場版「暗殺教室」：我們的時光"
     },
     {
      "seed": null,
@@ -739,7 +741,9 @@ window.PK_DATA = {
      "tickets_text": "108,487",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/x6XQgaPlE3QuW9pW0ETX6fmDZwi.jpg",
+     "poster_for": "天眼浩劫"
     },
     {
      "seed": null,
@@ -752,7 +756,9 @@ window.PK_DATA = {
      "tickets_text": "107,742",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/rtzmIrrIaPMd1cOZb3g4rmtkHSO.jpg",
+     "poster_for": "另一個媽咪"
     },
     {
      "seed": null,
@@ -765,7 +771,9 @@ window.PK_DATA = {
      "tickets_text": "100,086",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/1ROEjeeLfFtUvBuF3a28Iffe0ht.jpg",
+     "poster_for": "曼達洛人與古古"
     },
     {
      "seed": null,
@@ -778,7 +786,9 @@ window.PK_DATA = {
      "tickets_text": "97,766",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/uqN6xWv2gardy3WAhzCfu4imzFZ.jpg",
+     "poster_for": "催眠麥克風 "
     },
     {
      "seed": null,
@@ -791,7 +801,9 @@ window.PK_DATA = {
      "tickets_text": "94,874",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/x2xLnSgaMN2ODozYBzCdV5mKmyO.jpg",
+     "poster_for": "劇場版 魔法少女小圓〈瓦爾普吉斯的迴天〉"
     },
     {
      "seed": null,
@@ -804,7 +816,9 @@ window.PK_DATA = {
      "tickets_text": "90,066",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/ixASE2x4h11tujN4sVHRtXPBCqg.jpg",
+     "poster_for": "神木之島"
     },
     {
      "seed": null,
@@ -817,7 +831,9 @@ window.PK_DATA = {
      "tickets_text": "88,938",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/iYqvffPL1wjG1J4Vs3pTRsL13kP.jpg",
+     "poster_for": "超人再起"
     },
     {
      "seed": null,
@@ -830,7 +846,9 @@ window.PK_DATA = {
      "tickets_text": "85,493",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/bXF1reJMru7iEMCtAnjfFBKeha0.jpg",
+     "poster_for": "希望：末日血戰"
     },
     {
      "seed": null,
@@ -843,7 +861,9 @@ window.PK_DATA = {
      "tickets_text": "72,279",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/oCwmjNr1e9jnkyZwi5LJqS6ulnx.jpg",
+     "poster_for": "挖掘者"
     },
     {
      "seed": null,
@@ -856,7 +876,9 @@ window.PK_DATA = {
      "tickets_text": "68,442",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/ckzyaJz1GteVpTAP9vXVDatKkKQ.jpg",
+     "poster_for": "天劫倒數 2：大遷徙"
     },
     {
      "seed": null,
@@ -869,7 +891,9 @@ window.PK_DATA = {
      "tickets_text": "67,089",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/1yk2HwZrKcA18nYtli6X2doHtO5.jpg",
+     "poster_for": "超少女"
     },
     {
      "seed": null,
@@ -882,7 +906,9 @@ window.PK_DATA = {
      "tickets_text": "65,160",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/nSNHGYHXDckxSxLsVithEX7hiuy.jpg",
+     "poster_for": "新劇場版 銀魂 -吉原大炎上-"
     },
     {
      "seed": null,
@@ -895,7 +921,9 @@ window.PK_DATA = {
      "tickets_text": "64,855",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/e1RmParkuc0hCrR6GwoX9Q1Grvz.jpg",
+     "poster_for": "尋秦記"
     },
     {
      "seed": null,
@@ -908,7 +936,9 @@ window.PK_DATA = {
      "tickets_text": "63,123",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/a36QoC1NGUJ1BzK6PmvC63wQaHv.jpg",
+     "poster_for": "關鍵公敵"
     },
     {
      "seed": null,
@@ -921,7 +951,9 @@ window.PK_DATA = {
      "tickets_text": "62,781",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/myDhMRgMKe0jBNVZu7k7ZwZIkQE.jpg",
+     "poster_for": "怎麼可能我家的祖先是你家的鬼"
     },
     {
      "seed": null,
@@ -934,7 +966,9 @@ window.PK_DATA = {
      "tickets_text": "59,630",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/oRXf8V8B3i80u3ZHmIOpRsKae0k.jpg",
+     "poster_for": "驚聲尖笑"
     },
     {
      "seed": null,
@@ -947,7 +981,9 @@ window.PK_DATA = {
      "tickets_text": "56,131",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/wfbQb2XmEwyqLi3htVyXAxFM2rN.jpg",
+     "poster_for": "關於我轉生變成史萊姆這檔事 劇場版 蒼海之淚篇"
     },
     {
      "seed": null,
@@ -960,7 +996,9 @@ window.PK_DATA = {
      "tickets_text": "54,436",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/pV5ha7kF0vKCXMKrGbFWbyCEx0V.jpg",
+     "poster_for": "死亡賭局"
     },
     {
      "seed": null,
@@ -973,7 +1011,9 @@ window.PK_DATA = {
      "tickets_text": "54,178",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/dOXzlJeEXGNMkxiLOfmujY136zP.jpg",
+     "poster_for": "死亡之握：鬼牽手"
     },
     {
      "seed": null,
@@ -986,7 +1026,9 @@ window.PK_DATA = {
      "tickets_text": "51,446",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/6DTLKFQFldVHzcoGqxDxWPgKcsy.jpg",
+     "poster_for": "快打旋風"
     },
     {
      "seed": null,
@@ -999,7 +1041,9 @@ window.PK_DATA = {
      "tickets_text": "50,748",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/4iWnb67ay2UeGNURe4WmF4MEwtO.jpg",
+     "poster_for": "陰兒房：穿越陰深處"
     },
     {
      "seed": null,
@@ -1012,7 +1056,9 @@ window.PK_DATA = {
      "tickets_text": "49,180",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/eaqgejzhxIJHAwC7kBbwZ2dBJgH.jpg",
+     "poster_for": "藍色監獄"
     },
     {
      "seed": null,
@@ -1025,7 +1071,9 @@ window.PK_DATA = {
      "tickets_text": "48,606",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/fE9a8aPUQp1qECNtPy1iYvtm8N0.jpg",
+     "poster_for": "太空超人"
     },
     {
      "seed": null,
@@ -1038,7 +1086,9 @@ window.PK_DATA = {
      "tickets_text": "46,441",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/wFpjismmcLQVkciNA0ZK1PRQt8c.jpg",
+     "poster_for": "火遮眼"
     },
     {
      "seed": null,
@@ -1051,7 +1101,9 @@ window.PK_DATA = {
      "tickets_text": "46,045",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/trYFD8GsLSyZdgiuoAZy9zbpppw.jpg",
+     "poster_for": "逃出鯨吞"
     },
     {
      "seed": null,
@@ -1064,7 +1116,9 @@ window.PK_DATA = {
      "tickets_text": "45,982",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/cczZ6zhA1dvMZl57xMM4uEQZwDg.jpg",
+     "poster_for": "致遙不可及彼方的你"
     },
     {
      "seed": null,
@@ -1077,7 +1131,9 @@ window.PK_DATA = {
      "tickets_text": "44,581",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/7vMJYmGU4MsKwHK3Wzk2bvhfApc.jpg",
+     "poster_for": "腎上腺 母侵"
     },
     {
      "seed": null,
@@ -1090,7 +1146,9 @@ window.PK_DATA = {
      "tickets_text": "44,291",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/n4gmLgQKu1ykcwKAsaG5N4P5FoQ.jpg",
+     "poster_for": "真人快打 II"
     },
     {
      "seed": null,
@@ -1103,7 +1161,9 @@ window.PK_DATA = {
      "tickets_text": "44,043",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/xtahqv4AAP8x6S1oRAbsIeiCOzV.jpg",
+     "poster_for": "祭弒"
     },
     {
      "seed": null,
@@ -1116,7 +1176,9 @@ window.PK_DATA = {
      "tickets_text": "43,006",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/roOo3p5xBdeBYcq3BB8xtvVA7ri.jpg",
+     "poster_for": "宛如星辰的你"
     },
     {
      "seed": null,
@@ -1129,7 +1191,9 @@ window.PK_DATA = {
      "tickets_text": "42,682",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/3idr7umw1eZ6NdSbn1eClvUZjc6.jpg",
+     "poster_for": "機動戰士鋼彈 閃光的哈薩威 喀耳刻的魔女"
     },
     {
      "seed": null,
@@ -1142,7 +1206,9 @@ window.PK_DATA = {
      "tickets_text": "41,750",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/9M81vtMrg52IwgO0LX1928j8KyZ.jpg",
+     "poster_for": "神奇數字馬戲團 最終章"
     },
     {
      "seed": null,
@@ -1155,7 +1221,9 @@ window.PK_DATA = {
      "tickets_text": "39,646",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/rpVackYVz9HGfMz7uKjIGH7W2YI.jpg",
+     "poster_for": "重返沉默之丘"
     },
     {
      "seed": null,
@@ -1168,7 +1236,9 @@ window.PK_DATA = {
      "tickets_text": "38,298",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/9vubI8KwZIOKye9tOoHVpftPNt3.jpg",
+     "poster_for": "劇場版 「BanG Dream! Ave Mujica prima aurora」"
     },
     {
      "seed": null,
@@ -1181,7 +1251,9 @@ window.PK_DATA = {
      "tickets_text": "37,485",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/tzD1L95oAVJHx8v6n366g6uyQVG.jpg",
+     "poster_for": "犯罪101 "
     },
     {
      "seed": null,
@@ -1194,7 +1266,9 @@ window.PK_DATA = {
      "tickets_text": "36,929",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/unI9jtFPFOmvm6bk4qwKAEr361j.jpg",
+     "poster_for": "劇場版 我內心的糟糕念頭"
     },
     {
      "seed": null,
@@ -1207,7 +1281,9 @@ window.PK_DATA = {
      "tickets_text": "36,787",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/iMseJtWiyjT7gzxb0cUvOKxOtCO.jpg",
+     "poster_for": "驀然回首"
     },
     {
      "seed": null,
@@ -1220,7 +1296,9 @@ window.PK_DATA = {
      "tickets_text": "36,722",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/2cYFk836eE4iFz2n5yU2VOeU0hr.jpg",
+     "poster_for": "咆哮山莊"
     },
     {
      "seed": null,
@@ -1233,7 +1311,9 @@ window.PK_DATA = {
      "tickets_text": "33,198",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/57r3NnX7c4f9XJ5Fhth7VwhjDw4.jpg",
+     "poster_for": "青春豬頭少年不會夢到親愛好朋友"
     },
     {
      "seed": null,
@@ -1246,7 +1326,9 @@ window.PK_DATA = {
      "tickets_text": "22,609",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/iGLY7oD6yMcGmBGD4aOsKvknce2.jpg",
+     "poster_for": "哈利波特：神秘的魔法石"
     }
    ]
   },
@@ -1541,7 +1623,9 @@ window.PK_DATA = {
      "tickets_text": "26,355",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/aUDcTCDOSOucqFwmJFMCpoCnmRa.jpg",
+     "poster_for": "NO GOOD！歐吉桑"
     },
     {
      "seed": null,
@@ -1554,7 +1638,9 @@ window.PK_DATA = {
      "tickets_text": "22,375",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/yiT8kjxJsmE8nFY7DEmNUxcJ4bF.jpg",
+     "poster_for": "消失的金鳳娜"
     },
     {
      "seed": null,
@@ -1567,7 +1653,9 @@ window.PK_DATA = {
      "tickets_text": "22,318",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/bUNL6Q2q51CSOnakCGp1QwtwaJt.jpg",
+     "poster_for": "深度安靜"
     },
     {
      "seed": null,
@@ -1580,7 +1668,9 @@ window.PK_DATA = {
      "tickets_text": "17,165",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/aPLhGGm76wHwovwJEj3bxzWwgrL.jpg",
+     "poster_for": "恨女的逆襲"
     },
     {
      "seed": null,
@@ -1593,7 +1683,9 @@ window.PK_DATA = {
      "tickets_text": "15,945",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/hS0NzRWzwsYxjOKuC3OfX1LGLMA.jpg",
+     "poster_for": "為一切人，成為一切"
     },
     {
      "seed": null,
@@ -1606,7 +1698,9 @@ window.PK_DATA = {
      "tickets_text": "14,559",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/n8KXk9x90zlPoGMTYDaOIPyQfNm.jpg",
+     "poster_for": "傳奇女伶 高菊花"
     },
     {
      "seed": null,
@@ -1619,7 +1713,9 @@ window.PK_DATA = {
      "tickets_text": "13,782",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/m3O2tKCLc0wD0HzU1tt5g9WD25w.jpg",
+     "poster_for": "農曆三月二十三"
     },
     {
      "seed": null,
@@ -1632,7 +1728,9 @@ window.PK_DATA = {
      "tickets_text": "13,078",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/ky1delC3DRqYe9fZmlKHrIKP5pz.jpg",
+     "poster_for": "啵me之我的青春住了鬼"
     },
     {
      "seed": null,
@@ -1645,7 +1743,9 @@ window.PK_DATA = {
      "tickets_text": "11,030",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/tHINVPIf3CA3C71J2fIXaQdYk5Q.jpg",
+     "poster_for": "我未許願先吹蠟燭"
     },
     {
      "seed": null,
@@ -1658,7 +1758,9 @@ window.PK_DATA = {
      "tickets_text": "10,396",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/xjjrfXB0EULSb6rxPHkxzpeWDkE.jpg",
+     "poster_for": "終戰那一天"
     },
     {
      "seed": null,
@@ -1671,7 +1773,9 @@ window.PK_DATA = {
      "tickets_text": "10,292",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/g6jkQEEuAehKDjc72S0fR6namf4.jpg",
+     "poster_for": "大仙尪仔"
     },
     {
      "seed": null,
@@ -1684,7 +1788,9 @@ window.PK_DATA = {
      "tickets_text": "8,628",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/48Ey8H01aCY2hbfkdC0RRn5NA8R.jpg",
+     "poster_for": "晚窒息"
     },
     {
      "seed": null,
@@ -1697,7 +1803,9 @@ window.PK_DATA = {
      "tickets_text": "8,180",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/f2AHd0mWJrLLwc6elLcSNVbsy8f.jpg",
+     "poster_for": "有用的人"
     },
     {
      "seed": null,
@@ -1710,7 +1818,9 @@ window.PK_DATA = {
      "tickets_text": "7,648",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/xLufM4biBMbKk73LEoXqrgEYPwW.jpg",
+     "poster_for": "高雄有顆藍寶石"
     },
     {
      "seed": null,
@@ -1723,7 +1833,9 @@ window.PK_DATA = {
      "tickets_text": "7,603",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/ctoY2dhrVO5cAUXa7IqzDmaarK5.jpg",
+     "poster_for": "讓建築歌唱～徐亞英的交響人生"
     },
     {
      "seed": null,
@@ -1736,7 +1848,9 @@ window.PK_DATA = {
      "tickets_text": "7,483",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/sRSZtTdedeWvnT9A1eBN4tfnbOo.jpg",
+     "poster_for": "甘露水"
     },
     {
      "seed": null,
@@ -1749,7 +1863,9 @@ window.PK_DATA = {
      "tickets_text": "6,057",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/vsGqejvE9PJNd97rVk5AfyD981Z.jpg",
+     "poster_for": "重返巔峰北壁"
     },
     {
      "seed": null,
@@ -1762,7 +1878,9 @@ window.PK_DATA = {
      "tickets_text": "5,725",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/bh7u42Po7j9pvvCNsEKDn9c5mC8.jpg",
+     "poster_for": "歡迎來到朵莉之家"
     },
     {
      "seed": null,
@@ -1775,7 +1893,9 @@ window.PK_DATA = {
      "tickets_text": "5,108",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/qE20aji4cgguHQuXpmoVknjC1uT.jpg",
+     "poster_for": "人吶，為什麼要跑步？"
     },
     {
      "seed": null,
@@ -1788,7 +1908,9 @@ window.PK_DATA = {
      "tickets_text": "4,929",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/h1uFrDyCQJvcmMjEgmG7pjKiyhi.jpg",
+     "poster_for": "空姐復仇記"
     },
     {
      "seed": null,
@@ -1801,7 +1923,9 @@ window.PK_DATA = {
      "tickets_text": "4,787",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/gqzWjCxzyv2O4ac7oEEH8fY9rGv.jpg",
+     "poster_for": "人生海海"
     },
     {
      "seed": null,
@@ -1814,7 +1938,9 @@ window.PK_DATA = {
      "tickets_text": "4,625",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/psRE5vZYCLZZxJqJaLErQTOeaHW.jpg",
+     "poster_for": "告別的年代"
     },
     {
      "seed": null,
@@ -1827,7 +1953,9 @@ window.PK_DATA = {
      "tickets_text": "4,438",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/eBQGvJltUSPcaGacNF8cHnvAYD2.jpg",
+     "poster_for": "大海浮夢"
     },
     {
      "seed": null,
@@ -1840,7 +1968,9 @@ window.PK_DATA = {
      "tickets_text": "4,011",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/nadIQIDx6H3tdmoqplrF3mM3hUX.jpg",
+     "poster_for": "三清：有祢我不怕"
     }
    ]
   },
@@ -2295,7 +2425,9 @@ window.PK_DATA = {
      "tickets_text": "107,742",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/rtzmIrrIaPMd1cOZb3g4rmtkHSO.jpg",
+     "poster_for": "另一個媽咪"
     },
     {
      "seed": null,
@@ -2308,7 +2440,9 @@ window.PK_DATA = {
      "tickets_text": "100,086",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/1ROEjeeLfFtUvBuF3a28Iffe0ht.jpg",
+     "poster_for": "曼達洛人與古古"
     },
     {
      "seed": null,
@@ -2321,7 +2455,9 @@ window.PK_DATA = {
      "tickets_text": "72,279",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/oCwmjNr1e9jnkyZwi5LJqS6ulnx.jpg",
+     "poster_for": "挖掘者"
     },
     {
      "seed": null,
@@ -2334,7 +2470,9 @@ window.PK_DATA = {
      "tickets_text": "68,442",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/ckzyaJz1GteVpTAP9vXVDatKkKQ.jpg",
+     "poster_for": "天劫倒數 2：大遷徙"
     },
     {
      "seed": null,
@@ -2347,7 +2485,9 @@ window.PK_DATA = {
      "tickets_text": "67,089",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/1yk2HwZrKcA18nYtli6X2doHtO5.jpg",
+     "poster_for": "超少女"
     },
     {
      "seed": null,
@@ -2360,7 +2500,9 @@ window.PK_DATA = {
      "tickets_text": "63,123",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/a36QoC1NGUJ1BzK6PmvC63wQaHv.jpg",
+     "poster_for": "關鍵公敵"
     },
     {
      "seed": null,
@@ -2373,7 +2515,9 @@ window.PK_DATA = {
      "tickets_text": "59,630",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/oRXf8V8B3i80u3ZHmIOpRsKae0k.jpg",
+     "poster_for": "驚聲尖笑"
     },
     {
      "seed": null,
@@ -2386,7 +2530,9 @@ window.PK_DATA = {
      "tickets_text": "51,446",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/6DTLKFQFldVHzcoGqxDxWPgKcsy.jpg",
+     "poster_for": "快打旋風"
     },
     {
      "seed": null,
@@ -2399,7 +2545,9 @@ window.PK_DATA = {
      "tickets_text": "50,748",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/4iWnb67ay2UeGNURe4WmF4MEwtO.jpg",
+     "poster_for": "陰兒房：穿越陰深處"
     },
     {
      "seed": null,
@@ -2412,7 +2560,9 @@ window.PK_DATA = {
      "tickets_text": "48,606",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/fE9a8aPUQp1qECNtPy1iYvtm8N0.jpg",
+     "poster_for": "太空超人"
     },
     {
      "seed": null,
@@ -2425,7 +2575,9 @@ window.PK_DATA = {
      "tickets_text": "46,045",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/trYFD8GsLSyZdgiuoAZy9zbpppw.jpg",
+     "poster_for": "逃出鯨吞"
     },
     {
      "seed": null,
@@ -2438,7 +2590,9 @@ window.PK_DATA = {
      "tickets_text": "44,291",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/n4gmLgQKu1ykcwKAsaG5N4P5FoQ.jpg",
+     "poster_for": "真人快打 II"
     },
     {
      "seed": null,
@@ -2451,7 +2605,9 @@ window.PK_DATA = {
      "tickets_text": "39,646",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/rpVackYVz9HGfMz7uKjIGH7W2YI.jpg",
+     "poster_for": "重返沉默之丘"
     },
     {
      "seed": null,
@@ -2464,7 +2620,9 @@ window.PK_DATA = {
      "tickets_text": "37,485",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/tzD1L95oAVJHx8v6n366g6uyQVG.jpg",
+     "poster_for": "犯罪101 "
     },
     {
      "seed": null,
@@ -2477,7 +2635,9 @@ window.PK_DATA = {
      "tickets_text": "36,722",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/2cYFk836eE4iFz2n5yU2VOeU0hr.jpg",
+     "poster_for": "咆哮山莊"
     },
     {
      "seed": null,
@@ -2490,7 +2650,9 @@ window.PK_DATA = {
      "tickets_text": "34,281",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/28fsM6AloV9qNQO7chv0dTHvx80.jpg",
+     "poster_for": "墜2"
     },
     {
      "seed": null,
@@ -2503,7 +2665,9 @@ window.PK_DATA = {
      "tickets_text": "33,689",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/p6jaXBXPG0qXSTRNVTtW91uxeny.jpg",
+     "poster_for": "即刻狂飆"
     },
     {
      "seed": null,
@@ -2516,7 +2680,9 @@ window.PK_DATA = {
      "tickets_text": "33,068",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/6MYR8uHe9bDvHJT7tDscaLAiiF9.jpg",
+     "poster_for": "不存在的罪人"
     },
     {
      "seed": null,
@@ -2529,7 +2695,9 @@ window.PK_DATA = {
      "tickets_text": "32,588",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/msX6Gv6MzP9IMbuV6XbUC9U2xCu.jpg",
+     "poster_for": "日租家庭"
     },
     {
      "seed": null,
@@ -2542,7 +2710,9 @@ window.PK_DATA = {
      "tickets_text": "32,572",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/ifwgHdNobcGGSnL3neGH4n5Y4WB.jpg",
+     "poster_for": "屍變焚場"
     },
     {
      "seed": null,
@@ -2555,7 +2725,9 @@ window.PK_DATA = {
      "tickets_text": "31,491",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/rMi7SFRIC2qATaHtcLfPaBpW7up.jpg",
+     "poster_for": "綿羊偵探團"
     },
     {
      "seed": null,
@@ -2568,7 +2740,9 @@ window.PK_DATA = {
      "tickets_text": "27,560",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/6101Vi0RXKjzjzu92PiXQg8ZkkP.jpg",
+     "poster_for": "弒婚遊戲：2度開局"
     },
     {
      "seed": null,
@@ -2581,7 +2755,9 @@ window.PK_DATA = {
      "tickets_text": "27,485",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/wcm09e232izMfEPqhgS1hRILFqK.jpg",
+     "poster_for": "荒島囚救"
     },
     {
      "seed": null,
@@ -2594,7 +2770,9 @@ window.PK_DATA = {
      "tickets_text": "24,928",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/vzwT9kHTAM9tMFmBjwO1hej1k0M.jpg",
+     "poster_for": "聖誕驚奇夜"
     },
     {
      "seed": null,
@@ -2607,7 +2785,9 @@ window.PK_DATA = {
      "tickets_text": "24,043",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/dDvmQrgC8ZTL4W1T96nE13xOCiP.jpg",
+     "poster_for": "實境誘捕"
     },
     {
      "seed": null,
@@ -2620,7 +2800,9 @@ window.PK_DATA = {
      "tickets_text": "23,894",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/v9T6BETu3lrf6lwuJVCZ0kqRFel.jpg",
+     "poster_for": "驚聲尖叫 7"
     },
     {
      "seed": null,
@@ -2633,7 +2815,9 @@ window.PK_DATA = {
      "tickets_text": "22,609",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/iGLY7oD6yMcGmBGD4aOsKvknce2.jpg",
+     "poster_for": "哈利波特：神秘的魔法石"
     },
     {
      "seed": null,
@@ -2646,7 +2830,9 @@ window.PK_DATA = {
      "tickets_text": "22,516",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/xHLVXu5gZAY0jeQ5BTktDA7ZlSW.jpg",
+     "poster_for": "28年毀滅倒數：人骨聖殿"
     },
     {
      "seed": null,
@@ -2659,7 +2845,9 @@ window.PK_DATA = {
      "tickets_text": "21,247",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/wWIISQlBzChesOSCFlWVHTNF7WQ.jpg",
+     "poster_for": "72小時即刻救援"
     },
     {
      "seed": null,
@@ -2672,7 +2860,9 @@ window.PK_DATA = {
      "tickets_text": "20,930",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/7m66kXWc767whPoBl0vTTmvsqa3.jpg",
+     "poster_for": "誤闖遺忘島"
     },
     {
      "seed": null,
@@ -2685,7 +2875,9 @@ window.PK_DATA = {
      "tickets_text": "20,864",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/yE1pA1w2zdi1igLjp9YWI8TO2tv.jpg",
+     "poster_for": "特種快遞"
     },
     {
      "seed": null,
@@ -2698,7 +2890,9 @@ window.PK_DATA = {
      "tickets_text": "20,608",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/wPWumCUIYvtzTbiZjn5B9Z3pPIQ.jpg",
+     "poster_for": "鬼上車"
     },
     {
      "seed": null,
@@ -2711,7 +2905,9 @@ window.PK_DATA = {
      "tickets_text": "20,326",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/rpWtiPEzeKWjMslwIf4f9ZOfNNL.jpg",
+     "poster_for": "金劫任務"
     },
     {
      "seed": null,
@@ -2724,7 +2920,9 @@ window.PK_DATA = {
      "tickets_text": "20,224",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/mhCYb5x6NW2jK6yoJPtQqZAYPO2.jpg",
+     "poster_for": "寂地"
     }
    ]
   },
@@ -3083,7 +3281,9 @@ window.PK_DATA = {
      "tickets_text": "813,623",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/9XHBlpDp9c60uNlhMyjMOymsCAn.jpg",
+     "poster_for": "屍速禁區"
     },
     {
      "seed": null,
@@ -3096,7 +3296,9 @@ window.PK_DATA = {
      "tickets_text": "11,859",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/tbUaqYEUArfPppJ14Tgvr5D1tlS.jpg",
+     "poster_for": "血鬼村"
     },
     {
      "seed": null,
@@ -3109,7 +3311,9 @@ window.PK_DATA = {
      "tickets_text": "11,314",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/rZ6C1U1NTDDT0ZMUJ0wwEO2RFRs.jpg",
+     "poster_for": "鬼聲泣0"
     },
     {
      "seed": null,
@@ -3122,7 +3326,9 @@ window.PK_DATA = {
      "tickets_text": "10,298",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/rKJokgwIyxp29phgkHGRiIb2HOw.jpg",
+     "poster_for": "開棺2：家族詛咒"
     },
     {
      "seed": null,
@@ -3135,7 +3341,9 @@ window.PK_DATA = {
      "tickets_text": "9,764",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/a6HlN2x472krH34s7SFhJAS5fPb.jpg",
+     "poster_for": "鬼入獄"
     },
     {
      "seed": null,
@@ -3148,7 +3356,9 @@ window.PK_DATA = {
      "tickets_text": "9,717",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/bRBTI97wFPJ77Z4cY616Q4hGtJt.jpg",
+     "poster_for": "鬼靈居"
     },
     {
      "seed": null,
@@ -3161,7 +3371,9 @@ window.PK_DATA = {
      "tickets_text": "8,989",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/uulUVUs0ucwrvXv36mgctWmtSOw.jpg",
+     "poster_for": "鬼娃娃"
     },
     {
      "seed": null,
@@ -3174,7 +3386,9 @@ window.PK_DATA = {
      "tickets_text": "8,498",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/19ULSlHwnrl7u6bFLnE0gNfP3S.jpg",
+     "poster_for": "鬼汙"
     },
     {
      "seed": null,
@@ -3187,7 +3401,9 @@ window.PK_DATA = {
      "tickets_text": "11,391",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/hFTeRrpwEYbsMi6nRSFQwtCr5xa.jpg",
+     "poster_for": "全境屍控"
     },
     {
      "seed": null,
@@ -3200,7 +3416,9 @@ window.PK_DATA = {
      "tickets_text": "13,401",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/hoIwuX4tk22hfnAGXT4yHn2ePmw.jpg",
+     "poster_for": "蠱降"
     },
     {
      "seed": null,
@@ -3213,7 +3431,9 @@ window.PK_DATA = {
      "tickets_text": "302,252",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/6u8F23BammMeCWLvWITbFM2Nwbe.jpg",
+     "poster_for": "粽邪 4：坤蒂拉娜"
     },
     {
      "seed": null,
@@ -3226,7 +3446,9 @@ window.PK_DATA = {
      "tickets_text": "62,781",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/myDhMRgMKe0jBNVZu7k7ZwZIkQE.jpg",
+     "poster_for": "怎麼可能我家的祖先是你家的鬼"
     },
     {
      "seed": null,
@@ -3239,7 +3461,9 @@ window.PK_DATA = {
      "tickets_text": "44,581",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/7vMJYmGU4MsKwHK3Wzk2bvhfApc.jpg",
+     "poster_for": "腎上腺 母侵"
     },
     {
      "seed": null,
@@ -3252,7 +3476,9 @@ window.PK_DATA = {
      "tickets_text": "13,078",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/ky1delC3DRqYe9fZmlKHrIKP5pz.jpg",
+     "poster_for": "啵me之我的青春住了鬼"
     }
    ]
   },
@@ -3595,7 +3821,9 @@ window.PK_DATA = {
      "tickets_text": "19,197",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/jY2q4kzzdYyZ243iJpAvhDh5wwV.jpg",
+     "poster_for": "電影屁屁偵探：星星與月亮"
     },
     {
      "seed": null,
@@ -3608,7 +3836,9 @@ window.PK_DATA = {
      "tickets_text": "19,812",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/8hiGHxwhSwsQl6COfCQouZwiHun.jpg",
+     "poster_for": "劇場版 少女樂團吶喊吧【後篇】-嗨, 未來-"
     },
     {
      "seed": null,
@@ -3621,7 +3851,9 @@ window.PK_DATA = {
      "tickets_text": "18,511",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/stmlwSRHQGLC3jx8Z2NG1F5cyWP.jpg",
+     "poster_for": "劇場版 少女樂團吶喊吧【前篇】-青春狂走曲-"
     },
     {
      "seed": null,
@@ -3634,7 +3866,9 @@ window.PK_DATA = {
      "tickets_text": "49,180",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/eaqgejzhxIJHAwC7kBbwZ2dBJgH.jpg",
+     "poster_for": "藍色監獄"
     },
     {
      "seed": null,
@@ -3647,7 +3881,9 @@ window.PK_DATA = {
      "tickets_text": "43,006",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/roOo3p5xBdeBYcq3BB8xtvVA7ri.jpg",
+     "poster_for": "宛如星辰的你"
     },
     {
      "seed": null,
@@ -3660,7 +3896,9 @@ window.PK_DATA = {
      "tickets_text": "25,634",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/2FjTdAsPqRhQqaA2aM2Vv2bMngT.jpg",
+     "poster_for": "妳最後留下的歌"
     },
     {
      "seed": null,
@@ -3673,7 +3911,9 @@ window.PK_DATA = {
      "tickets_text": "23,310",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/uCB8ojKvSqS8tztj8nTYYAwlQCY.jpg",
+     "poster_for": "劇場版 來自深淵: 覺醒的神祕"
     },
     {
      "seed": null,
@@ -3686,7 +3926,9 @@ window.PK_DATA = {
      "tickets_text": "14,410",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/1n8FIPX2iiVhHhLEhtXOGIzMlCa.jpg",
+     "poster_for": "偶像學園!X星光樂園 THE MOVIE -相遇的奇蹟-"
     },
     {
      "seed": null,
@@ -3699,7 +3941,9 @@ window.PK_DATA = {
      "tickets_text": "12,600",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/gQOebdabicgw4NsAtjGIS92ahE9.jpg",
+     "poster_for": "劇場版《魔法科高中的劣等生 四葉繼承篇》"
     },
     {
      "seed": null,
@@ -3712,7 +3956,9 @@ window.PK_DATA = {
      "tickets_text": "9,662",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/dtSrLSFuBgSXh3txUvMxGucA217.jpg",
+     "poster_for": "攻殼機動隊 2026"
     },
     {
      "seed": null,
@@ -3725,7 +3971,9 @@ window.PK_DATA = {
      "tickets_text": "9,589",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/lzjxRjOkhif7ofjaTVEtSwGKZO9.jpg",
+     "poster_for": "樂園追放 心之共鳴"
     },
     {
      "seed": null,
@@ -3738,7 +3986,9 @@ window.PK_DATA = {
      "tickets_text": "8,374",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/3yJDUQ71qCGC5A63znFFjormKTs.jpg",
+     "poster_for": "麵包超人電影版：潘坦與約定之星"
     },
     {
      "seed": null,
@@ -3751,7 +4001,9 @@ window.PK_DATA = {
      "tickets_text": "6,343",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/4wY0Hv5sVONOYS524UAnhkSquCH.jpg",
+     "poster_for": "鏈鋸人 總集篇 前篇+鏈鋸人 總集篇 後篇"
     },
     {
      "seed": null,
@@ -3764,7 +4016,9 @@ window.PK_DATA = {
      "tickets_text": "5,699",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/6MeOQiciVhuoGLpuN6Plyesrz2h.jpg",
+     "poster_for": "最終樂章 吹響吧！上低音號 前篇"
     },
     {
      "seed": null,
@@ -3777,7 +4031,9 @@ window.PK_DATA = {
      "tickets_text": "5,075",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/sbD1r307nLUfJsLAj9H2n5tpLfb.jpg",
+     "poster_for": "Love Live! 蓮之空女學院學園偶像俱樂部Bloom Garden Party"
     },
     {
      "seed": null,
@@ -3790,7 +4046,9 @@ window.PK_DATA = {
      "tickets_text": "4,635",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/tX2WwEkOgE90HAtPcPli2quY1En.jpg",
+     "poster_for": "花綠青綻放之時"
     }
    ]
   },
@@ -4150,7 +4408,9 @@ window.PK_DATA = {
      "tickets_text": "10,754",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/n7hXlfOT1bJa3USzGFICRq9nTgb.jpg",
+     "poster_for": "蕭邦！蕭邦！"
     },
     {
      "seed": null,
@@ -4163,7 +4423,9 @@ window.PK_DATA = {
      "tickets_text": "6,656",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/tnaYXRSHS7OcJwAKpTDbmDEO9ev.jpg",
+     "poster_for": "紐倫堡"
     },
     {
      "seed": null,
@@ -4176,7 +4438,9 @@ window.PK_DATA = {
      "tickets_text": "4,685",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/8OvZwErvvtZD59pneeaJzfHGOug.jpg",
+     "poster_for": "小雨愛蜜莉"
     },
     {
      "seed": null,
@@ -4189,7 +4453,9 @@ window.PK_DATA = {
      "tickets_text": "7,740",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/iYfxiX7SDmSPuft2kj1bO9dwRpQ.jpg",
+     "poster_for": "動物農莊"
     },
     {
      "seed": null,
@@ -4202,7 +4468,9 @@ window.PK_DATA = {
      "tickets_text": "36,722",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/2cYFk836eE4iFz2n5yU2VOeU0hr.jpg",
+     "poster_for": "咆哮山莊"
     },
     {
      "seed": null,
@@ -4215,7 +4483,9 @@ window.PK_DATA = {
      "tickets_text": "7,349",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/fA9JIl0WSsUtE26kd4XK2FOp7IK.jpg",
+     "poster_for": "懺悔"
     },
     {
      "seed": null,
@@ -4228,7 +4498,9 @@ window.PK_DATA = {
      "tickets_text": "36,787",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/iMseJtWiyjT7gzxb0cUvOKxOtCO.jpg",
+     "poster_for": "驀然回首"
     },
     {
      "seed": null,
@@ -4241,7 +4513,9 @@ window.PK_DATA = {
      "tickets_text": "16,644",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/d93SXuPhvd4LOLOufFddcsD9wep.jpg",
+     "poster_for": "出賣影子的女人"
     },
     {
      "seed": null,
@@ -4254,7 +4528,9 @@ window.PK_DATA = {
      "tickets_text": "8,180",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/f2AHd0mWJrLLwc6elLcSNVbsy8f.jpg",
+     "poster_for": "有用的人"
     },
     {
      "seed": null,
@@ -4267,7 +4543,9 @@ window.PK_DATA = {
      "tickets_text": "7,483",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/sRSZtTdedeWvnT9A1eBN4tfnbOo.jpg",
+     "poster_for": "甘露水"
     },
     {
      "seed": null,
@@ -4280,7 +4558,9 @@ window.PK_DATA = {
      "tickets_text": "4,625",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/psRE5vZYCLZZxJqJaLErQTOeaHW.jpg",
+     "poster_for": "告別的年代"
     },
     {
      "seed": null,
@@ -4293,7 +4573,9 @@ window.PK_DATA = {
      "tickets_text": "4,438",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/eBQGvJltUSPcaGacNF8cHnvAYD2.jpg",
+     "poster_for": "大海浮夢"
     },
     {
      "seed": null,
@@ -4306,7 +4588,9 @@ window.PK_DATA = {
      "tickets_text": "10,396",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/xjjrfXB0EULSb6rxPHkxzpeWDkE.jpg",
+     "poster_for": "終戰那一天"
     },
     {
      "seed": null,
@@ -4319,7 +4603,9 @@ window.PK_DATA = {
      "tickets_text": "22,318",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/bUNL6Q2q51CSOnakCGp1QwtwaJt.jpg",
+     "poster_for": "深度安靜"
     },
     {
      "seed": null,
@@ -4332,7 +4618,9 @@ window.PK_DATA = {
      "tickets_text": "15,945",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/hS0NzRWzwsYxjOKuC3OfX1LGLMA.jpg",
+     "poster_for": "為一切人，成為一切"
     },
     {
      "seed": null,
@@ -4345,7 +4633,9 @@ window.PK_DATA = {
      "tickets_text": "164,855",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/kY3pGqJu62TPDINS2KZ0uQbTkz4.jpg",
+     "poster_for": "野獸之心"
     },
     {
      "seed": null,
@@ -4358,7 +4648,9 @@ window.PK_DATA = {
      "tickets_text": "15,339",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/ue2Orwc7nNYFixoOLBHpse2H1uX.jpg",
+     "poster_for": "Jim Queen：肌情四射"
     },
     {
      "seed": null,
@@ -4371,7 +4663,9 @@ window.PK_DATA = {
      "tickets_text": "6,107",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/vfGgLfBmsLV2VEB8vFnc1ws1ifN.jpg",
+     "poster_for": "再生家族"
     },
     {
      "seed": null,
@@ -4384,7 +4678,9 @@ window.PK_DATA = {
      "tickets_text": "5,587",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/rjRI3z3lFepMlxk9ScUvlfNxrR3.jpg",
+     "poster_for": "天鵝與蝙蝠"
     },
     {
      "seed": null,
@@ -4397,7 +4693,9 @@ window.PK_DATA = {
      "tickets_text": "6,458",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/vpZv6mKYIJj2KO9sODQOLtHrUls.jpg",
+     "poster_for": "皎潔深宵之月"
     },
     {
      "seed": null,
@@ -4410,7 +4708,9 @@ window.PK_DATA = {
      "tickets_text": "18,256",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/8QCdv8C1norYNTBT6cFvWXVK5nU.jpg",
+     "poster_for": "世外"
     },
     {
      "seed": null,
@@ -4423,7 +4723,9 @@ window.PK_DATA = {
      "tickets_text": "4,517",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/1NfC6CrQlVYbnMqct7H3bVu3Q99.jpg",
+     "poster_for": "善男信女"
     },
     {
      "seed": null,
@@ -4436,7 +4738,9 @@ window.PK_DATA = {
      "tickets_text": "14,964",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/vXYD0OxLjHT75cyHdiStucQfN4B.jpg",
+     "poster_for": "祈念之樹"
     },
     {
      "seed": null,
@@ -4449,7 +4753,9 @@ window.PK_DATA = {
      "tickets_text": "12,670",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/6wu3fL8U1LXWWRwP6Bw3c2yxNxj.jpg",
+     "poster_for": "A KITE風箏"
     },
     {
      "seed": null,
@@ -4462,7 +4768,9 @@ window.PK_DATA = {
      "tickets_text": "85,493",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/bXF1reJMru7iEMCtAnjfFBKeha0.jpg",
+     "poster_for": "希望：末日血戰"
     },
     {
      "seed": null,
@@ -4475,7 +4783,9 @@ window.PK_DATA = {
      "tickets_text": "8,629",
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "poster": "/ctoyA1jozIeNu3TZZS3VnvSlzb3.jpg",
+     "poster_for": "出口成髒"
     }
    ]
   },
@@ -5168,9 +5478,10 @@ window.PK_DATA = {
      "source": "lineup_review",
      "film_id": "f5cc6bfd1e6",
      "title_id": "t2069",
-     "poster": "",
+     "poster": "/4hAVGGocFqT2KNpa7m7BPM8lnKk.jpg",
      "seed": null,
-     "seed_label": "候補"
+     "seed_label": "候補",
+     "poster_for": "Girigo：奪命許願"
     },
     {
      "seed": null,
