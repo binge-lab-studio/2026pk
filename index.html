@@ -15,7 +15,7 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261206feedback"></script>
+<script src="data/pools.js?v=20261207policy"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PK_LOCAL_PREVIEW = (function () {
@@ -498,10 +498,14 @@ if (typeof module !== 'undefined') module.exports = PKVote;
   .swaprow .t2{flex:1;min-width:0;font-size:14px;font-weight:700;overflow-wrap:anywhere}
   .swaprow .t2 em{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--muted)}
   .swaprow button{min-height:44px;padding:10px 16px;border:1.5px solid var(--ink);border-radius:9px;
-    background:var(--paper);font-weight:800;font-size:13px;white-space:nowrap}
+    background:var(--paper);font-weight:800;font-size:13px;white-space:pre-line;line-height:1.5}
   .swaprow.changed button{background:var(--lime)}
   .swapwarn{font-size:12px;color:#8d302b;margin:8px 0 0}
 
+.preview-schedule{margin:16px 0}
+#pBracket .schedule-redraw{position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:5px}
+#pBracket .schedule-redraw .btn{width:auto;min-height:44px;margin:0;padding:10px 14px;font-size:13px;white-space:nowrap;line-height:1.5}
+#pBracket .schedule-redraw small{font-size:11px;line-height:1.4;color:#55504A;white-space:nowrap}
 </style>
 <style id="pk-visual-style">
 :root{--primary:#2F5BEA;--accent:#F7D548;--secondary:#F4A6C8;--text:#FFFFFF;--paper:#FBF7F2;--ink:#111111;--muted:#55504A;--rule:#C6BEB4}
@@ -522,7 +526,7 @@ button:focus-visible,.s.tap:focus-visible{outline:3px solid #111111;outline-offs
 #cats .cat.soon{display:none}
 #cats .pool{position:relative;min-width:0;min-height:290px;padding:148px 18px 22px;background:var(--primary);color:var(--text);border:3px solid transparent;border-radius:24px;box-shadow:none;display:flex;flex-direction:column;align-items:flex-start;transition:transform .18s,border-color .18s}
 #cats .pool-wide{grid-column:span 2;padding:104px 46% 24px 24px}
-#cats .nm{font-size:23px;overflow-wrap:anywhere;line-height:1.28}
+#cats .nm{font-size:23px;overflow-wrap:anywhere;line-height:1.28}#cats .pool-kind{display:block}
 #cats .tg,#cats .bd{color:inherit;font-size:13px;background:none;line-height:1.6}
 #cats .sz{display:none}
 #cats .go-tag{margin:auto 0 0;padding:6px 0 0;border:0;background:none;color:inherit}
@@ -691,6 +695,26 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 @media (prefers-reduced-motion: reduce){.view.on .clash-card,.view.on .clash-vs,.view.on .clash-spark{animation:none}}
 @media(max-width:700px){.clash{width:min(100%,300px);height:220px}.entry-choices{gap:12px}.entry-choice{padding:20px 14px}}
 </style>
+
+<style id="pk-tier-style">
+#vTier,#vTierShare{max-width:960px;margin-inline:auto}
+#vPreview>.row2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tier-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}.tier-tools .btn{min-height:44px;width:auto}.tier-styles .btn{flex:1;background:#fff;color:#111;padding:10px}
+.tier-input{font:inherit;width:100%;box-sizing:border-box;padding:12px;border:2px solid #111;border-radius:10px;background:#fff;color:#111}
+.tier-film{width:100%;min-width:0;position:relative;background:#fff;color:#111;border:2px solid #111;border-radius:8px;padding:5px;cursor:pointer;text-align:left;font:inherit;overflow:hidden}
+.tier-film img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#eee;border-radius:4px}.tier-film span{display:block;font-size:12px;line-height:1.4;margin-top:5px;overflow-wrap:anywhere}
+.tier-film[aria-pressed=true]{outline:3px solid #2855db;outline-offset:1px;background:#edf1ff}
+.tier-film[aria-pressed=true]::after{content:'✓';position:absolute;top:7px;right:7px;background:#2855db;color:white;border-radius:50%;width:24px;height:24px;text-align:center}
+.tier-row{display:grid;grid-template-columns:76px minmax(0,1fr);border:2px solid #111;border-bottom:0;min-height:125px;background:#fff}.tier-row:last-child{border-bottom:2px solid #111}
+.tier-label{border:0;border-right:2px solid #111;background:var(--tier-color);color:#111;font:900 19px/1.4 system-ui;overflow-wrap:anywhere;padding:6px;cursor:pointer;min-height:44px}
+.tier-drop{display:flex;flex-wrap:wrap;gap:7px;padding:9px;align-content:flex-start;min-width:0}.tier-drop:empty::after{content:'點左側級別放入，或拖曳到這裡';font-size:12px;color:#555;align-self:center}
+.tier-drop .tier-film{width:78px;align-self:flex-start}.tier-drop .tier-film img{height:104px;aspect-ratio:auto}
+.tier-row.dragover{outline:3px solid #2855db;outline-offset:-3px}
+.tier-tray{border:2px dashed #777;border-radius:10px;min-height:95px}.tier-tray .tier-film{width:86px}.tier-tray:empty::after{content:"這裡目前沒有待分類作品。"}
+.tier-focus{position:sticky;top:0;z-index:6;background:#fff8e8;border:2px solid #111;padding:10px;border-radius:10px;box-shadow:2px 2px 0 #111}.tier-focus p{margin:0}.tier-focus .tier-tools{margin:8px 0 0}
+.tier-share-img{display:block;max-width:100%;height:auto;border:2px solid #111;border-radius:8px}.tier-styles{display:flex;gap:6px;flex-wrap:wrap}.tier-styles button[aria-pressed=true]{background:#111;color:#fff}
+@media(max-width:480px){#vPreview>.row2{gap:6px}#vPreview>.row2 .btn{padding:12px 3px;font-size:14px}.tier-row{grid-template-columns:58px minmax(0,1fr)}.tier-label{font-size:16px}.tier-drop{padding:7px;gap:6px}.tier-drop .tier-film{width:66px}.tier-drop .tier-film img{height:85px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -716,7 +740,7 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
     </div>
     <div class="hero"><div>
     <h1 id="evName">2026 影視 PK 賽</h1>
-    <p class="dim sm" id="homeSub">選出你今年的最愛</p><p class="home-detail">兩部挑一部，一路打到冠軍。免登入，冠軍只保存在這個瀏覽器。</p>
+    <p class="dim sm" id="homeSub">選出你今年的最愛</p><p class="home-detail" id="homeDetail">兩部挑一部，一路打到冠軍。免登入，冠軍只保存在這個瀏覽器。</p>
     </div><div class="clash" aria-hidden="true"><span class="clash-card clash-left"></span><span class="clash-card clash-right"></span><b class="clash-vs">VS</b><i class="clash-spark s1"></i><i class="clash-spark s2"></i><i class="clash-spark s3"></i></div></div>
     <section class="champions-home" aria-labelledby="homeChampionsTitle">
       <div class="champions-top"><div><p class="xs dim">MY 2026 / 我的年度最愛</p><h2 id="homeChampionsTitle">我的各類冠軍</h2><p class="sm" id="homeChampionsProgress">玩完一場，留下你的第一個年度冠軍。</p><button class="btn" id="homeChampionsOpen" disabled>分享冠軍合輯</button></div><img class="champions-thumb" id="homeChampionsThumb" alt="我的各類冠軍清單預覽"></div>
@@ -725,13 +749,10 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
     </section>
     <p class="visual-kicker">2026 COLLECTION / #001</p><h2 class="section-title">選擇場次</h2>
     <div id="cats"></div>
-    <p class="sm">每一場都可以選擂台模式：勝者留台，下一部接著挑戰。</p>
-    <p class="xs dim" id="homeOrder">最多人看過的那場排在最前面。想快點玩完，就選部數最少的那場。</p>
     <section class="fbx" id="feedback" aria-labelledby="fbHomeH" hidden>
       <h2 class="fbx-h" id="fbHomeH">意見回饋</h2>
-      <p class="sm dim">操作問題、功能建議或遊玩感受，都歡迎告訴我們。只有站方看得到，不會公開，也不會一一回覆。</p>
-      <div class="fbx-l"><label for="fbHomeMsg">你的意見</label><span class="fbx-warn">請勿填個人資料</span></div>
-      <textarea id="fbHomeMsg" maxlength="100" rows="3" placeholder="最多 100 字" autocomplete="off" aria-describedby="fbHomeCount fbHomeStatus"></textarea>
+      <div class="fbx-l"><span class="fbx-warn">請勿填個人資料</span></div>
+      <textarea id="fbHomeMsg" aria-label="意見回饋" maxlength="100" rows="3" placeholder="問題或建議" autocomplete="off" aria-describedby="fbHomeCount fbHomeStatus"></textarea>
       <div class="fbx-row"><span class="sm dim" id="fbHomeCount">0／100 字</span><button type="button" class="btn fbx-btn" id="fbHomeBtn" disabled>送出回饋</button></div>
       <p class="sm dim fbx-st" id="fbHomeStatus" role="status"></p>
     </section>
@@ -744,28 +765,43 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
     <div class="bhead"><button class="x" id="pBack">← 換一場</button><span class="pn" id="pPool"></span></div>
     <h2 class="section-title">這一場的賽程</h2>
     <div class="pv-facts" id="pFacts"></div>
-    <a class="link" id="pSuggestLink" href="#feedbackP" hidden>片單增加建議 →</a>
-    <div class="row2"><button class="btn go" id="pGo">淘汰賽</button><button class="btn go" id="pArena">擂台模式</button></div><p class="sm dim">擂台模式先隨機抽兩部，勝者留台，其餘依隨機順序挑戰；共選 N−1 次。</p>
-    <div class="row2"><button class="btn" id="pShuffle">換個對陣</button><button class="btn" id="pBack2">換一場</button></div>
-    <p class="bk-note" id="pNote">第一輪的對陣已經排好。打完一輪就少一半，直到只剩一部。</p>
-    <p class="swap-hint" id="pSwapHint" hidden></p>
-    <p class="swap-status" id="swapStatus" role="status" aria-live="polite"></p>
-    <div id="pBracket"></div>
-    <p class="swapwarn" id="swapWarn" hidden>換過片單的這一局不會計入參加者投票統計。</p>
+    <p class="sm dim" id="pPreferenceNotice" hidden>開始、完成、製圖等操作會計次；完成遊戲後將作品名次與對戰結果納入偏好統計，分級在製作分享圖時送出。完整結果短期保存約24小時供更新，之後保留加總與去重收據。</p>
+    <div class="row2"><button class="btn go" id="pGo">淘汰賽</button><button class="btn go" id="pArena">擂台模式</button><button class="btn go" id="pTier">分級排行</button></div>
+    <div class="preview-schedule" role="group" aria-label="賽程圖與對陣操作">
+    <div id="pBracket"><div class="schedule-redraw"><button type="button" class="btn" id="pShuffle" aria-describedby="redrawHint">重抽 ↻</button><small id="redrawHint">不滿意賽程？</small></div></div>
+    </div>
     <details class="swapbox" id="swapBox" hidden>
-      <summary id="swapSum">查看完整片單</summary>
+      <summary id="swapSum">查看備選</summary>
       <p class="sm dim" id="swapHint"></p>
       <div class="swaplist" id="swapList"></div>
     </details>
+    <a class="link" id="pSuggestLink" href="#feedbackP" hidden>片單增加建議 →</a>
     <section class="fbx" id="feedbackP" aria-labelledby="fbPreH" hidden>
       <h2 class="fbx-h" id="fbPreH">片單增加建議</h2>
-      <p class="sm dim">這個類型少了你想選的作品？告訴我們想新增的片名，也可以補充推薦理由。</p>
-      <p class="sm">建議加入的場次：<span class="fbx-tag" id="fbPrePool"></span></p>
-      <div class="fbx-l"><label for="fbPreMsg">想新增的作品與理由</label><span class="fbx-warn">請勿填個人資料</span></div>
-      <textarea id="fbPreMsg" maxlength="100" rows="3" placeholder="例如：想加入《作品名稱》，因為……（最多 100 字）" autocomplete="off" aria-describedby="fbPreCount fbPreStatus"></textarea>
+      <p class="sm"><span class="fbx-tag" id="fbPrePool"></span></p>
+      <div class="fbx-l"><label for="fbPreMsg">想加哪部？</label><span class="fbx-warn">請勿填個人資料</span></div>
+      <textarea id="fbPreMsg" maxlength="100" rows="3" placeholder="輸入作品名稱" autocomplete="off" aria-describedby="fbPreCount fbPreStatus"></textarea>
       <div class="fbx-row"><span class="sm dim" id="fbPreCount">0／100 字</span><button type="button" class="btn fbx-btn" id="fbPreBtn" disabled>送出片單建議</button></div>
       <p class="sm dim fbx-st" id="fbPreStatus" role="status"></p>
     </section>
+  </section>
+
+
+  <section class="view" id="vTier" aria-labelledby="tierBoardTitle">
+    <div class="bhead"><button class="x" id="tierBack">← 返回類別</button><span class="pn" id="tierPool"></span></div>
+    <p class="visual-kicker">TIER LIST / 01</p><h2 id="tierBoardTitle">我的分級排行</h2><p class="sm dim" id="tierPreferenceStatus" role="status" hidden></p>
+    <div class="tier-tools tier-styles" id="tierStyles" role="group" aria-label="排名標籤風格"></div>
+    <p class="sm dim">點作品後選級別，或直接拖曳。沒看過的留在待分類，不會放進分享圖。</p>
+    <div class="tier-focus" id="tierFocus" hidden><p id="tierFocusName"></p><div class="tier-tools" id="tierDestinations"></div><div class="tier-tools"><button class="btn" id="tierEarlier">← 往前</button><button class="btn" id="tierLater">往後 →</button><button class="btn" id="tierUnrank">移回待分類</button><button class="btn" id="tierDeselect">取消選取</button></div></div>
+    <div id="tierBoard"></div><h3>待分類 <span id="tierPendingCount"></span></h3><input class="tier-input" id="tierSearch" type="search" placeholder="搜尋待分類作品" aria-label="搜尋待分類作品"><div class="tier-drop tier-tray" id="tierPending"></div><p id="tierNoMatch" hidden>找不到符合的待分類作品，換個關鍵字試試。</p>
+    <div class="tier-tools"><button class="btn go" id="tierMake">製作分享圖 →</button><span class="sm" id="tierProgress" role="status"></span></div>
+    <p class="xs dim">編排暫存在這個頁面，重新整理後會清除。</p>
+  </section>
+  <section class="view" id="vTierShare" aria-labelledby="tierShareTitle">
+    <div class="bhead"><button class="x" id="tierShareBack">← 繼續編排</button></div><h2 id="tierShareTitle">分享我的分級排行</h2>
+    <label for="tierTitle">分享圖標題</label><input class="tier-input" id="tierTitle" maxlength="44">
+    <div class="tier-tools"><button class="btn go" id="tierDownload" disabled>下載圖片</button><button class="btn" id="tierNativeShare" disabled>分享圖片</button></div>
+    <p class="sm" id="tierShareStatus" role="status"></p><div id="tierCommunity" role="status" hidden></div><img class="tier-share-img" id="tierShareImage" alt="我的五級分級排行分享圖" hidden>
   </section>
 
   <section class="view" id="vArena" aria-labelledby="aPool">
@@ -875,9 +911,9 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
     </div>
     <section class="fbx" id="feedbackR" aria-labelledby="fbResH" hidden>
       <h2 class="fbx-h" id="fbResH">意見回饋</h2>
-      <p class="sm dim">這一場的片單、操作或遊玩體驗有什麼建議？會附上場次名稱 <span class="fbx-tag" id="fbResPool"></span>，只有站方看得到。</p>
-      <div class="fbx-l"><label for="fbResMsg">你的意見</label><span class="fbx-warn">請勿填個人資料</span></div>
-      <textarea id="fbResMsg" maxlength="100" rows="3" placeholder="最多 100 字" autocomplete="off" aria-describedby="fbResCount fbResStatus"></textarea>
+      <p class="sm"><span class="fbx-tag" id="fbResPool"></span></p>
+      <div class="fbx-l"><span class="fbx-warn">請勿填個人資料</span></div>
+      <textarea id="fbResMsg" aria-label="意見回饋" maxlength="100" rows="3" placeholder="問題或建議" autocomplete="off" aria-describedby="fbResCount fbResStatus"></textarea>
       <div class="fbx-row"><span class="sm dim" id="fbResCount">0／100 字</span><button type="button" class="btn fbx-btn" id="fbResBtn" disabled>送出回饋</button></div>
       <p class="sm dim fbx-st" id="fbResStatus" role="status"></p>
     </section>
@@ -1163,7 +1199,7 @@ var PKPodium = {
       return { champion: holder, runnerUp: runnerUp, streak: streak, defeatedCount: streak, defenses: streak - 1,
         defeated: beaten, order: order.slice(), records: records.map(function (r) { return Object.assign({}, r); }) };
     }
-    return { pool: pool, size: pool.size, mode: 'arena',
+    return { pool: pool, size: pool.size, mode: 'arena', order:function(){return order.slice();},
       current: function () { return done() ? null : { holder: holder, challenger: order[picks.length + 1], match: picks.length + 1, total: order.length - 1, streak: streak }; },
       pick: function (entry) {
         if (done()) throw new Error('這場已經結束');
@@ -1307,6 +1343,89 @@ PKVisual.motifs = [
     '<circle cx="46" cy="40" r="28" fill="var(--secondary)"/><path d="M80 77a34 34 0 0 1 68 0Z" fill="var(--accent)"/><path d="m86 17 10 5-8 9" fill="none" stroke="var(--accent)" stroke-width="4"/>'
   ];
 </script>
+
+<script id="pk-tier-model">
+var PKTier = (function () {
+  'use strict';
+  var styles = {en:['S','A','B','C','D'],zh:['夯','頂級','人上人','NPC','拉完了'],bpmf:['ㄅ','ㄆ','ㄇ','ㄈ','ㄦ']};
+  function create(pool) {
+    var seen = new Set(), entries = pool.entries.concat(pool.alternates || []).filter(function(e) {
+      var key = e.id || e.title; if (seen.has(key)) return false; seen.add(key); return true;
+    });
+    return {pool:pool,entries:entries,selected:new Set(entries.map(function(e,i){return i;})),rows:[[],[],[],[],[]],style:'en'};
+  }
+  function select(state, ids) {
+    state.selected = new Set(ids.filter(function(id){return Number.isInteger(id) && !!state.entries[id];}));
+    state.rows = state.rows.map(function(row){return row.filter(function(id){return state.selected.has(id);});});
+  }
+  function move(state,id,to,before) {
+    if (!state.selected.has(id) || !Number.isInteger(to) || to < -1 || to > 4 || id === before) return;
+    state.rows.forEach(function(row){var i=row.indexOf(id);if(i>=0)row.splice(i,1);});
+    if(to>=0){var row=state.rows[to],at=row.indexOf(before);row.splice(at<0?row.length:at,0,id);}
+  }
+  function pending(state) {var ranked=new Set([].concat.apply([],state.rows));return Array.from(state.selected).filter(function(id){return !ranked.has(id);});}
+  return {styles:styles,create:create,select:select,move:move,pending:pending};
+})();
+</script>
+<script id="pk-preferences">
+var PKPreferences = (function () {
+  'use strict';
+  var states=new WeakMap();
+  function enabled(D){return !PK_LOCAL_PREVIEW && !!(D && D.preferences_enabled===true && PKVote.config(D).collect);}
+  function freshId(){var bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return Array.from(bytes,function(b){return b.toString(16).padStart(2,'0');}).join('');}
+  function gameResult(g){
+    var order=g.mode==='arena'?g.result().order:g.order();
+    var result=g.mode==='arena'?{winners:g.result().records.map(function(r){return r.winner.film_id;})}:{rounds:g.results().map(function(row){return row.map(function(r){return r.winner.film_id;});}),bronze:g.thirdPlace().film_id};
+    return {order:order.map(function(e){return e.film_id;}),result:result};
+  }
+  function body(D,subject,kind,pool,event){
+    var state=states.get(subject);
+    if(!state){state={id:freshId(),revision:0,events:[],queue:Promise.resolve(),last:null,frozen:false};states.set(subject,state);}
+    if(!state.events.includes(event))state.events.push(event);
+    if(event!=='category'&&!state.events.includes('started'))state.events.unshift('started');
+    var complete=kind==='tier'?subject.rows.some(function(row){return row.length;}):kind!=='visit'&&subject.done();
+    if(complete&&!state.events.includes('completed'))state.events.push('completed');
+    if((event==='download'||event==='share')&&!state.events.includes('card'))state.events.push('card');
+    var data=complete&&kind!=='tier'?gameResult(subject):null;
+    return {state:state,payload:{schema:1,id:state.id,revision:0,pool:pool.id,version:String(pool.lineup_version||D.lineup_version),mode:kind,
+      order:data?data.order:kind==='tier'?subject.entries.map(function(e){return e.film_id;}):kind==='visit'?pool.entries.map(function(e){return e.film_id;}):subject.order().map(function(e){return e.film_id;}),
+      events:state.events.slice(),result:complete?(kind==='tier'?{rows:subject.rows.map(function(row){return row.map(function(id){return subject.entries[id].film_id;});})}:data.result):null}};
+  }
+  function post(D,payload){
+    return new Promise(function(resolve){
+      var ctrl=new AbortController(),timer=setTimeout(function(){ctrl.abort();resolve({ok:false,reason:'unavailable'});},5000);
+      window.fetch(PKVote.config(D).origin+'/results',{method:'POST',credentials:'omit',mode:'cors',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),signal:ctrl.signal})
+      .then(function(r){return r.json();}).then(function(r){clearTimeout(timer);resolve(r);},function(){clearTimeout(timer);resolve({ok:false,reason:'unavailable'});});
+    });
+  }
+  function mark(D,subject,kind,pool,event,transport){
+    if(!enabled(D))return Promise.resolve({ok:false,reason:'disabled'});
+    try{
+      var item=body(D,subject,kind,pool,event),s=item.state,p=item.payload;
+      s.queue=s.queue.then(async function(){
+        if(s.frozen)return {ok:false,reason:'expired'};
+        var send=transport||post;
+        async function deliver(pending){
+          var r=await send(D,pending.payload);
+          if(r && r.reason==='rate'){await new Promise(function(resolve){setTimeout(resolve,1600);});r=await send(D,pending.payload);}
+          if(!r || r.reason==='unavailable')r=await send(D,pending.payload);
+          if(r && r.ok===true && r.revision===pending.payload.revision){s.revision=pending.payload.revision;s.last=pending.semantic;s.lastResponse=r;s.pending=null;}
+          else if(r && (r.reason==='revision'||r.reason==='expired'))s.frozen=true;
+          return r||{ok:false,reason:'unavailable'};
+        }
+        // Resolve a possibly committed request before sending a newer snapshot.
+        if(s.pending){var prior=await deliver(s.pending);if(!prior.ok)return prior;}
+        var semantic=JSON.stringify({...p,revision:0});if(s.last===semantic)return s.lastResponse||{ok:true,duplicate:true};
+        p.revision=s.revision+1;s.pending={payload:p,semantic:semantic};
+        var response=await deliver(s.pending);s.lastResponse=response;return response;
+      }).catch(function(){return {ok:false,reason:'unavailable'};});
+      return s.queue;
+    }catch(e){return Promise.resolve({ok:false,reason:'unavailable'});}
+  }
+  return {enabled:enabled,mark:mark,gameResult:gameResult};
+})();
+</script>
+
 <script>
 (function () {
   'use strict';
@@ -1449,7 +1568,6 @@ PKVisual.motifs = [
         if (swappable) {
           slot.type = 'button';
           slot.setAttribute('aria-label', '換掉《' + entry.title + '》，隨機換上候補片');
-          slot.setAttribute('aria-describedby', 'pSwapHint');
           slot.appendChild(el('span', 'swap-tag', '換 ↻'));
           if (opts.justSwapped === j) slot.classList.add('just');
           slot.addEventListener('click', function () { opts.onSwap(entry, j); });
@@ -1540,7 +1658,7 @@ PKVisual.motifs = [
       pending.then(function (r) {
         if (activeRequest !== requestId) return;
         state.busy = false;
-        if (r.ok) { state.sent = true; btn.textContent = '已收到，謝謝'; box.readOnly = true; say('只有站方看得到，不會公開顯示。'); }
+        if (r.ok) { state.sent = true; btn.textContent = '已收到，謝謝'; box.readOnly = true; say('僅站方可見。'); }
         else { btn.textContent = buttonLabel; say(FB_ERR[r.reason] || FB_ERR.unavailable, true); }
         refresh();
       });
@@ -1550,9 +1668,9 @@ PKVisual.motifs = [
       reset: function () { requestId++; state.busy = false; state.sent = false; box.readOnly = false; box.value = ''; btn.textContent = buttonLabel; say(hint); refresh(); }
     };
   }
-  setupFeedback('Home', function () { return null; }, '按下「送出回饋」才會送出，只有站方看得到。');
-  var fbRes = setupFeedback('Res', function () { return game ? game.pool : null; }, '按下「送出回饋」才會送出，並附上場次名稱。');
-  var fbPre = setupFeedback('Pre', function () { return preSel ? preSel.pool : null; }, '建議會附上場次名稱供站方評估，不會立即更動片單。');
+  setupFeedback('Home', function () { return null; }, '');
+  var fbRes = setupFeedback('Res', function () { return game ? game.pool : null; }, '');
+  var fbPre = setupFeedback('Pre', function () { return preSel ? preSel.pool : null; }, '');
   var fbPrePoolId = null;
   $('pSuggestLink').addEventListener('click', function (event) {
     event.preventDefault();
@@ -1629,6 +1747,7 @@ PKVisual.motifs = [
     renderChampionsHome();
     $('brand').textContent = D.brand;
     $('evName').textContent = '2026 影視 PK 賽';
+    $('homeDetail').textContent=PKPreferences.enabled(D)?'兩部挑一部，一路打到冠軍。免登入，完成結果會納入作品偏好統計；自己的冠軍合輯另外保存在這個瀏覽器。':'兩部挑一部，一路打到冠軍。免登入，冠軍只保存在這個瀏覽器。';
     var cats = D.categories && D.categories.length
       ? D.categories
       : [{ id: 'film', display_name: '場次', tagline: '', status: 'ready' }];
@@ -1641,11 +1760,9 @@ PKVisual.motifs = [
       // 已經在最上面選過電影／影集了，這裡不用再包一張分類卡佔版面，直接把場次列出來
       if (pools.length) {
         box.appendChild(poolList(pools));
-        $('homeOrder').hidden = false;
       } else {
         box.appendChild(el('p', 'sm dim soon-note', cat.soon_text
           || '片單整理中。影集沒有票房數字可以排名次，所以開賽後的對陣會是隨機抽的。'));
-        $('homeOrder').hidden = true;
       }
     });
   }
@@ -1653,6 +1770,14 @@ PKVisual.motifs = [
   function poolList(list) {
     var box = el('div', 'pools');
     var first = true;
+    var titles = {
+      'boxoffice-32': '票房大片', 'taiwan-8': '台灣電影',
+      'hollywood-16': '好萊塢電影', 'horror-16': '恐怖片',
+      'anime-16': '日本動畫', 'cinephile-16': '獨立／藝術',
+      'tw-drama-16': '台劇', 'series-all-32': 'Netflix 影集',
+      'series-west-16': '歐美影集', 'series-kr-16': '韓劇',
+      'series-jp-16': '日劇', 'series-cn-16': '陸劇', 'series-anime-16': '動漫'
+    };
     list.forEach(function (pool) {
       var errs = PKEngine.validatePool(pool);
       var b = el('button', 'pool' + (first && !errs.length ? ' first' : ''));
@@ -1660,12 +1785,16 @@ PKVisual.motifs = [
       var index = D.pools.filter(function (p) { return p.visible !== false; }).indexOf(pool);
       b.dataset.pool = pool.id;
       PKVisual.apply(b, pool.id);
-      if ([0, 5, 12].indexOf(index) >= 0) b.classList.add('pool-wide');
+      if ([0, 5, 6].indexOf(index) >= 0) b.classList.add('pool-wide');
       b.setAttribute('aria-pressed', 'false');
       b.appendChild(el('span', 'pool-number', '#' + String(index + 1).padStart(3, '0')));
       var art = el('span', 'pool-art');
       // Only fixed local SVG markup; pool names continue to use textContent.
-      art.innerHTML = '<svg viewBox="0 0 160 96" aria-hidden="true">' + PKVisual.motifs[index % 13] + '</svg>';
+      var motifIndex = pool.id === 'tw-drama-16' ? 6 : index;
+      var motif = pool.id === 'series-all-32'
+        ? '<rect x="14" y="19" width="132" height="66" rx="6" fill="var(--accent)"/><rect x="29" y="30" width="102" height="44" rx="2" fill="var(--secondary)"/>'
+        : PKVisual.motifs[motifIndex % 13];
+      art.innerHTML = '<svg viewBox="0 0 160 96" aria-hidden="true">' + motif + '</svg>';
       b.appendChild(art);
       var selected = el('span', 'pool-selected');
       selected.appendChild(el('span', 'pool-check', '✓'));
@@ -1674,20 +1803,20 @@ PKVisual.motifs = [
       b.addEventListener('click', function () {
         document.querySelectorAll('#cats .pool').forEach(function (n) { n.setAttribute('aria-pressed', String(n === b)); });
       });
-      // 卡片上只留「清楚的標題＋一句話」。規則（幾輪、選幾次、賽程長怎樣）在上面的「怎麼玩」講過了，
-      // 在每張卡再寫一次，對第一次來的人只是雜訊。status_note 是內部備註，不給玩家看。
-      b.appendChild(el('div', 'nm', pool.display_name));
+      // 卡片只顯示統一標題與部數，讓玩家直接選場次。
+      var heading = el('div', 'nm', '年度最強');
+      heading.appendChild(el('span', 'pool-kind', titles[pool.id] || pool.display_name));
+      b.appendChild(heading);
       var stub = el('span', 'sz');
       stub.appendChild(el('b', '', String(pool.size)));
       stub.appendChild(document.createTextNode(' 部'));
       b.appendChild(stub);
-      b.appendChild(el('div', 'tg', pool.tagline));
       if (!errs.length) b.appendChild(el('span', 'go-tag', '開打 →'));
       if (errs.length) {
         b.disabled = true;
         b.appendChild(el('div', 'xs', '片單檢查沒過，暫時不能玩：' + errs[0]));
       } else {
-        b.addEventListener('click', function () { preview(pool, defaultMode(pool)); });
+        b.addEventListener('click', function () { preview(pool, defaultMode(pool));if(PKPreferences.enabled(D))PKPreferences.mark(D,{},'visit',pool,'category'); });
       }
       box.appendChild(b);
     });
@@ -1715,7 +1844,6 @@ PKVisual.motifs = [
       preBench = (pool.alternates || []).slice();
       preSwaps = 0;
       justSwapped = -1;
-      $('swapStatus').textContent = '';
       preDrawSeed = Math.floor(Math.random() * 4294967296);
     }
     var working = workingPool(pool);
@@ -1735,14 +1863,8 @@ PKVisual.motifs = [
      ['每場 2 選 1', 0], ['共選 ' + pool.size + ' 次（含季軍賽）', 1]].forEach(function (x) {
       facts.appendChild(el('span', x[1] ? 'hi' : '', x[0]));
     });
-    // 換片規則另放在圖前；這裡只解釋對陣。
-    $('pNote').textContent = isRandomPool(pool)
-      ? '對陣隨機安排；換片時其他位置不變。'
-      : (mode === 'shuffle'
-        ? '隨機對陣：第一輪誰碰誰是抽的。'
-        : (pool.seed_basis === 'editorial' ? '這一場的對陣由站方安排。' : '第 1 名對最後 1 名，前兩名最快在冠軍戰碰頭。'));
-    $('pShuffle').textContent = isRandomPool(pool) ? '重抽對陣' : '換個對陣';
-    var box = $('pBracket');
+    $('pShuffle').textContent = '重抽 ↻';
+    var box = $('pBracket'), shuffleControl = $('pShuffle').parentNode;
     box.textContent = '';
     box.appendChild(bracketEl(roundsOf(g), {
       onSwap: preBench.length ? swapAt : null,
@@ -1750,6 +1872,7 @@ PKVisual.motifs = [
       rowH: preBench.length ? 52 : Math.max(22, Math.min(52, Math.round(375 / (pool.size / 2)))),
       fit: fitCols(previewWidth(), Math.round(Math.log(pool.size) / Math.LN2))
     }));
+    box.querySelector('.bk').appendChild(shuffleControl);
     renderSwap();
     if (!(history.state && history.state.pk)) history.pushState({ pk: 'game' }, '');
     if (!keep) show('vPreview');
@@ -1782,37 +1905,21 @@ PKVisual.motifs = [
     return w;
   }
 
-  /** 賽程圖換片提示；完整片單保留為輔助入口。 */
+  /** 列出目前不在賽程內、仍可換入的備選作品。 */
   function renderSwap() {
-    var box = $('swapBox'), list = $('swapList'), warn = $('swapWarn');
+    var box = $('swapBox'), list = $('swapList');
     var n = preBench ? preBench.length : 0;
-    $('pSwapHint').hidden = !n;
-    $('pSwapHint').textContent = '不想比這部？點賽程圖上的「換 ↻」，隨機換上 1 部候補。換下的片可能再次抽到。';
-    warn.hidden = !preSwaps;
-    box.hidden = !n && !preSwaps;
-    if (box.hidden) return;
-    $('swapSum').textContent = '查看完整片單';
-    $('swapHint').textContent = n
-      ? '還有 ' + n + ' 部候補。換下來的片會回到候補，可以再換回來。'
-      : '候補都用完了。';
+    box.hidden = !n;
     list.textContent = '';
-    preEntries.forEach(function (e, idx) {
-      var just = idx === justSwapped;            // 剛剛換上的那一列：主色小標＋閃一下框線
-      var row = el('div', 'swaprow' + (e._swappedIn ? ' changed' : '') + (just ? ' just' : ''));
-      var t = el('div', 't2', e.title);          // 這裡放完整片名：賽程圖上會被截斷，清單不會
-      var base = e.wildcard ? '' : subText(e);
-      var sub = base + (e._swappedIn && !just ? '・已換上' : '');
-      if (just) {
-        var em = el('em', '', base);
-        em.appendChild(el('span', 'now-tag', '已換上'));
-        t.appendChild(em);
-      } else if (sub) t.appendChild(el('em', '', sub));
-      row.appendChild(t);
-      var b = el('button', '', n ? '換掉' : '沒有候補了');
-      b.disabled = !n;
-      b.setAttribute('aria-label', '把《' + e.title + '》換成候補片');
-      b.addEventListener('click', function () { swapAt(e, preEntries.indexOf(e)); });
-      row.appendChild(b);
+    $('swapSum').textContent = '查看備選（' + n + ' 部）';
+    $('swapHint').textContent = '換下的作品會回到備選。';
+    if (!n) return;
+    preBench.forEach(function (e) {
+      var row = el('div', 'swaprow');
+      var title = el('div', 't2', e.title);
+      var sub = e.wildcard ? '' : subText(e);
+      if (sub) title.appendChild(el('em', '', sub));
+      row.appendChild(title);
       list.appendChild(row);
     });
   }
@@ -1833,23 +1940,17 @@ PKVisual.motifs = [
     preBench.push(back);
     preSwaps++;
     justSwapped = i;
-    $('swapStatus').textContent = '已將《' + out.title + '》換成《' + ne.title + '》。';
     preview(preSel.pool, preSel.mode, true);    // 重畫賽程（對陣會依新片單重算）
     var again = $('pBracket').querySelector('[data-pos="0-' + (pos == null ? i : pos) + '"]');
     if (again) { again.classList.add('pop'); if (again.focus) again.focus({ preventScroll: true }); }
-    else {
-      // 預覽圖不能點，換片是在清單裡按的：把焦點放回剛換上的那一列，
-      // 重畫後頁面跳回頂端時，這一步也會把那一列帶回畫面裡，讓人看到「已換上」。
-      var nb = $('swapList').querySelector('.swaprow.just button');
-      if (nb && nb.focus) nb.focus();
-    }
+    else $('swapSum').focus({ preventScroll: true });
   }
 
   /* 擂台整合：狀態只留在記憶體；選片和結果都不進收集流程。 */
   $('pArena').addEventListener('click', function () {
     if (!preGame) return;
     game = PKArena.create(preGame.pool);
-    preSel = preGame = null; busy = false;
+    preSel = preGame = null; busy = false;preferenceGame('started');
     if (!(history.state && history.state.pk)) history.pushState({ pk: 'game' }, '');
     $('aNotice').textContent = '第一場：隨機兩部，選出第一部擂主。';
     renderArena(); show('vArena');
@@ -1926,14 +2027,13 @@ PKVisual.motifs = [
   });
   function backToPools() { preSel = preGame = null; preEntries = preBench = null; preSwaps = 0; leaveToHome(); }
   $('pBack').addEventListener('click', backToPools);
-  $('pBack2').addEventListener('click', backToPools);
 
   /* ---------- 3. 對戰 ---------- */
   function start(pool, mode, prepared) {
     // 預覽畫面已經建好同一場（對陣一模一樣），直接沿用，避免開打後對陣和剛剛看到的不同
     game = prepared || PKPodium.create(pool, { mode: mode });
     preSel = preGame = null;
-    busy = false;
+    busy = false;preferenceGame('started');
     $('bPool').textContent = pool.display_name + (mode === 'shuffle' ? '・隨機對陣' : '');
     if (!(history.state && history.state.pk)) history.pushState({ pk: 'game' }, '');
     renderBattle();
@@ -2361,6 +2461,10 @@ PKVisual.motifs = [
   }
   /** 打完一場只送一次（背景送，不擋冠軍畫面與結果卡）。收票開關關著時完全不送。 */
   function showStats(R) {
+    if(PKPreferences.enabled(D)){
+      $('statsTitle').hidden=false;$('statsTitle').textContent='作品偏好紀錄';$('statsPreview').hidden=true;$('statsLive').hidden=false;
+      $('statsLive').textContent='整局結果會納入作品偏好統計，群體排行將另行開放。';return;
+    }
     var previewDetails = $('statsPreview').querySelector('details');
     if (previewDetails) previewDetails.open = false;
     if (!V.collect) {
@@ -2424,6 +2528,7 @@ PKVisual.motifs = [
   function showChampion() {
     var R = resultInfo();
     myChampions.record(R.pool, R.champion);
+    preferenceGame('completed');
     if (R.mode === 'arena') return showArenaChampion(R);
     $('cShuffle').textContent = '換個對陣再打';
     try { FX.champion(); } catch (e) { /* 動態失敗不影響結果 */ }
@@ -2446,18 +2551,18 @@ PKVisual.motifs = [
     $('cStat').textContent = R.stat;
     show('vChamp');
   }
-  $('cToCard').addEventListener('click', function () { renderCard(); fbResultPool(); show('vCard'); });
+  $('cToCard').addEventListener('click', function () { renderCard(); fbResultPool(); show('vCard');preferenceGame('card'); });
   $('cOther').addEventListener('click', leaveToHome);
   function replayChampion() {
     if (game.mode !== 'arena') return preview(game.pool, 'shuffle');
-    game = PKArena.create(game.pool); busy = false;
+    game = PKArena.create(game.pool); busy = false;preferenceGame('started');
     $('aNotice').textContent = '第一場：隨機兩部，選出第一部擂主。';
     renderArena(); show('vArena');
   }
   $('cShuffle').addEventListener('click', replayChampion);
 
   /* ---------- 6. 結果卡（在手機上用畫布畫，不載入外部字型） ---------- */
-  var CHAMP_LABEL = {"boxoffice-32": "我的年度電影冠軍", "taiwan-8": "我的年度台灣電影冠軍", "hollywood-16": "我的年度好萊塢電影冠軍", "horror-16": "我的年度恐怖片冠軍", "anime-16": "我的年度日本動畫電影冠軍", "cinephile-16": "我的年度電影冠軍", "tw-drama-16": "我的年度台劇冠軍", "series-all-32": "我的年度Netflix影集冠軍", "series-west-16": "我的年度全球影集冠軍", "series-kr-16": "我的年度韓劇冠軍", "series-jp-16": "我的年度日劇冠軍", "series-cn-16": "我的年度陸劇冠軍", "series-anime-16": "我的年度動漫冠軍"};
+  var CHAMP_LABEL = {"boxoffice-32": "我的年度電影冠軍", "taiwan-8": "我的年度台灣電影冠軍", "hollywood-16": "我的年度好萊塢電影冠軍", "horror-16": "我的年度恐怖片冠軍", "anime-16": "我的年度日本動畫電影冠軍", "cinephile-16": "我的年度電影冠軍", "tw-drama-16": "我的年度台劇冠軍", "series-all-32": "我的年度Netflix影集冠軍", "series-west-16": "我的年度歐美影集冠軍", "series-kr-16": "我的年度韓劇冠軍", "series-jp-16": "我的年度日劇冠軍", "series-cn-16": "我的年度陸劇冠軍", "series-anime-16": "我的年度動漫冠軍"};
   function champLabel(pool) { return CHAMP_LABEL[pool.id] || (pool.category === 'series' ? '我的年度影集冠軍' : '我的年度電影冠軍'); }
   var NO_LINE_START = '，。、：；！？）」』》〉…%,.:;!?)';   // 這些標點不放在行首（避頭點）
   function wrapLines(ctx, text, maxW) {
@@ -2515,7 +2620,7 @@ PKVisual.motifs = [
       'pending' ＝ 統計開著，但還沒回或未滿 30 局（few）：圖卡上什麼都不畫（2026-12-03 起不出現「統計累積中」）；失敗或資料不完整則整塊不畫
       'ok'      ＝ 後台回了這部冠軍的 yours，而且前三名都對得上片單：才畫標籤、百分比 */
   function cardStats(R) {
-    if (R.mode === 'arena') return { mode: 'off' };
+    if (R.mode === 'arena' || PKPreferences.enabled(D)) return { mode: 'off' };
     if (PK_LOCAL_PREVIEW && previewCardStats) return previewCardStats;
     if (!V.stats || !game || game.swapped) return { mode: 'off' };
     var s = lastStats && lastStats.game === game ? lastStats.res : null;
@@ -2946,8 +3051,7 @@ PKVisual.motifs = [
       if (img) cover(img, -pw / 2, -ph / 2, pw, ph, 16);
       else {
         rr(-pw / 2, -ph / 2, pw, ph, 16, safeBg(T.accent, T));
-        
-      }
+        }
       ctx.restore();
       if (!img) bigNum(['20', '26'], cx - pw/2 + 30, cy - ph/2 + 30, pw-60, ph-60, INK);
       star(cx + pw / 2 + 20, cy - ph / 2 + 60, 80, T.accent, INK, 6, 0.15);
@@ -3238,6 +3342,7 @@ PKVisual.motifs = [
   }
 
   $('kShareImg').addEventListener('click', function () {
+    preferenceGame('share');
     var exportName=fileName();
     toBlob(function (blob) {
       var file = null;
@@ -3272,7 +3377,7 @@ PKVisual.motifs = [
     });
   }
   // 注意：不能直接傳 download，否則點擊事件物件會被當成 lead
-  $('kDownload').addEventListener('click', function () { download(); });
+  $('kDownload').addEventListener('click', function () { preferenceGame('download');download(); });
 
   $('kCopy').addEventListener('click', function () {
     var t = shareText();
@@ -3292,6 +3397,7 @@ PKVisual.motifs = [
   });
 
   $('kShareText').addEventListener('click', function () {
+    preferenceGame('share');
     if (navigator.share) {
       navigator.share({ text: shareText() }).then(function () { msg('已開啟分享。'); })
         .catch(function (e) { if (e && e.name !== 'AbortError') $('kCopy').click(); });
@@ -3329,8 +3435,10 @@ PKVisual.motifs = [
       '卡片上下位置每場隨機，不代表強弱。你只憑自己的喜好選。');
     h('隱私');
     // 文字依 data/pools.js 的開關決定：開關關著就不能說有送資料，開著就不能說「不會傳到任何地方」。
-    var items = ['不用登入，不收姓名、email，也不收任何個人資料。'];
-    if (!V.collect && !V.suggest) {
+    var items = ['不用登入，不要求填寫姓名或 email。'];
+    if(PKPreferences.enabled(D)){
+      items.push('完成遊戲或製作分級分享圖時，會送出類別、片單版本、作品編號、對戰結果或分級。開始、完成、製圖、下載與點分享另計操作次數。每局使用隨機結果編號，不用來跨局辨識玩家。完整結果保留約24小時供去重與分級更新，逾期由每小時清理移除；保留作品彙總及去重收據，用於本站統計與影視偏好分析。未分類不視為負評，操作次數不是人數或實際社群分享量。');
+    } else if (!V.collect && !V.suggest) {
       items.push('逐場對戰的選擇只留在分頁記憶體，不會送出。每類最新冠軍另外保存在這個瀏覽器，讓你下次回來繼續累積合輯，不會因此額外上傳。');
     } else {
       items.push('逐場對戰的選擇只留在分頁記憶體。各類最新冠軍另外保存在這個瀏覽器，供你下次繼續累積合輯；這份個人清單不會送到收票服務。');
@@ -3379,6 +3487,147 @@ PKVisual.motifs = [
     else if (e.key === 'Backspace') { e.preventDefault(); $('bUndo').click(); }
   });
 
+  function preferenceFeedback(box,r) {
+    box.textContent=r.ok?'已計入作品偏好統計。':'目前無法確認是否計入作品偏好統計，遊戲與分享不受影響。';
+    if(!r.ok || !PKVote.config(D).stats)return;
+    if(r.stats && r.stats.reason==='outside_public_scope'){box.appendChild(el('p','sm dim','這個版本或自選片單不在公開統計範圍；已收集的結果仍可供站方分析。'));return;}
+    if(r.stats && r.stats.status==='few'){box.appendChild(el('p','sm dim','這個玩法與片單的完整結果尚未滿30局，先不顯示群體統計。'));return;}
+    if(!r.stats || r.stats.status!=='ok')return;
+    box.appendChild(el('p','sm','同玩法、同片單的參與結果（'+r.stats.band+' 局以上，每10分鐘更新）'));
+    (r.stats.top||[]).forEach(function(t,i){box.appendChild(el('p','sm',(i+1)+'. '+t.title+' · '+t.pct+'% 選為冠軍'));});
+    (r.stats.films||[]).forEach(function(t){box.appendChild(el('p','sm',t.title+' · 五級占比 '+t.pct.join('／')+'%（'+t.band+' 份以上）'));});
+    if(r.stats.films&&!r.stats.films.length)box.appendChild(el('p','sm dim','你評的作品各自尚未累積30份分級，先不顯示分布。'));
+    box.appendChild(el('p','xs dim','只代表參與結果，不是不重複人數；各玩法及片單分開統計。'));
+  }
+  function preferenceGame(event) {
+    if(!game || !PKPreferences.enabled(D))return;
+    var subject=game;
+    PKPreferences.mark(D,subject,subject.mode,subject.pool,event).then(function(r){
+      if(game!==subject||event!=='completed')return;
+      var box=$('statsLive');if(subject.mode==='arena'){box.hidden=false;$('statsTitle').hidden=true;$('statsPreview').hidden=true;}
+      preferenceFeedback(box,r);
+    });
+  }
+  function preferenceTier(event) {
+    if(!tierState || !PKPreferences.enabled(D))return;
+    var subject=tierState;
+    PKPreferences.mark(D,subject,'tier',subject.pool,event).then(function(r){
+      if(tierState!==subject || event==='started')return;
+      preferenceFeedback($('tierCommunity'),r);$('tierCommunity').hidden=!r.ok||!PKVote.config(D).stats;
+      $('tierPreferenceStatus').textContent=r.ok?'分級已計入作品偏好統計；24 小時內修改後再次製圖會更新同一份結果。':r.reason==='expired'?'這份結果已超過可更新期限，本次修改只用於分享圖。':'目前無法確認分級是否計入統計，分享圖仍可使用。';
+    });
+  }
+  /* 分級排行：獨立於對戰及收票，只保留本頁記憶體。 */
+  var tierState = null, tierActive = null, tierDrag = null;
+  var tierColors = ['#ff9b91','#ffc783','#f6df88','#b9dca0','#a9cbe8'];
+  var tierBlob = null, tierImageUrl = null, tierRenderSeq = 0;
+  function tierLabels() { return PKTier.styles[tierState.style]; }
+  function tierFilm(id) {
+    var entry=tierState.entries[id], b=el('button','tier-film');
+    b.type='button'; b.dataset.tierId=String(id);
+    b.setAttribute('aria-label',entry.title);
+    b.setAttribute('aria-pressed',String(tierActive===id));
+    var img=el('img'); img.alt=''; img.loading='lazy';
+    var poster=PKVisual.poster(entry,'w185');
+    if(poster) img.src=poster;
+    img.addEventListener('error',function(){img.hidden=true;});
+    b.appendChild(img); b.appendChild(el('span','',entry.title));
+    b.addEventListener('click',function(){
+      tierActive=tierActive===id?null:id;tierRenderBoard();if(tierActive!==null)$('tierDestinations').querySelector('button').focus({preventScroll:true});
+    });
+    b.draggable=true;
+    b.addEventListener('dragstart',function(e){tierDrag=id;e.dataTransfer.setData('text/plain',String(id));e.dataTransfer.effectAllowed='move';});
+    b.addEventListener('dragend',function(){tierDrag=null;document.querySelectorAll('.tier-row.dragover').forEach(function(n){n.classList.remove('dragover');});});
+    return b;
+  }
+  function tierRenderPending() {
+    var pending=PKTier.pending(tierState),term=$('tierSearch').value.trim().toLocaleLowerCase();
+    $('tierPending').textContent='';
+    pending.forEach(function(id){if(tierState.entries[id].title.toLocaleLowerCase().includes(term))$('tierPending').appendChild(tierFilm(id));});
+    $('tierPendingCount').textContent='（'+pending.length+' 部）';
+    $('tierNoMatch').hidden=!term || !!$('tierPending').children.length;
+  }
+  $('pTier').addEventListener('click',function(){
+    if(!preGame)return;
+    if(!tierState || tierState.pool.id!==preGame.pool.id)tierState=PKTier.create(preGame.pool);
+    tierActive=null;$('tierSearch').value='';
+    tierRenderBoard();show('vTier');preferenceTier('started');
+  });
+  $('tierSearch').addEventListener('input',tierRenderPending);
+  $('tierBack').addEventListener('click',function(){tierActive=null;leaveToHome();});
+  function tierPlace(id,to,before){PKTier.move(tierState,id,to,before);tierActive=null;tierRenderBoard();}
+  function tierDropZone(node,to){
+    node.addEventListener('dragover',function(e){if(tierDrag===null)return;e.preventDefault();e.dataTransfer.dropEffect='move';node.classList.add('dragover');});
+    node.addEventListener('dragleave',function(e){if(!node.contains(e.relatedTarget))node.classList.remove('dragover');});
+    node.addEventListener('drop',function(e){e.preventDefault();node.classList.remove('dragover');if(tierDrag===null)return;var card=e.target.closest('[data-tier-id]');tierPlace(tierDrag,to,card?Number(card.dataset.tierId):undefined);tierDrag=null;});
+  }
+  tierDropZone($('tierPending'),-1);
+  function tierRenderBoard(){
+    if(tierActive!==null && !tierState.selected.has(tierActive))tierActive=null;
+    $('tierPreferenceStatus').hidden=!PKPreferences.enabled(D);
+    if(PKPreferences.enabled(D)&&!$('tierPreferenceStatus').textContent)$('tierPreferenceStatus').textContent='製作分享圖時，已分類作品會納入偏好統計；完整結果短期保存約24小時供更新，之後保留加總。';
+    var labels=tierLabels(),box=$('tierBoard');box.textContent='';$('tierPool').textContent=tierState.pool.display_name;
+    $('tierStyles').textContent='';
+    [['en','英文'],['zh','中文'],['bpmf','注音']].forEach(function(pair){var b=el('button','btn',pair[1]);b.setAttribute('aria-pressed',String(tierState.style===pair[0]));b.addEventListener('click',function(){tierState.style=pair[0];tierRenderBoard();});$('tierStyles').appendChild(b);});
+    tierState.rows.forEach(function(ids,i){
+      var row=el('div','tier-row'),label=el('button','tier-label',labels[i]),drop=el('div','tier-drop');
+      row.style.setProperty('--tier-color',tierColors[i]);label.setAttribute('aria-label','放入第 '+(i+1)+' 級：'+labels[i]);
+      label.addEventListener('click',function(){if(tierActive!==null)tierPlace(tierActive,i);else{$('tierProgress').textContent='先點選一部作品，再選級別。';}});
+      ids.forEach(function(id){drop.appendChild(tierFilm(id));});row.appendChild(label);row.appendChild(drop);tierDropZone(row,i);box.appendChild(row);
+    });
+    var pending=PKTier.pending(tierState);tierRenderPending();$('tierFocus').hidden=tierActive===null;
+    $('tierDestinations').textContent='';
+    if(tierActive!==null){
+      $('tierFocusName').textContent='已選：'+tierState.entries[tierActive].title;
+      labels.forEach(function(label,i){var b=el('button','btn',label);b.style.background=tierColors[i];b.addEventListener('click',function(){tierPlace(tierActive,i);});$('tierDestinations').appendChild(b);});
+      var row=tierState.rows.find(function(r){return r.includes(tierActive);}),at=row?row.indexOf(tierActive):-1;
+      $('tierEarlier').disabled=!row || at===0;$('tierLater').disabled=!row || at===row.length-1;$('tierUnrank').disabled=!row;
+    }
+    var ranked=tierState.selected.size-pending.length;
+    $('tierMake').disabled=!ranked;$('tierProgress').textContent='已分類 '+ranked+'／'+tierState.selected.size+' 部'+(pending.length?'，分享圖只包含已分類作品。':'');
+  }
+  $('tierDeselect').addEventListener('click',function(){tierActive=null;tierRenderBoard();});
+  $('tierUnrank').addEventListener('click',function(){if(tierActive!==null)tierPlace(tierActive,-1);});
+  function tierReorder(delta){var row=tierState.rows.find(function(r){return r.includes(tierActive);});if(!row)return;var at=row.indexOf(tierActive),next=at+delta;if(next<0||next>=row.length)return;var other=row[next];row[next]=tierActive;row[at]=other;tierRenderBoard();}
+  $('tierEarlier').addEventListener('click',function(){tierReorder(-1);});$('tierLater').addEventListener('click',function(){tierReorder(1);});
+  function tierWrap(ctx,text,x,y,width,lineHeight,maxLines){
+    var line='',lines=[];Array.from(String(text)).forEach(function(ch){if(ctx.measureText(line+ch).width>width&&line){lines.push(line);line=ch;}else line+=ch;});if(line)lines.push(line);
+    lines.slice(0,maxLines).forEach(function(t,i){if(i===maxLines-1&&lines.length>maxLines){while(t&&ctx.measureText(t+'…').width>width)t=t.slice(0,-1);t+='…';}ctx.fillText(t,x,y+i*lineHeight);});
+  }
+  async function tierRenderShare(){
+    var seq=++tierRenderSeq;tierBlob=null;$('tierDownload').disabled=true;$('tierNativeShare').disabled=true;$('tierShareImage').hidden=true;$('tierShareStatus').textContent='正在製作分享圖…';
+    var rows=tierState.rows.map(function(r){return r.slice();}),labels=tierLabels().slice(),entries=tierState.entries,poolName=tierState.pool.display_name,title=$('tierTitle').value.trim()||'我的年度分級排行';
+    try{
+      var ids=[].concat.apply([],rows),photos=await Promise.all(ids.map(function(id){return loadCardPoster(entries[id],false);}));
+      if(seq!==tierRenderSeq)return;
+      var images=new Map();ids.forEach(function(id,i){images.set(id,photos[i]);});
+      var cols=Math.min(5,Math.max(3,Math.max.apply(null,rows.map(function(r){return r.length;})))),gap=12,cw=Math.floor((860-(cols-1)*gap)/cols),ph=Math.round(cw*1.34),cellH=ph+76,rowHeights=rows.map(function(r){return Math.max(174,Math.ceil(r.length/cols)*cellH+24);});
+      var cv=document.createElement('canvas');cv.width=1080;cv.height=300+rowHeights.reduce(function(a,b){return a+b;},0)+150;
+      var c=cv.getContext('2d');c.fillStyle='#fbf7f2';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#111';c.textBaseline='top';
+      c.font='800 22px '+FONT;c.fillText('MY 2026 / 分級排行',40,36);c.font='900 44px '+FONT;tierWrap(c,title,40,83,1000,53,2);
+      c.font='24px '+FONT;tierWrap(c,poolName+' · '+ids.length+' 部',40,208,1000,30,2);
+      var y=280;
+      rows.forEach(function(row,i){var h=rowHeights[i];c.fillStyle='#fff';c.fillRect(40,y,1000,h);c.fillStyle=tierColors[i];c.fillRect(40,y,110,h);c.strokeStyle='#111';c.lineWidth=3;c.strokeRect(40,y,1000,h);c.beginPath();c.moveTo(150,y);c.lineTo(150,y+h);c.stroke();
+        c.fillStyle='#111';c.font='900 '+(labels[i].length>2?'28':'38')+'px '+FONT;tierWrap(c,labels[i],50,y+h/2-22,90,38,2);
+        row.forEach(function(id,n){var x=165+(n%cols)*(cw+gap),top=y+12+Math.floor(n/cols)*cellH,img=images.get(id);c.fillStyle='#ece7df';c.fillRect(x,top,cw,ph);
+          if(img){var scale=Math.max(cw/img.naturalWidth,ph/img.naturalHeight),sw=cw/scale,sh=ph/scale;c.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,x,top,cw,ph);}
+          c.fillStyle='#111';c.font='28px '+FONT;tierWrap(c,entries[id].title,x,top+ph+8,cw,32,2);
+        });y+=h;
+      });
+      c.fillStyle='#111';c.font='800 24px '+FONT;c.fillText('換你排看看！',40,y+30);c.font='20px '+FONT;c.fillText('@tw.binge.lab · binge-lab-studio.github.io/2026pk/',40,y+67);c.font='18px '+FONT;c.fillText('海報：TMDB、作品官方',40,y+98);
+      var blob=await new Promise(function(resolve){cv.toBlob(resolve,'image/png');});if(seq!==tierRenderSeq)return;if(!blob)throw new Error('png');
+      tierBlob=blob;if(tierImageUrl)URL.revokeObjectURL(tierImageUrl);tierImageUrl=URL.createObjectURL(blob);$('tierShareImage').src=tierImageUrl;$('tierShareImage').hidden=false;$('tierDownload').disabled=false;
+      var file=new File([blob],'my-tier-list.png',{type:'image/png'});$('tierNativeShare').disabled=!(navigator.canShare&&navigator.canShare({files:[file]}));
+      $('tierShareStatus').textContent=photos.some(function(p){return !p;})?'圖片已完成；部分海報無法載入，已保留片名。可下載後分享。':'圖片已完成，可以下載或分享。';
+    }catch(e){if(seq===tierRenderSeq)$('tierShareStatus').textContent='圖片製作失敗，請修改標題重試，或返回編排後再製作。';}
+  }
+  $('tierMake').addEventListener('click',function(){$('tierTitle').value='我的'+tierState.pool.display_name.replace(/^今年的?/, '')+'分級排行';$('tierCommunity').hidden=true;show('vTierShare');tierRenderShare();preferenceTier('card');});
+  $('tierTitle').addEventListener('input',tierRenderShare);
+  $('tierShareBack').addEventListener('click',function(){tierRenderSeq++;tierRenderBoard();show('vTier');});
+  $('tierDownload').addEventListener('click',function(){if(!tierBlob)return;preferenceTier('download');var a=el('a');a.href=tierImageUrl;a.download='2026-tier-'+tierState.pool.id+'.png';document.body.appendChild(a);a.click();a.remove();});
+  $('tierNativeShare').addEventListener('click',async function(){if(!tierBlob)return;preferenceTier('share');try{await navigator.share({files:[new File([tierBlob],'my-tier-list.png',{type:'image/png'})],title:$('tierTitle').value});}catch(e){if(e.name!=='AbortError')$('tierShareStatus').textContent='分享未完成，請改用下載圖片。';}});
+
+  $('pPreferenceNotice').hidden=!PKPreferences.enabled(D);
   routeEntry();
   renderFooter();
   // 僅本機可用的結果卡預覽。config 已停用所有收票／建議／計數，不會送出測試票。
