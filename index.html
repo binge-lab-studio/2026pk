@@ -15,7 +15,7 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261207filter"></script>
+<script src="data/pools.js?v=20261208tierfilter"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PK_LOCAL_PREVIEW = (function () {
@@ -714,6 +714,8 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 .tier-row.dragover{outline:3px solid #2855db;outline-offset:-3px}
 .tier-tray{border:2px dashed #777;border-radius:10px;min-height:95px}.tier-tray .tier-film{width:86px}.tier-tray:empty::after{content:"這裡目前沒有待分類作品。"}
 .tier-focus{position:sticky;top:0;z-index:6;background:#fff8e8;border:2px solid #111;padding:10px;border-radius:10px;box-shadow:2px 2px 0 #111}.tier-focus p{margin:0}.tier-focus .tier-tools{margin:8px 0 0}
+.tier-hint{margin:0 0 10px;padding:8px 12px;background:#fff8e8;border:2px solid #111;border-radius:10px;font-weight:700;font-size:14px}
+.tier-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tier-chips[hidden]{display:none}.tier-chip{min-height:44px;padding:8px 12px;border:2px solid #111;border-radius:999px;background:#fff;color:#111;font:inherit;font-size:14px;cursor:pointer;max-width:100%}.tier-chip[aria-pressed=true]{background:#111;color:#fff}
 .tier-share-img{display:block;max-width:100%;height:auto;border:2px solid #111;border-radius:8px}.tier-styles{display:flex;gap:6px;flex-wrap:wrap}.tier-styles button[aria-pressed=true]{background:#111;color:#fff}
 @media(max-width:480px){#vPreview>.row2{gap:6px}#vPreview>.row2 .btn{padding:12px 3px;font-size:14px}.tier-row{grid-template-columns:58px minmax(0,1fr)}.tier-label{font-size:16px}.tier-drop{padding:7px;gap:6px}.tier-drop .tier-film{width:66px}.tier-drop .tier-film img{height:85px}}
 </style>
@@ -795,7 +797,7 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
     <div class="tier-tools tier-styles" id="tierStyles" role="group" aria-label="排名標籤風格"></div>
     <p class="sm dim">點作品後選級別，或直接拖曳。沒看過的留在待分類，不會放進分享圖。</p>
     <div class="tier-focus" id="tierFocus" hidden><p id="tierFocusName"></p><div class="tier-tools" id="tierDestinations"></div><div class="tier-tools"><button class="btn" id="tierEarlier">← 往前</button><button class="btn" id="tierLater">往後 →</button><button class="btn" id="tierUnrank">移回待分類</button><button class="btn" id="tierDeselect">取消選取</button></div></div>
-    <div id="tierBoard"></div><h3>待分類 <span id="tierPendingCount"></span></h3><input class="tier-input" id="tierSearch" type="search" placeholder="搜尋待分類作品" aria-label="搜尋待分類作品"><div class="tier-drop tier-tray" id="tierPending"></div><p id="tierNoMatch" hidden>找不到符合的待分類作品，換個關鍵字試試。</p>
+    <div id="tierBoard"></div><h3>待分類 <span id="tierPendingCount"></span></h3><p class="tier-hint">只排你看過的就好，沒看過的留在這裡，不用全部放滿。</p><input class="tier-input" id="tierSearch" type="search" placeholder="搜尋待分類作品" aria-label="搜尋待分類作品"><div class="tier-chips" id="tierKindChips" role="group" aria-label="依片單篩選"></div><div class="tier-chips" id="tierQuarterChips" role="group" aria-label="依上映時間篩選"></div><div class="tier-drop tier-tray" id="tierPending"></div><p id="tierNoMatch" hidden>找不到符合的待分類作品，換個關鍵字或篩選試試。</p>
     <div class="tier-tools"><button class="btn go" id="tierMake">製作分享圖 →</button><span class="sm" id="tierProgress" role="status"></span></div>
     <p class="xs dim">編排暫存在這個頁面，重新整理後會清除。</p>
   </section>
@@ -1353,10 +1355,12 @@ var PKTier = (function () {
   'use strict';
   var styles = {en:['S','A','B','C','D'],zh:['夯','頂級','人上人','NPC','拉完了'],bpmf:['ㄅ','ㄆ','ㄇ','ㄈ','ㄦ']};
   function create(pool) {
-    var seen = new Set(), entries = pool.entries.concat(pool.alternates || []).filter(function(e) {
-      var key = e.id || e.title; if (seen.has(key)) return false; seen.add(key); return true;
+    var seen = new Set(), main = pool.entries.length, alt = new Set(), entries = [];
+    pool.entries.concat(pool.alternates || []).forEach(function(e, i) {
+      var key = e.id || e.title; if (seen.has(key)) return; seen.add(key);
+      if (i >= main) alt.add(entries.length); entries.push(e);
     });
-    return {pool:pool,entries:entries,selected:new Set(entries.map(function(e,i){return i;})),rows:[[],[],[],[],[]],style:'en'};
+    return {pool:pool,entries:entries,alt:alt,selected:new Set(entries.map(function(e,i){return i;})),rows:[[],[],[],[],[]],style:'en'};
   }
   function select(state, ids) {
     state.selected = new Set(ids.filter(function(id){return Number.isInteger(id) && !!state.entries[id];}));
@@ -1368,7 +1372,17 @@ var PKTier = (function () {
     if(to>=0){var row=state.rows[to],at=row.indexOf(before);row.splice(at<0?row.length:at,0,id);}
   }
   function pending(state) {var ranked=new Set([].concat.apply([],state.rows));return Array.from(state.selected).filter(function(id){return !ranked.has(id);});}
-  return {styles:styles,create:create,select:select,move:move,pending:pending};
+  // 待分類篩選：kind = all|main|alt；quarter = 0（全部）或 1–4（依上映月份）。
+  function quarter(entry) {var m=/^\d{4}-(\d{2})/.exec(entry.release||'');return m?Math.ceil(Number(m[1])/3):0;}
+  function quarters(state) {var q=new Set();state.entries.forEach(function(e){if(quarter(e))q.add(quarter(e));});return [1,2,3,4].filter(function(n){return q.has(n);});}
+  function matches(state,id,filter,term) {
+    var e=state.entries[id], f=filter||{};
+    if(f.kind==='main'&&state.alt.has(id))return false;
+    if(f.kind==='alt'&&!state.alt.has(id))return false;
+    if(f.quarter&&quarter(e)!==f.quarter)return false;
+    return !term||e.title.toLocaleLowerCase().includes(term);
+  }
+  return {styles:styles,create:create,select:select,move:move,pending:pending,quarter:quarter,quarters:quarters,matches:matches};
 })();
 </script>
 <script id="pk-preferences">
@@ -3576,17 +3590,29 @@ var PKPreferences = (function () {
     b.addEventListener('dragend',function(){tierDrag=null;document.querySelectorAll('.tier-row.dragover').forEach(function(n){n.classList.remove('dragover');});});
     return b;
   }
+  var tierFilter = {kind:'all',quarter:0};
+  function tierChips(box,options,key){
+    box.textContent='';box.hidden=options.length<3;
+    options.forEach(function(o){var b=el('button','tier-chip',o[1]);b.type='button';b.setAttribute('aria-pressed',String(tierFilter[key]===o[0]));
+      b.addEventListener('click',function(){tierFilter[key]=o[0];tierRenderPending();});box.appendChild(b);});
+  }
   function tierRenderPending() {
     var pending=PKTier.pending(tierState),term=$('tierSearch').value.trim().toLocaleLowerCase();
+    var kinds=[['all','全部'],['main','正選']];if(tierState.alt.size)kinds.push(['alt','備選']);
+    var qs=PKTier.quarters(tierState);if(!qs.includes(tierFilter.quarter))tierFilter.quarter=0;
+    if(!tierState.alt.size&&tierFilter.kind==='alt')tierFilter.kind='all';
+    tierChips($('tierKindChips'),kinds,'kind');
+    tierChips($('tierQuarterChips'),[[0,'全年']].concat(qs.map(function(q){return [q,(q*3-2)+'–'+(q*3)+' 月上映'];})),'quarter');
     $('tierPending').textContent='';
-    pending.forEach(function(id){if(tierState.entries[id].title.toLocaleLowerCase().includes(term))$('tierPending').appendChild(tierFilm(id));});
-    $('tierPendingCount').textContent='（'+pending.length+' 部）';
-    $('tierNoMatch').hidden=!term || !!$('tierPending').children.length;
+    pending.forEach(function(id){if(PKTier.matches(tierState,id,tierFilter,term))$('tierPending').appendChild(tierFilm(id));});
+    var shown=$('tierPending').children.length,filtered=!!term||tierFilter.kind!=='all'||!!tierFilter.quarter;
+    $('tierPendingCount').textContent='（'+(filtered?'顯示 '+shown+'／':'')+pending.length+' 部）';
+    $('tierNoMatch').hidden=!filtered || !!shown;
   }
   $('pTier').addEventListener('click',function(){
     if(!preGame)return;
     if(!tierState || tierState.pool.id!==preGame.pool.id)tierState=PKTier.create(preGame.pool);
-    tierActive=null;$('tierSearch').value='';
+    tierActive=null;$('tierSearch').value='';tierFilter={kind:'all',quarter:0};
     tierRenderBoard();show('vTier');preferenceTier('started');
   });
   $('tierSearch').addEventListener('input',tierRenderPending);
