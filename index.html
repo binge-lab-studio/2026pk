@@ -1279,7 +1279,7 @@ var PKPodium = {
     'hollywood-16': ['#14224F','#F7D548','#F26B1D','#FFFFFF'],
     'horror-16': ['#181412','#F26B1D','#FBF7F2','#FFFFFF'],
     'anime-16': ['#3BA55D','#F7D548','#F4A6C8','#111111'],
-    'cinephile-16': ['#8E1F2F','#F4A6C8','#FBF7F2','#FFFFFF'],
+    'cinephile-32': ['#8E1F2F','#F4A6C8','#FBF7F2','#FFFFFF'],
     'tw-drama-16': ['#F3753D','#F7D548','#C8261F','#111111'],
     'series-all-32': ['#5CB8E6','#2F5BEA','#F7D548','#111111'],
     'series-west-16': ['#0F5C5C','#F7D548','#F4A6C8','#FFFFFF'],
@@ -1777,7 +1777,7 @@ var PKPreferences = (function () {
     var titles = {
       'boxoffice-32': '票房大片', 'taiwan-8': '台灣電影',
       'hollywood-16': '好萊塢電影', 'horror-16': '恐怖片',
-      'anime-16': '日本動畫', 'cinephile-16': '獨立／藝術',
+      'anime-16': '日本動畫', 'cinephile-32': '獨立／藝術',
       'tw-drama-16': '台劇', 'series-all-32': 'Netflix 影集',
       'series-west-16': '歐美影集', 'series-kr-16': '韓劇',
       'series-jp-16': '日劇', 'series-cn-16': '陸劇', 'series-anime-16': '動漫',
@@ -2598,7 +2598,7 @@ var PKPreferences = (function () {
   $('cShuffle').addEventListener('click', replayChampion);
 
   /* ---------- 6. 結果卡（在手機上用畫布畫，不載入外部字型） ---------- */
-  var CHAMP_LABEL = {"boxoffice-32": "我的年度電影冠軍", "taiwan-8": "我的年度台灣電影冠軍", "hollywood-16": "我的年度好萊塢電影冠軍", "horror-16": "我的年度恐怖片冠軍", "anime-16": "我的年度日本動畫電影冠軍", "cinephile-16": "我的年度電影冠軍", "tw-drama-16": "我的年度台劇冠軍", "series-all-32": "我的年度Netflix影集冠軍", "series-west-16": "我的年度歐美影集冠軍", "series-kr-16": "我的年度韓劇冠軍", "series-jp-16": "我的年度日劇冠軍", "series-cn-16": "我的年度陸劇冠軍", "series-anime-16": "我的年度動漫冠軍", "series-disney-16": "我的年度Disney+影集冠軍", "series-hbo-8": "我的年度HBO Max影集冠軍"};
+  var CHAMP_LABEL = {"boxoffice-32": "我的年度電影冠軍", "taiwan-8": "我的年度台灣電影冠軍", "hollywood-16": "我的年度好萊塢電影冠軍", "horror-16": "我的年度恐怖片冠軍", "anime-16": "我的年度日本動畫電影冠軍", "cinephile-32": "我的年度電影冠軍", "tw-drama-16": "我的年度台劇冠軍", "series-all-32": "我的年度Netflix影集冠軍", "series-west-16": "我的年度歐美影集冠軍", "series-kr-16": "我的年度韓劇冠軍", "series-jp-16": "我的年度日劇冠軍", "series-cn-16": "我的年度陸劇冠軍", "series-anime-16": "我的年度動漫冠軍", "series-disney-16": "我的年度Disney+影集冠軍", "series-hbo-8": "我的年度HBO Max影集冠軍"};
   function champLabel(pool) { return CHAMP_LABEL[pool.id] || (pool.category === 'series' ? '我的年度影集冠軍' : '我的年度電影冠軍'); }
   var NO_LINE_START = '，。、：；！？）」』》〉…%,.:;!?)';   // 這些標點不放在行首（避頭點）
   function wrapLines(ctx, text, maxW) {
