@@ -2058,8 +2058,9 @@ var PKPreferences = (function () {
   function enabled(D){return !PK_LOCAL_PREVIEW && !!(D && D.preferences_enabled===true && PKVote.config(D).collect);}
   function freshId(){var bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return Array.from(bytes,function(b){return b.toString(16).padStart(2,'0');}).join('');}
   function gameResult(g){
-    var order=g.mode==='arena'?g.result().order:g.order();
-    var result=g.mode==='arena'?{winners:g.result().records.map(function(r){return r.winner.film_id;})}:{rounds:g.results().map(function(row){return row.map(function(r){return r.winner.film_id;});}),bronze:g.thirdPlace().film_id};
+    var recs=g.mode==='arena'?g.result().records:null;
+    var order=g.mode==='arena'?(recs.length?[recs[0].holder].concat(recs.map(function(r){return r.challenger;})):g.result().order):g.order();
+    var result=g.mode==='arena'?{winners:recs.map(function(r){return r.winner.film_id;})}:{rounds:g.results().map(function(row){return row.map(function(r){return r.winner.film_id;});}),bronze:g.thirdPlace().film_id};
     return {order:order.map(function(e){return e.film_id;}),result:result};
   }
   function body(D,subject,kind,pool,event){
@@ -2067,7 +2068,7 @@ var PKPreferences = (function () {
     if(!state){state={id:freshId(),revision:0,events:[],queue:Promise.resolve(),last:null,frozen:false};states.set(subject,state);}
     if(!state.events.includes(event))state.events.push(event);
     if(event!=='category'&&!state.events.includes('started'))state.events.unshift('started');
-    var complete=kind==='tier'?subject.rows.some(function(row){return row.length;}):kind!=='visit'&&subject.done();
+    var complete=kind==='tier'?subject.rows.some(function(row){return row.length;}):kind!=='visit'&&subject.done()&&(kind!=='arena'||subject.result().records.length>0);
     if(complete&&!state.events.includes('completed'))state.events.push('completed');
     if((event==='download'||event==='share')&&!state.events.includes('card'))state.events.push('card');
     var data=complete&&kind!=='tier'?gameResult(subject):null;
@@ -4726,7 +4727,7 @@ var PKPreferences = (function () {
     box.appendChild(el('p','xs dim','只代表參與結果，不是不重複人數；各玩法及片單分開統計。'));
   }
   function preferenceGame(event) {
-    if(!game || game.adaptive || !PKPreferences.enabled(D))return;   // 自適應擂台出場順序非隨機，待站長決定統計方式前不送
+    if(!game || !PKPreferences.enabled(D))return;
     var subject=game;
     PKPreferences.mark(D,subject,subject.mode,subject.pool,event).then(function(r){
       if(game!==subject||event!=='completed')return;
