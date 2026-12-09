@@ -4045,7 +4045,7 @@ window.PK_DATA = {
    "description": "編輯精選：今年影迷圈值得聊的 32 部。",
    "seed_basis": "tickets_desc",
    "seed_basis_text": "對陣採種子排法，前兩名最快在冠軍戰才會碰面。",
-   "lineup_version": "review-2026-12-09a",
+   "lineup_version": "review-2026-12-09b",
    "lineup_version_date": "2026-12-09",
    "data_cutoff": "2026-11-29",
    "draft_key": "影迷向 16（懂片的來）",
@@ -4098,6 +4098,21 @@ window.PK_DATA = {
      "seed_label": "3"
     },
     {
+     "film_id": "fe871d21de2",
+     "title": "日租家庭",
+     "country": "美國",
+     "release": "2026-01-26",
+     "total_tickets": 32588,
+     "tickets_text": "32,588",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata",
+     "poster": "/msX6Gv6MzP9IMbuV6XbUC9U2xCu.jpg",
+     "poster_for": "日租家庭",
+     "seed": 4,
+     "seed_label": "4"
+    },
+    {
      "film_id": "fcc8a184ddc",
      "title": "綿羊偵探團",
      "country": "美國",
@@ -4110,8 +4125,8 @@ window.PK_DATA = {
      "source": "tfai_opendata",
      "poster": "/rMi7SFRIC2qATaHtcLfPaBpW7up.jpg",
      "poster_for": "綿羊偵探團",
-     "seed": 4,
-     "seed_label": "4"
+     "seed": 5,
+     "seed_label": "5"
     },
     {
      "film_id": "fffac1c1c55",
@@ -4126,8 +4141,8 @@ window.PK_DATA = {
      "source": "tfai_opendata",
      "poster": "/dDvmQrgC8ZTL4W1T96nE13xOCiP.jpg",
      "poster_for": "實境誘捕",
-     "seed": 5,
-     "seed_label": "5"
+     "seed": 6,
+     "seed_label": "6"
     },
     {
      "film_id": "f51d5f99a64",
@@ -4142,8 +4157,8 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
-     "seed": 6,
-     "seed_label": "6"
+     "seed": 7,
+     "seed_label": "7"
     },
     {
      "film_id": "fa9bf305065",
@@ -4158,8 +4173,8 @@ window.PK_DATA = {
      "source": "tfai_opendata",
      "poster": "/qC8bvcL2RDQdWNFpXbDn8YH2T1p.jpg",
      "poster_for": "超拖樂團之我要幹大事啦！",
-     "seed": 7,
-     "seed_label": "7"
+     "seed": 8,
+     "seed_label": "8"
     },
     {
      "film_id": "ff98a93e7cf",
@@ -4175,8 +4190,8 @@ window.PK_DATA = {
      "source": "theater_pages",
      "poster": "/lIGNfPlpkLyhMTLh9hxv9Y7xKsc.jpg",
      "poster_for": "黑球",
-     "seed": 8,
-     "seed_label": "8"
+     "seed": 9,
+     "seed_label": "9"
     },
     {
      "film_id": "f6884caab47",
@@ -4191,8 +4206,8 @@ window.PK_DATA = {
      "source": "theater_pages",
      "poster": "/m4uJihTd89rmTz1V3qhu0CGXRgJ.jpg",
      "poster_for": "袒裎相見",
-     "seed": 9,
-     "seed_label": "9"
+     "seed": 10,
+     "seed_label": "10"
     },
     {
      "film_id": "f21ca9d5e27",
@@ -4207,8 +4222,8 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
-     "seed": 10,
-     "seed_label": "10"
+     "seed": 11,
+     "seed_label": "11"
     },
     {
      "film_id": "f93b4f84ab8",
@@ -4223,8 +4238,8 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
-     "seed": 11,
-     "seed_label": "11"
+     "seed": 12,
+     "seed_label": "12"
     },
     {
      "film_id": "f20e81ac29f",
@@ -4239,8 +4254,8 @@ window.PK_DATA = {
      "source": "tfai_opendata",
      "poster": "/nRVApvY8ejC1fITgKk6U109REC9.jpg",
      "poster_for": "重擊人生",
-     "seed": 12,
-     "seed_label": "12"
+     "seed": 13,
+     "seed_label": "13"
     },
     {
      "film_id": "f54c96fe9f0",
@@ -4255,8 +4270,8 @@ window.PK_DATA = {
      "source": "tfai_opendata",
      "poster": "/fYvFr8hmabWNNMa7PXZSGMfA9gY.jpg",
      "poster_for": "開放性邀請",
-     "seed": 13,
-     "seed_label": "13"
+     "seed": 14,
+     "seed_label": "14"
     },
     {
      "film_id": "fd2fd417600",
@@ -4271,8 +4286,8 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
-     "seed": 14,
-     "seed_label": "14"
+     "seed": 15,
+     "seed_label": "15"
     },
     {
      "film_id": "f174cba3db2",
@@ -4287,8 +4302,8 @@ window.PK_DATA = {
      "source": "tfai_opendata",
      "poster": "/5rlHFvTQ2BnnWtFo0uPRw6S2kTz.jpg",
      "poster_for": "世界的主人",
-     "seed": 15,
-     "seed_label": "15"
+     "seed": 16,
+     "seed_label": "16"
     },
     {
      "film_id": "f8a0c512b61",
@@ -4303,8 +4318,8 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
-     "seed": 16,
-     "seed_label": "16"
+     "seed": 17,
+     "seed_label": "17"
     },
     {
      "film_id": "f9e9487b044",
@@ -4318,8 +4333,8 @@ window.PK_DATA = {
      "source": "tfai_opendata",
      "poster": "/1NfC6CrQlVYbnMqct7H3bVu3Q99.jpg",
      "poster_for": "善男信女",
-     "seed": 17,
-     "seed_label": "17"
+     "seed": 18,
+     "seed_label": "18"
     },
     {
      "title": "後來，有個克里夫",
@@ -4334,8 +4349,8 @@ window.PK_DATA = {
      "film_id": "fe9b0d6cd55",
      "poster": "/vY9rs67NYNvcKX2xddxox3SH3iW.jpg",
      "poster_for": "後來，有個克里夫",
-     "seed": 18,
-     "seed_label": "18"
+     "seed": 19,
+     "seed_label": "19"
     },
     {
      "title": "野生狂廚",
@@ -4350,8 +4365,8 @@ window.PK_DATA = {
      "film_id": "fc3020ff5cb",
      "poster": "/aUlQ47oY5N0pZB6B3dkGyROapgG.jpg",
      "poster_for": "野生狂廚",
-     "seed": 19,
-     "seed_label": "19"
+     "seed": 20,
+     "seed_label": "20"
     },
     {
      "film_id": "f4491c7470a",
@@ -4366,8 +4381,8 @@ window.PK_DATA = {
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
-     "seed": 20,
-     "seed_label": "20"
+     "seed": 21,
+     "seed_label": "21"
     },
     {
      "film_id": "fdd628cc5b4",
@@ -4381,8 +4396,8 @@ window.PK_DATA = {
      "source": "tfai_opendata",
      "poster": "/psRE5vZYCLZZxJqJaLErQTOeaHW.jpg",
      "poster_for": "告別的年代",
-     "seed": 21,
-     "seed_label": "21"
+     "seed": 22,
+     "seed_label": "22"
     },
     {
      "title": "聽見墜落之聲",
@@ -4397,8 +4412,8 @@ window.PK_DATA = {
      "film_id": "f251a465065",
      "poster": "/fQsBIstm1kLeRnAnNieCk2o1TVj.jpg",
      "poster_for": "聽見墜落之聲",
-     "seed": 22,
-     "seed_label": "22"
+     "seed": 23,
+     "seed_label": "23"
     },
     {
      "title": "新浪潮",
@@ -4413,40 +4428,8 @@ window.PK_DATA = {
      "film_id": "f98289aa474",
      "poster": "/cqjnwiiFwlVk39m18axxXV3avjm.jpg",
      "poster_for": "新浪潮",
-     "seed": 23,
-     "seed_label": "23"
-    },
-    {
-     "title": "我們要回家",
-     "country": "印度",
-     "release": "2026-07-31",
-     "total_tickets": 2826,
-     "tickets_text": "2,826",
-     "total_amounts": 643875,
-     "wildcard": false,
-     "note": "",
-     "source": "tfai_opendata",
-     "film_id": "f54f1489546",
-     "poster": "/zwRYIC2MsTiLFK2xiXrs76ORex5.jpg",
-     "poster_for": "我們要回家",
      "seed": 24,
      "seed_label": "24"
-    },
-    {
-     "title": "反對普丁的無名先生",
-     "country": "丹麥",
-     "release": "2026-09-17",
-     "total_tickets": 2067,
-     "tickets_text": "2,067",
-     "total_amounts": 514268,
-     "wildcard": false,
-     "note": "",
-     "source": "tfai_opendata",
-     "film_id": "f880d5f3cb1",
-     "poster": "/m85bVWP6eduyM6fdvpcVSumuQ04.jpg",
-     "poster_for": "反對普丁的無名先生",
-     "seed": 25,
-     "seed_label": "25"
     },
     {
      "title": "完美家庭風暴",
@@ -4461,8 +4444,8 @@ window.PK_DATA = {
      "film_id": "f71d305789f",
      "poster": "/pF0e4EeSbE0FU3i63Dlf6QFibZp.jpg",
      "poster_for": "完美家庭風暴",
-     "seed": 26,
-     "seed_label": "26"
+     "seed": 25,
+     "seed_label": "25"
     },
     {
      "title": "我就是洛基",
@@ -4477,8 +4460,8 @@ window.PK_DATA = {
      "film_id": "fec5ce501ff",
      "poster": "/qcdqAYEypAZtBwDkE5gCskyrYR9.jpg",
      "poster_for": "我就是洛基",
-     "seed": 27,
-     "seed_label": "27（外卡）"
+     "seed": 26,
+     "seed_label": "26（外卡）"
     },
     {
      "title": "Oasis: Don't Look Back in Anger",
@@ -4494,8 +4477,8 @@ window.PK_DATA = {
      "film_id": "f54c70c8929",
      "poster": "/pk-official-oasis-dlbia.jpg",
      "poster_for": "Oasis: Don't Look Back in Anger",
-     "seed": 28,
-     "seed_label": "28（外卡）"
+     "seed": 27,
+     "seed_label": "27（外卡）"
     },
     {
      "title": "屍控片場性愛死",
@@ -4510,8 +4493,8 @@ window.PK_DATA = {
      "film_id": "fd3a723ebae",
      "poster": "/uN1mxDB5oYGVSzkjRaTa3DslzcP.jpg",
      "poster_for": "屍控片場性愛死",
-     "seed": 29,
-     "seed_label": "29（外卡）"
+     "seed": 28,
+     "seed_label": "28（外卡）"
     },
     {
      "title": "假如愛有如果",
@@ -4527,8 +4510,8 @@ window.PK_DATA = {
      "film_id": "f5712a01194",
      "poster": "/7o6hwgUhpWjm1UqLu5IKuXXfxvP.jpg",
      "poster_for": "假如愛有如果",
-     "seed": 30,
-     "seed_label": "30（外卡）"
+     "seed": 29,
+     "seed_label": "29（外卡）"
     },
     {
      "title": "克里姆林宮的巫師",
@@ -4544,8 +4527,8 @@ window.PK_DATA = {
      "film_id": "fbc081602a6",
      "poster": "/efxlwMqMiZzDF2DABswC5VWptRC.jpg",
      "poster_for": "克里姆林宮的巫師",
-     "seed": 31,
-     "seed_label": "31（外卡）"
+     "seed": 30,
+     "seed_label": "30（外卡）"
     },
     {
      "title": "野馬九號",
@@ -4561,6 +4544,21 @@ window.PK_DATA = {
      "film_id": "f797b21aa23",
      "poster": "/7rnx4TltF1nWO3pOAIz81YYJIF.jpg",
      "poster_for": "野馬九號",
+     "seed": 31,
+     "seed_label": "31（外卡）"
+    },
+    {
+     "film_id": "fb9d8d9143c",
+     "title": "當風吹來奈義町",
+     "country": "日本",
+     "release": "2026-12-04",
+     "total_tickets": null,
+     "tickets_text": "官方票數尚未公布",
+     "wildcard": true,
+     "note": "",
+     "source": "lineup_review",
+     "poster": "/eH6LGcnoMHI3kqLpMARYVUzqea7.jpg",
+     "poster_for": "當風吹來奈義町",
      "seed": 32,
      "seed_label": "32（外卡）"
     }
@@ -5039,6 +5037,53 @@ window.PK_DATA = {
      "source": "tfai_opendata",
      "poster": "/1D8ClubI3iwsFJfqFT4hJqpMc61.jpg",
      "poster_for": "再見未來男孩"
+    },
+    {
+     "title": "我們要回家",
+     "country": "印度",
+     "release": "2026-07-31",
+     "total_tickets": 2826,
+     "tickets_text": "2,826",
+     "total_amounts": 643875,
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata",
+     "film_id": "f54f1489546",
+     "poster": "/zwRYIC2MsTiLFK2xiXrs76ORex5.jpg",
+     "poster_for": "我們要回家",
+     "seed": null,
+     "seed_label": "候補"
+    },
+    {
+     "title": "反對普丁的無名先生",
+     "country": "丹麥",
+     "release": "2026-09-17",
+     "total_tickets": 2067,
+     "tickets_text": "2,067",
+     "total_amounts": 514268,
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata",
+     "film_id": "f880d5f3cb1",
+     "poster": "/m85bVWP6eduyM6fdvpcVSumuQ04.jpg",
+     "poster_for": "反對普丁的無名先生",
+     "seed": null,
+     "seed_label": "候補"
+    },
+    {
+     "film_id": "f3991b9fdce",
+     "title": "不存在的罪人",
+     "country": "美國",
+     "release": "2026-10-08",
+     "total_tickets": 33068,
+     "tickets_text": "33,068",
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata",
+     "poster": "/6MYR8uHe9bDvHJT7tDscaLAiiF9.jpg",
+     "poster_for": "不存在的罪人",
+     "seed": null,
+     "seed_label": "候補"
     }
    ]
   },

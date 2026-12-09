@@ -7809,6 +7809,82 @@ window.PK_TMDB = {
 "easter island"
 ],
 "wp": []
+},
+"fb9d8d9143c": {
+"tmdb": 1448971,
+"t": "當風吹來奈義町",
+"g": [
+"剧情"
+],
+"c": [
+"JP",
+"FR",
+"SG",
+"PH"
+],
+"pop": 1.7,
+"vote": 6.0,
+"votes": 3,
+"budget": 0,
+"coll": "",
+"co": [
+"Tokyo Garage",
+"Survivance",
+"STAR SANDS",
+"Momo Film Co"
+],
+"net": [],
+"cast": [
+"松隆子",
+"石橋静河",
+"松山研一",
+"川口和空",
+"藤原聖"
+],
+"dir": [
+"深田晃司"
+],
+"kw": [],
+"wp": []
+},
+"fe871d21de2": {
+"tmdb": 1208348,
+"t": "日租家庭",
+"g": [
+"喜剧",
+"剧情"
+],
+"c": [
+"US"
+],
+"pop": 6.04,
+"vote": 7.7,
+"votes": 1120,
+"budget": 0,
+"coll": "",
+"co": [
+"Sight Unseen Pictures",
+"Domo Arigato Productions"
+],
+"net": [],
+"cast": [
+"布蘭登·費雪",
+"平嶽大",
+"山本真理",
+"Shannon Mahina Gorman",
+"柄本明"
+],
+"dir": [
+"Hikari"
+],
+"kw": [
+"self-discovery",
+"tokyo, japan",
+"candid"
+],
+"wp": [
+"Disney Plus"
+]
 }
 },
 "watch_note": "wp＝台灣可看平台（TMDB/JustWatch，訂閱、免費、含廣告），2026-12-09 抓取，平台會變動需定期重抓"
