@@ -1302,7 +1302,7 @@ var PKPodium = {
   function pool(id) { return pools().find(p=>p.id===id)||pools().find(p=>p.id==='boxoffice-32'); }
   function entries(p) { return [...p.entries].sort((a,b)=>a.seed-b.seed); }
   function apply(el,id) { const t=themes[id]; for(const [k,v] of Object.entries(t)) el.style.setProperty('--'+k,v); }
-  function poster(entry,size='w185') { var p=entry.poster||''; if (/^\/pk-official-(edgerunners-ii|rezero-s4|bleach-calamity)\.jpg$/.test(p)) return 'assets/posters'+p; return /^\/[a-zA-Z0-9_.-]+$/.test(p) ? 'https://image.tmdb.org/t/p/'+size+p : ''; }
+  function poster(entry,size='w185') { var p=entry.poster||''; if (/^\/pk-official-(edgerunners-ii|rezero-s4|bleach-calamity|oasis-dlbia)\.jpg$/.test(p)) return 'assets/posters'+p; return /^\/[a-zA-Z0-9_.-]+$/.test(p) ? 'https://image.tmdb.org/t/p/'+size+p : ''; }
   root.PKVisual = {themes,contrast,pools,pool,entries,apply,poster};
 })(typeof window === 'undefined' ? globalThis : window);
 

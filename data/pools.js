@@ -4585,7 +4585,7 @@ window.PK_DATA = {
      "note": "",
      "source": "lineup_review",
      "film_id": "f54c70c8929",
-     "poster": "/nNwIQ8YvAJ3HHaQ1h89wBzH6aSb.jpg",
+     "poster": "/pk-official-oasis-dlbia.jpg",
      "poster_for": "Oasis: Don't Look Back in Anger",
      "seed": 32,
      "seed_label": "32（外卡）"
