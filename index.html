@@ -15,7 +15,10 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261209posters"></script>
+<script src="data/pools.js?v=20261209redposters"></script>
+<script src="data/tmdb.js?v=20261209d"></script>
+<!-- 擂台／分級大池用的地區與類型標籤；改標籤時 ?v= 也要改 -->
+<script src="data/tags.js?v=20261209symbols"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PK_LOCAL_PREVIEW = (function () {
@@ -257,6 +260,21 @@ if (typeof module !== 'undefined') module.exports = PKVote;
   .slate i{font:italic 950 clamp(28px,6vw,78px)/1 system-ui;color:var(--lime);letter-spacing:-.08em;margin-top:8%}
   .section-title{display:flex;align-items:center;gap:18px;font-size:22px;letter-spacing:-.04em;margin:24px 0 12px}.section-title:after{content:"";flex:1;border-top:1px solid var(--rule)}
   .pools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+  .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 8px}
+  .mode-card{position:relative;min-width:0;min-height:260px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:132px 18px 20px;border:3px solid transparent;border-radius:24px;background:var(--mc-bg);color:var(--mc-fg);font:inherit;cursor:pointer;transition:transform .18s,border-color .18s}
+  .mode-card .mode-no{position:absolute;top:16px;left:18px;font-size:12px;letter-spacing:.1em}
+  .mode-card .mode-art{position:absolute;top:42px;left:16px;right:16px;height:76px;pointer-events:none}.mode-card .mode-art svg{width:100%;height:100%;display:block}
+  .mode-card b{font-size:24px;line-height:1.25;letter-spacing:-.04em;font-weight:900}
+  .mode-card .mode-sub{font-size:13px;line-height:1.55;margin-top:6px;overflow-wrap:anywhere}
+  .mode-card .mode-go{margin-top:auto;padding-top:10px;font-size:12px;font-weight:800}
+  .mode-card[aria-pressed=true],.mode-card:focus-visible{border-color:#111}
+  .mode-card[aria-pressed=true] .mode-go:after{content:"（已展開 ↓）"}
+  #modePk{--mc-bg:#2F5BEA;--mc-fg:#fff}#modeArena{--mc-bg:#E8553A;--mc-fg:#111}#modeTier{--mc-bg:#3BA55D;--mc-fg:#111}
+  @media(hover:hover){.mode-card:hover{transform:translateY(-4px);border-color:#111}}
+  #vHome .hero{padding:4px 0 14px}#vHome .clash{display:none}#vHome .hero h1{font-size:clamp(30px,5vw,52px)}
+  #vHome .mode-title{margin:6px 0 14px}
+  @media(max-width:700px){.modes{gap:8px}.mode-card{min-height:178px;padding:84px 10px 12px;border-radius:16px}.mode-card .mode-no{top:10px;left:10px;font-size:10px}.mode-card .mode-art{top:28px;left:10px;right:10px;height:48px}.mode-card b{font-size:18px}.mode-card .mode-sub{font-size:11.5px;line-height:1.45}.mode-card .mode-go{font-size:11px}.mode-card[aria-pressed=true] .mode-go:after{content:" ↓"}#vHome .hero{padding:0 0 8px}#vHome .hero h1{font-size:30px}#vHome .hero .home-detail{display:none}}
+  .tier-chip-label{font-size:13px;font-weight:800;margin:10px 0 0}
   .pool{--stub:#F7D548;position:relative;border:1.5px solid var(--ink);border-radius:12px;min-height:122px;background:#fffcf6;text-align:left;padding:16px 42px 16px 98px;box-shadow:2px 3px 0 var(--ink);overflow:hidden}
   .pool:nth-child(3n + 2){--stub:#f2bbaa}.pool:nth-child(3n){--stub:#bbdacf}.pool.first{--stub:var(--lime)}
   .pool:after{content:"→";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:22px}
@@ -613,6 +631,15 @@ button:focus-visible,.s.tap:focus-visible{outline:3px solid #111111;outline-offs
 #vCollection{max-width:640px;margin:auto;padding-bottom:20px}
 #collectionPreview{display:block;width:min(100%,340px);height:auto;margin:18px auto;border:1px solid var(--ink)}
 #collectionMsg{min-height:24px}
+.ko-tags{display:grid;gap:8px;margin:14px 0}.ko-tags .tag{padding:10px 14px;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper)}.ko-tags .tag strong{display:block;font-size:17px}.ko-tags .tag span{display:block;margin-top:2px;overflow-wrap:anywhere}
+.ach-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.ach-row:empty{display:none}
+.ach-badge{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;border:1.5px solid var(--ink);border-radius:999px;font-size:13px;font-weight:800;background:var(--paper)}
+.ach-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.ach-item{min-width:0;padding:8px 0;border-top:1px solid var(--rule)}.ach-item strong{display:block;font-size:14px}.ach-item span{display:block;font-size:13px;overflow-wrap:anywhere}
+.ach-item.locked{opacity:.45}
+.ach-toast{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);font-weight:800;transition:opacity .4s}
+.ach-toast[hidden]{display:none}.ach-toast.fade{opacity:0}.ach-toast button{margin-left:auto;min-width:44px;min-height:44px;border:0;background:none;font-size:18px;cursor:pointer}
+@media(max-width:360px){.ach-list{grid-template-columns:minmax(0,1fr)}}
 .champions-clear{display:block;margin:20px auto;border:0;background:none;text-decoration:underline;min-height:44px}
 @media(max-width:360px){.champions-top{grid-template-columns:minmax(0,1fr) 88px;gap:10px}.champions-home{padding:14px}.champions-list{grid-template-columns:minmax(0,1fr)}}
 #posAdj[hidden]{display:none}#posAdj{margin-top:10px}#posAdj .btn{min-height:48px;margin-bottom:0}#posAdj .btn:disabled{opacity:.45}
@@ -663,6 +690,10 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 #vArena .bhead{flex-wrap:wrap;gap:8px}
 .arena-label{font-weight:800;margin:12px 0 8px}.arena-vs{text-align:center;font-weight:900;margin:12px 0}
 #vArena #aNotice{min-height:48px;padding:12px 16px;background:#111111;color:#FFFFFF;border-radius:12px;pointer-events:none;font-weight:800}
+.arena-skip{display:block;margin:8px 0 0 auto;min-height:44px;padding:6px 14px;font-size:14px;font-weight:800;color:#111111;background:#FFD23F;border:1.5px solid #111111;border-radius:999px;cursor:pointer}
+.arena-quiz{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,17,17,.55)}.arena-quiz[hidden]{display:none}.arena-quiz .aqcard{position:relative;width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow:auto;padding:20px 18px 18px;border:2px solid #111111;border-radius:20px;background:#FBF7F2;color:#111111;box-shadow:0 6px 0 #111111}.arena-quiz .aqh{margin:0 0 4px;font-size:20px;font-weight:900}.arena-quiz .aqskip{position:absolute;top:10px;right:10px;min-height:32px;padding:4px 10px;border:0;background:none;color:#555555;font-size:13px;text-decoration:underline;cursor:pointer}.arena-quiz .aqt{margin:8px 0 6px;font-weight:800}.arena-quiz .aqo{display:flex;flex-wrap:wrap;gap:6px}.arena-quiz .aqb{min-height:44px;padding:6px 12px;border:1.5px solid #111111;border-radius:999px;background:#FFFFFF;color:#111111;font-size:14px;cursor:pointer}.arena-quiz .aqb.on{background:#111111;color:#FFFFFF}
+.arena-persona{margin:14px 0;padding:14px 16px;border:2px solid #111111;border-radius:16px;background:#FBF7F2;color:#111111}.arena-persona .pt{font-size:22px;font-weight:900}.arena-persona .ps{margin-top:4px;font-weight:700}.arena-persona p{margin:6px 0 0;overflow-wrap:anywhere}.arena-persona .pf{margin-top:8px;padding-top:8px;border-top:1px dashed #111111}.arena-persona .pf strong{display:block}.arena-persona .pf span{display:block;overflow-wrap:anywhere}
+.arena-persona .pstats{display:flex;gap:8px;margin:12px 0 4px}.arena-persona .pstat{flex:1;min-width:0;background:#FFFFFF;border:2px solid #111111;border-radius:14px;padding:8px 10px}.arena-persona .pstat .pv{font-size:30px;font-weight:900;line-height:1.1}.arena-persona .pstat .pv small{font-size:14px;margin-left:2px}
 .arena-rules{padding:12px;background:#FBF7F2;border:2px solid #111111;border-radius:16px;line-height:1.7}
 .arena-rules summary{display:flex;align-items:center;cursor:pointer;font-weight:800}
 #vArena.on~#fxBg,#vArena.on~#fxSpread{opacity:1}
@@ -736,6 +767,8 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
       <div class="champions-top"><div><p class="xs dim">MY 2026 / 我的年度最愛</p><h2 id="entryChampionsTitle">我的各類冠軍</h2><p class="sm" id="entryChampionsProgress">玩完一場，留下你的第一個年度冠軍。</p><button class="btn" id="entryChampionsOpen" disabled>分享冠軍合輯</button></div><img class="champions-thumb" id="entryChampionsThumb" alt="我的各類冠軍清單預覽"></div>
       <p class="xs dim" id="entryChampionsStorage"></p>
       <details><summary>查看所有類別的冠軍</summary><div class="champions-list" id="entryChampionsList"></div></details>
+      <div class="ach-row" id="entryAchRow" aria-label="已解鎖成就"></div>
+      <details><summary id="entryAchSummary">查看所有成就</summary><div class="ach-list" id="entryAchList"></div></details>
     </section>
   </section>
   <section class="view" id="vHome">
@@ -746,13 +779,23 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
     <h1 id="evName">2026 影視 PK 賽</h1>
     <p class="dim sm" id="homeSub">選出你今年的最愛</p><p class="home-detail" id="homeDetail">兩部挑一部，一路打到冠軍。免登入，冠軍只保存在這個瀏覽器。</p>
     </div><div class="clash" aria-hidden="true"><span class="clash-card clash-left"></span><span class="clash-card clash-right"></span><b class="clash-vs">VS</b><i class="clash-spark s1"></i><i class="clash-spark s2"></i><i class="clash-spark s3"></i></div></div>
+    <h2 class="section-title mode-title">你想怎麼玩？</h2>
+    <div class="modes" role="group" aria-label="選擇玩法">
+      <button type="button" class="mode-card" id="modePk" aria-pressed="false"><span class="mode-no">#01</span><span class="mode-art"><svg viewBox="0 0 160 76" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M8 10h26v18h22M8 46h26V28M8 66h26V50h22M56 28v22h24M80 39h20"/></g><circle cx="122" cy="39" r="18" fill="#F7D548"/></svg></span><b>淘汰賽</b><span class="mode-sub">選類型，兩兩對決</span><span class="mode-go">選類型 →</span></button>
+      <button type="button" class="mode-card" id="modeArena"><span class="mode-no">#02</span><span class="mode-art"><svg viewBox="0 0 160 76" aria-hidden="true"><rect x="52" y="30" width="56" height="46" rx="4" fill="#F7D548"/><rect x="10" y="50" width="42" height="26" rx="4" fill="#111"/><rect x="108" y="50" width="42" height="26" rx="4" fill="#111"/><path d="M62 24l8-16 10 12 10-12 8 16z" fill="#111"/></svg></span><b>擂台</b><span class="mode-sub" id="modeArenaSub"></span><span class="mode-go">開打 →</span></button>
+      <button type="button" class="mode-card" id="modeTier"><span class="mode-no">#03</span><span class="mode-art"><svg viewBox="0 0 160 76" aria-hidden="true"><rect x="4" y="2" width="152" height="18" rx="5" fill="#F7D548"/><rect x="4" y="28" width="112" height="18" rx="5" fill="#F4A6C8"/><rect x="4" y="54" width="70" height="18" rx="5" fill="#111"/></svg></span><b>分級排行</b><span class="mode-sub" id="modeTierSub"></span><span class="mode-go">開始排 →</span></button>
+    </div>
+    <div id="pkPools" hidden>
+      <h2 class="section-title" id="pkPoolsTitle" tabindex="-1">選一個類型開打</h2>
+      <div id="cats"></div>
+    </div>
     <section class="champions-home" aria-labelledby="homeChampionsTitle">
       <div class="champions-top"><div><p class="xs dim">MY 2026 / 我的年度最愛</p><h2 id="homeChampionsTitle">我的各類冠軍</h2><p class="sm" id="homeChampionsProgress">玩完一場，留下你的第一個年度冠軍。</p><button class="btn" id="homeChampionsOpen" disabled>分享冠軍合輯</button></div><img class="champions-thumb" id="homeChampionsThumb" alt="我的各類冠軍清單預覽"></div>
       <p class="xs dim" id="homeChampionsStorage"></p>
       <details><summary>查看所有類別的冠軍</summary><div class="champions-list" id="homeChampionsList"></div></details>
+      <div class="ach-row" id="homeAchRow" aria-label="已解鎖成就"></div>
+      <details><summary id="homeAchSummary">查看所有成就</summary><div class="ach-list" id="homeAchList"></div></details>
     </section>
-    <p class="visual-kicker">2026 COLLECTION / #001</p><h2 class="section-title">選擇場次</h2>
-    <div id="cats"></div>
     <section class="fbx" id="feedback" aria-labelledby="fbHomeH" hidden>
       <h2 class="fbx-h" id="fbHomeH">意見回饋</h2>
       <div class="fbx-l"><span class="fbx-warn">請勿填個人資料</span></div>
@@ -770,7 +813,7 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
     <h2 class="section-title">這一場的賽程</h2>
     <div class="pv-facts" id="pFacts"></div>
     <p class="sm dim" id="pPreferenceNotice" hidden>開始、完成、製圖等操作會計次；完成遊戲後將作品名次與對戰結果納入偏好統計，分級在製作分享圖時送出。完整結果短期保存約24小時供更新，之後保留加總與去重收據。</p>
-    <div class="row2"><button class="btn go" id="pGo">淘汰賽</button><button class="btn go" id="pArena">擂台模式</button><button class="btn go" id="pTier">分級排行</button></div>
+    <div class="row2"><button class="btn go" id="pGo">開打 →</button></div>
     <div class="preview-schedule" role="group" aria-label="賽程圖與對陣操作">
     <div id="pBracket"><div class="schedule-redraw"><button type="button" class="btn" id="pShuffle" aria-describedby="redrawHint">重抽 ↻</button><small id="redrawHint">不滿意賽程？</small></div></div>
     </div>
@@ -792,13 +835,14 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 
 
   <section class="view" id="vTier" aria-labelledby="tierBoardTitle">
-    <div class="bhead"><button class="x" id="tierBack">← 返回類別</button><span class="pn" id="tierPool"></span></div>
+    <div class="bhead"><button class="x" id="tierBack">← 換玩法</button><span class="pn" id="tierPool"></span></div>
     <p class="visual-kicker">TIER LIST / 01</p><h2 id="tierBoardTitle">我的分級排行</h2><p class="sm dim" id="tierPreferenceStatus" role="status" hidden></p>
     <div class="tier-tools tier-styles" id="tierStyles" role="group" aria-label="排名標籤風格"></div>
     <p class="sm dim">點作品後選級別，或直接拖曳。沒看過的留在待分類，不會放進分享圖。</p>
     <div class="tier-focus" id="tierFocus" hidden><p id="tierFocusName"></p><div class="tier-tools" id="tierDestinations"></div><div class="tier-tools"><button class="btn" id="tierEarlier">← 往前</button><button class="btn" id="tierLater">往後 →</button><button class="btn" id="tierUnrank">移回待分類</button><button class="btn" id="tierDeselect">取消選取</button></div></div>
-    <div id="tierBoard"></div><h3>待分類 <span id="tierPendingCount"></span></h3><p class="tier-hint">只排你看過的就好，沒看過的留在這裡，不用全部放滿。</p><input class="tier-input" id="tierSearch" type="search" placeholder="搜尋待分類作品" aria-label="搜尋待分類作品"><div class="tier-chips" id="tierKindChips" role="group" aria-label="依片單篩選"></div><div class="tier-chips" id="tierQuarterChips" role="group" aria-label="依上映時間篩選"></div><div class="tier-drop tier-tray" id="tierPending"></div><p id="tierNoMatch" hidden>找不到符合的待分類作品，換個關鍵字或篩選試試。</p>
+    <div id="tierBoard"></div>
     <div class="tier-tools"><button class="btn go" id="tierMake">製作分享圖 →</button><span class="sm" id="tierProgress" role="status"></span></div>
+    <h3>待分類 <span id="tierPendingCount"></span></h3><p class="tier-hint">只排你看過的就好，沒看過的留在這裡，不用全部放滿。</p><input class="tier-input" id="tierSearch" type="search" placeholder="搜尋待分類作品" aria-label="搜尋待分類作品"><p class="tier-chip-label" id="tierRegionLabel">地區</p><div class="tier-chips" id="tierKindChips" role="group" aria-labelledby="tierRegionLabel"></div><p class="tier-chip-label" id="tierGenreLabel">類型</p><div class="tier-chips" id="tierGenreChips" role="group" aria-labelledby="tierGenreLabel"></div><p class="tier-chip-label" id="tierQuarterLabel">上映時間</p><div class="tier-chips" id="tierQuarterChips" role="group" aria-labelledby="tierQuarterLabel"></div><div class="tier-drop tier-tray" id="tierPending"></div><p id="tierNoMatch" hidden>找不到符合的待分類作品，換個關鍵字或篩選試試。</p>
     <p class="xs dim">編排暫存在這個頁面，重新整理後會清除。</p>
   </section>
   <section class="view" id="vTierShare" aria-labelledby="tierShareTitle">
@@ -810,12 +854,14 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 
   <section class="view" id="vArena" aria-labelledby="aPool">
     <div class="bhead"><button class="x" id="aQuit">✕ 離開</button><span class="pn" id="aPool"></span><span class="rd" id="aRound"></span></div>
+    <div class="arena-quiz" id="aQuiz" hidden></div>
     <p class="ask">選你比較喜歡的那部，勝者留在擂台。</p>
     <div class="arena-label" id="aHolderLabel"></div>
     <button class="fcard" id="arenaA"><span class="poster" aria-hidden="true"></span><span class="t"></span><span class="m"></span></button>
     <div class="arena-vs" aria-hidden="true">VS</div>
     <div class="arena-label">挑戰者</div>
     <button class="fcard" id="arenaB"><span class="poster" aria-hidden="true"></span><span class="t"></span><span class="m"></span></button>
+    <button class="arena-skip" id="aSkip" hidden>沒看過這部，換一部</button>
     <p id="aNotice" role="status" aria-live="polite"></p>
     <button class="undo" id="aUndo" disabled>↶ 退回上一場</button>
     <details class="arena-rules"><summary>擂台怎麼算？</summary><p>連勝 N 場：目前擂主從上台那一場起一路贏的場數，含奪下擂台那一場。擊敗 M 部：冠軍總共贏了幾部，等於冠軍的連勝場數。連續守擂 K 場：成為擂主後守住的場數，等於連勝 − 1；0 場寫「最後一場攻下擂台」。亞軍是最後一場輸給冠軍的那一部。</p><p>結果卡的「擊敗」先列冠軍在亞軍之前擊敗的最近兩部；不足時補最近被拉下台的前擂主，再不足就少畫。</p></details>
@@ -855,6 +901,9 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
       <div class="sm dim" id="cNote"></div>
     </div>
     <div class="rows" id="cRows"></div>
+    <div class="arena-persona" id="cPersona" hidden></div>
+    <div class="ko-tags" id="cTags" aria-label="這一局怎麼選" hidden></div>
+    <div class="ach-toast" id="achToast" role="status" aria-live="polite" hidden><span id="achToastText"></span><button type="button" id="achToastClose" aria-label="關閉成就提示">×</button></div>
     <p class="sm dim" id="cStat" style="text-align:center"></p>
     <button class="btn go" id="cToCard">做成結果卡（可分享）</button>
     <div class="row2">
@@ -1164,35 +1213,502 @@ var PKPodium = {
 </script>
 
 
+<script id="pk-tags">
+/*
+ * 共用小標籤（2026-12-09）：淘汰賽與擂台共用同一組判定。
+ * 淘汰賽只顯示小標籤、不給人格；人格主型只在擂台。
+ * PKTags.TAGS：穩定的標籤 ID 與名稱（成就系統讀這份；ID 一旦上線就不改、不重用）。
+ * PKTags.compute(matches, pool, opts) → [{ id, label, evidence, score }]
+ *   matches：[{ winner, loser, round, roundsTotal }]（round 從 0 起）
+ *   opts：{ mode:'ko'|'arena', meta: window.PK_TMDB（以 film_id 為鍵，可缺）, max: 3,
+ *           weight:'late'（後輪加重，預設）|'flat', skips:[film]（擂台「沒看過」，只在 arena 判定） }
+ * TMDB 資料：data/tmdb.js（擂台 session 產生，未收錄的片＝缺資料，相關標籤就不判）。
+ * 判定用「兩邊不同的場次」：只看一邊有該特徵、一邊沒有的對戰，所以片單本來就偏某國／某類時不會被誤判。
+ */
+var PKTags = (function () {
+  'use strict';
+  var TAGS = Object.freeze({
+    box_follower: Object.freeze({ id: 'box_follower', label: '跟票房走', modes: ['ko', 'arena'] }),
+    rebel:        Object.freeze({ id: 'rebel',        label: '反骨', modes: ['ko', 'arena'] }),
+    local_pride:  Object.freeze({ id: 'local_pride',  label: '國片挺到底', modes: ['ko', 'arena'] }),
+    kr_wave:      Object.freeze({ id: 'kr_wave',      label: '韓流中毒', modes: ['ko', 'arena'] }),
+    jp_fan:       Object.freeze({ id: 'jp_fan',       label: '日系派', modes: ['ko', 'arena'] }),
+    superhero:    Object.freeze({ id: 'superhero',    label: '超英粉', modes: ['ko', 'arena'] }),
+    horror:       Object.freeze({ id: 'horror',       label: '膽很大', modes: ['ko', 'arena'] }),
+    sequel:       Object.freeze({ id: 'sequel',       label: '續集信徒', modes: ['ko', 'arena'] }),
+    original:     Object.freeze({ id: 'original',     label: '原創派', modes: ['ko', 'arena'] }),
+    a24:          Object.freeze({ id: 'a24',          label: 'A24 粉', modes: ['ko', 'arena'] }),
+    disney:       Object.freeze({ id: 'disney',       label: '迪士尼派', modes: ['ko', 'arena'] }),
+    person_fan:   Object.freeze({ id: 'person_fan',   label: '○○○ 粉', modes: ['ko', 'arena'], dynamic: true }),
+    gut:          Object.freeze({ id: 'gut',          label: '全憑直覺', modes: ['ko', 'arena'], fallback: true }),
+    // 擂台專屬（依「沒看過」或擂主資料；擂台 session 以 register 掛規則）
+    honest:       Object.freeze({ id: 'honest',       label: '誠實的人', modes: ['arena'] }),
+    why_play:     Object.freeze({ id: 'why_play',     label: '你為什麼要來玩這個遊戲？', modes: ['arena'] }),
+    loyal:        Object.freeze({ id: 'loyal',        label: '一見鍾情', modes: ['arena'] }),
+    fickle:       Object.freeze({ id: 'fickle',       label: '見異思遷', modes: ['arena'] })
+  });
+  var TAG_IDS = Object.freeze(Object.keys(TAGS));
+  // 互斥：同一組只留分數最高的一個
+  var EXCLUSIVE = [['box_follower', 'rebel'], ['sequel', 'original'], ['honest', 'why_play'], ['loyal', 'fickle']];
+
+  /** 讀 data/tmdb.js（window.PK_TMDB.films，短欄位名）；也接受已展開的 { film_id: {genres,...} }。 */
+  function norm(m) {
+    if (!m || m.genres || m.cast && !m.g) return m;
+    return { genres: m.g || [], countries: m.c || [], popularity: m.pop, collection: m.coll || '', companies: m.co || [],
+      networks: m.net || [], cast: m.cast || [], directors: m.dir || [], keywords: m.kw || [] };
+  }
+  function metaOf(film, opts) {
+    var m = opts.meta || {}; m = m.films || m;
+    return (film && film.film_id && m[film.film_id]) ? norm(m[film.film_id]) : null;
+  }
+  function has(arr, x) { return Array.isArray(arr) && arr.indexOf(x) >= 0; }
+  function weightOf(x, opts) {
+    if (opts.weight === 'flat') return 1;
+    return (typeof x.round === 'number' ? x.round : 0) + 1;   // 首輪 1、越後面越重
+  }
+  function q(t) { return '《' + t + '》'; }
+  // 門檻（2026-12-09 以 tools/sim_tags.js 真人模擬調整）
+  // strong：明顯偏好（比例過門檻，且 比例×√場數 ≥ Z，避免只看兩三場就下定論）；
+  // lean：都沒有明顯偏好時，只給最接近的一個傾向（同樣的事實證據句），真的沒有才給「全憑直覺」。
+  var CFG = { featureMin: 0.3, z: 1.5, leanMin: 0.15, crowdHi: 0.65, crowdLo: 0.35, leanCrowd: 0.58, personMin: 0.5 };
+
+  /** 特徵型標籤：pred(film, meta) 為真的一邊。回傳 null（看不出來）或 {score, wins, films}。 */
+  function feature(matches, opts, pred) {
+    var net = 0, tot = 0, wins = 0, n = 0, films = [];
+    matches.forEach(function (x) {
+      var a = pred(x.winner, metaOf(x.winner, opts)), b = pred(x.loser, metaOf(x.loser, opts));
+      if (a === null || b === null || a === b) return;   // 缺資料或兩邊一樣：這場沒資訊
+      var w = weightOf(x, opts); n++; tot += w;
+      if (a) { net += w; wins++; if (films.indexOf(x.winner) < 0) films.push(x.winner); } else net -= w;
+    });
+    // 2026-12-09 依真人模擬放寬：一部片連贏多場也算（冠軍路線本身就是偏好）
+    if (n < 2 || wins < 2) return null;
+    var sc = net / tot;
+    return { score: sc, wins: wins, n: n, films: films, z: sc * Math.sqrt(n) };
+  }
+  function countryIs(list) { return function (f) { return f.country ? list.indexOf(f.country) >= 0 : null; }; }
+  function metaPred(fn) { return function (f, m) { return m ? !!fn(m) : null; }; }
+  function featureRule(id, pred, noun, min) {
+    return { id: id, test: function (ctx) {
+      var r = feature(ctx.matches, ctx.opts, pred);
+      if (!r || r.score < CFG.leanMin) return null;
+      var strong = r.score >= (min || CFG.featureMin) && r.z >= CFG.z;
+      return { score: r.score, strong: strong, evidence: '你讓 ' + r.films.length + ' 部' + noun + '贏了 ' + r.wins + ' 場' };
+    } };
+  }
+
+  /** 熱門度：兩邊都有票數 → 票數；否則兩邊都有 TMDB 熱門度 → 熱門度；否則片單依票數排種子 → 種子。 */
+  function hotter(x, ctx) {
+    var a = x.winner, b = x.loser;
+    if (a.total_tickets > 0 && b.total_tickets > 0) return a.total_tickets > b.total_tickets;
+    var ma = metaOf(a, ctx.opts), mb = metaOf(b, ctx.opts);
+    if (ma && mb && ma.popularity > 0 && mb.popularity > 0) return ma.popularity > mb.popularity;
+    if (ctx.pool && ctx.pool.seed_basis === 'tickets_desc' && a.seed && b.seed && !a.wildcard && !b.wildcard) return a.seed < b.seed;
+    return null;
+  }
+  function crowdRule(ctx) {
+    var up = 0, tot = 0, n = 0, popular = 0;
+    ctx.matches.forEach(function (x) {
+      var h = hotter(x, ctx); if (h === null) return;
+      var w = weightOf(x, ctx.opts); n++; tot += w; if (h) { up += w; popular++; }
+    });
+    if (n < 4) return [];
+    var r = up / tot, raw = popular / n;   // 加權（後輪重）與單純場數都要過門檻，證據句才說得通
+    var hi = r >= CFG.crowdHi && raw >= CFG.crowdHi - 0.05, lo = r <= CFG.crowdLo && raw <= CFG.crowdLo + 0.05;
+    var leanHi = r >= CFG.leanCrowd && raw > 0.5, leanLo = r <= 1 - CFG.leanCrowd && raw < 0.5;
+    if (hi || leanHi) return [{ id: 'box_follower', strong: hi, score: (r - 0.5) * 2, evidence: n + ' 場有 ' + popular + ' 場選了比較熱門的那部' }];
+    if (lo || leanLo) return [{ id: 'rebel', strong: lo, score: (0.5 - r) * 2, evidence: n + ' 場有 ' + (n - popular) + ' 場選了比較冷門的那部' }];
+    return [];
+  }
+
+  /** ○○○ 粉：同一位主演（前 3 位）或導演，至少 2 部作品各勝至少一場。 */
+  function personRule(ctx) {
+    var by = {};
+    ctx.matches.forEach(function (x) {
+      var m = metaOf(x.winner, ctx.opts); if (!m) return;
+      var ppl = [].concat((m.cast || []).slice(0, 3).map(function (n) { return [n, '主演']; }),
+        (m.directors || []).map(function (n) { return [n, '導演']; }));
+      ppl.forEach(function (p) {
+        var k = p[0]; if (!k) return;
+        var o = by[k] || (by[k] = { name: k, role: p[1], films: [], w: 0 });
+        if (o.films.indexOf(x.winner) < 0) o.films.push(x.winner);
+        o.w += weightOf(x, ctx.opts);
+      });
+    });
+    var best = null;
+    function hasP(name) { return function (f, m) { return m ? [].concat((m.cast || []).slice(0, 3), m.directors || []).indexOf(name) >= 0 : null; }; }
+    Object.keys(by).forEach(function (k) {
+      var o = by[k]; if (o.films.length < 2) return;
+      // 只是剛好勝一場不算：這個人的片在「兩邊不同」的對戰裡要明顯贏多輸少
+      var f = feature(ctx.matches, ctx.opts, hasP(k)); if (!f || f.score < CFG.personMin) return;
+      if (!best || o.films.length > best.films.length || (o.films.length === best.films.length && o.w > best.w)) best = o;
+    });
+    if (!best) return [];
+    var name = best.name;
+    return [{ id: 'person_fan', strong: true, label: name + ' 粉', name: name,
+      score: Math.min(1, 0.55 + 0.15 * (best.films.length - 1)),
+      evidence: best.films.slice(0, 3).map(function (f) { return q(f.title); }).join('、') + '都有' + best.role + name + '，而且都贏了' }];
+  }
+
+  /** 擂台「沒看過」：skips 只在 mode:'arena' 判。 */
+  function skipRule(ctx) {
+    if (ctx.opts.mode !== 'arena' || !Array.isArray(ctx.opts.skips)) return [];
+    var s = ctx.opts.skips.length, seen = ctx.matches.length * 2, all = s + seen;   // 粗估：每場兩部都是看過的
+    if (!s || !all) return [];
+    var r = s / all;
+    if (r > 0.8) return [{ id: 'why_play', score: 1, evidence: '大部分的片你都沒看過' }];
+    if (r >= 0.4) return [{ id: 'honest', score: 0.6, evidence: '你老實按了 ' + s + ' 次「沒看過」' }];
+    return [];
+  }
+
+  var RULES = [
+    { id: 'crowd', run: crowdRule },
+    featureRule('local_pride', countryIs(['中華民國', '台灣']), '台灣作品'),
+    featureRule('kr_wave', countryIs(['韓國']), '韓國作品'),
+    featureRule('jp_fan', countryIs(['日本']), '日本作品'),
+    featureRule('superhero', metaPred(function (m) { return has(m.keywords, 'superhero') || has(m.companies, 'Marvel Studios') || has(m.companies, 'DC Studios'); }), '超級英雄片'),
+    featureRule('horror', metaPred(function (m) { return has(m.genres, '恐怖') || has(m.genres, 'Horror'); }), '恐怖片'),
+    featureRule('sequel', metaPred(function (m) { return !!m.collection; }), '系列作'),
+    featureRule('original', metaPred(function (m) { return !m.collection; }), '原創作品', 0.45),
+    featureRule('a24', metaPred(function (m) { return has(m.companies, 'A24') || has(m.companies, 'NEON'); }), 'A24／NEON 作品'),
+    featureRule('disney', metaPred(function (m) { return (m.companies || []).some(function (c) { return /Disney|Pixar/.test(c); }) || (m.networks || []).some(function (c) { return /Disney/.test(c); }); }), '迪士尼作品'),
+    { id: 'person', run: personRule },
+    { id: 'skips', run: skipRule }
+  ];
+
+  /** 擂台或其他模式掛自訂規則：rule = { id（必須是 TAGS 裡的 ID）, test(ctx) → {score, evidence} | null } 或 { run(ctx) → [...] } */
+  function register(rule) {
+    if (rule.test && !TAGS[rule.id]) throw new Error('未知的標籤 ID：' + rule.id);
+    RULES.push(rule);
+  }
+
+  function compute(matches, pool, opts) {
+    opts = Object.assign({ mode: 'ko', max: 3, weight: 'late' }, opts || {});
+    if (opts.meta === undefined && typeof window !== 'undefined') opts.meta = window.PK_TMDB || null;
+    var ctx = { matches: (matches || []).filter(function (x) { return x && x.winner && x.loser; }), pool: pool, opts: opts };
+    var out = [];
+    RULES.forEach(function (r) {
+      var got = r.run ? r.run(ctx) : (function () { var t = r.test(ctx); return t ? [Object.assign({ id: r.id }, t)] : []; })();
+      got.forEach(function (t) {
+        var def = TAGS[t.id]; if (!def || def.modes.indexOf(opts.mode) < 0) return;
+        out.push({ id: t.id, label: t.label || def.label, evidence: t.evidence, score: t.score, name: t.name, strong: t.strong !== false });
+      });
+    });
+    out.sort(function (a, b) { return b.score - a.score || TAG_IDS.indexOf(a.id) - TAG_IDS.indexOf(b.id); });
+    var strong = out.filter(function (t) { return t.strong; });
+    var picked = [], pool2 = strong.length ? strong : out.slice(0, 1);   // 沒有明顯偏好：只給最接近的一個傾向
+    pool2.forEach(function (t) {
+      if (picked.length >= opts.max) return;
+      var clash = EXCLUSIVE.some(function (g) { return g.indexOf(t.id) >= 0 && picked.some(function (p) { return g.indexOf(p.id) >= 0; }); });
+      if (!clash && !picked.some(function (p) { return p.id === t.id; })) picked.push(t);
+    });
+    if (!picked.length) picked.push({ id: 'gut', label: TAGS.gut.label, evidence: '這一局沒有明顯偏好，每一票都看當下心情', score: 0, strong: false });
+    return picked.map(function (t) { var o = { id: t.id, label: t.label, evidence: t.evidence, score: t.score, lean: !t.strong }; if (t.name) o.name = t.name; return o; });
+  }
+
+  /** 淘汰賽（含季軍賽）→ matches。game 需有 results()；thirdPlace/fourthPlace 可缺。 */
+  function fromBracket(game) {
+    var res = game.results(), R = res.length, out = [];
+    res.forEach(function (round, i) { round.forEach(function (x) { out.push({ winner: x.winner, loser: x.loser, round: i, roundsTotal: R }); }); });
+    var t = game.thirdPlace && game.thirdPlace(), f = game.fourthPlace && game.fourthPlace();
+    if (t && f) out.push({ winner: t, loser: f, round: Math.max(0, R - 2), roundsTotal: R });
+    return out;
+  }
+
+  return { TAGS: TAGS, TAG_IDS: TAG_IDS, CONFIG: CFG, compute: compute, register: register, fromBracket: fromBracket };
+})();
+if (typeof module !== 'undefined') module.exports = PKTags;
+</script>
+
 <script id="pk-arena">
 (function (root) {
   'use strict';
+  /* 擂台：預設一次洗牌（舊行為）。opts.meta＝PK_TMDB 且 pool.id 在 adaptive_pools 時改自適應（2026-12-09 v2，站長定案）：
+     池子＝PK 賽分類（觀眾分眾），票房場／Netflix 綜合場不參考；Disney+、HBO Max 併入歐美；國片不夠時用國片備選。
+     第一段（定池子）：每場出不同池子的知名片，每池從前幾名裡隨機抽，每個池子都上台。
+     第二段（深挖）：領先池子的較不知名片與「其他池子交叉驗證」輪流出（優先出場少、還不確定的池子）；「沒看過」多就退回第二名池子。
+     人格＝主池子（恐怖、動畫再分子類）＋深度，名稱見 ARENA_GROUPS，幾池不分上下＝探索收藏型，沒看過 >8 成＝你為什麼要來玩這個遊戲？
+     同一局的隨機都由開局種子決定，退回再選一定出同一部；不同局片單不同。 */
+  var GROUPS = {
+    film: [
+      { id: 'tw', label: '國片', pools: ['taiwan-8'], useAlternates: true },
+      { id: 'hollywood', label: '好萊塢大片', pools: ['hollywood-16'] },
+      { id: 'horror', label: '恐怖片', pools: ['horror-16'] },
+      { id: 'anime', label: '日本動畫', pools: ['anime-16'] },
+      { id: 'arthouse', label: '藝術影迷', pools: ['cinephile-32'] }
+    ],
+    series: [
+      { id: 'twd', label: '台劇', pools: ['tw-drama-16'] },
+      { id: 'kr', label: '韓劇', pools: ['series-kr-16'] },
+      { id: 'jp', label: '日劇', pools: ['series-jp-16'] },
+      { id: 'cn', label: '陸劇', pools: ['series-cn-16'] },
+      { id: 'west', label: '歐美影集', pools: ['series-west-16', 'series-disney-16', 'series-hbo-8'] },
+      { id: 'anime', label: '動漫', pools: ['series-anime-16'] }
+    ]
+  };
+  // 開場問題（站長 12/09 定）：電影問頻率與在哪看、影集問追劇時段與每週集數。
+  // 只決定第一場出哪兩池、第一段出場順序（boost）與第二段挖多深（depth）；不加池子分數、評語不引用。
+  var QUESTIONS = {
+    film: [
+      { id: 'freq', text: '一年進戲院或看幾部新片？', options: [
+        { id: 'few', label: '1–3 部', depth: 0, boost: { hollywood: 1, anime: 1 } },
+        { id: 'some', label: '4–10 部', depth: 1, boost: {} },
+        { id: 'many', label: '10 部以上', depth: 2, boost: { arthouse: 1 } }
+      ] },
+      { id: 'where', text: '通常在哪裡看電影？', options: [
+        { id: 'cinema', label: '一般影城', boost: { hollywood: 1, tw: 1, horror: 1 } },
+        { id: 'imax', label: 'IMAX、4DX 大銀幕', boost: { hollywood: 1, anime: 1 } },
+        { id: 'stream', label: '串流在家看', boost: {} },
+        { id: 'arthouse', label: '藝術影院或影展', boost: { arthouse: 1 } }
+      ] }
+    ],
+    series: [
+      { id: 'when', text: '你通常什麼時候追劇？', options: [
+        { id: 'meal', label: '配飯看', boost: { anime: 1, jp: 1, twd: 1 } },
+        { id: 'bed', label: '睡前看', boost: { kr: 1, cn: 1 } },
+        { id: 'commute', label: '通勤看', boost: { anime: 1, cn: 1 } },
+        { id: 'weekend', label: '週末專心看', boost: { west: 1, kr: 1 } }
+      ] },
+      { id: 'weekly', text: '一個禮拜大概追幾集？', options: [
+        { id: 'few', label: '1–2 集', depth: 0, boost: {} }, { id: 'some', label: '3–7 集', depth: 1, boost: {} }, { id: 'many', label: '每天好幾集', depth: 2, boost: {} }
+      ] }
+    ]
+  };
+  function hash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; }
   function create(pool, opts) {
     var engine = root.PKEngine;
     if (!engine) throw new Error('缺少 PKEngine');
-    var errors = engine.validatePool(pool);
+    // 大池（pool.big，跨場次去重的正選）不限 8／16／32 部，其餘檢查照舊。
+    var errors = engine.validatePool(pool).filter(function (m) { return !(pool.big && /^部數必須是/.test(m)); });
     if (errors.length) throw new Error(errors.join('；'));
-    var rng = opts && opts.rng || Math.random, order = pool.entries.slice(), picks = [];
-    // 先洗完整片單：第一場兩部也隨機，其餘每部只上台挑戰一次。
-    for (var i = order.length - 1; i > 0; i--) {
+    opts = opts || {};
+    // maxMatches：打滿就結束，不必每部都上台；「沒看過」不算場次。
+    var maxMatches = opts.maxMatches > 0 ? Math.floor(opts.maxMatches) : Infinity;
+    var rng = opts.rng || Math.random, meta = opts.meta || null, data = opts.data || root.PK_DATA || null;
+    function draw() {
       var value = rng();
       if (typeof value !== 'number' || !isFinite(value) || value < 0 || value >= 1) throw new Error('亂數必須介於 0（含）和 1（不含）');
-      var j = Math.floor(value * (i + 1)), tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+      return value;
     }
-    var holder, streak, records;
+    var order = pool.entries.slice(), actions = [];
+    // 先洗完整片單：第一場兩部也隨機，其餘每部只上台挑戰一次。
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(draw() * (i + 1)), tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+    // ---------- 自適應：池子 ----------
+    var groups = [], groupOf = new Map(), candidates = pool.entries.slice(), fame = new Map(), salt = 0, answers = {};
+    var category = pool.category || (pool.entries[0] && data && (data.pools.find(function (p) { return p.entries.some(function (e) { return e.film_id === pool.entries[0].film_id; }); }) || {}).category);
+    var adaptive = !!(meta && meta.films && (meta.adaptive_pools || []).indexOf(pool.id) >= 0 && data && GROUPS[category]);
+    if (adaptive) {
+      var byId = new Map(pool.entries.map(function (e) { return [e.film_id, e]; }));
+      var films = meta.films;
+      GROUPS[category].forEach(function (def) {
+        var members = [];
+        data.pools.filter(function (p) { return def.pools.indexOf(p.id) >= 0; }).forEach(function (p) {
+          p.entries.forEach(function (e) { var x = byId.get(e.film_id); if (x && members.indexOf(x) < 0) members.push(x); });
+          if (def.useAlternates) (p.alternates || []).forEach(function (e) {
+            if (byId.has(e.film_id)) return;
+            var x = Object.assign({}, e, { seed: null, seed_label: '備選', from_pool: p.id, _alternate: true });
+            byId.set(e.film_id, x); candidates.push(x); members.push(x);
+          });
+        });
+        if (members.length < 2) return;
+        // 知名度在池子裡各自比：全池都有票數用票數，否則用 TMDB 熱門度。
+        var tickets = members.every(function (e) { return e.total_tickets > 0; });
+        var val = function (e) { return tickets ? e.total_tickets : ((films[e.film_id] || {}).pop || 0); };
+        members.slice().sort(function (a, b) { return val(b) - val(a); }).forEach(function (e, k, arr) {
+          var f = 1 - k / Math.max(arr.length - 1, 1); if (!fame.has(e) || fame.get(e) < f) fame.set(e, f);
+        });
+        var g = { id: def.id, label: def.label, members: members };
+        groups.push(g);
+        members.forEach(function (e) { (groupOf.get(e) || groupOf.set(e, []).get(e)).push(g); });
+      });
+      candidates = candidates.filter(function (e) { return groupOf.has(e); });
+      // 恐怖片分大眾／藝術（站長 12/09：用票數與片商）：A24、NEON 或同在影迷場，或池內知名度後段＝藝術恐怖。
+      var cine = new Set(); data.pools.filter(function (p) { return p.id === 'cinephile-32'; }).forEach(function (p) { p.entries.forEach(function (e) { cine.add(e.film_id); }); });
+      var artHorror = new Set();
+      groups.filter(function (g) { return g.id === 'horror'; }).forEach(function (g) { g.members.forEach(function (e) {
+        var co = (films[e.film_id] || {}).co || [];
+        if (cine.has(e.film_id) || co.some(function (c) { return /^(A24|NEON|Neon)$/.test(c); }) || fame.get(e) < .35) artHorror.add(e);
+      }); });
+      adaptive = groups.length >= 2;
+      salt = Math.floor(draw() * 1e9);
+    }
+    function rnd(key) { return hash(salt + ':' + key); }
+    function gid(e) { return (groupOf.get(e) || []).map(function (g) { return g.id; }); }
+    // ---------- 平台（影集第二條軸）：只看「台灣只在單一平台」的片，多平台的片不計。 ----------
+    function soloPlat(e) { var w = meta && meta.films && (meta.films[e.film_id] || {}).wp; return w && w.length === 1 ? w[0] : null; }
+    function platStats() {
+      var st = {};
+      function s(p) { return st[p] || (st[p] = { wins: 0, skips: 0 }); }
+      records.forEach(function (r) { var a = soloPlat(r.winner), b = soloPlat(r.loser); if (a && a !== b) s(a).wins++; });
+      skipped.forEach(function (e) { var a = soloPlat(e); if (a) s(a).skips++; });
+      return st;
+    }
+    // 推斷沒訂：只在該平台的劇按了 2 次以上沒看過、而且一場都沒勝出。
+    function unsubscribed(e) { var p = soloPlat(e), st = p && platStats()[p]; return !!(st && st.skips >= 2 && st.wins === 0); }
+    function platformTags() {
+      if (category !== 'series') return [];
+      var st = platStats(), ps = Object.keys(st), total = ps.reduce(function (n, p) { return n + st[p].wins; }, 0), out = [];
+      ps.slice().sort(function (a, b) { return st[b].wins - st[a].wins; }).forEach(function (p) {
+        if (st[p].wins >= 3 && st[p].wins >= total * .5) out.push({ id: 'heavy', platform: p, label: p + ' 重度用戶', evidence: '你選的劇裡有 ' + st[p].wins + ' 部只在 ' + p + ' 看得到' });
+      });
+      var used = ps.filter(function (p) { return st[p].wins >= 1; });
+      if (used.length >= 3) out.push({ id: 'many', label: '訂閱滿手', evidence: '你選的劇分散在 ' + used.join('、') });
+      ps.forEach(function (p) {
+        if (st[p].skips >= 2 && st[p].wins === 0) out.push({ id: 'nosub', platform: p, label: '應該沒訂 ' + p, evidence: '只在 ' + p + ' 上的劇你按了 ' + st[p].skips + ' 次沒看過' });
+      });
+      return out.slice(0, 2);
+    }
+    var holder, streak, records, skipped, used;
+    function remaining() { return candidates.filter(function (e) { return !used.has(e); }); }
+    var qset = adaptive ? QUESTIONS[category] || [] : [];
+    function chosen() { return qset.map(function (q) { return q.options.find(function (o) { return o.id === answers[q.id]; }); }).filter(Boolean); }
+    function prior(g) { return chosen().reduce(function (s, o) { return s + ((o.boost || {})[g.id] || 0); }, 0); }
+    function depthPref() { var d = chosen().filter(function (o) { return typeof o.depth === 'number'; })[0]; return d ? d.depth : 1; }
+    // 池子分數：贏 +1、輸 −1（兩部同池不計），沒看過 −0.5；再除以出場次數平滑。
+    function groupScores() {
+      var s = {}, n = {};
+      groups.forEach(function (g) { s[g.id] = 0; n[g.id] = 1; });   // 開場答案不加分，結果只看選片
+      records.forEach(function (r) {
+        var w = gid(r.winner), l = gid(r.loser);
+        w.forEach(function (id) { if (l.indexOf(id) < 0) { s[id] += 1; } n[id]++; });
+        l.forEach(function (id) { if (w.indexOf(id) < 0) { s[id] -= 1; } n[id]++; });
+      });
+      skipped.forEach(function (e) { gid(e).forEach(function (id) { s[id] -= .5; n[id]++; }); });
+      var out = {}; groups.forEach(function (g) { out[g.id] = s[g.id] / Math.sqrt(n[g.id]); });
+      groupScores.n = n;
+      return out;
+    }
+    function rankedGroups() {
+      var s = groupScores();
+      return groups.slice().sort(function (a, b) { return s[b.id] - s[a.id] || prior(b) - prior(a) || rnd('g' + a.id) - rnd('g' + b.id); });
+    }
+    function seenGroups() {
+      var seen = {}; order.forEach(function (e) { gid(e).forEach(function (id) { seen[id] = true; }); });   // 已上台過的片（含被拉下台的首位擂主、沒看過的）
+      return seen;
+    }
+    // 從某池挑：target＝想要的知名度（1 最知名），在最接近 target 的 3 部裡依種子抽一部。
+    function pickFrom(g, target, key, want) {
+      var left = remaining().filter(function (e) { return g.members.indexOf(e) >= 0; });
+      if (!left.length) return null;
+      if (want) { var w = left.filter(want); if (w.length) left = w; }   // 有指定子類（如藝術恐怖）就先從子類挑
+      var nope = function (e) { return category === 'series' && unsubscribed(e) ? 1 : 0; };   // 推斷沒訂的平台，後面少出它的劇
+      left.sort(function (a, b) { return nope(a) - nope(b) || Math.abs(fame.get(a) - target) - Math.abs(fame.get(b) - target) || rnd(key + a.film_id) - rnd(key + b.film_id); });
+      var top = left.slice(0, Math.min(3, left.length));
+      return top[Math.floor(rnd(key + ':pick') * top.length)];
+    }
+    var STAGE1 = 0;
+    function firstPair() {
+      // 開場：依開場答案排池子（同分隨機），取前兩池各一部知名片。
+      var gs = groups.slice().sort(function (a, b) { return prior(b) - prior(a) || rnd('o' + a.id) - rnd('o' + b.id); });
+      var a = pickFrom(gs[0], 1, 'f0'); used.add(a);
+      var b = pickFrom(gs.find(function (g) { return g !== gs[0] && g.members.indexOf(a) < 0; }) || gs[1], 1, 'f1');
+      used.delete(a);
+      return [a, b];
+    }
+    function nextChallenger() {
+      var left = remaining();
+      if (!left.length) return null;
+      var match = records.length + 1, key = 'm' + match + 's' + skipped.length;
+      var seen = seenGroups(), unseen = groups.filter(function (g) { return !seen[g.id]; });
+      var hgroups = gid(holder);
+      // 第一段：還有池子沒上台就輪到它（依開場答案優先），出知名片。
+      if (unseen.length) {
+        unseen.sort(function (a, b) { return prior(b) - prior(a) || rnd(key + a.id) - rnd(key + b.id); });
+        for (var u = 0; u < unseen.length; u++) { var c0 = pickFrom(unseen[u], 1, key); if (c0) return c0; }
+      }
+      if (!STAGE1) STAGE1 = records.length + skipped.length;
+      var rank = rankedGroups(), lead = rank[0], second = rank.find(function (g) { return g !== lead; });
+      var stage2 = match - STAGE1, togo = Math.min(maxMatches - records.length, left.length);
+      var target, g;
+      if (togo <= 1) { g = lead; target = 1; }                        // 最後一場：領先池子的知名片，冠軍戰有份量
+      else if (stage2 % 2 === 0) {                                       // 交叉驗證：分數加上「出場少」加分最高的其他池子（越少看到越要再測）
+        var sc = groupScores(), cnt = groupScores.n;
+        // 台劇與陸劇互斥（站長 12/09）：領先其中一池時，另一池上台過就不再交叉驗證。
+        var rival = { twd: 'cn', cn: 'twd' }[lead.id], shown = order.filter(function (e) { return gid(e).indexOf(rival) >= 0; }).length;
+        var others = groups.filter(function (x) { return x !== lead && hgroups.indexOf(x.id) < 0 && !(x.id === rival && shown >= 1); });
+        g = others.reduce(function (b, x) { var v = sc[x.id] + 1.2 / Math.sqrt(cnt[x.id]) + rnd(key + x.id) * .1; return !b || v > b.v ? { g: x, v: v } : b; }, null);
+        g = g ? g.g : second;
+        target = .8;
+      } else {                                                          // 深挖：知名度隨場次往下，起點看開場答案
+        g = lead; target = Math.max(0, .9 - depthPref() * .2 - stage2 * .08);
+        if (lead.id === 'horror') { var art = stage2 % 4 === 1; var c1 = pickFrom(g, art ? .3 : .8, key, function (e) { return artHorror.has(e) === art; }); if (c1) return c1; }
+      }
+      var c = pickFrom(g, target, key);
+      if (c) return c;
+      for (var k = 0; k < rank.length; k++) { c = pickFrom(rank[k], target, key + k); if (c) return c; }
+      return left[Math.floor(rnd(key + 'any') * left.length)];
+    }
     function replay() {
-      holder = order[0]; streak = 0; records = [];
-      picks.forEach(function (winner, index) {
-        var challenger = order[index + 1], swapped = winner !== holder, loser = swapped ? holder : challenger;
-        records.push({ match: index + 1, holder: holder, challenger: challenger, winner: winner, loser: loser, swapped: swapped, holderStreak: streak });
-        streak = swapped ? 1 : streak + 1; holder = winner;
+      records = []; skipped = []; streak = 0;
+      if (adaptive) { used = new Set(); STAGE1 = 0; order = firstPair(); used = new Set(order); }
+      else used = new Set(order.slice(0, 2));
+      holder = order[0];
+      var slot = 1;
+      actions.forEach(function (act) {
+        var challenger = order[slot];
+        if (act.type === 'skip') { skipped.push(challenger); }
+        else {
+          var winner = act.entry, swapped = winner !== holder, loser = swapped ? holder : challenger;
+          records.push({ match: records.length + 1, holder: holder, challenger: challenger, winner: winner, loser: loser, swapped: swapped, holderStreak: streak });
+          streak = swapped ? 1 : streak + 1; holder = winner;
+        }
+        slot++;
+        if (adaptive && order.length <= slot && records.length < maxMatches) { var n = nextChallenger(); if (n) { order.push(n); used.add(n); } }
       });
     }
     replay();
-    function done() { return picks.length === order.length - 1; }
+    function slotIndex() { return actions.length + 1; }
+    function done() { return slotIndex() >= order.length || records.length >= maxMatches; }
+    function totalMatches() { return Math.min(maxMatches, (adaptive ? candidates.length : pool.entries.length) - 1 - skipped.length); }
+    // 三個指標（站長 12/09）：都由本局選片算出，0–100。
+    // niche＝勝出作品平均有多冷門（池內知名度的反面）；loyal＝勝場裡主池子佔幾成；seen＝上台的片看過幾成。
+    function stats(skipRate, lead) {
+      var w = records.map(function (r) { return r.winner; });
+      var niche = w.length ? w.reduce(function (s, e) { return s + (1 - (fame.get(e) || 0)); }, 0) / w.length : 0;
+      var loyal = lead && w.length ? w.filter(function (e) { return lead.members.indexOf(e) >= 0; }).length / w.length : 0;
+      var pct = function (x) { return Math.max(0, Math.min(100, Math.round(x * 100))); };
+      return { niche: pct(niche), loyal: pct(loyal), seen: pct(1 - skipRate) };
+    }
+    function persona() {
+      var P = personaCore(); if (P) P.stats = stats(P.skipRate, P.type === 'unseen' ? null : rankedGroups()[0]);
+      return P;
+    }
+    function personaCore() {
+      if (!adaptive) return null;
+      var faced = records.length + skipped.length + 1, skipRate = skipped.length / faced;
+      if (skipRate > .8) return { type: 'unseen', faced: faced, skipRate: skipRate };
+      var s = groupScores(), rank = rankedGroups(), lead = rank[0];
+      var wins = {}; groups.forEach(function (g) { wins[g.id] = 0; });
+      records.forEach(function (r) { gid(r.winner).forEach(function (id) { if (gid(r.loser).indexOf(id) < 0) wins[id]++; }); });
+      // 探索收藏：至少另外 2 個池子的片打敗過領先池子的片（單一口味的人很少讓別池打敗最愛的池子）。
+      var beatLead = {}; records.forEach(function (r) {
+        var a = gid(r.winner), b = gid(r.loser);
+        if (b.indexOf(lead.id) >= 0 && a.indexOf(lead.id) < 0) a.forEach(function (id) { beatLead[id] = (beatLead[id] || 0) + 1; });
+      });
+      var rivals = groups.filter(function (g) { return beatLead[g.id] >= 1; });
+      var strong = rivals.length >= 2 ? [lead].concat(rivals.sort(function (a, b) { return wins[b.id] - wins[a.id]; }).slice(0, 2))
+        : groups.filter(function (g) { return g !== lead && wins[g.id] >= 2 && s[g.id] > 0 && s[g.id] >= s[lead.id] * .75; }).concat([lead]);
+      var leadFaced = records.filter(function (r) { return lead.members.indexOf(r.challenger) >= 0; }).length + skipped.filter(function (e) { return lead.members.indexOf(e) >= 0; }).length;
+      var leadSkips = skipped.filter(function (e) { return lead.members.indexOf(e) >= 0; }).length;
+      var nicheWins = records.filter(function (r) { return lead.members.indexOf(r.winner) >= 0 && fame.get(r.winner) < .5; }).length;
+      var depth = nicheWins >= 2 && leadSkips / Math.max(leadFaced, 1) < .25 ? 'deep' : (leadSkips / Math.max(leadFaced, 1) >= .5 || nicheWins === 0) ? 'casual' : null;
+      var countries = new Set(records.map(function (r) { return r.winner.country; }).filter(Boolean)).size;
+      // 子類：恐怖看大眾／藝術哪邊贏得多；動畫（電影、影集）看深度。
+      var flavor = null;
+      if (lead.id === 'horror') {
+        var hw = records.filter(function (r) { return lead.members.indexOf(r.winner) >= 0; });
+        var artW = hw.filter(function (r) { return artHorror.has(r.winner); }).length;
+        flavor = artW * 2 > hw.length ? 'art' : 'main';
+      } else if (lead.id === 'anime') flavor = depth === 'deep' ? 'deep' : 'main';
+      if (strong.length >= 3) return { type: 'explorer', groups: strong.map(function (g) { return g.label; }), wins: wins, faced: faced, skipRate: skipRate, countries: countries, platforms: platformTags() };
+      return { type: 'group', category: category, group: lead.id, groupLabel: lead.label, depth: depth, flavor: flavor, wins: wins[lead.id], nicheWins: nicheWins, leadFaced: leadFaced, leadSkips: leadSkips,
+        secondary: strong.length === 2 ? strong.find(function (g) { return g !== lead; }).label : null, scores: s, groupWins: wins, matches: records.length, faced: faced, skipRate: skipRate, countries: countries, platforms: platformTags() };
+    }
     function result() {
       if (!done()) return null;
-      var runnerUp = records[records.length - 1].loser;
+      var runnerUp = records.length ? records[records.length - 1].loser : null;
       var beaten = records.filter(function (r) { return r.winner === holder && r.loser !== runnerUp; }).map(function (r) { return r.loser; }).reverse().slice(0, 2);
       // 不足兩部：依最近順序補前擂主；排除冠亞軍和已列出的片。
       records.slice().reverse().forEach(function (r) {
@@ -1201,22 +1717,54 @@ var PKPodium = {
       // 連勝：從上台那場起一路贏，含奪下擂台那場。擊敗數＝冠軍連勝。
       // 連續守擂＝連勝 − 1；0 場寫「最後一場攻下擂台」。亞軍＝最後一場輸的片。
       return { champion: holder, runnerUp: runnerUp, streak: streak, defeatedCount: streak, defenses: streak - 1,
-        defeated: beaten, order: order.slice(), records: records.map(function (r) { return Object.assign({}, r); }) };
+        defeated: beaten, order: order.slice(0, slotIndex()), records: records.map(function (r) { return Object.assign({}, r); }),
+        adaptive: adaptive, skipped: skipped.slice(), persona: persona() };
     }
-    return { pool: pool, size: pool.size, mode: 'arena', order:function(){return order.slice();},
-      current: function () { return done() ? null : { holder: holder, challenger: order[picks.length + 1], match: picks.length + 1, total: order.length - 1, streak: streak }; },
+    return { pool: pool, size: pool.size, mode: 'arena', adaptive: adaptive, order: function () { return order.slice(); },
+      questions: qset,
+      // 開場答案：只在第一場選片前可改；改了重算第一場。
+      answer: function (qid, oid) {
+        if (!adaptive || actions.length) return false;
+        var q = qset.find(function (x) { return x.id === qid; });
+        if (!q || (oid !== null && !q.options.some(function (o) { return o.id === oid; }))) return false;
+        if (oid === null) delete answers[qid]; else answers[qid] = oid;
+        replay(); return true;
+      },
+      answers: function () { return Object.assign({}, answers); },
+      current: function () { return done() ? null : { holder: holder, challenger: order[slotIndex()], match: records.length + 1, total: totalMatches(), streak: streak,
+        canSkip: adaptive && remaining().length > 0 }; },
       pick: function (entry) {
         if (done()) throw new Error('這場已經結束');
         var c = this.current();
         if (entry !== c.holder && entry !== c.challenger) throw new Error('請選本場上台的片');
-        var swapped = entry !== holder; picks.push(entry); replay(); return { done: done(), swapped: swapped };
+        var swapped = entry !== holder; actions.push({ type: 'pick', entry: entry }); replay(); return { done: done(), swapped: swapped };
       },
-      undo: function () { if (!picks.length) return false; picks.pop(); replay(); return true; },
-      canUndo: function () { return picks.length > 0; }, picksCount: function () { return picks.length; },
+      // 沒看過：本場挑戰者不算勝負，換下一部上台；最後一位挑戰者不能跳過（保證至少一場勝負）。
+      skip: function () {
+        if (!adaptive || done() || !this.current().canSkip) return false;
+        actions.push({ type: 'skip' }); replay(); return true;
+      },
+      undo: function () { if (!actions.length) return false; actions.pop(); replay(); return true; },
+      canUndo: function () { return actions.length > 0; }, picksCount: function () { return records.length; },
+      skippedCount: function () { return skipped.length; },
+      groupsOf: function (e) { return (groupOf.get(e) || []).map(function (g) { return g.label; }); },
       done: done, result: result
     };
   }
-  root.PKArena = { create: create };
+  // 擂台專屬小標籤（ID 由 PKTags 預留）：只看勝者序列，matches 須依場次排序。
+  if (root.PKTags && root.PKTags.register) {
+    root.PKTags.register({ id: 'loyal', test: function (ctx) {
+      var m = ctx.matches; if (ctx.opts.mode !== 'arena' || m.length < 4) return null;
+      return m.every(function (x) { return x.winner === m[0].winner; }) ? { score: .7, evidence: '第一部擂主一路守到最後' } : null;
+    } });
+    root.PKTags.register({ id: 'fickle', test: function (ctx) {
+      var m = ctx.matches; if (ctx.opts.mode !== 'arena' || m.length < 6) return null;
+      var n = m.filter(function (x, i) { return i > 0 && x.winner !== m[i - 1].winner; }).length;
+      return n / (m.length - 1) >= .6 ? { score: .5, evidence: m.length + ' 場換了 ' + n + ' 次擂主' } : null;
+    } });
+  }
+  function toMatches(R) { return R.records.map(function (r) { return { winner: r.winner, loser: r.loser, round: r.match - 1, roundsTotal: R.records.length }; }); }
+  root.PKArena = { create: create, GROUPS: GROUPS, QUESTIONS: QUESTIONS, toMatches: toMatches };
   if (typeof module !== 'undefined') module.exports = root.PKArena;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
@@ -1266,7 +1814,73 @@ var PKPodium = {
       }
     };
   }
-  root.PKChampions = {create:create,browserStore:browserStore};
+  /* ---------- 成就（2026-12-09 站長核准設計稿 v1）----------
+   * 冠軍類由冠軍清單即時計算、不另存；小標籤另存 TAG_KEY（只存標籤 ID 陣列），只在這個瀏覽器。 */
+  var TAG_KEY = 'pk2026.tags.v1';
+  // 小標籤的達成條件（給玩家看的白話說明；判定本身在 pk-tags）
+  var TAG_HINTS = {
+    box_follower:'一局裡多半選比較熱門、票房較高的那部',
+    rebel:'一局裡多半選比較冷門的那部',
+    local_pride:'台灣作品對上外國作品時，大多讓台灣作品贏',
+    kr_wave:'韓國作品對上其他地區時，大多讓韓國作品贏',
+    jp_fan:'日本作品對上其他地區時，大多讓日本作品贏',
+    superhero:'超級英雄片對上其他片時，大多讓超英片贏',
+    horror:'恐怖片對上其他片時，大多讓恐怖片贏',
+    sequel:'續集、系列作對上原創作品時，大多讓續集贏',
+    original:'原創作品對上續集、系列作時，大多讓原創贏',
+    a24:'A24、NEON 等獨立片商的作品一路晉級',
+    disney:'迪士尼家族作品對上其他片時，大多讓迪士尼贏',
+    person_fan:'同一位演員或導演的 2 部以上作品都晉級',
+    gut:'一局打完沒有明顯偏好，全看當下心情',
+    honest:'擂台裡老實按了不少次「沒看過」',
+    why_play:'擂台裡大部分的片都沒看過',
+    loyal:'擂台第一部擂主一路守到最後（至少 4 場）',
+    fickle:'擂台打 6 場以上，超過六成的場次換了擂主'
+  };
+  function achievements(data, storage, champions, tagDefs) {
+    var defs = tagDefs || {}, ids = Object.keys(defs), got = Object.create(null), available = !!storage;
+    try {
+      var raw = storage ? storage.getItem(TAG_KEY) : null;
+      if (raw && raw.length <= 4000) { var arr = JSON.parse(raw); if (Array.isArray(arr)) arr.forEach(function (id) { if (typeof id === 'string' && defs[id]) got[id] = true; }); }
+    } catch (e) { if (storage) available = !!storage; }
+    function save() { try { if (available) storage.setItem(TAG_KEY, JSON.stringify(ids.filter(function (id) { return got[id]; }))); } catch (e) { available = false; } }
+    function progress() {
+      var slots = champions.slots(), p = { count:0, total:slots.length, film:{count:0,total:0}, series:{count:0,total:0} };
+      slots.forEach(function (s) { var c = p[s.pool.category]; if (c) { c.total++; if (s.entry) c.count++; } if (s.entry) p.count++; });
+      return p;
+    }
+    function list() {
+      var p = progress(), out = [
+        {id:'first-champ',kind:'champ',name:'第一座冠軍',desc:'任一類選出冠軍',unlocked:p.count >= 1},
+        {id:'champs-5',kind:'champ',name:'五冠',desc:'拿過 5 類冠軍',unlocked:p.count >= 5},
+        {id:'champs-10',kind:'champ',name:'十冠',desc:'拿過 10 類冠軍',unlocked:p.count >= 10},
+        {id:'film-all',kind:'champ',name:'電影全拿',desc:'電影 '+p.film.total+' 類都有冠軍',unlocked:p.film.total > 0 && p.film.count === p.film.total},
+        {id:'series-all',kind:'champ',name:'影集全拿',desc:'影集 '+p.series.total+' 類都有冠軍',unlocked:p.series.total > 0 && p.series.count === p.series.total},
+        {id:'grand-slam',kind:'champ',name:'大滿貫',desc:'全部 '+p.total+' 類都有冠軍',unlocked:p.total > 0 && p.count === p.total}
+      ];
+      ids.forEach(function (id) {
+        var only = defs[id].modes && defs[id].modes.length === 1 && defs[id].modes[0] === 'arena' ? '（擂台限定）' : '';
+        out.push({id:'tag:'+id,kind:'tag',name:defs[id].dynamic ? '追星成功' : defs[id].label,desc:(TAG_HINTS[id] || '一局裡出現「'+defs[id].label+'」的選片傾向')+only,unlocked:!!got[id]});
+      });
+      return out;
+    }
+    function unlockedIds() { return list().filter(function (a) { return a.unlocked; }).map(function (a) { return a.id; }); }
+    return {
+      list:list, progress:progress, unlockedIds:unlockedIds,
+      /** 記下這一場拿到的標籤（[{id}] 或 [id]），未知 ID 忽略。 */
+      recordTags:function (tags) {
+        var changed = false;
+        (tags || []).forEach(function (t) { var id = t && typeof t === 'object' ? t.id : t; if (typeof id === 'string' && defs[id] && !got[id]) { got[id] = true; changed = true; } });
+        if (changed) save();
+        return changed;
+      },
+      /** 傳入先前的 unlockedIds()，回這次新解鎖的成就。 */
+      newSince:function (before) { var b = {}; (before || []).forEach(function (id) { b[id] = true; }); return list().filter(function (a) { return a.unlocked && !b[a.id]; }); },
+      persistent:function () { return available; },
+      clear:function () { try { if (storage) storage.removeItem(TAG_KEY); } catch (e) { return false; } got = Object.create(null); return true; }
+    };
+  }
+  root.PKChampions = {create:create,browserStore:browserStore,achievements:achievements};
   if (typeof module !== 'undefined') module.exports = root.PKChampions;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
@@ -1276,6 +1890,8 @@ var PKPodium = {
 (function (root) {
   'use strict';
   const colors = {
+    'film-all': ['#2F5BEA','#F7D548','#F4A6C8','#FFFFFF'],
+    'series-all': ['#5CB8E6','#2F5BEA','#F7D548','#111111'],
     'boxoffice-32': ['#2F5BEA','#F7D548','#F4A6C8','#FFFFFF'],
     'taiwan-8': ['#E8553A','#F7D548','#3BA55D','#111111'],
     'hollywood-16': ['#14224F','#F7D548','#F26B1D','#FFFFFF'],
@@ -1372,17 +1988,61 @@ var PKTier = (function () {
     if(to>=0){var row=state.rows[to],at=row.indexOf(before);row.splice(at<0?row.length:at,0,id);}
   }
   function pending(state) {var ranked=new Set([].concat.apply([],state.rows));return Array.from(state.selected).filter(function(id){return !ranked.has(id);});}
-  // 待分類篩選：kind = all|main|alt；quarter = 0（全部）或 1–4（依上映月份）。
+  // 待分類篩選：region = 'all' 或地區名（台灣／美國／日本…／其他）；quarter = 0（全部）或 1–4（依上映月份）。
+  var regionAlias={'中華民國':'台灣','秀泰標「國片」':'台灣','中國大陸':'中國'};
+  function region(entry) {var c=(entry.country||'').trim();c=regionAlias[c]||c;return !c||c==='頁面未列國別'?'':c;}
+  function regions(state) {
+    var n={};state.entries.forEach(function(e){var r=region(e);if(r)n[r]=(n[r]||0)+1;});
+    var main=Object.keys(n).filter(function(r){return n[r]>=3;}).sort(function(a,b){return n[b]-n[a];});
+    var other=state.entries.some(function(e){return main.indexOf(region(e))<0;});
+    return main.length<2?[]:main.concat(other?['其他']:[]);
+  }
+  function inRegion(state,e,r){var x=region(e);if(r==='其他')return regions(state).indexOf(x)<0||x==='';return x===r;}
   function quarter(entry) {var m=/^\d{4}-(\d{2})/.exec(entry.release||'');return m?Math.ceil(Number(m[1])/3):0;}
   function quarters(state) {var q=new Set();state.entries.forEach(function(e){if(quarter(e))q.add(quarter(e));});return [1,2,3,4].filter(function(n){return q.has(n);});}
   function matches(state,id,filter,term) {
     var e=state.entries[id], f=filter||{};
-    if(f.kind==='main'&&state.alt.has(id))return false;
-    if(f.kind==='alt'&&!state.alt.has(id))return false;
     if(f.quarter&&quarter(e)!==f.quarter)return false;
+    if(state.pool.big&&window.PKBig){
+      // 大池：地區、類型都看 data/tags.js 的標籤
+      var t=PKBig.tags(e);
+      if(f.region&&f.region!=='all'&&t.region!==f.region)return false;
+      if(f.genre&&f.genre!=='all'&&t.genres.indexOf(f.genre)<0)return false;
+    } else if(f.region&&f.region!=='all'&&!inRegion(state,e,f.region))return false;
     return !term||e.title.toLocaleLowerCase().includes(term);
   }
-  return {styles:styles,create:create,select:select,move:move,pending:pending,quarter:quarter,quarters:quarters,matches:matches};
+  return {styles:styles,create:create,select:select,move:move,pending:pending,quarter:quarter,quarters:quarters,region:region,regions:regions,matches:matches};
+})();
+</script>
+<script id="pk-bigpool">
+/* 擂台與分級用的「每版一個大池」：把同一版所有場次的正選合起來、去掉重複。
+   擂台：PKArena 吃整個大池，maxMatches＝ARENA_ROUNDS 場打滿就結束（大池在 PK_TMDB.adaptive_pools 時自適應出題）。 */
+var PKBig = (function () {
+  'use strict';
+  var ARENA_ROUNDS = 15, cache = {};
+  var NAMES = { film: '2026 全部電影', series: '2026 全部影集' };
+  function norm(t) { return String(t || '').replace(/\s+/g, ''); }
+  function pool(D, category) {
+    if (cache[category]) return cache[category];
+    var ids = new Set(), titles = new Set(), entries = [];
+    D.pools.filter(function (p) { return p.visible !== false && p.category === category; }).forEach(function (p) {
+      p.entries.forEach(function (e) {
+        if (ids.has(e.film_id) || titles.has(norm(e.title))) return;
+        ids.add(e.film_id); titles.add(norm(e.title));
+        entries.push(Object.assign({}, e, { seed: entries.length + 1, seed_label: String(entries.length + 1), from_pool: p.id }));
+      });
+    });
+    cache[category] = { id: category === 'film' ? 'film-all' : 'series-all', category: category, big: true,
+      display_name: NAMES[category], size: entries.length, entries: entries, alternates: [],
+      seed_basis: 'random', lineup_version: String(D.lineup_version || '') };
+    return cache[category];
+  }
+  function tags(entry) {
+    var t = window.PK_TAGS && window.PK_TAGS.films[entry && entry.film_id];
+    return t || { region: '其他', genres: ['劇情'] };
+  }
+  function vocab() { var T = window.PK_TAGS || {}; return { regions: T.regions || [], genres: T.genres || [] }; }
+  return { pool: pool, tags: tags, vocab: vocab, ARENA_ROUNDS: ARENA_ROUNDS };
 })();
 </script>
 <script id="pk-preferences">
@@ -1452,6 +2112,16 @@ var PKPreferences = (function () {
   var FONT = '"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei",-apple-system,system-ui,sans-serif';
   var game = null, busy = false, lastView = 'vHome', advTimer = null;
   var myChampions = PKChampions.create(D, PK_LOCAL_PREVIEW ? null : PKChampions.browserStore());
+  var myAch = PKChampions.achievements(D, PK_LOCAL_PREVIEW ? null : PKChampions.browserStore(), myChampions, typeof PKTags !== 'undefined' ? PKTags.TAGS : {});
+  var achTimer = null;
+  /** 成就解鎖提示：一條小橫幅，4 秒淡出，可點掉；不擋按鈕。 */
+  function showAchToast(list) {
+    if (!list || !list.length) return;
+    $('achToastText').textContent = '🏆 解鎖成就：' + list.map(function (a) { return a.name; }).join('、');
+    var t = $('achToast'); t.classList.remove('fade'); t.hidden = false; clearTimeout(achTimer);
+    achTimer = setTimeout(function () { t.classList.add('fade'); achTimer = setTimeout(function () { t.hidden = true; }, 400); }, 4000);
+  }
+  $('achToastClose').addEventListener('click', function () { clearTimeout(achTimer); $('achToast').hidden = true; });
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -1760,6 +2430,20 @@ var PKPreferences = (function () {
   $('switchSeries').addEventListener('click', function () { selectCategory('series'); });
   window.addEventListener('hashchange', routeEntry);
 
+  /* 首頁先選玩法：淘汰賽才展開類型清單；擂台、分級直接用這一版的大池。 */
+  var homeMode = null;
+  function setHomeMode(mode) {
+    homeMode = mode;
+    $('modePk').setAttribute('aria-pressed', String(mode === 'pk'));
+    $('pkPools').hidden = mode !== 'pk';
+  }
+  $('modePk').addEventListener('click', function () {
+    setHomeMode(homeMode === 'pk' ? null : 'pk');
+    if (homeMode === 'pk') { $('pkPoolsTitle').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('pkPoolsTitle').focus({ preventScroll: true }); }
+  });
+  $('modeArena').addEventListener('click', function () { if (currentCategory) startArena(currentCategory); });
+  $('modeTier').addEventListener('click', function () { if (currentCategory) openTier(currentCategory); });
+
   /** 首頁只渲染網址選定的類別。 */
   function renderHome() {
     renderChampionsHome();
@@ -1778,6 +2462,9 @@ var PKPreferences = (function () {
       // 已經在最上面選過電影／影集了，這裡不用再包一張分類卡佔版面，直接把場次列出來
       if (pools.length) {
         box.appendChild(poolList(pools));
+        var big = PKBig.pool(D, cat.id);
+        $('modeArenaSub').textContent = '勝者守擂，' + PKBig.ARENA_ROUNDS + ' 場分勝負';
+        $('modeTierSub').textContent = '全部 ' + big.size + ' 部排 S 到 D';
       } else {
         box.appendChild(el('p', 'sm dim soon-note', cat.soon_text
           || '片單整理中。影集沒有票房數字可以排名次，所以開賽後的對陣會是隨機抽的。'));
@@ -1997,14 +2684,16 @@ var PKPreferences = (function () {
   }
 
   /* 擂台整合：狀態只留在記憶體；選片和結果都不進收集流程。 */
-  $('pArena').addEventListener('click', function () {
-    if (!preGame) return;
-    game = PKArena.create(preGame.pool);
+  /** 擂台：直接用這一版的大池（不經過選類型與預覽），打 PKBig.ARENA_ROUNDS 場。 */
+  function arenaOpts() { return { meta: typeof PK_TMDB !== 'undefined' ? PK_TMDB : null, maxMatches: PKBig.ARENA_ROUNDS }; }
+  function startArena(category) {
+    if (game) return;
+    game = PKArena.create(PKBig.pool(D, category), arenaOpts());
     preSel = preGame = null; busy = false;preferenceGame('started');
     if (!(history.state && history.state.pk)) history.pushState({ pk: 'game' }, '');
-    $('aNotice').textContent = '第一場：隨機兩部，選出第一部擂主。';
+    $('aNotice').textContent = arenaFirstNotice();
     renderArena(); show('vArena');
-  });
+  }
   function renderArena() {
     var c = game.current();
     $('aPool').textContent = game.pool.display_name + '・擂台模式';
@@ -2014,7 +2703,37 @@ var PKPreferences = (function () {
       fillCard($(pair[0]), pair[1]);
     });
     $('aUndo').disabled = !game.canUndo();
+    $('aSkip').hidden = !c.canSkip;
+    renderArenaQuiz();
     try { FX.arena(c, game); } catch (e) { /* 裝飾失敗仍能選片 */ }
+  }
+  // 開場小問題（自適應擂台、第一場選片前）：可跳過，只影響先出哪些池子與挖多深。
+  var arenaQuizClosed = null;
+  function renderArenaQuiz() {
+    var box = $('aQuiz'), qs = game.questions || [];
+    // 站長 12/09：開場題目改成跳出的懸浮視窗，右上角小小的「跳過」；兩題都答完自動關。
+    if (!qs.length || game.canUndo() || arenaQuizClosed === game) { box.hidden = true; box.textContent = ''; return; }
+    var ans = game.answers(); box.textContent = '';
+    var card = el('div', 'aqcard'); box.appendChild(card);
+    card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-label', '開場兩題');
+    var skip = el('button', 'aqskip', '跳過');
+    skip.addEventListener('click', function () { arenaQuizClosed = game; renderArenaQuiz(); });
+    card.appendChild(skip);
+    card.appendChild(el('p', 'aqh', '開打前，先回答兩題'));
+    card.appendChild(el('p', 'xs dim', '幫你更快配對到喜歡的片'));
+    if (qs.every(function (x) { return ans[x.id]; })) { var gg = game; setTimeout(function () { if (game === gg && !game.canUndo()) { arenaQuizClosed = gg; renderArenaQuiz(); } }, 350); }
+    qs.forEach(function (qq) {
+      var row = el('div', 'aq'); row.appendChild(el('p', 'aqt', qq.text));
+      var opts = el('div', 'aqo');
+      qq.options.forEach(function (o) {
+        var b = el('button', 'aqb' + (ans[qq.id] === o.id ? ' on' : ''), o.label);
+        if (b.setAttribute) b.setAttribute('aria-pressed', ans[qq.id] === o.id ? 'true' : 'false');
+        b.addEventListener('click', function () { if (busy) return; game.answer(qq.id, ans[qq.id] === o.id ? null : o.id); renderArena(); });
+        opts.appendChild(b);
+      });
+      row.appendChild(opts); card.appendChild(row);
+    });
+    box.hidden = false;
   }
   function chooseArena(btn) {
     if (busy || !game || game.mode !== 'arena' || game.done()) return;
@@ -2038,6 +2757,12 @@ var PKPreferences = (function () {
       }
     }, 300);
   }
+  function arenaFirstNotice() { return game && game.adaptive ? '第一場：兩部不同類型、大家都認得的片，先選出第一部擂主。' : '第一場：隨機兩部，選出第一部擂主。'; }
+  // 沒看過：不計勝負，換下一部上台（自適應擂台才有）。
+  $('aSkip').addEventListener('click', function () {
+    if (busy || !game || game.mode !== 'arena' || !game.skip()) return;
+    renderArena(); $('aNotice').textContent = '換一部上台；沒看過的片不計勝負。';
+  });
   $('arenaA').addEventListener('click', function () { chooseArena($('arenaA')); });
   $('arenaB').addEventListener('click', function () { chooseArena($('arenaB')); });
   $('aUndo').addEventListener('click', function () {
@@ -2047,6 +2772,75 @@ var PKPreferences = (function () {
   $('aQuit').addEventListener('click', function () {
     if (quitBattle() && history.state && history.state.pk) history.back();
   });
+  /* 擂台人格（只有自適應擂台給；淘汰賽只給小標籤）。 */
+  // 2026-12-09 v3：人格名稱要有梗、讓人想分享（站長：不用「大眾」「入門」這類詞）。
+  // 每個池子：[一般, 冷門也選, （未用）, 一句話]；恐怖、動畫再分子類。
+  var ARENA_GROUPS = {
+    tw: ['國片應援團', '國片守護神', '國片路過粉', '台灣電影，我挺你'],
+    hollywood: ['首映夜常客', 'IMAX 信徒', '週末爆米花派', '爆米花要大桶，銀幕要最大'],
+    'horror:main': ['膽大包天派', '鬼片 VIP', '摀著眼也要看完派', '越嚇越開心'],
+    'horror:art': ['後勁恐怖鑑賞家', '慢燒恐怖收藏家', '後勁恐怖鑑賞家', '嚇人的不是鬼，是看完那幾天'],
+    'anime:main': ['動畫首映排隊人', '動畫首映排隊人', '動畫首映排隊人', '大銀幕看動畫才過癮'],
+    'anime:deep': ['作畫細節控', '作畫細節控', '作畫細節控', '一格一格看分鏡的那種'],
+    arthouse: ['片尾字幕看完才走', '影展釘子戶', '文青預備役', '看完還要再想三天'],
+    twd: ['台劇鐵粉', '台劇守門人', '台劇補課中', '台劇的好，你最懂'],
+    kr: ['追劇不睡覺的人', '韓劇宇宙公民', '韓劇補課中', '一集接一集，停不下來'],
+    jp: ['日劇細膩派', '日劇考古學家', '日劇散步中', '細膩的小日子最對味'],
+    cn: ['長篇馬拉松選手', '百集耐力王', '長篇試跑中', '大場面長篇幅，追得起'],
+    west: ['跨洋追劇人', '美劇英劇評論員', '跨洋追劇新手', '一季一季跟到完結篇'],
+    'anime:series': ['新番追更人', '動漫考古學家', '新番試吃員', '每季新番都要先看第一集']
+  };
+  function arenaPersonaKey(P) {
+    if (P.group === 'horror') return 'horror:' + (P.flavor || 'main');
+    if (P.group === 'anime') return P.category === 'series' ? 'anime:series' : 'anime:' + (P.flavor === 'deep' ? 'deep' : 'main');
+    return P.group;
+  }
+  function arenaStats(P) {
+    var s = P && P.stats; if (!s) return [];
+    return P.type === 'unseen' ? [['閱片量', s.seen]] : [['冷門雷達', s.niche], ['專一指數', s.loyal], ['閱片量', s.seen]];
+  }
+  function arenaPersonaLabel(P) {
+    if (!P) return '';
+    if (P.type === 'unseen') return '你為什麼要來玩這個遊戲？';
+    if (P.type === 'explorer') return '片單護照收集家';
+    var g = ARENA_GROUPS[arenaPersonaKey(P)];
+    if (!g) return P.groupLabel + '派';
+    return P.depth === 'deep' ? g[1] : g[0];   // 站長 12/09：冷門沒看過不另外命名
+  }
+  function arenaPersonaLines(P, R) {
+    if (P.type === 'unseen') return ['', P.faced + ' 部上台的片，你有 ' + R.skipped.length + ' 部沒看過。先從冠軍' + q(R.champion.title) + '補起吧。'];
+    if (P.type === 'explorer') return ['什麼都看，片單像護照', '你在' + P.groups.join('、') + '都選得很投入，很難把你歸到哪一類。'];
+    var g = ARENA_GROUPS[arenaPersonaKey(P)] || ['', '', '', ''], text = P.matches + ' 場裡，你讓 ' + P.wins + ' 部' + P.groupLabel + '打贏其他類型';
+    if (P.depth === 'deep') text += '，連比較冷門的 ' + P.nicheWins + ' 部也選了';
+    if (P.secondary) text += '；' + P.secondary + '也很吃你這套';
+    return [g[3], text + '。'];
+  }
+  function arenaTags(R) {
+    if (!R.adaptive || typeof PKTags === 'undefined') return [];
+    try {
+      return PKTags.compute(PKArena.toMatches(R), R.pool, { mode: 'arena', weight: 'flat', skips: R.skipped, meta: typeof PK_TMDB !== 'undefined' ? PK_TMDB : null })
+        .filter(function (t) { return !(R.persona && R.persona.type === 'unseen' && t.id === 'why_play'); });
+    } catch (e) { return []; }
+  }
+  function renderArenaPersona(R) {
+    var box = $('cPersona'), P = R.persona; box.textContent = '';
+    renderKoTags(arenaTags(R));
+    if (!P) { box.hidden = true; return; }
+    box.appendChild(el('div', 'xs dim', '你的觀影人格'));
+    box.appendChild(el('div', 'pt', arenaPersonaLabel(P)));
+    var lines = arenaPersonaLines(P, R);
+    if (lines[0]) box.appendChild(el('div', 'ps', lines[0]));
+    box.appendChild(el('p', 'sm', lines[1]));
+    if (P.stats) {
+      var st = el('div', 'pstats');
+      arenaStats(P).forEach(function (s) { var c = el('div', 'pstat'); c.appendChild(el('div', 'xs', s[0])); var v = el('div', 'pv', String(s[1])); v.appendChild(el('small', '', '%')); c.appendChild(v); st.appendChild(c); });
+      box.appendChild(st);
+    }
+    (P.platforms || []).forEach(function (t) {   // 影集平台標籤
+      var r = el('div', 'pf'); r.appendChild(el('strong', '', t.label)); r.appendChild(el('span', 'sm dim', t.evidence)); box.appendChild(r);
+    });
+    box.hidden = false;
+  }
   function arenaDefense(R) { return R.defenses === 0 ? '最後一場攻下擂台' : '連續守擂 ' + R.defenses + ' 場'; }
   function showArenaChampion(R) {
     ['statsTitle', 'statsLive', 'statsPreview'].forEach(function (id) { $(id).hidden = true; });
@@ -2061,6 +2855,7 @@ var PKPreferences = (function () {
     });
     R.semis.forEach(function (entry) { var row = el('div', 'r'); row.appendChild(el('span', 'k', '擊敗')); row.appendChild(el('span', '', q(entry.title))); rows.appendChild(row); });
     $('cStat').textContent = '亞軍是最後一場輸給冠軍的那一部。';
+    renderArenaPersona(R);
     try { FX.champion(); } catch (e) { /* 裝飾失敗不影響結果 */ }
     show('vChamp');
   }
@@ -2444,7 +3239,10 @@ var PKPreferences = (function () {
     var ch = game.champion(), ru = game.runnerUp(), sf = game.semifinalLosers(), up = game.upsets();
     var stat = '';
     // 站長 2026-12-03：結果頁不放票數相關說明。upsets 仍由引擎計算，只是不寫到畫面上。
-    return { pool: game.pool, mode: game.mode, champion: ch, runnerUp: ru, thirdPlace: game.thirdPlace(), fourthPlace: game.fourthPlace(), semis: sf, path: game.path(), upsets: up, stat: stat };
+    // 2026-12-09：淘汰賽只給「這一局怎麼選」的小標籤（PKTags 與擂台共用），不給人格。
+    var tags = [];
+    try { tags = PKTags.compute(PKTags.fromBracket(game), game.pool, { mode: 'ko' }); } catch (e) { tags = []; }
+    return { pool: game.pool, mode: game.mode, champion: ch, runnerUp: ru, thirdPlace: game.thirdPlace(), fourthPlace: game.fourthPlace(), semis: sf, path: game.path(), upsets: up, stat: stat, tags: tags };
   }
   /* ---------- 參加者投票結果（冠軍畫面；結果卡另由 cardStats() 決定畫不畫，分享文字不放） ---------- */
   var voteSeq = 0, votedGame = null;
@@ -2577,8 +3375,12 @@ var PKPreferences = (function () {
   }
   function showChampion() {
     var R = resultInfo();
+    var achBefore = myAch.unlockedIds();
     myChampions.record(R.pool, R.champion);
+    try { myAch.recordTags(R.mode === 'arena' ? arenaTags(R) : R.tags); } catch (e) { /* 成就失敗不影響結果 */ }
+    showAchToast(myAch.newSince(achBefore));
     preferenceGame('completed');
+    $('cPersona').hidden = true;
     if (R.mode === 'arena') return showArenaChampion(R);
     $('cShuffle').textContent = '換個對陣再打';
     try { FX.champion(); } catch (e) { /* 動態失敗不影響結果 */ }
@@ -2598,15 +3400,24 @@ var PKPreferences = (function () {
     if (R.thirdPlace) { addRow('季軍', q(R.thirdPlace.title)); addRow('第四名', q(R.fourthPlace.title)); }
     else addRow('四強', R.semis.map(function (e) { return q(e.title); }).join('、'));
     rows.appendChild(pathRow(R.path));
+    renderKoTags(R.tags);
     $('cStat').textContent = R.stat;
     show('vChamp');
+  }
+  /** 淘汰賽小標籤：標籤名＋一句證據。 */
+  function renderKoTags(tags) {
+    var box = $('cTags'); box.textContent = '';
+    (tags || []).forEach(function (t) {
+      var r = el('div', 'tag'); r.appendChild(el('strong', '', t.label)); r.appendChild(el('span', 'sm dim', t.evidence)); box.appendChild(r);
+    });
+    box.hidden = !(tags && tags.length);
   }
   $('cToCard').addEventListener('click', function () { renderCard(); fbResultPool(); show('vCard');preferenceGame('card'); });
   $('cOther').addEventListener('click', leaveToHome);
   function replayChampion() {
     if (game.mode !== 'arena') return preview(game.pool, 'shuffle');
-    game = PKArena.create(game.pool); busy = false;preferenceGame('started');
-    $('aNotice').textContent = '第一場：隨機兩部，選出第一部擂主。';
+    game = PKArena.create(game.pool, game.pool.big ? arenaOpts() : { meta: typeof PK_TMDB !== 'undefined' ? PK_TMDB : null }); busy = false;preferenceGame('started');
+    $('aNotice').textContent = arenaFirstNotice();
     renderArena(); show('vArena');
   }
   $('cShuffle').addEventListener('click', replayChampion);
@@ -2741,6 +3552,7 @@ var PKPreferences = (function () {
     ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
     if (opt) opt.out={posMax:0};
     const isArena=R.mode==='arena';
+    const hasArenaPersona=isArena && !!R.persona;
     const defense=isArena ? (R.defenses===0 ? '最後一場攻下擂台' : '連續守擂 '+R.defenses+' 場') : '';
     const heading=champLabel(R.pool); 
     const statsLine=(S.tag ? S.tag.text+' · ' : '')+(S.pct===0 ? '不到 1% 的局選它當冠軍' : '有 '+S.pct+'% 的局選它當冠軍');
@@ -2848,7 +3660,9 @@ var PKPreferences = (function () {
         y = txt(one('擊敗 '+R.defeatedCount+' 部', 30, 800), x0, y) + 10;
         y = txt(one(defense, 30, 800), x0, y) + 10;
       }
-      y = txt(fit('這是我的冠軍，換你選。', x1-x0, 1, 36, 30, 800), x0, y) + 10;
+      // 淘汰賽有小標籤時，這一行換成標籤（同一格、同高度，不動四款版面）
+      const tagLine = !isArena && R.tags && R.tags.length ? R.tags.map(t => '#' + t.label).join('  ') : '這是我的冠軍，換你選。';
+      y = txt(fit(tagLine, x1-x0, 1, 36, 24, 800), x0, y) + 10;
       y = txt(fit(D.brand + ' / ' + D.site_url, x1-x0, 1, 25, 18, 600), x0, y) + 10;
       if (hasPoster) y = txt(one('海報來源：TMDB', 22, 500), x0, y) + 8;
       y = txt(one('資料截至 ' + D.data_cutoff, 20, 500), x0, y) + 8;
@@ -2893,7 +3707,7 @@ var PKPreferences = (function () {
       // 頂端大字 2026 使用墨黑實心字，確保對比
       bigNum(['2026'], M - 6, 44, W - 2 * M + 12, 250, INK);
       let y = 330;
-      y = txt(one(heading, 40, 800), M, y, { lh: 1.25 }) + 6;
+      y = txt(one(heading, hasArenaPersona ? 60 : 40, 800), M, y, { lh: 1.25 }) + 6;
       const pool = fit(c.pool, W - 2 * M, 2, 32, 24, 700);
       y = txt(pool, M, y, { lh: 1.12 }) + 22;
       hline(M, W - M, y, 10); y += 38;
@@ -2926,6 +3740,9 @@ var PKPreferences = (function () {
       }
       // 右：名次欄，三列平均分配高度
       const rx = px + pw + 56, rw = W - M - rx;
+      if (isArena && R.persona) {
+        profilePanel(rx, py, rw, ph, {label:'我的觀影人格', big:52});
+      } else {
       const lf = listFits(c, rw, 36, 3);
       const blocks = lf.map(f => 64 + 16 + 50 + 14 + th(f, 1.2));
       const free = Math.max(0, ph - blocks.reduce((a, b) => a + b, 0));
@@ -2938,6 +3755,7 @@ var PKPreferences = (function () {
         yy += blocks[i] + free / items(c).length;
         if (i < items(c).length - 1) hline(rx, W - M, yy - free / (items(c).length * 2) - 4, 3);
       });
+      }
       hline(M, W - M, footTop - 26, 3);
       footer(M, W - M, H - 60, PAPER, !!img);
     }
@@ -2946,12 +3764,12 @@ var PKPreferences = (function () {
     function B2(c, stats, img) {
       const T = c.theme;
       rect(0, 0, W, H, PAPER);
-      const head = one(heading, 36, 800), pool = fit(c.pool, W - 2 * M - 120, 2, 32, 24, 700);
+      const head = one(heading, hasArenaPersona ? 60 : 36, 800), pool = fit(c.pool, W - 2 * M - 120, 2, 32, 24, 700);
       const champ = fitTitle(c.champion, W - 2 * M, 120);
-      const bandH = 56 + 45 + 4 + th(pool, 1.12) + 26 + th(champ, 1.1) + 50;
+      const bandH = 56 + (hasArenaPersona ? 75 : 45) + 4 + th(pool, 1.12) + 26 + th(champ, 1.1) + 50;
       const colGap = 36, colW = (W - 2 * M - colGap * (items(c).length - 1)) / items(c).length;
       const lf = listFits(c, colW, 34, 3);
-      const colH = 72 + 14 + 50 + 18 + Math.max(...lf.map(f => th(f, 1.2)));
+      const colH = isArena && R.persona ? 510 : 72 + 14 + 50 + 18 + Math.max(...lf.map(f => th(f, 1.2)));
       const sH = stats ? statsH(W - 2 * M) + 30 : 0;
       const lowH = 60 + colH + 40 + sH + 30 + FOOT_H + 60;
       const bT = H - lowH - bandH;
@@ -2977,7 +3795,8 @@ var PKPreferences = (function () {
       circ(0, pY, 34, PAPER, INK, 6); circ(W, pY, 34, PAPER, INK, 6);
       // 三欄名次
       y = pY + 60;
-      items(c).forEach((it, i) => {
+      if (isArena && R.persona) profilePanel(M, y, W - M * 2, colH, {label:'這個冠軍，透露我的觀影人格', big:60});
+      else items(c).forEach((it, i) => {
         const x = M + i * (colW + colGap);
         if (i) rect(x - colGap / 2 - 1.5, y, 3, colH, INK);
         if (it.n) txt(one(it.n, 72, 800), x, y, { decor: true, lh: 1 });
@@ -2992,6 +3811,7 @@ var PKPreferences = (function () {
     
     
     function C1(c, stats, img) {
+      if (hasArenaPersona) return arenaReport(false, img);
       const T = c.theme, O = 40, G = 20, IW = W - 2 * O, LW = 6, R = 36;
       rect(0, 0, W, H, T.primary);
       grain(0, 0, 300, 420, T.accent, 101);
@@ -3063,6 +3883,7 @@ var PKPreferences = (function () {
     
     
     function C2(c, stats, img) {
+      if (hasArenaPersona) return arenaReport(true, img);
       const T = c.theme;
       rect(0, 0, W, H, PAPER);
       const head = one(heading, 38, 800), pool = fit(c.pool, W - 2 * M - 80, 2, 32, 24, 700);
@@ -3126,6 +3947,231 @@ var PKPreferences = (function () {
       hline(M, W - M, footTop - 26, 3);
       footer(M, W - M, H - 60, PAPER, !!img);
     }
+    // 分享資料只取本局既有紀錄。敘述讀 tags.js；不把勝率當人格強度或觀看比例。
+    function profileData() {
+      const P = R.persona, lines = arenaPersonaLines(P, R);
+      const source = typeof PK_TAGS !== 'undefined' && PK_TAGS.share_persona || {};
+      const key = P.type === 'group' ? arenaPersonaKey(P) : P.type;
+      const description = source.profiles && source.profiles[key];
+      const depth = P.type === 'group' && source.depth && source.depth[P.depth];
+      const tags = arenaTags(R);
+      const records = R.records || [], winners = new Set(records.map(r => r.winner.film_id || r.winner.title));
+      const evidence = [];
+      if (P.type === 'group') {
+        evidence.push('本局主偏好：' + P.groupLabel + (P.secondary ? '；也喜歡' + P.secondary : '') + '。');
+        if (P.nicheWins > 0) evidence.push('在主偏好類型裡，較冷門的作品勝出 ' + P.nicheWins + ' 次。');
+      } else if (P.type === 'explorer') evidence.push('這一局跨越的偏好：' + (P.groups || []).join('、') + '。');
+      if (tags[0] && tags[0].evidence) evidence.push(tags[0].evidence);
+      return {name:arenaPersonaLabel(P), quote:lines[0], body:description ? description + (depth || '') : lines[1],
+        tags:[...new Set(tags.map(t => t.label).concat((P.platforms || []).map(t => t.label)))],
+        evidence:evidence.slice(0,2), platforms:P.platforms || [],
+        winningWorks:[...new Map(records.slice().reverse().filter(r => r.winner.film_id !== R.champion.film_id)
+          .map(r => [r.winner.film_id || r.winner.title, r.winner.title])).values()].slice(0,2),
+        matches:records.length, swaps:records.filter(r => r.swapped).length, winners:winners.size};
+    }
+    // 指標的名稱、數值與 unseen 限制，統一由結果頁共用的 arenaStats 提供。
+    function profileMetrics(x, y, w, stats) {
+      const gap = w < 600 ? 12 : 20, h = w < 600 ? 142 : 164;
+      const cw = (w - gap * (stats.length - 1)) / stats.length;
+      stats.forEach((s,i) => {
+        const left = x + i * (cw + gap), center = left + cw / 2;
+        rr(left,y,cw,h,24,'#FFFFFF',INK,4);
+        const label = fit(s[0],cw-24,1,w < 600 ? 23 : 28,18,800);
+        txt(label,center,y+18,{align:'center',lh:1.1});
+        const percentSize = w < 600 ? 22 : 30;
+        const value = fit(String(s[1]),cw-40-percentSize,1,w < 600 ? 54 : 78,30,800);
+        F(value.size,value.weight);
+        const valueW = mw(String(s[1]));
+        F(percentSize,800);
+        const groupW = valueW + 4 + mw('%'), vx = center - groupW / 2;
+        const valueY = y + (w < 600 ? 61 : 62);
+        txt(value,vx,valueY,{lh:1});
+        // 百分號靠近數字底緣，不與數字爭搶視覺層級。
+        txt(one('%',percentSize,800),vx+valueW+4,valueY+value.size-percentSize,{lh:1});
+      });
+      return y + h;
+    }
+    // 人格象徵物：純幾何與物件，沒有臉或肢體；240 單位原生 Canvas 路徑。
+    function drawPersonaSymbol(x, y, size, P) {
+      const source = typeof PK_TAGS !== 'undefined' && PK_TAGS.share_persona;
+      const key = P.type === 'group' ? arenaPersonaKey(P) : P.type;
+      const spec = source && source.symbols && source.symbols[key];
+      if (!spec) return;
+      const k=size/240,a=spec.primary,b=spec.accent,m=spec.motif;
+      function box(px,py,w,h,r,fill,stroke){
+        ctx.beginPath();ctx.roundRect(x+px*k,y+py*k,w*k,h*k,r*k);
+        if(fill){ctx.fillStyle=fill;ctx.fill();}
+        if(stroke!==false){ctx.strokeStyle=INK;ctx.lineWidth=5*k;ctx.stroke();}
+      }
+      function dot(px,py,r,fill,stroke){
+        ctx.beginPath();ctx.arc(x+px*k,y+py*k,r*k,0,Math.PI*2);
+        if(fill){ctx.fillStyle=fill;ctx.fill();}
+        if(stroke){ctx.strokeStyle=INK;ctx.lineWidth=5*k;ctx.stroke();}
+      }
+      function path(ps,fill,close,width,color){
+        ctx.beginPath();ps.forEach((p,i)=>i?ctx.lineTo(x+p[0]*k,y+p[1]*k):ctx.moveTo(x+p[0]*k,y+p[1]*k));
+        if(close)ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}
+        ctx.strokeStyle=color||INK;ctx.lineWidth=(width||5)*k;ctx.stroke();
+      }
+      function burst(cx,cy,r,fill){
+        const ps=[];for(let i=0;i<16;i++){const t=i*Math.PI/8-Math.PI/2,rr=i%2?r*.52:r;ps.push([cx+Math.cos(t)*rr,cy+Math.sin(t)*rr]);}
+        path(ps,fill,true,4);
+      }
+      function ticket(px,py,w,h,color){
+        box(px,py,w,h,7,color);path([[px+w*.26,py+8],[px+w*.26,py+h-8]],null,false,3);
+        path([[px+w*.43,py+h*.38],[px+w*.82,py+h*.38]],null,false,3);
+        path([[px+w*.43,py+h*.63],[px+w*.70,py+h*.63]],null,false,3);
+      }
+      function frame(px,py,w,h,color){
+        box(px,py,w,h,8,INK);box(px+15,py+11,w-30,h-22,3,color);
+        [py+13,py+h-23].forEach(v=>{box(px+4,v,5,9,1,PAPER,false);box(px+w-9,v,5,9,1,PAPER,false);});
+      }
+      ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+      if(m==='shield'){
+        dot(120,121,80,b);path([[60,52],[120,31],[181,52],[175,139],[120,204],[65,139]],a,true);
+        ticket(78,77,83,58,PAPER);path([[96,157],[120,179],[146,149]],null,false,8,PAPER);
+      }else if(m==='screen'){
+        path([[54,72],[207,32],[207,185],[54,147]],b,true);
+        box(29,66,164,107,14,a);box(40,77,142,85,6,PAPER);burst(111,119,30,b);
+        path([[110,176],[110,201],[77,201],[145,201]],null,false,7);
+      }else if(m==='ghost'){
+        box(36,46,151,159,20,a);ticket(57,69,111,67,PAPER);
+        path([[63,176],[88,148],[112,175],[138,145],[163,176]],null,false,7,b);burst(190,54,26,b);
+      }else if(m==='candle'){
+        dot(125,123,82,a);path([[161,79],[196,184],[138,181]],INK,true);
+        box(76,115,63,66,10,PAPER);box(61,181,94,15,6,b);
+        path([[108,112],[83,83],[107,33],[131,82]],b,true);path([[107,92],[99,77],[108,59],[116,78]],PAPER,true,3);
+      }else if(m==='action'){
+        burst(125,118,94,b);frame(64,59,115,129,a);
+        path([[101,91],[101,156],[151,124]],PAPER,true,4);
+        path([[26,83],[48,83]],null,false,6);path([[23,112],[44,112]],null,false,6);path([[190,166],[211,166]],null,false,6);
+      }else if(m==='loupe'){
+        frame(33,52,139,125,PAPER);box(53,73,45,35,3,a);box(108,73,45,35,3,b);path([[54,133],[116,133]],null,false,5);
+        dot(156,133,40,b,true);dot(156,133,28,PAPER,true);path([[185,163],[207,193]],null,false,15);
+        path([[143,133],[153,144],[174,120]],null,false,5);
+      }else if(m==='seat'){
+        ticket(28,37,91,54,b);box(75,72,105,94,22,a);
+        box(56,139,28,56,11,a);box(170,139,28,56,11,a);box(78,161,98,36,11,b);
+        path([[86,199],[86,213],[169,213],[169,199]],null,false,6);path([[94,106],[160,106]],null,false,4,PAPER);
+      }else if(m==='home'){
+        dot(117,124,87,b);path([[37,97],[117,33],[201,97]],a,true);box(55,98,128,100,6,PAPER);
+        box(77,118,84,54,8,a);box(87,128,64,34,4,PAPER);path([[102,179],[140,179]],null,false,4);
+      }else if(m==='orbit'){
+        dot(119,113,65,a,true);path([[38,156],[80,157],[137,135],[184,103],[203,76]],null,false,8);
+        path([[38,156],[34,136],[57,108]],null,false,5);dot(194,81,13,b,true);
+        box(141,143,37,67,9,b);dot(160,158,6,INK);path([[152,183],[168,183]],null,false,4);burst(62,50,20,b);
+      }else if(m==='mug'){
+        dot(177,126,30,a,true);dot(177,126,17,PAPER,true);box(58,76,105,103,15,PAPER);box(58,150,105,29,8,a);
+        box(41,183,144,13,6,b);path([[80,58],[73,43],[83,26]],null,false,5);path([[118,58],[111,42],[122,25]],null,false,5);
+        ticket(27,116,38,43,b);
+      }else if(m==='scroll'){
+        box(55,44,125,151,12,PAPER);dot(56,63,22,b,true);dot(179,175,22,b,true);
+        path([[77,80],[153,80]],null,false,6);path([[77,106],[143,106]],null,false,6);path([[77,132],[127,132]],null,false,6);
+        box(111,154,34,48,4,a);path([[120,163],[136,163]],null,false,3,PAPER);
+      }else if(m==='noir'){
+        box(43,62,148,125,15,a);box(57,77,120,75,7,PAPER);path([[98,59],[79,36]],null,false,5);path([[137,59],[157,36]],null,false,5);
+        box(61,155,111,51,6,b);path([[68,169],[163,169]],null,false,4);path([[78,157],[91,169]],null,false,5);path([[107,157],[120,169]],null,false,5);path([[136,157],[149,169]],null,false,5);
+      }else if(m==='headphones'){
+        dot(121,116,81,b);box(73,65,97,134,12,PAPER);path([[88,94],[151,94]],null,false,5);path([[88,117],[142,117]],null,false,5);path([[88,140],[132,140]],null,false,5);
+        path([[52,129],[52,69],[78,41],[160,41],[188,69],[188,129]],null,false,12);
+        box(38,103,28,61,11,a);box(174,103,28,61,11,a);
+      }else if(m==='passport'){
+        path([[32,75],[82,55],[142,74],[205,54],[205,171],[145,193],[82,174],[32,193]],PAPER,true);
+        path([[82,65],[82,163]],null,false,4);path([[144,83],[144,181]],null,false,4);
+        box(65,86,97,120,11,a);dot(114,130,27,b,true);path([[88,130],[140,130]],null,false,3);path([[114,104],[114,156]],null,false,3);path([[93,177],[135,177]],null,false,4,PAPER);
+      }else if(m==='sprout'){
+        dot(117,139,68,a,true);dot(117,139,20,PAPER,true);
+        [0,2,4].forEach(v=>{const t=v*Math.PI/3;dot(117+Math.cos(t)*44,139+Math.sin(t)*44,11,PAPER,true);});
+        path([[119,74],[119,35]],null,false,5);path([[117,55],[83,28],[80,54],[117,69]],b,true);path([[123,42],[157,22],[161,47],[123,59]],b,true);
+      }
+      // 觀影深度只改角落印記，保留象徵物本身的識別。
+      if(P.depth==='deep')burst(192,193,20,b);
+      else if(P.depth==='casual')ticket(170,178,43,28,b);
+      ctx.restore();
+    }
+    // 同一份人格資料，依欄寬與高度重新排版，完整保留文字；指標格保留固定可讀尺寸。
+    function profilePanel(x, y, w, h, options) {
+      const o = options || {}, p = profileData(), blocks = [];
+      const source = typeof PK_TAGS !== 'undefined' && PK_TAGS.share_persona;
+      const key = R.persona.type === 'group' ? arenaPersonaKey(R.persona) : R.persona.type;
+      const hasSymbol = !!(source && source.symbols && source.symbols[key]);
+      const baseArt = hasSymbol ? (w < 600 ? 148 : 192) : 0;
+      const st = arenaStats(R.persona);
+      blocks.push({text:p.body,size:28,weight:500,gap:22,lh:1.4});
+      if(st.length)blocks.push({metrics:st,height:w<600?142:164,gap:22});
+      if(o.evidence)p.evidence.forEach(t=>blocks.push({text:t,size:25,weight:600,gap:16,lh:1.35}));
+      if(p.tags.length)blocks.push({text:p.tags.map(t=>'#'+t).join('  '),size:24,weight:800,gap:0,lh:1.4});
+      let fits, height, header, headH, artSize;
+      for(let scale=1;scale>=.5;scale-=.025){
+        artSize=baseArt*scale;
+        const headW=w-(hasSymbol?artSize+16:0);
+        header=[fit(o.label||'我的觀影人格',headW,99,Math.max(18,Math.floor(26*scale)),Math.max(18,Math.floor(26*scale)),800),
+          fit(p.name,headW,99,Math.max(24,Math.floor((o.big||64)*scale)),Math.max(24,Math.floor((o.big||64)*scale)),800)];
+        if(p.quote)header.push(fit(p.quote,headW,99,Math.max(20,Math.floor(32*scale)),Math.max(20,Math.floor(32*scale)),800));
+        headH=Math.max(artSize,header.reduce((v,f)=>v+th(f,1.2)+14,0));
+        fits=blocks.map(b=>b.metrics?null:fit(b.text,w,99,Math.max(18,Math.floor(b.size*scale)),Math.max(18,Math.floor(b.size*scale)),b.weight));
+        height=headH+22+fits.reduce((v,f,i)=>v+(blocks[i].metrics?blocks[i].height:th(f,blocks[i].lh||1.25))+blocks[i].gap,0);
+        if(height<=h)break;
+      }
+      let yy=y+Math.max(0,(h-height)/2),hy=yy;
+      header.forEach(f=>{hy=txt(f,x,hy,{lh:1.2})+14;});
+      if(hasSymbol)drawPersonaSymbol(x+w-artSize,yy+(headH-artSize)/2,artSize,R.persona);
+      yy+=headH+22;
+      fits.forEach((f,i)=>{yy=(blocks[i].metrics?profileMetrics(x,yy,w,blocks[i].metrics):txt(f,x,yy,{lh:blocks[i].lh||1.25}))+blocks[i].gap;});
+    }
+    // C、D 先揭曉年度冠軍，再以人格與指標解讀選擇；海報與片名優先分配空間。
+    function arenaReport(journey, img) {
+      const T = c.theme, O = 40, IW = W - O * 2, p = profileData();
+      const footH = FOOT_H + 68, footY = H - O - footH;
+      rect(0,0,W,H,journey ? PAPER : T.primary);
+      if (!journey) grain(0,0,260,210,T.accent,101);
+      // 年度冠軍是大標題，人格不再佔據頁首。
+      rr(O,O,IW,166,36,PAPER,INK,6);
+      txt(fit(heading,IW-64,1,72,48,800),O+32,O+24,{lh:1.16});
+      txt(fit(c.pool,IW-64,2,28,24,600),O+32,O+112,{lh:1.12});
+      const heroY = 228, heroH = 750, pad = 28, pw = 444, ph = heroH - pad * 2;
+      rr(O,heroY,IW,heroH,36,PAPER,INK,6);
+      // 兩款採左右不同構圖，海報寬度由原本 236 增為 444。
+      const px = journey ? W-O-pad-pw : O+pad, py = heroY+pad;
+      const rx = journey ? O+32 : px+pw+32;
+      const rw = journey ? px-32-rx : W-O-32-rx;
+      rr(px,py,pw,ph,24,T.primary,INK,5);
+      if (img) cover(img,px+8,py+8,pw-16,ph-16,18);
+      else {
+        bigNum(['01'],px+28,py+36,pw-56,ph-72,T.text);
+        star(px+pw-58,py+64,42,T.accent,INK,4);
+        circ(px+64,py+ph-70,40,T.accent,INK,4);
+      }
+      let yy = txt(one(journey ? '最後一場，我選擇留下' : '我的年度最愛',28,800),rx,heroY+42) + 26;
+      // 短片名以 128px 呈現；長片名沿用全文換行與縮字規則。
+      const title = fitTitle(c.champion,rw,128);
+      yy = txt(title,rx,yy,{lh:1.12}) + 30;
+      if (p.quote) yy = txt(fit(p.quote,rw,4,34,26,700),rx,yy,{lh:1.3}) + 26;
+      const context = [];
+      if (journey) {
+        context.push('本局 ' + p.matches + ' 次選擇 · 換擂 ' + p.swaps + ' 次');
+        if (R.runnerUp) context.push('最後對手：' + R.runnerUp.title);
+        if (p.winningWorks.length) context.push('也曾勝出：' + p.winningWorks.join('、'));
+      } else {
+        context.push(defense);
+        p.evidence.forEach(t => context.push(t));
+      }
+      const available = heroY+heroH-32-yy;
+      let fits, total;
+      for (let size=26;size>=18;size-=2) {
+        fits=context.map(t=>fit(t,rw,99,size,size,600));
+        total=fits.reduce((h,f)=>h+th(f,1.3)+16,0);
+        if(total<=available) break;
+      }
+      fits.forEach(f=>{yy=txt(f,rx,yy,{lh:1.3})+16;});
+      // 人格為冠軍的解讀：保留完整敘述與三指標，縮成下方一個區塊。
+      const profileY=heroY+heroH+22, profileH=footY-22-profileY;
+      rr(O,profileY,IW,profileH,36,PAPER,INK,6);
+      profilePanel(O+32,profileY+24,IW-64,profileH-48,
+        {big:60,hideLabel:true,hideQuote:true});
+      rr(O,footY,IW,footH,36,PAPER,INK,6);
+      footer(O+32,W-O-32,H-O-34,PAPER,!!img);
+    }
     ({a:A2,b:B2,c:C1,d:C2}[style] || A2)(c, !isArena && S.mode==='ok', img);
   }
 
@@ -3188,6 +4234,13 @@ var PKPreferences = (function () {
       $(prefix+'ChampionsOpen').disabled=count===0;
       $(prefix+'ChampionsThumb').src=championsHomeURL;
       $(prefix+'ChampionsStorage').textContent=PK_LOCAL_PREVIEW?'本機預覽不保存示範冠軍。':myChampions.persistent()?'只保存在這個瀏覽器，回來可以繼續累積；每類保留最新冠軍。':'這個瀏覽器目前無法保存，冠軍只會保留到關閉或重新整理這個分頁。';
+      var ap=myAch.progress();if(count) $(prefix+'ChampionsProgress').textContent='已拿 '+ap.count+'／'+ap.total+' 類冠軍・電影 '+ap.film.count+'／'+ap.film.total+'・影集 '+ap.series.count+'／'+ap.series.total+'。電影與影集，一張分享。';
+      var achs=myAch.list(),row=$(prefix+'AchRow'),alist=$(prefix+'AchList');row.textContent='';alist.textContent='';
+      achs.forEach(function (a) {
+        if(a.unlocked) row.appendChild(el('span','ach-badge',a.name));
+        var it=el('div','ach-item'+(a.unlocked?'':' locked'));it.appendChild(el('strong','',(a.unlocked?'🏆 ':'')+a.name));it.appendChild(el('span','dim',a.desc));alist.appendChild(it);
+      });
+      $(prefix+'AchSummary').textContent='查看所有成就（'+achs.filter(function (a) { return a.unlocked; }).length+'／'+achs.length+'）';
       var list=$(prefix+'ChampionsList');list.textContent='';
       slots.forEach(function (slot) {
         var item=el('div','champions-item');item.appendChild(el('strong','',slot.pool.display_name));
@@ -3245,7 +4298,7 @@ var PKPreferences = (function () {
   });
   $('collectionClear').addEventListener('click',function () {
     if(!window.confirm('清除這個瀏覽器保存的所有類別冠軍？清除後需要重新玩，已下載的圖片不受影響。')) return;
-    if(!myChampions.clear()) { collectionStatus('目前無法清除保存資料，請稍後重試。',true);return; }
+    if(!myChampions.clear() || !myAch.clear()) { collectionStatus('目前無法清除保存資料，請稍後重試。',true);return; }
     ++collectionSeq;collectionCanvas=null;renderHome();show(currentCategory?'vHome':'vEntry');
   });
 
@@ -3255,7 +4308,9 @@ var PKPreferences = (function () {
   }
   function updateShareSelection() {
     var index=currentShareIndex();
-    var label=SHARE_PAGES[index].label;
+    var result = resultInfo();
+    var names = typeof PK_TAGS !== 'undefined' && PK_TAGS.share_persona && PK_TAGS.share_persona.versions;
+    var label=result && result.mode==='arena' && result.persona && names ? names[SHARE_PAGES[index].key] : SHARE_PAGES[index].label;
     $('styleHint').textContent=(index+1)+' / '+SHARE_PAGES.length+' · '+label;
     var dots=$('shareDots');
     if (dots.children) Array.from(dots.children).forEach(function (dot,i) { dot.classList.toggle('on',i===index); });
@@ -3377,7 +4432,7 @@ var PKPreferences = (function () {
   /* ---------- 7. 分享 ---------- */
   function shareText() {
     var R = resultInfo();
-    if (R.mode === 'arena') return champLabel(R.pool) + '（擂台模式）：' + q(R.champion.title) + '\n' + arenaDefense(R) + '・亞軍' + q(R.runnerUp.title) + '\n你的冠軍是哪一部？ ' + siteUrl('share');
+    if (R.mode === 'arena') return champLabel(R.pool) + '（擂台模式）：' + q(R.champion.title) + (R.persona ? '\n我的觀影人格：' + arenaPersonaLabel(R.persona) : '') + '\n' + arenaDefense(R) + '・亞軍' + q(R.runnerUp.title) + '\n你的冠軍是哪一部？ ' + siteUrl('share');
     return (D.is_draft ? '【原型測試・片單暫定】\n' : '') +
       champLabel(R.pool) + '：' + q(R.champion.title) + '\n' +
       '亞軍 ' + q(R.runnerUp.title) + '・' + (R.thirdPlace ? '季軍 ' + q(R.thirdPlace.title) + '・第四名 ' + q(R.fourthPlace.title) : '四強 ' + R.semis.map(function (e) { return q(e.title); }).join('、')) + '\n' +
@@ -3529,6 +4584,7 @@ var PKPreferences = (function () {
       if (e.key === 'ArrowUp' || e.key === '1') { e.preventDefault(); chooseArena($('arenaA')); }
       else if (e.key === 'ArrowDown' || e.key === '2') { e.preventDefault(); chooseArena($('arenaB')); }
       else if (e.key === 'Backspace') { e.preventDefault(); $('aUndo').click(); }
+      else if ((e.key === '0' || e.key === 's') && !$('aSkip').hidden) { e.preventDefault(); $('aSkip').click(); }
       return;
     }
     if (!$('vBattle').classList.contains('on')) return;
@@ -3550,7 +4606,7 @@ var PKPreferences = (function () {
     box.appendChild(el('p','xs dim','只代表參與結果，不是不重複人數；各玩法及片單分開統計。'));
   }
   function preferenceGame(event) {
-    if(!game || !PKPreferences.enabled(D))return;
+    if(!game || game.adaptive || !PKPreferences.enabled(D))return;   // 自適應擂台出場順序非隨機，待站長決定統計方式前不送
     var subject=game;
     PKPreferences.mark(D,subject,subject.mode,subject.pool,event).then(function(r){
       if(game!==subject||event!=='completed')return;
@@ -3590,7 +4646,7 @@ var PKPreferences = (function () {
     b.addEventListener('dragend',function(){tierDrag=null;document.querySelectorAll('.tier-row.dragover').forEach(function(n){n.classList.remove('dragover');});});
     return b;
   }
-  var tierFilter = {kind:'all',quarter:0};
+  var tierFilter = {region:'all',genre:'all',quarter:0};
   function tierChips(box,options,key){
     box.textContent='';box.hidden=options.length<3;
     options.forEach(function(o){var b=el('button','tier-chip',o[1]);b.type='button';b.setAttribute('aria-pressed',String(tierFilter[key]===o[0]));
@@ -3598,23 +4654,35 @@ var PKPreferences = (function () {
   }
   function tierRenderPending() {
     var pending=PKTier.pending(tierState),term=$('tierSearch').value.trim().toLocaleLowerCase();
-    var kinds=[['all','全部'],['main','正選']];if(tierState.alt.size)kinds.push(['alt','備選']);
     var qs=PKTier.quarters(tierState);if(!qs.includes(tierFilter.quarter))tierFilter.quarter=0;
-    if(!tierState.alt.size&&tierFilter.kind==='alt')tierFilter.kind='all';
-    tierChips($('tierKindChips'),kinds,'kind');
+    var rs,gs=[];
+    if(tierState.pool.big){
+      // 大池：地區、類型照 data/tags.js 的固定順序，只列這一版有的
+      var V=PKBig.vocab(),hr=new Set(),hg=new Set();
+      tierState.entries.forEach(function(e){var t=PKBig.tags(e);hr.add(t.region);t.genres.forEach(function(g){hg.add(g);});});
+      rs=V.regions.filter(function(x){return hr.has(x);});gs=V.genres.filter(function(x){return hg.has(x);});
+    } else rs=PKTier.regions(tierState);
+    if(rs.indexOf(tierFilter.region)<0)tierFilter.region='all';
+    if(gs.indexOf(tierFilter.genre)<0)tierFilter.genre='all';
+    tierChips($('tierKindChips'),[['all','全部']].concat(rs.map(function(r){return [r,r];})),'region');
+    tierChips($('tierGenreChips'),[['all','全部']].concat(gs.map(function(g){return [g,g];})),'genre');
     tierChips($('tierQuarterChips'),[[0,'全年']].concat(qs.map(function(q){return [q,(q*3-2)+'–'+(q*3)+' 月上映'];})),'quarter');
+    $('tierRegionLabel').hidden=$('tierKindChips').hidden;$('tierGenreLabel').hidden=$('tierGenreChips').hidden;$('tierQuarterLabel').hidden=$('tierQuarterChips').hidden;
     $('tierPending').textContent='';
     pending.forEach(function(id){if(PKTier.matches(tierState,id,tierFilter,term))$('tierPending').appendChild(tierFilm(id));});
-    var shown=$('tierPending').children.length,filtered=!!term||tierFilter.kind!=='all'||!!tierFilter.quarter;
+    var shown=$('tierPending').children.length,filtered=!!term||tierFilter.region!=='all'||tierFilter.genre!=='all'||!!tierFilter.quarter;
     $('tierPendingCount').textContent='（'+(filtered?'顯示 '+shown+'／':'')+pending.length+' 部）';
     $('tierNoMatch').hidden=!filtered || !!shown;
   }
-  $('pTier').addEventListener('click',function(){
-    if(!preGame)return;
-    if(!tierState || tierState.pool.id!==preGame.pool.id)tierState=PKTier.create(preGame.pool);
-    tierActive=null;$('tierSearch').value='';tierFilter={kind:'all',quarter:0};
+  /** 分級：直接用這一版的大池（不經過選類型）。同一版回來時保留已排好的結果。 */
+  function openTier(category){
+    if(game)return;
+    var big=PKBig.pool(D,category);
+    if(!tierState || tierState.pool.id!==big.id)tierState=PKTier.create(big);
+    tierActive=null;$('tierSearch').value='';tierFilter={region:'all',genre:'all',quarter:0};
+    if (!(history.state && history.state.pk)) history.pushState({ pk: 'tier' }, '');
     tierRenderBoard();show('vTier');preferenceTier('started');
-  });
+  }
   $('tierSearch').addEventListener('input',tierRenderPending);
   $('tierBack').addEventListener('click',function(){tierActive=null;leaveToHome();});
   function tierPlace(id,to,before){PKTier.move(tierState,id,to,before);tierActive=null;tierRenderBoard();}
