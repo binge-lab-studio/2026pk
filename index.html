@@ -2904,7 +2904,7 @@ var PKPreferences = (function () {
     return m;
   }
 
-  // 只在此分頁記住已試過的路徑（包含失敗），下一組命中時沿用同一張圖片。
+  // 只在此分頁記住已成功載入的路徑，下一組命中時沿用同一張圖片；失敗或逾時不記住，下次出現時重試。
   var posters = new Map();
   function loadPoster(entry) {
     if (PK_LOCAL_PREVIEW && previewNoPoster) return null;
@@ -2918,11 +2918,14 @@ var PKPreferences = (function () {
         function finish(ok) {
           clearTimeout(timer);
           img.onload = img.onerror = null;
-          if (!ok) img.removeAttribute('src');
+          if (!ok) {
+            img.removeAttribute('src');
+            posters.delete(path);
+          }
           resolve(ok ? img : null);
         }
-        var timer = setTimeout(function () { finish(false); }, 3000);
-        img.onload = function () { finish(true); };
+        var timer = setTimeout(function () { finish(false); }, 8000);
+        img.onload = function () { finish(!!img.naturalWidth); };
         img.onerror = function () { finish(false); };
         img.src = PKVisual.poster(entry, 'w185');
       }));
