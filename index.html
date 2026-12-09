@@ -15,10 +15,10 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261209cinephile4"></script>
-<script src="data/tmdb.js?v=20261209cinephile4"></script>
+<script src="data/pools.js?v=20261209collectionawards"></script>
+<script src="data/tmdb.js?v=20261209collectionawards"></script>
 <!-- 擂台／分級大池用的地區與類型標籤；改標籤時 ?v= 也要改 -->
-<script src="data/tags.js?v=20261209cinephile4"></script>
+<script src="data/tags.js?v=20261209collectionawards"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PK_LOCAL_PREVIEW = (function () {
@@ -628,6 +628,7 @@ button:focus-visible,.s.tap:focus-visible{outline:3px solid #111111;outline-offs
 .champions-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
 .champions-item{min-width:0;padding:10px 0;border-top:1px solid var(--rule)}
 .champions-item strong{display:block;font-size:14px}.champions-item span{display:block;overflow-wrap:anywhere;margin-top:5px;font-size:14px}
+.collection-pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto}.collection-pager[hidden]{display:none}.collection-pager .btn{width:auto;margin:0;min-height:48px}.collection-pager span{white-space:nowrap;font-size:14px}
 #vCollection{max-width:640px;margin:auto;padding-bottom:20px}
 #collectionPreview{display:block;width:min(100%,340px);height:auto;margin:18px auto;border:1px solid var(--ink)}
 #collectionMsg{min-height:24px}
@@ -636,7 +637,7 @@ button:focus-visible,.s.tap:focus-visible{outline:3px solid #111111;outline-offs
 .ach-badge{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;border:1.5px solid var(--ink);border-radius:999px;font-size:13px;font-weight:800;background:var(--paper)}
 .ach-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .ach-item{min-width:0;padding:8px 0;border-top:1px solid var(--rule)}.ach-item strong{display:block;font-size:14px}.ach-item span{display:block;font-size:13px;overflow-wrap:anywhere}
-.ach-item.locked{opacity:.45}
+.ach-item.locked{grid-column:1/-1;color:var(--muted);font-size:13px;line-height:1.6}
 .ach-toast{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);font-weight:800;transition:opacity .4s}
 .ach-toast[hidden]{display:none}.ach-toast.fade{opacity:0}.ach-toast button{margin-left:auto;min-width:44px;min-height:44px;border:0;background:none;font-size:18px;cursor:pointer}
 @media(max-width:360px){.ach-list{grid-template-columns:minmax(0,1fr)}}
@@ -977,9 +978,14 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
     <h2 class="share-heading" id="collectionTitle">我的各類冠軍</h2>
     <p class="sm dim share-sub" id="collectionProgress"></p>
     <img id="collectionPreview" alt="我的年度影視冠軍合輯，可長按儲存">
+    <div class="collection-pager" id="collectionPager" role="group" aria-label="切換冠軍合輯圖片" hidden>
+      <button class="btn" id="collectionPrev" type="button" aria-label="上一張冠軍合輯">← 上一張</button>
+      <span id="collectionPageLabel" role="status" aria-live="polite"></span>
+      <button class="btn" id="collectionNext" type="button" aria-label="下一張冠軍合輯">下一張 →</button>
+    </div>
     <p class="sm" id="collectionMsg" role="status" aria-live="polite"></p>
     <button class="btn go" id="collectionShare" disabled>分享這張合輯</button>
-    <button class="btn" id="collectionDownload" disabled>下載圖片</button>
+    <button class="btn" id="collectionDownload" disabled>下載這張圖片</button>
     <p class="xs dim">圖片在你的裝置產生，不會上傳；也可以直接長按圖片儲存。</p>
     <p class="xs dim">每個類別保留最新選出的冠軍。想換一部，就回到該類別再玩一次。</p>
     <button class="champions-clear" id="collectionClear">清除我的冠軍清單</button>
@@ -2117,7 +2123,7 @@ var PKPreferences = (function () {
   /** 成就解鎖提示：一條小橫幅，4 秒淡出，可點掉；不擋按鈕。 */
   function showAchToast(list) {
     if (!list || !list.length) return;
-    $('achToastText').textContent = '🏆 解鎖成就：' + list.map(function (a) { return a.name; }).join('、');
+    $('achToastText').textContent = '🏆 解鎖成就：' + list.map(function (a) { return a.name+'（'+a.desc+'）'; }).join('、');
     var t = $('achToast'); t.classList.remove('fade'); t.hidden = false; clearTimeout(achTimer);
     achTimer = setTimeout(function () { t.classList.add('fade'); achTimer = setTimeout(function () { t.hidden = true; }, 400); }, 4000);
   }
@@ -4178,68 +4184,146 @@ var PKPreferences = (function () {
 
 
   // 冠軍合輯只呈現每一類別的最新冠軍，不把賽程／四強推論成喜好排名。
-  function drawChampionsCard(cv, slots, photos) {
-    cv.width=1080; cv.height=1920;
-    var c=cv.getContext('2d'), ink='#111111', paper='#FBF7F2';
-    photos=photos || {};
-    function fill(x,y,w,h,color) { c.fillStyle=color;c.fillRect(x,y,w,h); }
-    function text(value,x,y,w,h,big,color,weight) {
-      var f;
-      for(var size=big;size>=10;size-=2) {
-        c.font=(weight || 800)+' '+size+'px '+FONT;
-        var lines=wrapLines(c,String(value),w);f={size:size,lines:lines};
-        if(lines.length*size*1.2<=h) break;
-      }
-      drawLines(c,f,x,y+f.size,1.2,color || ink,weight || 800,'left');
-    }
-    fill(0,0,1080,1920,paper);fill(0,0,1080,18,ink);
-    text('MY '+cardYear+' / 我的年度最愛',64,60,952,50,30,ink,700);
-    text('我的年度影視冠軍',64,148,952,120,88,ink,950);
-    var completed=slots.filter(function (s) { return !!s.entry; }).length;
-    text('已選出 '+completed+' / '+slots.length+' 個類別的冠軍',64,286,952,55,34,ink,700);
-    var columns=[slots.filter(function (s) { return (s.pool.category || 'film')==='film'; }),slots.filter(function (s) { return s.pool.category==='series'; })];
-    var rows=Math.max(1,columns[0].length,columns[1].length),rh=Math.min(190,1320/rows);
-    columns.forEach(function (column,ci) {
-      var x=64+ci*488;
-      text(ci===0?'電影 FILM':'影集 SERIES',x,365,464,45,26,ink,900);
-      column.forEach(function (slot,i) {
-        var y=430+i*rh, theme=PKVisual.themes[slot.pool.id] || PKVisual.themes['boxoffice-32'];
-        fill(x,y,464,rh-12,'#F1ECE6');fill(x,y,464,34,theme.primary);
-        text(slot.pool.display_name.replace(/^今年的/,''),x+14,y+3,436,28,22,theme.text,800);
-        if (!slot.entry) { text('還沒選出冠軍',x+18,y+70,428,rh-85,30,'#55504A',500);return; }
-        var image=photos[slot.pool.id], px=x+14, py=y+47, pw=82, ph=rh-72;
-        fill(px,py,pw,ph,paper);
-        if(image) {
-          var scale=Math.max(pw/image.naturalWidth,ph/image.naturalHeight),sw=pw/scale,sh=ph/scale;
-          c.drawImage(image,(image.naturalWidth-sw)/2,0,sw,sh,px,py,pw,ph);
-        } else { text('最愛',px+8,py+ph/2-20,pw-16,60,22,ink,900); }
-        text(slot.entry.title,x+112,y+48,336,rh-72,38,ink,900);
-      });
-      if(ci===0 && column.length<rows) text('每個類別，只留一部最愛。',x,430+column.length*rh+38,464,110,32,ink,800);
+  // 六部為母版；依實際收藏分頁，平均分配避免末頁只剩一部。
+  function championCollectionPages(slots) {
+    var won=slots.filter(function (s) { return !!s.entry; }).sort(function (a,b) {
+      return ((a.pool.category || 'film')==='film'?0:1)-((b.pool.category || 'film')==='film'?0:1);
     });
-    if(Object.keys(photos).some(function (key) { return !!photos[key]; })) text('海報來源：TMDB',64,1770,952,30,20,ink,500);
-    fill(64,1820,952,3,ink);
-    text('@tw.binge.lab',64,1850,400,40,24,ink,800);
-    text(D.site_url,500,1850,516,40,21,ink,700);
+    var total=Math.max(1,Math.ceil(won.length/6)), pages=[], offset=0;
+    for(var i=0;i<total;i++) {
+      var size=Math.ceil((won.length-offset)/(total-i));
+      pages.push(won.slice(offset,offset+size));offset+=size;
+    }
+    return pages;
   }
-  var championsHomeRevision=-1, championsHomeURL='', collectionCanvas=null, collectionSeq=0;
+  function drawChampionsCard(cv, slots, photos, page) {
+    cv.width=1080; cv.height=1920;
+    // 直接延伸競賽 C1：主題色外底、米白面板、6px 墨框、36px 圓角。
+    var c=cv.getContext('2d'), paper='#FBF7F2', ink='#111111', theme=PKVisual.themes['boxoffice-32'], accent=theme.accent;
+    photos=photos || {};page=page || {index:0,total:1};
+    c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+    function fill(x,y,w,h,color) { c.fillStyle=color;c.fillRect(x,y,w,h); }
+    function panel(x,y,w,h,r,color,lw) {
+      c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=color;c.fill();
+      c.strokeStyle=ink;c.lineWidth=lw || 6;c.stroke();
+    }
+    function circle(x,y,r,color) {
+      c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill();c.strokeStyle=ink;c.lineWidth=5;c.stroke();
+    }
+    function star(x,y,r,color) {
+      c.beginPath();
+      for(var i=0;i<24;i++) { var t=i*Math.PI/12-Math.PI/2,rr=i%2?r*.48:r;if(i)c.lineTo(x+Math.cos(t)*rr,y+Math.sin(t)*rr);else c.moveTo(x+Math.cos(t)*rr,y+Math.sin(t)*rr); }
+      c.closePath();c.fillStyle=color;c.fill();c.strokeStyle=ink;c.lineWidth=5;c.stroke();
+    }
+    function lines(value,w,size,weight) {
+      c.font=(weight || 700)+' '+size+'px '+FONT;
+      var out=[];
+      String(value).split('\n').forEach(function (paragraph) {
+        var line='', tokens=paragraph.match(/[（(]?[A-Za-z0-9]+(?:['’+–:-][A-Za-z0-9]+)*[）)]?|\s+|./gu) || [''];
+        tokens.forEach(function (token) {
+          if(line && c.measureText(line+token).width>w && /[A-Za-z0-9]/.test(token) && c.measureText(token).width<=w) {
+            out.push(line);line=token;
+          } else {
+            var wrapped=wrapLines(c,line+token,w);
+            out=out.concat(wrapped.slice(0,-1));line=wrapped[wrapped.length-1] || '';
+          }
+        });
+        if(line) out.push(line);
+      });
+      return {size:size,lines:out};
+    }
+    function text(value,x,y,w,size,color,weight,lh) {
+      var f=lines(value,w,size,weight);
+      drawLines(c,f,x,y+size,lh || 1.3,color || ink,weight || 700,'left');
+      return f.lines.length*size*(lh || 1.3);
+    }
+    fill(0,0,1080,1920,theme.primary);
+    Grain.draw(c,0,0,300,420,accent,101);
+    Grain.draw(c,820,1220,260,380,accent,404,{direction:'up',width:160,height:240});
+    panel(40,40,1000,220,36,paper);
+    text(cardYear,72,64,370,144,ink,800,1.1);
+    text('我的年度\n冠軍片單',460,76,480,60,ink,800,1.1);
+    circle(978,100,34,theme.secondary);
+    star(941,77,25,accent);
+    var won=slots.filter(function (s) { return !!s.entry; }).sort(function (a,b) {
+      return ((a.pool.category || 'film')==='film'?0:1)-((b.pool.category || 'film')==='film'?0:1);
+    });
+    var n=won.length, cols=n<=2?1:n<=4?2:3, rows=Math.max(1,Math.ceil(n/cols));
+    var gap=20, rowGap=20, tw=(1000-(cols-1)*gap)/cols, innerW=tw-48, measureW=n===2?478:innerW;
+    var titleSize=n===1?52:n<=2?44:36, labelSize=36;
+    function categoryLabel(slot) {
+      var names={
+        'boxoffice-32':'電影','taiwan-8':'台灣電影','hollywood-16':'好萊塢電影',
+        'horror-16':'恐怖片','anime-16':'日本動畫','cinephile-32':'影迷選片',
+        'series-all-32':'Netflix影集','tw-drama-16':'台劇','series-west-16':'歐美影集',
+        'series-kr-16':'韓劇','series-jp-16':'日劇','series-cn-16':'陸劇',
+        'series-anime-16':'動漫','series-disney-16':'Disney+影集','series-hbo-8':'HBO Max影集'
+      };
+      return '最佳'+(names[slot.pool.id] || slot.pool.display_name.replace(/^今年的?/,''));
+    }
+    var labelH=0,titleH=0;
+    won.forEach(function (slot) {
+      labelH=Math.max(labelH,lines(categoryLabel(slot,n===1?744:measureW),n===1?744:measureW,labelSize).lines.length*labelSize*1.25);
+      titleH=Math.max(titleH,lines(slot.entry.title,n===1?744:measureW,titleSize).lines.length*titleSize*1.35);
+    });
+    labelH+=24;
+    var rowH=(1440-(rows-1)*rowGap)/rows;
+    var ph=Math.min((n===1?744:measureW)*1.5,rowH-48-labelH-14-titleH-18), pw=ph*2/3;
+    if(n===2) { ph=rowH-48;pw=ph*2/3; }
+    var tileH=rowH, top=280;
+    won.forEach(function (slot,i) {
+      var row=Math.floor(i/cols), inRow=Math.min(cols,n-row*cols);
+      var x=40+(1000-(inRow*tw+(inRow-1)*gap))/2+(i%cols)*(tw+gap), y=top+row*(tileH+rowGap);
+      panel(x,y,tw,tileH,36,paper);
+      // 少量用較寬文字區；六部以三欄、兩排的海報牆為母版。
+      var textW=n===1?744:measureW, tx=n===2?x+24+pw+32:x+(tw-textW)/2;
+      var label=categoryLabel(slot,textW), ownLabelH=lines(label,textW,labelSize).lines.length*labelSize*1.25;
+      var pillY=n===2?y+(tileH-(ownLabelH+24+32+titleH))/2:y+24+labelH-ownLabelH-24;
+      panel(tx-8,pillY,textW+16,ownLabelH+24,24,accent,4);
+      text(label,tx,pillY+12,textW,labelSize,ink,800,1.25);
+      var px=n===2?x+24:x+(tw-pw)/2, py=n===2?y+24:y+24+labelH+14, image=photos[slot.pool.id];
+      panel(px-6,py-6,pw+12,ph+12,20,ink,4);
+      if(image && image.naturalWidth>0 && image.naturalHeight>0) {
+        var scale=Math.min(pw/image.naturalWidth,ph/image.naturalHeight),iw=image.naturalWidth*scale,ih=image.naturalHeight*scale;
+        c.drawImage(image,0,0,image.naturalWidth,image.naturalHeight,px+(pw-iw)/2,py+(ph-ih)/2,iw,ih);
+      } else {
+        fill(px,py,pw,ph,accent);
+        fill(px+24,py+24,pw-48,ph-48,paper);
+        circle(px+pw*.3,py+ph*.7,Math.min(pw,ph)*.16,theme.secondary);
+        star(px+pw*.7,py+ph*.3,Math.min(pw,ph)*.2,accent);
+        text('海報暫缺',px+40,py+ph/2-24,pw-80,36,ink,700);
+      }
+      text(slot.entry.title,tx,n===2?pillY+ownLabelH+24+32:py+ph+18,textW,titleSize,ink,700,1.35);
+    });
+    panel(40,1740,1000,140,36,paper);
+    text('影視追劇研究所 / @tw.binge.lab',72,1756,820,28,ink,800);
+    text(D.site_url,72,1798,936,24,ink,700);
+    if(Object.keys(photos).some(function (key) { return !!photos[key]; })) text('海報來源：TMDB',72,1838,820,24,ink,500);
+    if(page.total>1) text((page.index+1)+' / '+page.total,908,1756,100,28,ink,800);
+  }
+
+  var championsHomeRevision=-1, championsHomeURL='', collectionCanvas=null, collectionSeq=0, collectionPages=[], collectionPage=0;
   function renderChampionsHome() {
     var slots=myChampions.slots(),count=myChampions.count();
     if(championsHomeRevision!==myChampions.revision()) {
-      var cv=document.createElement('canvas');drawChampionsCard(cv,slots,{});
+      var cv=document.createElement('canvas');var pages=championCollectionPages(slots),film=slots.filter(function (s) { return s.entry && (s.pool.category || 'film')==='film'; }).length;
+      drawChampionsCard(cv,pages[0],{},{index:0,total:pages.length,film:film,series:count-film});
       championsHomeURL=cv.toDataURL('image/png');championsHomeRevision=myChampions.revision();
     }
     ['entry','home'].forEach(function (prefix) {
-      $(prefix+'ChampionsProgress').textContent=count?'已選出 '+count+' / '+slots.length+' 個類別。電影與影集，一張分享。':'玩完一場，留下你的第一個年度冠軍。';
+      $(prefix+'ChampionsProgress').textContent=count?'已選出 '+count+' / '+slots.length+' 個類別。電影與影集，一起分享。':'玩完一場，留下你的第一個年度冠軍。';
       $(prefix+'ChampionsOpen').disabled=count===0;
       $(prefix+'ChampionsThumb').src=championsHomeURL;
       $(prefix+'ChampionsStorage').textContent=PK_LOCAL_PREVIEW?'本機預覽不保存示範冠軍。':myChampions.persistent()?'只保存在這個瀏覽器，回來可以繼續累積；每類保留最新冠軍。':'這個瀏覽器目前無法保存，冠軍只會保留到關閉或重新整理這個分頁。';
-      var ap=myAch.progress();if(count) $(prefix+'ChampionsProgress').textContent='已拿 '+ap.count+'／'+ap.total+' 類冠軍・電影 '+ap.film.count+'／'+ap.film.total+'・影集 '+ap.series.count+'／'+ap.series.total+'。電影與影集，一張分享。';
+      var ap=myAch.progress();if(count) $(prefix+'ChampionsProgress').textContent='已拿 '+ap.count+'／'+ap.total+' 類冠軍・電影 '+ap.film.count+'／'+ap.film.total+'・影集 '+ap.series.count+'／'+ap.series.total+'。電影與影集，一起分享。';
       var achs=myAch.list(),row=$(prefix+'AchRow'),alist=$(prefix+'AchList');row.textContent='';alist.textContent='';
       achs.forEach(function (a) {
-        if(a.unlocked) row.appendChild(el('span','ach-badge',a.name));
-        var it=el('div','ach-item'+(a.unlocked?'':' locked'));it.appendChild(el('strong','',(a.unlocked?'🏆 ':'')+a.name));it.appendChild(el('span','dim',a.desc));alist.appendChild(it);
+        if(!a.unlocked) return;
+        row.appendChild(el('span','ach-badge',a.name));
+        var it=el('div','ach-item');it.appendChild(el('strong','','🏆 '+a.name));it.appendChild(el('span','dim',a.desc));alist.appendChild(it);
       });
+      var hidden=achs.filter(function (a) { return !a.unlocked; }).length;
+      if(hidden) alist.appendChild(el('div','ach-item locked','？ 還有 '+hidden+' 個隱藏成就——達成後才會公布名稱與條件'));
       $(prefix+'AchSummary').textContent='查看所有成就（'+achs.filter(function (a) { return a.unlocked; }).length+'／'+achs.length+'）';
       var list=$(prefix+'ChampionsList');list.textContent='';
       slots.forEach(function (slot) {
@@ -4249,57 +4333,90 @@ var PKPreferences = (function () {
     });
   }
   function collectionStatus(text, error) { $('collectionMsg').textContent=text;$('collectionMsg').classList.toggle('err',!!error); }
-  function publishCollection(cv,seq) {
+  function selectCollectionPage(index) {
+    if(index<0 || index>=collectionPages.length) return;
+    collectionPage=index;var item=collectionPages[index];collectionCanvas=item.canvas;
+    $('collectionPreview').src=item.url;
+    $('collectionPreview').alt='我的年度冠軍片單，第 '+(index+1)+' 張，共 '+collectionPages.length+' 張，可長按儲存';
+    $('collectionPager').hidden=collectionPages.length<=1;
+    $('collectionPageLabel').textContent='第 '+(index+1)+' / '+collectionPages.length+' 張';
+    $('collectionPrev').disabled=index===0;
+    $('collectionNext').disabled=index===collectionPages.length-1;
+  }
+  function publishCollection(canvases,seq) {
     if(seq!==collectionSeq) return false;
-    var url=cv.toDataURL('image/png');collectionCanvas=cv;$('collectionPreview').src=url;
+    var pages=canvases.map(function (cv) { return {canvas:cv,url:cv.toDataURL('image/png')}; });
+    collectionPages=pages;selectCollectionPage(Math.min(collectionPage,pages.length-1));
     $('collectionShare').disabled=$('collectionDownload').disabled=myChampions.count()===0;
-    championsHomeURL=url;championsHomeRevision=myChampions.revision();
-    ['entry','home'].forEach(function (prefix) { $(prefix+'ChampionsThumb').src=url; });
+    championsHomeURL=pages[0].url;championsHomeRevision=myChampions.revision();
+    ['entry','home'].forEach(function (prefix) { $(prefix+'ChampionsThumb').src=championsHomeURL; });
     return true;
   }
   function openChampions() {
     if(!myChampions.count()) return;
-    var seq=++collectionSeq,revision=myChampions.revision(),slots=myChampions.slots(),plain=document.createElement('canvas');
-    collectionCanvas=null;$('collectionShare').disabled=$('collectionDownload').disabled=true;
-    $('collectionProgress').textContent='已選出 '+myChampions.count()+' / '+slots.length+' 個類別；還沒完成的類別會保留空位。';
-    drawChampionsCard(plain,slots,{});publishCollection(plain,seq);
-    collectionStatus('正在補上冠軍海報，現在也可以分享文字版。');show('vCollection');
-    Promise.all(slots.map(function (slot) { return slot.entry?loadCardPoster(slot.entry,false):Promise.resolve(null); })).then(function (images) {
+    var seq=++collectionSeq,revision=myChampions.revision(),slots=myChampions.slots(),pages=championCollectionPages(slots);
+    var film=slots.filter(function (s) { return s.entry && (s.pool.category || 'film')==='film'; }).length;
+    function draw(photos) {
+      return pages.map(function (group,i) {
+        var cv=document.createElement('canvas');
+        drawChampionsCard(cv,group,photos,{index:i,total:pages.length,film:film,series:myChampions.count()-film});return cv;
+      });
+    }
+    collectionCanvas=null;collectionPages=[];collectionPage=0;
+    $('collectionShare').disabled=$('collectionDownload').disabled=true;
+    $('collectionProgress').textContent='已選出 '+myChampions.count()+' 個類別冠軍'+(pages.length>1?'，分成 '+pages.length+' 張；切換圖片後，分享或下載目前這張。':'，每類只留一部。');
+    var plain=draw({});publishCollection(plain,seq);
+    collectionStatus('正在補上冠軍海報。');show('vCollection');
+    Promise.all(slots.map(function (slot) { return slot.entry?loadCardPoster(slot.entry,pages.length===1 && pages[0].length===1):Promise.resolve(null); })).then(function (images) {
       if(seq!==collectionSeq || revision!==myChampions.revision()) return;
       var photos={};slots.forEach(function (s,i) { photos[s.pool.id]=images[i]; });
-      var cv=document.createElement('canvas');
-      try { drawChampionsCard(cv,slots,photos);publishCollection(cv,seq);collectionStatus('合輯好了，可以分享或下載。'); }
-      catch(e) { publishCollection(plain,seq);collectionStatus('海報無法載入，仍可分享文字版。'); }
+      try {
+        publishCollection(draw(photos),seq);
+        collectionStatus(images.some(function (img) { return !!img; })?'合輯好了，可以分享或下載。':'海報暫時無法載入，仍可分享含完整片名的圖卡。');
+      } catch(e) { publishCollection(plain,seq);collectionStatus('海報無法載入，仍可分享含完整片名的圖卡。'); }
+    }).catch(function () {
+      if(seq===collectionSeq && revision===myChampions.revision()) collectionStatus('海報無法載入，仍可分享含完整片名的圖卡。');
     });
   }
   function collectionText() {
     return '我的 '+cardYear+' 影視最愛\n'+myChampions.slots().filter(function (s) { return !!s.entry; }).map(function (s) { return s.pool.display_name+'：'+q(s.entry.title); }).join('\n')+'\n你的年度冠軍呢？ '+siteUrl('share');
   }
+  function collectionFileName(index) {
+    return 'pk2026-my-champions'+(collectionPages.length>1?'-'+(index+1)+'-of-'+collectionPages.length:'')+'-1080x1920.png';
+  }
   function downloadCollection() {
-    var cv=collectionCanvas;if(!cv || !myChampions.count()) return;
+    var cv=collectionCanvas,name=collectionFileName(collectionPage);if(!cv || !myChampions.count()) return;
     cv.toBlob(function (blob) {
       if(!blob) { collectionStatus('請長按上方圖片，選擇儲存影像。',true);return; }
-      var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='pk2026-my-champions-1080x1920.png';
+      var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;
       document.body.appendChild(a);a.click();a.remove();setTimeout(function () { URL.revokeObjectURL(url); },30000);
-      collectionStatus('已下載；若沒有看到檔案，請長按上方圖片儲存。');
+      collectionStatus('已下載這張；若沒有看到檔案，請長按圖片儲存。');
+    },'image/png');
+  }
+  function shareCollection() {
+    var cv=collectionCanvas,text=collectionText(),name=collectionFileName(collectionPage);if(!cv || !myChampions.count()) return;
+    cv.toBlob(function (blob) {
+      var file;
+      try { if(blob && typeof File==='function') file=new File([blob],name,{type:'image/png'}); } catch(e) { file=null; }
+      if(file && navigator.canShare && navigator.canShare({files:[file]})) navigator.share({files:[file],text:text}).then(function () { collectionStatus('已開啟分享。'); }).catch(function (e) { if(e.name!=='AbortError') collectionStatus('分享未成功，可以改用下載圖片。',true); });
+      else if(blob) {
+        // 編碼期間即使換頁，降級下載仍使用點擊當下的圖與檔名。
+        var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;
+        document.body.appendChild(a);a.click();a.remove();setTimeout(function () { URL.revokeObjectURL(url); },30000);
+        collectionStatus('已下載這張，可以從相簿分享。');
+      } else collectionStatus('請長按上方圖片儲存。',true);
     },'image/png');
   }
   ['entryChampionsOpen','homeChampionsOpen'].forEach(function (id) { $(id).addEventListener('click',openChampions); });
   $('collectionBack').addEventListener('click',function () { ++collectionSeq;renderHome();show(currentCategory?'vHome':'vEntry'); });
+  $('collectionPrev').addEventListener('click',function () { selectCollectionPage(collectionPage-1); });
+  $('collectionNext').addEventListener('click',function () { selectCollectionPage(collectionPage+1); });
   $('collectionDownload').addEventListener('click',downloadCollection);
-  $('collectionShare').addEventListener('click',function () {
-    var cv=collectionCanvas,text=collectionText();if(!cv || !myChampions.count()) return;
-    cv.toBlob(function (blob) {
-      var file;
-      try { if(blob && typeof File==='function') file=new File([blob],'pk2026-my-champions-1080x1920.png',{type:'image/png'}); } catch(e) { file=null; }
-      if(file && navigator.canShare && navigator.canShare({files:[file]})) navigator.share({files:[file],text:text}).then(function () { collectionStatus('已開啟分享。'); }).catch(function (e) { if(e.name!=='AbortError') collectionStatus('分享未成功，可以改用下載圖片。',true); });
-      else downloadCollection();
-    },'image/png');
-  });
+  $('collectionShare').addEventListener('click',shareCollection);
   $('collectionClear').addEventListener('click',function () {
     if(!window.confirm('清除這個瀏覽器保存的所有類別冠軍？清除後需要重新玩，已下載的圖片不受影響。')) return;
     if(!myChampions.clear() || !myAch.clear()) { collectionStatus('目前無法清除保存資料，請稍後重試。',true);return; }
-    ++collectionSeq;collectionCanvas=null;renderHome();show(currentCategory?'vHome':'vEntry');
+    ++collectionSeq;collectionCanvas=null;collectionPages=[];collectionPage=0;renderHome();show(currentCategory?'vHome':'vEntry');
   });
 
   function currentShareIndex() {
