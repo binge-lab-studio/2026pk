@@ -603,7 +603,6 @@ window.PK_TMDB = {
 "t": "哥吉拉-0.0",
 "g": [
 "科幻",
-"恐怖",
 "动作"
 ],
 "c": [
@@ -7608,6 +7607,208 @@ window.PK_TMDB = {
 "wp": [
 "HBO Max"
 ]
+},
+"fcc8a184ddc": {
+"tmdb": 1301421,
+"t": "綿羊偵探團",
+"g": [
+"喜剧",
+"悬疑",
+"家庭"
+],
+"c": [
+"US",
+"GB"
+],
+"pop": 24.84,
+"vote": 7.9,
+"votes": 2008,
+"budget": 75000000,
+"coll": "",
+"co": [
+"Working Title",
+"Three Strange Angels",
+"Amazon MGM Studios"
+],
+"net": [],
+"cast": [
+"休傑克曼",
+"尼古拉斯·布朗",
+"尼可拉斯·葛拉辛",
+"莫莉·戈登",
+"茱莉亞·路易絲卓佛"
+],
+"dir": [
+"凱爾·巴拉達"
+],
+"kw": [
+"shepherd",
+"based on novel or book",
+"investigation"
+],
+"wp": [
+"Amazon Prime Video"
+]
+},
+"fd3a723ebae": {
+"tmdb": 1240889,
+"t": "屍控片場性愛死",
+"g": [
+"喜剧",
+"恐怖",
+"爱情"
+],
+"c": [
+"GB",
+"US"
+],
+"pop": 14.97,
+"vote": 6.1,
+"votes": 439,
+"budget": 10000000,
+"coll": "",
+"co": [
+"MUBI",
+"Plan B Entertainment"
+],
+"net": [],
+"cast": [
+"Hannah Einbinder",
+"吉蓮·安德森",
+"Amanda Fix",
+"Arthur Conti",
+"Eva Victor"
+],
+"dir": [
+"Jane Schoenbrun"
+],
+"kw": [
+"sexuality",
+"trauma",
+"satire"
+],
+"wp": []
+},
+"f5712a01194": {
+"tmdb": 1483525,
+"t": "假如愛有如果",
+"g": [
+"剧情"
+],
+"c": [
+"KR",
+"US"
+],
+"pop": 35.42,
+"vote": 7.2,
+"votes": 134,
+"budget": 0,
+"coll": "",
+"co": [
+"Pinehouse Film",
+"NOWFILM",
+"Anonymous Content"
+],
+"net": [],
+"cast": [
+"全道嬿",
+"薛景求",
+"趙寅成",
+"曹汝貞",
+"曹柔理"
+],
+"dir": [
+"이창동"
+],
+"kw": [
+"factory worker",
+"police brutality",
+"husband wife relationship"
+],
+"wp": [
+"Netflix"
+]
+},
+"fbc081602a6": {
+"tmdb": 1291659,
+"t": "克里姆林宮的巫師",
+"g": [
+"剧情"
+],
+"c": [
+"FR",
+"GB",
+"US"
+],
+"pop": 5.49,
+"vote": 6.4,
+"votes": 313,
+"budget": 0,
+"coll": "",
+"co": [
+"Curiosa Films",
+"Gaumont",
+"France 2 Cinéma",
+"Tribune Pictures"
+],
+"net": [],
+"cast": [
+"保羅·迪諾",
+"裘德洛",
+"艾莉西亞·薇坎德",
+"湯姆·斯圖裡奇",
+"威爾·基恩"
+],
+"dir": [
+"Olivier Assayas"
+],
+"kw": [
+"new york city",
+"london, england",
+"based on novel or book"
+],
+"wp": []
+},
+"f797b21aa23": {
+"tmdb": 891621,
+"t": "野馬九號",
+"g": [
+"喜剧",
+"犯罪",
+"惊悚"
+],
+"c": [
+"GB",
+"US"
+],
+"pop": 22.74,
+"vote": 7.9,
+"votes": 395,
+"budget": 15000000,
+"coll": "",
+"co": [
+"Searchlight Pictures",
+"Blueprint Pictures",
+"Film4 Productions",
+"TSG Entertainment"
+],
+"net": [],
+"cast": [
+"約翰·馬克維奇",
+"山姆·洛克威",
+"史蒂夫·布希密",
+"Mariana di Girolamo",
+"Ailín Salas"
+],
+"dir": [
+"馬丁·麥克唐納"
+],
+"kw": [
+"central intelligence agency (cia)",
+"1970s",
+"easter island"
+],
+"wp": []
 }
 },
 "watch_note": "wp＝台灣可看平台（TMDB/JustWatch，訂閱、免費、含廣告），2026-12-09 抓取，平台會變動需定期重抓"

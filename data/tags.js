@@ -138,8 +138,7 @@ window.PK_TAGS = {
   "fb065c4aecc": {
    "region": "日本",
    "genres": [
-    "科幻奇幻",
-    "恐怖"
+    "科幻奇幻"
    ]
   },
   "ff7f940d02c": {
@@ -1422,6 +1421,39 @@ window.PK_TAGS = {
    "region": "歐美",
    "genres": [
     "劇情"
+   ]
+  },
+  "fcc8a184ddc": {
+   "region": "歐美",
+   "genres": [
+    "喜劇愛情",
+    "懸疑驚悚"
+   ]
+  },
+  "fd3a723ebae": {
+   "region": "歐美",
+   "genres": [
+    "喜劇愛情",
+    "恐怖"
+   ]
+  },
+  "f5712a01194": {
+   "region": "韓國",
+   "genres": [
+    "劇情"
+   ]
+  },
+  "fbc081602a6": {
+   "region": "歐美",
+   "genres": [
+    "劇情"
+   ]
+  },
+  "f797b21aa23": {
+   "region": "歐美",
+   "genres": [
+    "喜劇愛情",
+    "懸疑驚悚"
    ]
   }
  },

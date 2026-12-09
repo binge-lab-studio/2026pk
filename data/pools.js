@@ -4045,14 +4045,12 @@ window.PK_DATA = {
    "description": "編輯精選：今年影迷圈值得聊的 32 部。",
    "seed_basis": "tickets_desc",
    "seed_basis_text": "對陣採種子排法，前兩名最快在冠軍戰才會碰面。",
-   "lineup_version": "review-2026-12-04a",
-   "lineup_version_date": "2026-12-04",
+   "lineup_version": "review-2026-12-09a",
+   "lineup_version_date": "2026-12-09",
    "data_cutoff": "2026-11-29",
    "draft_key": "影迷向 16（懂片的來）",
    "entries": [
     {
-     "seed": 1,
-     "seed_label": "1",
      "film_id": "f914647d5e9",
      "title": "抓馬戀人",
      "country": "美國",
@@ -4064,11 +4062,11 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/awi66WKLWYB5J0c1OsbOHAu7aNr.jpg",
-     "poster_for": "抓馬戀人"
+     "poster_for": "抓馬戀人",
+     "seed": 1,
+     "seed_label": "1"
     },
     {
-     "seed": 2,
-     "seed_label": "2",
      "film_id": "f4bd1d57c1a",
      "title": "希望：末日血戰",
      "country": "韓國",
@@ -4079,11 +4077,11 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/bXF1reJMru7iEMCtAnjfFBKeha0.jpg",
-     "poster_for": "希望：末日血戰"
+     "poster_for": "希望：末日血戰",
+     "seed": 2,
+     "seed_label": "2"
     },
     {
-     "seed": 3,
-     "seed_label": "3",
      "film_id": "f1647816fcd",
      "title": "挖掘者",
      "country": "美國",
@@ -4095,11 +4093,27 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/oCwmjNr1e9jnkyZwi5LJqS6ulnx.jpg",
-     "poster_for": "挖掘者"
+     "poster_for": "挖掘者",
+     "seed": 3,
+     "seed_label": "3"
     },
     {
+     "film_id": "fcc8a184ddc",
+     "title": "綿羊偵探團",
+     "country": "美國",
+     "release": "2026-05-08",
+     "total_tickets": 31491,
+     "tickets_text": "31,491",
+     "total_amounts": 8321820,
+     "wildcard": false,
+     "note": "",
+     "source": "tfai_opendata",
+     "poster": "/rMi7SFRIC2qATaHtcLfPaBpW7up.jpg",
+     "poster_for": "綿羊偵探團",
      "seed": 4,
-     "seed_label": "4",
+     "seed_label": "4"
+    },
+    {
      "film_id": "fffac1c1c55",
      "title": "實境誘捕",
      "country": "美國",
@@ -4111,11 +4125,11 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/dDvmQrgC8ZTL4W1T96nE13xOCiP.jpg",
-     "poster_for": "實境誘捕"
+     "poster_for": "實境誘捕",
+     "seed": 5,
+     "seed_label": "5"
     },
     {
-     "seed": 5,
-     "seed_label": "5",
      "film_id": "f51d5f99a64",
      "poster": "/ieRn5Qpin3YbB1yENuIrXplWruf.jpg",
      "poster_for": "情感的價值",
@@ -4127,11 +4141,11 @@ window.PK_DATA = {
      "total_amounts": 5471346,
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "seed": 6,
+     "seed_label": "6"
     },
     {
-     "seed": 6,
-     "seed_label": "6",
      "film_id": "fa9bf305065",
      "title": "超拖樂團之我要幹大事啦！",
      "country": "加拿大",
@@ -4143,11 +4157,11 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/qC8bvcL2RDQdWNFpXbDn8YH2T1p.jpg",
-     "poster_for": "超拖樂團之我要幹大事啦！"
+     "poster_for": "超拖樂團之我要幹大事啦！",
+     "seed": 7,
+     "seed_label": "7"
     },
     {
-     "seed": 7,
-     "seed_label": "7",
      "film_id": "ff98a93e7cf",
      "title": "黑球",
      "country": "頁面未列國別",
@@ -4160,26 +4174,11 @@ window.PK_DATA = {
      "note": "",
      "source": "theater_pages",
      "poster": "/lIGNfPlpkLyhMTLh9hxv9Y7xKsc.jpg",
-     "poster_for": "黑球"
-    },
-    {
+     "poster_for": "黑球",
      "seed": 8,
-     "seed_label": "8",
-     "film_id": "fb81ce61846",
-     "title": "世外",
-     "country": "香港",
-     "release": "2026-03-13",
-     "total_tickets": 18256,
-     "tickets_text": "18,256",
-     "wildcard": false,
-     "note": "",
-     "source": "tfai_opendata",
-     "poster": "/8QCdv8C1norYNTBT6cFvWXVK5nU.jpg",
-     "poster_for": "世外"
+     "seed_label": "8"
     },
     {
-     "seed": 9,
-     "seed_label": "9",
      "film_id": "f6884caab47",
      "title": "袒裎相見",
      "country": "頁面未列國別",
@@ -4191,11 +4190,11 @@ window.PK_DATA = {
      "note": "",
      "source": "theater_pages",
      "poster": "/m4uJihTd89rmTz1V3qhu0CGXRgJ.jpg",
-     "poster_for": "袒裎相見"
+     "poster_for": "袒裎相見",
+     "seed": 9,
+     "seed_label": "9"
     },
     {
-     "seed": 10,
-     "seed_label": "10",
      "film_id": "f21ca9d5e27",
      "poster": "/wFBzZYlOZTorw0I4PRfXkjqttKE.jpg",
      "poster_for": "哈姆奈特",
@@ -4207,11 +4206,11 @@ window.PK_DATA = {
      "total_amounts": 3581446,
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "seed": 10,
+     "seed_label": "10"
     },
     {
-     "seed": 11,
-     "seed_label": "11",
      "film_id": "f93b4f84ab8",
      "poster": "/rMDdsfGh1Lcurcxs9Clypfu9jsr.jpg",
      "poster_for": "你是不會當樹嗎",
@@ -4223,11 +4222,11 @@ window.PK_DATA = {
      "total_amounts": 3285728,
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "seed": 11,
+     "seed_label": "11"
     },
     {
-     "seed": 12,
-     "seed_label": "12",
      "film_id": "f20e81ac29f",
      "title": "重擊人生",
      "country": "美國",
@@ -4239,11 +4238,11 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/nRVApvY8ejC1fITgKk6U109REC9.jpg",
-     "poster_for": "重擊人生"
+     "poster_for": "重擊人生",
+     "seed": 12,
+     "seed_label": "12"
     },
     {
-     "seed": 13,
-     "seed_label": "13",
      "film_id": "f54c96fe9f0",
      "title": "開放性邀請",
      "country": "美國",
@@ -4255,11 +4254,11 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/fYvFr8hmabWNNMa7PXZSGMfA9gY.jpg",
-     "poster_for": "開放性邀請"
+     "poster_for": "開放性邀請",
+     "seed": 13,
+     "seed_label": "13"
     },
     {
-     "seed": 14,
-     "seed_label": "14",
      "film_id": "fd2fd417600",
      "poster": "/dUw2DBYex7jUnvRerWq09keIgbO.jpg",
      "poster_for": "狂野時代",
@@ -4271,11 +4270,11 @@ window.PK_DATA = {
      "total_amounts": 2365795,
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "seed": 14,
+     "seed_label": "14"
     },
     {
-     "seed": 15,
-     "seed_label": "15",
      "film_id": "f174cba3db2",
      "title": "世界的主人",
      "country": "韓國",
@@ -4287,11 +4286,11 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/5rlHFvTQ2BnnWtFo0uPRw6S2kTz.jpg",
-     "poster_for": "世界的主人"
+     "poster_for": "世界的主人",
+     "seed": 15,
+     "seed_label": "15"
     },
     {
-     "seed": 16,
-     "seed_label": "16",
      "film_id": "f8a0c512b61",
      "poster": "/fpx5DNWYiXHLLWdV9uGxMnepVvb.jpg",
      "poster_for": "總統的蛋糕",
@@ -4303,11 +4302,11 @@ window.PK_DATA = {
      "total_amounts": 1433856,
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "seed": 16,
+     "seed_label": "16"
     },
     {
-     "seed": 17,
-     "seed_label": "17",
      "film_id": "f9e9487b044",
      "title": "善男信女",
      "country": "香港",
@@ -4318,7 +4317,9 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/1NfC6CrQlVYbnMqct7H3bVu3Q99.jpg",
-     "poster_for": "善男信女"
+     "poster_for": "善男信女",
+     "seed": 17,
+     "seed_label": "17"
     },
     {
      "title": "後來，有個克里夫",
@@ -4353,8 +4354,6 @@ window.PK_DATA = {
      "seed_label": "19"
     },
     {
-     "seed": 20,
-     "seed_label": "20",
      "film_id": "f4491c7470a",
      "poster": "/ajgu6khiXWeV6RlvzrZNWYn03UW.jpg",
      "poster_for": "只是一場意外",
@@ -4366,11 +4365,11 @@ window.PK_DATA = {
      "total_amounts": 1353806,
      "wildcard": false,
      "note": "",
-     "source": "tfai_opendata"
+     "source": "tfai_opendata",
+     "seed": 20,
+     "seed_label": "20"
     },
     {
-     "seed": 21,
-     "seed_label": "21",
      "film_id": "fdd628cc5b4",
      "title": "告別的年代",
      "country": "中華民國",
@@ -4381,7 +4380,9 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/psRE5vZYCLZZxJqJaLErQTOeaHW.jpg",
-     "poster_for": "告別的年代"
+     "poster_for": "告別的年代",
+     "seed": 21,
+     "seed_label": "21"
     },
     {
      "title": "聽見墜落之聲",
@@ -4432,22 +4433,6 @@ window.PK_DATA = {
      "seed_label": "24"
     },
     {
-     "title": "炎上",
-     "country": "日本",
-     "release": "2026-08-28",
-     "total_tickets": 2427,
-     "tickets_text": "2,427",
-     "total_amounts": 589058,
-     "wildcard": false,
-     "note": "",
-     "source": "tfai_opendata",
-     "film_id": "fc525aa785e",
-     "poster": "/7xrApCDYpDEc9jNf6fhUt4E5BCB.jpg",
-     "poster_for": "炎上",
-     "seed": 25,
-     "seed_label": "25"
-    },
-    {
      "title": "反對普丁的無名先生",
      "country": "丹麥",
      "release": "2026-09-17",
@@ -4460,56 +4445,8 @@ window.PK_DATA = {
      "film_id": "f880d5f3cb1",
      "poster": "/m85bVWP6eduyM6fdvpcVSumuQ04.jpg",
      "poster_for": "反對普丁的無名先生",
-     "seed": 26,
-     "seed_label": "26"
-    },
-    {
-     "title": "鏡之第三樂章",
-     "country": "德國",
-     "release": "2026-04-02",
-     "total_tickets": 1180,
-     "tickets_text": "1,180",
-     "total_amounts": 255719,
-     "wildcard": false,
-     "note": "",
-     "source": "tfai_opendata",
-     "film_id": "f0c6941554e",
-     "poster": "/urRcPrHpsX1N8GNj6TOsbqUZd1L.jpg",
-     "poster_for": "鏡之第三樂章",
-     "seed": 27,
-     "seed_label": "27"
-    },
-    {
-     "title": "美夢",
-     "country": "美國",
-     "release": "2026-06-12",
-     "total_tickets": 1177,
-     "tickets_text": "1,177",
-     "total_amounts": 267835,
-     "wildcard": false,
-     "note": "",
-     "source": "tfai_opendata",
-     "film_id": "f54cb1c1896",
-     "poster": "/jLCpCgwTd7Hhg9ulseYG9EWMBot.jpg",
-     "poster_for": "美夢",
-     "seed": 28,
-     "seed_label": "28"
-    },
-    {
-     "title": "歐威爾：2+2=5",
-     "country": "法國",
-     "release": "2026-10-26",
-     "total_tickets": 844,
-     "tickets_text": "844",
-     "total_amounts": 204587,
-     "wildcard": false,
-     "note": "",
-     "source": "tfai_opendata",
-     "film_id": "f7165daf333",
-     "poster": "/rx1PK3EGbrltGwdxGWZnBH0EtmC.jpg",
-     "poster_for": "歐威爾：2+2=5",
-     "seed": 29,
-     "seed_label": "29"
+     "seed": 25,
+     "seed_label": "25"
     },
     {
      "title": "完美家庭風暴",
@@ -4524,8 +4461,8 @@ window.PK_DATA = {
      "film_id": "f71d305789f",
      "poster": "/pF0e4EeSbE0FU3i63Dlf6QFibZp.jpg",
      "poster_for": "完美家庭風暴",
-     "seed": 30,
-     "seed_label": "30"
+     "seed": 26,
+     "seed_label": "26"
     },
     {
      "title": "我就是洛基",
@@ -4540,8 +4477,8 @@ window.PK_DATA = {
      "film_id": "fec5ce501ff",
      "poster": "/qcdqAYEypAZtBwDkE5gCskyrYR9.jpg",
      "poster_for": "我就是洛基",
-     "seed": 31,
-     "seed_label": "31（外卡）"
+     "seed": 27,
+     "seed_label": "27（外卡）"
     },
     {
      "title": "Oasis: Don't Look Back in Anger",
@@ -4557,6 +4494,73 @@ window.PK_DATA = {
      "film_id": "f54c70c8929",
      "poster": "/pk-official-oasis-dlbia.jpg",
      "poster_for": "Oasis: Don't Look Back in Anger",
+     "seed": 28,
+     "seed_label": "28（外卡）"
+    },
+    {
+     "title": "屍控片場性愛死",
+     "country": "英國",
+     "release": "2026-10-30",
+     "total_tickets": null,
+     "tickets_text": "官方票數尚未公布",
+     "total_amounts": null,
+     "wildcard": true,
+     "note": "",
+     "source": "lineup_review",
+     "film_id": "fd3a723ebae",
+     "poster": "/uN1mxDB5oYGVSzkjRaTa3DslzcP.jpg",
+     "poster_for": "屍控片場性愛死",
+     "seed": 29,
+     "seed_label": "29（外卡）"
+    },
+    {
+     "title": "假如愛有如果",
+     "country": "韓國",
+     "release": "2026-11-06",
+     "meta_text": "金馬影展・Netflix",
+     "total_tickets": null,
+     "tickets_text": "官方票數尚未公布",
+     "total_amounts": null,
+     "wildcard": true,
+     "note": "",
+     "source": "lineup_review",
+     "film_id": "f5712a01194",
+     "poster": "/7o6hwgUhpWjm1UqLu5IKuXXfxvP.jpg",
+     "poster_for": "假如愛有如果",
+     "seed": 30,
+     "seed_label": "30（外卡）"
+    },
+    {
+     "title": "克里姆林宮的巫師",
+     "country": "法國",
+     "release": "2026-11-09",
+     "meta_text": "金馬影展",
+     "total_tickets": null,
+     "tickets_text": "官方票數尚未公布",
+     "total_amounts": null,
+     "wildcard": true,
+     "note": "",
+     "source": "lineup_review",
+     "film_id": "fbc081602a6",
+     "poster": "/efxlwMqMiZzDF2DABswC5VWptRC.jpg",
+     "poster_for": "克里姆林宮的巫師",
+     "seed": 31,
+     "seed_label": "31（外卡）"
+    },
+    {
+     "title": "野馬九號",
+     "country": "英國",
+     "release": "2026-11-10",
+     "meta_text": "金馬影展",
+     "total_tickets": null,
+     "tickets_text": "官方票數尚未公布",
+     "total_amounts": null,
+     "wildcard": true,
+     "note": "",
+     "source": "lineup_review",
+     "film_id": "f797b21aa23",
+     "poster": "/7rnx4TltF1nWO3pOAIz81YYJIF.jpg",
+     "poster_for": "野馬九號",
      "seed": 32,
      "seed_label": "32（外卡）"
     }
