@@ -692,7 +692,7 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 .arena-label{font-weight:800;margin:12px 0 8px}.arena-vs{text-align:center;font-weight:900;margin:12px 0}
 #vArena #aNotice{min-height:48px;padding:12px 16px;background:#111111;color:#FFFFFF;border-radius:12px;pointer-events:none;font-weight:800}
 .arena-skip{display:block;margin:8px 0 0 auto;min-height:44px;padding:6px 14px;font-size:14px;font-weight:800;color:#111111;background:#FFD23F;border:1.5px solid #111111;border-radius:999px;cursor:pointer}
-.arena-quiz{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,17,17,.55)}.arena-quiz[hidden]{display:none}.arena-quiz .aqcard{position:relative;width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow:auto;padding:20px 18px 18px;border:2px solid #111111;border-radius:20px;background:#FBF7F2;color:#111111;box-shadow:0 6px 0 #111111}.arena-quiz .aqh{margin:0 0 4px;font-size:20px;font-weight:900}.arena-quiz .aqskip{position:absolute;top:10px;right:10px;min-height:32px;padding:4px 10px;border:0;background:none;color:#555555;font-size:13px;text-decoration:underline;cursor:pointer}.arena-quiz .aqt{margin:8px 0 6px;font-weight:800}.arena-quiz .aqo{display:flex;flex-wrap:wrap;gap:6px}.arena-quiz .aqb{min-height:44px;padding:6px 12px;border:1.5px solid #111111;border-radius:999px;background:#FFFFFF;color:#111111;font-size:14px;cursor:pointer}.arena-quiz .aqb.on{background:#111111;color:#FFFFFF}
+.arena-quiz{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,17,17,.55)}.arena-quiz[hidden]{display:none}#vArena.quiz-open>:not(.bhead):not(#aQuiz){visibility:hidden}.arena-quiz .aqcard{position:relative;width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow:auto;padding:20px 18px 18px;border:2px solid #111111;border-radius:20px;background:#FBF7F2;color:#111111;box-shadow:0 6px 0 #111111}.arena-quiz .aqh{margin:0 0 4px;font-size:20px;font-weight:900}.arena-quiz .aqskip{position:absolute;top:10px;right:10px;min-height:32px;padding:4px 10px;border:0;background:none;color:#555555;font-size:13px;text-decoration:underline;cursor:pointer}.arena-quiz .aqt{margin:8px 0 6px;font-weight:800}.arena-quiz .aqo{display:flex;flex-wrap:wrap;gap:6px}.arena-quiz .aqb{min-height:44px;padding:6px 12px;border:1.5px solid #111111;border-radius:999px;background:#FFFFFF;color:#111111;font-size:14px;cursor:pointer}.arena-quiz .aqb.on{background:#111111;color:#FFFFFF}
 .arena-persona{margin:14px 0;padding:14px 16px;border:2px solid #111111;border-radius:16px;background:#FBF7F2;color:#111111}.arena-persona .pt{font-size:22px;font-weight:900}.arena-persona .ps{margin-top:4px;font-weight:700}.arena-persona p{margin:6px 0 0;overflow-wrap:anywhere}.arena-persona .pf{margin-top:8px;padding-top:8px;border-top:1px dashed #111111}.arena-persona .pf strong{display:block}.arena-persona .pf span{display:block;overflow-wrap:anywhere}
 .arena-persona .pstats{display:flex;gap:8px;margin:12px 0 4px}.arena-persona .pstat{flex:1;min-width:0;background:#FFFFFF;border:2px solid #111111;border-radius:14px;padding:8px 10px}.arena-persona .pstat .pv{font-size:30px;font-weight:900;line-height:1.1}.arena-persona .pstat .pv small{font-size:14px;margin-left:2px}
 .arena-rules{padding:12px;background:#FBF7F2;border:2px solid #111111;border-radius:16px;line-height:1.7}
@@ -2701,41 +2701,49 @@ var PKPreferences = (function () {
     $('aNotice').textContent = arenaFirstNotice();
     renderArena(); show('vArena');
   }
+  function isArenaQuizOpen() {
+    var qs = (game && game.questions) || [];
+    return !!(qs.length && !game.canUndo() && arenaQuizClosed !== game);
+  }
   function renderArena() {
     var c = game.current();
+    var quizOpen = isArenaQuizOpen();
+    $('vArena').classList.toggle('quiz-open', quizOpen);
     $('aPool').textContent = game.pool.display_name + '・擂台模式';
     $('aRound').textContent = '第 ' + c.match + '／' + c.total + ' 場';
     $('aHolderLabel').textContent = '擂主・連勝 ' + c.streak + ' 場';
-    [['arenaA', c.holder], ['arenaB', c.challenger]].forEach(function (pair) {
-      fillCard($(pair[0]), pair[1]);
-    });
+    if (!quizOpen) {
+      [['arenaA', c.holder], ['arenaB', c.challenger]].forEach(function (pair) {
+        fillCard($(pair[0]), pair[1]);
+      });
+    }
     $('aUndo').disabled = !game.canUndo();
     $('aSkip').hidden = !c.canSkip;
     renderArenaQuiz();
-    try { FX.arena(c, game); } catch (e) { /* 裝飾失敗仍能選片 */ }
+    if (!quizOpen) { try { FX.arena(c, game); } catch (e) { /* 裝飾失敗仍能選片 */ } }
   }
   // 開場小問題（自適應擂台、第一場選片前）：可跳過，只影響先出哪些池子與挖多深。
   var arenaQuizClosed = null;
   function renderArenaQuiz() {
     var box = $('aQuiz'), qs = game.questions || [];
-    // 站長 12/09：開場題目改成跳出的懸浮視窗，右上角小小的「跳過」；兩題都答完自動關。
-    if (!qs.length || game.canUndo() || arenaQuizClosed === game) { box.hidden = true; box.textContent = ''; return; }
+    // 站長 12/09：開場題目改成跳出的懸浮視窗，右上角小小的「跳過」；兩題都答完自動關。答題期間不顯示後方片單。
+    if (!isArenaQuizOpen()) { box.hidden = true; box.textContent = ''; return; }
     var ans = game.answers(); box.textContent = '';
     var card = el('div', 'aqcard'); box.appendChild(card);
     card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-label', '開場兩題');
     var skip = el('button', 'aqskip', '跳過');
-    skip.addEventListener('click', function () { arenaQuizClosed = game; renderArenaQuiz(); });
+    skip.addEventListener('click', function () { arenaQuizClosed = game; renderArena(); });
     card.appendChild(skip);
     card.appendChild(el('p', 'aqh', '開打前，先回答兩題'));
     card.appendChild(el('p', 'xs dim', '幫你更快配對到喜歡的片'));
-    if (qs.every(function (x) { return ans[x.id]; })) { var gg = game; setTimeout(function () { if (game === gg && !game.canUndo()) { arenaQuizClosed = gg; renderArenaQuiz(); } }, 350); }
+    if (qs.every(function (x) { return ans[x.id]; })) { var gg = game; setTimeout(function () { if (game === gg && !game.canUndo()) { arenaQuizClosed = gg; renderArena(); } }, 350); }
     qs.forEach(function (qq) {
       var row = el('div', 'aq'); row.appendChild(el('p', 'aqt', qq.text));
       var opts = el('div', 'aqo');
       qq.options.forEach(function (o) {
         var b = el('button', 'aqb' + (ans[qq.id] === o.id ? ' on' : ''), o.label);
         if (b.setAttribute) b.setAttribute('aria-pressed', ans[qq.id] === o.id ? 'true' : 'false');
-        b.addEventListener('click', function () { if (busy) return; game.answer(qq.id, ans[qq.id] === o.id ? null : o.id); renderArena(); });
+        b.addEventListener('click', function () { if (busy) return; game.answer(qq.id, ans[qq.id] === o.id ? null : o.id); renderArenaQuiz(); });
         opts.appendChild(b);
       });
       row.appendChild(opts); card.appendChild(row);
