@@ -2116,10 +2116,10 @@ if (typeof module !== 'undefined') module.exports = PKTags;
     }
     function restore(input) {
       if (!Array.isArray(input)) return;
-      input.slice(0, pools.length).forEach(function (r) {
+      input.slice(0, Math.max(pools.length, 64)).forEach(function (r) {
         if (!r || typeof r.pool !== 'string' || typeof r.film !== 'string' || typeof r.version !== 'string') return;
         var pool = pools.find(function (p) { return p.id === r.pool; });
-        if (pool && r.version === version(pool) && canonical(pool, r.film)) records[pool.id] = {pool:pool.id,film:r.film,version:r.version};
+        if (pool && canonical(pool, r.film)) records[pool.id] = {pool:pool.id,film:r.film,version:version(pool)};
       });
     }
     function values() { return pools.filter(function (p) { return !!records[p.id]; }).map(function (p) { return records[p.id]; }); }
@@ -2143,14 +2143,14 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       inspectImport:function (items) {
         var valid = [], added = 0, conflicts = 0, unchanged = 0;
         if (!Array.isArray(items)) return { valid: valid, added: 0, conflicts: 0, unchanged: 0 };
-        items.slice(0, pools.length).forEach(function (it) {
+        items.slice(0, Math.max(pools.length, 64)).forEach(function (it) {
           var pid = Array.isArray(it) ? it[0] : it && it.pool;
           var fid = Array.isArray(it) ? it[1] : it && it.film;
           var ver = Array.isArray(it) ? it[2] : it && it.version;
           if (typeof pid !== 'string' || typeof fid !== 'string' || typeof ver !== 'string') return;
           var pool = pools.find(function (p) { return p.id === pid; });
-          if (!pool || ver !== version(pool) || !canonical(pool, fid)) return;
-          valid.push({ pool: pool.id, film: fid, version: ver });
+          if (!pool || !canonical(pool, fid)) return;
+          valid.push({ pool: pool.id, film: fid, version: version(pool) });
           var cur = records[pool.id];
           if (!cur) added++;
           else if (cur.film === fid) unchanged++;
