@@ -5576,38 +5576,78 @@ var PKPreferences = (function () {
   $('tierUnrank').addEventListener('click',function(){if(tierActive!==null)tierPlace(tierActive,-1);});
   function tierReorder(delta){var row=tierState.rows.find(function(r){return r.includes(tierActive);});if(!row)return;var at=row.indexOf(tierActive),next=at+delta;if(next<0||next>=row.length)return;var other=row[next];row[next]=tierActive;row[at]=other;tierRenderBoard();}
   $('tierEarlier').addEventListener('click',function(){tierReorder(-1);});$('tierLater').addEventListener('click',function(){tierReorder(1);});
-  function tierWrap(ctx,text,x,y,width,lineHeight,maxLines){
+  function tierTitleLines(ctx,text,width,maxLines){
     var line='',lines=[];Array.from(String(text)).forEach(function(ch){if(ctx.measureText(line+ch).width>width&&line){lines.push(line);line=ch;}else line+=ch;});if(line)lines.push(line);
-    lines.slice(0,maxLines).forEach(function(t,i){if(i===maxLines-1&&lines.length>maxLines){while(t&&ctx.measureText(t+'…').width>width)t=t.slice(0,-1);t+='…';}ctx.fillText(t,x,y+i*lineHeight);});
+    var out=lines.slice(0,maxLines);
+    if(lines.length>maxLines){var t=out[maxLines-1];while(t&&ctx.measureText(t+'…').width>width)t=t.slice(0,-1);out[maxLines-1]=t+'…';}
+    return out;
   }
   async function tierRenderShare(){
     var seq=++tierRenderSeq;tierBlob=null;$('tierDownload').disabled=true;$('tierNativeShare').disabled=true;$('tierShareImage').hidden=true;$('tierShareStatus').textContent='正在製作分享圖…';
-    var rows=tierState.rows.map(function(r){return r.slice();}),labels=tierLabels().slice(),entries=tierState.entries,poolName=tierState.pool.display_name,title=$('tierTitle').value.trim()||'我的年度分級排行';
+    var rows=tierState.rows.map(function(r){return r.slice();}),labels=tierLabels().slice(),entries=tierState.entries,title=$('tierTitle').value.trim()||'我的年度分級排行';
     try{
       var ids=[].concat.apply([],rows),photos=await Promise.all(ids.map(function(id){return loadCardPoster(entries[id],false);}));
       if(seq!==tierRenderSeq)return;
       var images=new Map();ids.forEach(function(id,i){images.set(id,photos[i]);});
-      var cols=Math.min(5,Math.max(3,Math.max.apply(null,rows.map(function(r){return r.length;})))),gap=12,cw=Math.floor((860-(cols-1)*gap)/cols),ph=Math.round(cw*1.34),cellH=ph+76,rowHeights=rows.map(function(r){return Math.max(174,Math.ceil(r.length/cols)*cellH+24);});
-      var cv=document.createElement('canvas');cv.width=1080;cv.height=300+rowHeights.reduce(function(a,b){return a+b;},0)+150;
-      var c=cv.getContext('2d');c.fillStyle='#fbf7f2';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#111';c.textBaseline='top';
-      c.font='800 22px '+FONT;c.fillText('MY 2026 / 分級排行',40,36);c.font='900 44px '+FONT;tierWrap(c,title,40,83,1000,53,2);
-      c.font='24px '+FONT;tierWrap(c,poolName+' · '+ids.length+' 部',40,208,1000,30,2);
-      var y=280;
-      rows.forEach(function(row,i){var h=rowHeights[i];c.fillStyle='#fff';c.fillRect(40,y,1000,h);c.fillStyle=tierColors[i];c.fillRect(40,y,110,h);c.strokeStyle='#111';c.lineWidth=3;c.strokeRect(40,y,1000,h);c.beginPath();c.moveTo(150,y);c.lineTo(150,y+h);c.stroke();
-        c.fillStyle='#111';c.font='900 '+(labels[i].length>2?'28':'38')+'px '+FONT;tierWrap(c,labels[i],50,y+h/2-22,90,38,2);
-        row.forEach(function(id,n){var x=165+(n%cols)*(cw+gap),top=y+12+Math.floor(n/cols)*cellH,img=images.get(id);c.fillStyle='#ece7df';c.fillRect(x,top,cw,ph);
+      var paper='#FBF7F2',ink='#111111',cardTierColors=['#F27A6E','#F6B05B','#F7D548','#8FD19E','#82BDE8'];
+      var theme=(typeof PKVisual!=='undefined'&&PKVisual.themes&&(PKVisual.themes[tierState.pool.id]||PKVisual.themes['boxoffice-32']))||{primary:'#2F5BEA',accent:'#F7D548',secondary:'#F4A6C8',text:'#FFFFFF'};
+      var pad=40,labelW=128,innerPad=16,gap=12,rowGap=14,cols=Math.min(5,Math.max(4,Math.max.apply(null,rows.map(function(r){return r.length;}))));
+      var gridW=1000-labelW-innerPad*2,cw=Math.floor((gridW-(cols-1)*gap)/cols),ph=Math.round(cw*1.45),minRowH=156;
+      var rowHeights=rows.map(function(r){var lines=Math.ceil(r.length/cols);return lines?Math.max(minRowH,lines*ph+(lines-1)*gap+innerPad*2):minRowH;});
+      var cv=document.createElement('canvas');cv.width=1080;
+      var c=cv.getContext('2d');c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+      c.font='900 44px '+FONT;
+      var tLines=tierTitleLines(c,title,840,2),tLineH=54,headerH=tLines.length>1?164:112,footerH=82;
+      var bodyH=rowHeights.reduce(function(a,b){return a+b;},0)+rowGap*(rows.length-1);
+      cv.height=pad+headerH+20+bodyH+footerH;
+      c.fillStyle=theme.primary;c.fillRect(0,0,cv.width,cv.height);
+      if(typeof Grain!=='undefined'){
+        Grain.draw(c,0,0,300,420,theme.accent,101);
+        Grain.draw(c,820,Math.max(0,cv.height-420),260,380,theme.accent,404,{direction:'up',width:160,height:240});
+      }
+      function rr(x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);}
+      // Header C1 panel
+      rr(pad,pad,1000,headerH,28);c.fillStyle=paper;c.fill();c.strokeStyle=ink;c.lineWidth=6;c.stroke();
+      var hMid=pad+headerH/2;
+      c.fillStyle=ink;c.textAlign='left';c.textBaseline='middle';c.font='900 44px '+FONT;
+      var tStart=hMid-(tLines.length-1)*tLineH/2;
+      tLines.forEach(function(line,idx){c.fillText(line,pad+36,tStart+idx*tLineH);});
+      // Subtle C1 circle + star ornament
+      c.beginPath();c.arc(984,hMid+6,22,0,Math.PI*2);c.fillStyle=theme.secondary;c.fill();c.strokeStyle=ink;c.lineWidth=4;c.stroke();
+      c.beginPath();for(var si=0;si<24;si++){var ang=si*Math.PI/12-Math.PI/2,sr=si%2?8:16,sx=958+Math.cos(ang)*sr,sy=hMid-10+Math.sin(ang)*sr;if(si)c.lineTo(sx,sy);else c.moveTo(sx,sy);}c.closePath();c.fillStyle=theme.accent;c.fill();c.strokeStyle=ink;c.lineWidth=4;c.stroke();
+      // Five rounded tier row cards
+      var y=pad+headerH+20;
+      rows.forEach(function(row,i){
+        var h=rowHeights[i];
+        rr(pad,y,1000,h,24);c.fillStyle=paper;c.fill();
+        c.save();rr(pad,y,1000,h,24);c.clip();
+        c.fillStyle=cardTierColors[i]||tierColors[i];c.fillRect(pad,y,labelW,h);
+        c.beginPath();c.moveTo(pad+labelW,y);c.lineTo(pad+labelW,y+h);c.strokeStyle=ink;c.lineWidth=4;c.stroke();
+        c.restore();
+        rr(pad,y,1000,h,24);c.strokeStyle=ink;c.lineWidth=5;c.stroke();
+        c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle';
+        var lbl=labels[i],fs=lbl.length===1?46:(lbl.length===2?38:30);
+        c.font='900 '+fs+'px '+FONT;c.fillText(lbl,pad+labelW/2,y+h/2);
+        row.forEach(function(id,n){
+          var x=pad+labelW+innerPad+(n%cols)*(cw+gap),top=y+innerPad+Math.floor(n/cols)*(ph+gap),img=images.get(id);
+          rr(x+4,top+4,cw,ph,10);c.fillStyle='rgba(17,17,17,0.16)';c.fill();
+          c.save();rr(x,top,cw,ph,10);c.clip();
+          c.fillStyle='#E6DFD3';c.fillRect(x,top,cw,ph);
           if(img){var scale=Math.max(cw/img.naturalWidth,ph/img.naturalHeight),sw=cw/scale,sh=ph/scale;c.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,x,top,cw,ph);}
-          c.fillStyle='#111';c.font='28px '+FONT;tierWrap(c,entries[id].title,x,top+ph+8,cw,32,2);
-        });y+=h;
+          c.restore();
+          rr(x,top,cw,ph,10);c.strokeStyle=ink;c.lineWidth=2.5;c.stroke();
+        });
+        y+=h+rowGap;
       });
-      c.fillStyle='#111';c.font='800 24px '+FONT;c.fillText('換你排看看！',40,y+30);c.font='20px '+FONT;c.fillText('@tw.binge.lab · binge-lab-studio.github.io/2026pk/',40,y+67);c.font='18px '+FONT;c.fillText('海報：TMDB、作品官方',40,y+98);
+      c.fillStyle=theme.text;c.textAlign='center';c.textBaseline='middle';c.font='800 22px '+FONT;
+      c.fillText('@tw.binge.lab · binge-lab-studio.github.io/2026pk/',cv.width/2,y-rowGap+footerH/2);
       var blob=await new Promise(function(resolve){cv.toBlob(resolve,'image/png');});if(seq!==tierRenderSeq)return;if(!blob)throw new Error('png');
       tierBlob=blob;if(tierImageUrl)URL.revokeObjectURL(tierImageUrl);tierImageUrl=URL.createObjectURL(blob);$('tierShareImage').src=tierImageUrl;$('tierShareImage').hidden=false;$('tierDownload').disabled=false;
       var file=new File([blob],'my-tier-list.png',{type:'image/png'});$('tierNativeShare').disabled=!(navigator.canShare&&navigator.canShare({files:[file]}));
-      $('tierShareStatus').textContent=photos.some(function(p){return !p;})?'圖片已完成；部分海報無法載入，已保留片名。可下載後分享。':'圖片已完成，可以下載或分享。';
+      $('tierShareStatus').textContent=photos.some(function(p){return !p;})?'圖片已完成；部分海報無法載入。可下載後分享。':'圖片已完成，可以下載或分享。';
     }catch(e){if(seq===tierRenderSeq)$('tierShareStatus').textContent='圖片製作失敗，請修改標題重試，或返回編排後再製作。';}
   }
-  $('tierMake').addEventListener('click',function(){$('tierTitle').value='我的'+tierState.pool.display_name.replace(/^今年的?/, '')+'分級排行';$('tierCommunity').hidden=true;show('vTierShare');tierRenderShare();preferenceTier('card');});
+  $('tierMake').addEventListener('click',function(){$('tierTitle').value='我的 2026 年度'+tierState.pool.display_name.replace(/^今年的?/, '')+'分級排行';$('tierCommunity').hidden=true;show('vTierShare');tierRenderShare();preferenceTier('card');});
   $('tierTitle').addEventListener('input',tierRenderShare);
   $('tierShareBack').addEventListener('click',function(){tierRenderSeq++;tierRenderBoard();show('vTier');});
   $('tierDownload').addEventListener('click',function(){if(!tierBlob)return;preferenceTier('download');var a=el('a');a.href=tierImageUrl;a.download='2026-tier-'+tierState.pool.id+'.png';document.body.appendChild(a);a.click();a.remove();});
