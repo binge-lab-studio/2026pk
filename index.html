@@ -650,6 +650,24 @@ button:focus-visible,.s.tap:focus-visible{outline:3px solid #111111;outline-offs
 .ach-toast[hidden]{display:none}.ach-toast.fade{opacity:0}.ach-toast button{margin-left:auto;min-width:44px;min-height:44px;border:0;background:none;font-size:18px;cursor:pointer}
 @media(max-width:360px){.ach-list{grid-template-columns:minmax(0,1fr)}}
 .champions-clear{display:block;margin:20px auto;border:0;background:none;text-decoration:underline;min-height:44px}
+.transfer-banner{margin:0 0 18px;padding:16px 18px;border:2px solid var(--ink);border-radius:20px;background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
+.transfer-banner[hidden]{display:none}
+.transfer-banner .tb-tag{display:inline-block;padding:2px 10px;border:1.5px solid var(--ink);border-radius:999px;background:#F7D548;font-size:12px;font-weight:800;margin-bottom:8px}
+.transfer-banner h3{margin:0 0 6px;font-size:18px;line-height:1.3}
+.transfer-banner p{margin:0 0 10px;font-size:14px;line-height:1.5}
+.transfer-banner .tb-btns{display:flex;flex-wrap:wrap;gap:8px}
+.transfer-banner .tb-btns .btn{width:auto;min-height:42px;padding:8px 14px;font-size:14px;margin:0}
+.transfer-box .transfer-desc{margin:8px 0 10px;font-size:13px;line-height:1.6}
+.transfer-actions{display:flex;flex-wrap:wrap;gap:8px}
+.transfer-actions .btn{flex:1 1 170px;width:auto;margin-top:0;min-height:44px;font-size:14px}
+.transfer-msg{margin:8px 0 0;min-height:1.3em;line-height:1.5}
+.transfer-msg.ok{color:#166534;font-weight:700}
+.transfer-msg.err{color:#B91C1C;font-weight:700}
+.transfer-manual{margin-top:12px;padding-top:10px;border-top:1px dashed var(--rule)}
+.transfer-manual label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:var(--muted)}
+.transfer-manual-row{display:flex;gap:8px;align-items:stretch}
+.transfer-manual-row input{flex:1;min-width:0;min-height:42px;padding:8px 10px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;font-size:14px;color:var(--ink)}
+.transfer-manual-row .btn{width:auto;margin-top:0;min-height:42px;padding:0 14px;font-size:14px;white-space:nowrap}
 @media(max-width:360px){.champions-top{grid-template-columns:minmax(0,1fr) 88px;gap:10px}.champions-home{padding:14px}.champions-list{grid-template-columns:minmax(0,1fr)}}
 #posAdj[hidden]{display:none}#posAdj{margin-top:10px}#posAdj .btn{min-height:48px;margin-bottom:0}#posAdj .btn:disabled{opacity:.45}
 /* ---------- 設計細節 4：換片後在那一列標「已換上」並閃一下主色框 ----------
@@ -970,6 +988,12 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 <body>
 <div class="wrap">
   <header class="mast"><div class="brand" id="brand">影視追劇研究所</div></header>
+  <section class="transfer-banner" id="transferBanner" aria-live="polite" hidden>
+    <span class="tb-tag">紀錄搬家</span>
+    <h3 id="transferBannerTitle">偵測到你帶過來的紀錄</h3>
+    <p id="transferBannerDesc"></p>
+    <div class="tb-btns" id="transferBannerBtns"></div>
+  </section>
 
   <!-- ===== 1. 首頁／選類別 ===== -->
   <section class="view on" id="vEntry" aria-labelledby="entryTitle">
@@ -985,6 +1009,19 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <details><summary>查看所有類別的冠軍</summary><div class="champions-list" id="entryChampionsList"></div></details>
       <div class="ach-row" id="entryAchRow" aria-label="已解鎖成就"></div>
       <details><summary id="entryAchSummary">查看所有成就</summary><div class="ach-list" id="entryAchList"></div></details>
+      <details class="transfer-box" id="entryTransferBox">
+        <summary>換手機／瀏覽器？帶走我的紀錄</summary>
+        <p class="dim transfer-desc">紀錄目前只存在這個瀏覽器。想換到 Safari、Chrome 或新手機繼續累積，按下方複製連結，貼到新瀏覽器打開就會自動帶過去。</p>
+        <div class="transfer-actions">
+          <button type="button" class="btn" id="entryTransferCopy" disabled>複製我的紀錄連結</button>
+          <button type="button" class="btn" id="entryTransferShare" hidden>直接傳給自己</button>
+        </div>
+        <p class="xs dim transfer-msg" id="entryTransferMsg" role="status" aria-live="polite"></p>
+        <div class="transfer-manual">
+          <label for="entryTransferInput">已經有紀錄連結？貼在這裡還原</label>
+          <div class="transfer-manual-row"><input type="text" id="entryTransferInput" placeholder="貼上紀錄連結…" autocomplete="off"><button type="button" class="btn" id="entryTransferImport">還原紀錄</button></div>
+        </div>
+      </details>
     </section>
   </section>
   <section class="view" id="vHome">
@@ -1011,6 +1048,19 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <details><summary>查看所有類別的冠軍</summary><div class="champions-list" id="homeChampionsList"></div></details>
       <div class="ach-row" id="homeAchRow" aria-label="已解鎖成就"></div>
       <details><summary id="homeAchSummary">查看所有成就</summary><div class="ach-list" id="homeAchList"></div></details>
+      <details class="transfer-box" id="homeTransferBox">
+        <summary>換手機／瀏覽器？帶走我的紀錄</summary>
+        <p class="dim transfer-desc">紀錄目前只存在這個瀏覽器。想換到 Safari、Chrome 或新手機繼續累積，按下方複製連結，貼到新瀏覽器打開就會自動帶過去。</p>
+        <div class="transfer-actions">
+          <button type="button" class="btn" id="homeTransferCopy" disabled>複製我的紀錄連結</button>
+          <button type="button" class="btn" id="homeTransferShare" hidden>直接傳給自己</button>
+        </div>
+        <p class="xs dim transfer-msg" id="homeTransferMsg" role="status" aria-live="polite"></p>
+        <div class="transfer-manual">
+          <label for="homeTransferInput">已經有紀錄連結？貼在這裡還原</label>
+          <div class="transfer-manual-row"><input type="text" id="homeTransferInput" placeholder="貼上紀錄連結…" autocomplete="off"><button type="button" class="btn" id="homeTransferImport">還原紀錄</button></div>
+        </div>
+      </details>
     </section>
     <section class="fbx" id="feedback" aria-labelledby="fbHomeH" hidden>
       <h2 class="fbx-h" id="fbHomeH">意見回饋</h2>
@@ -1212,6 +1262,8 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <button class="btn" id="collectionDownload" disabled>下載這張圖片</button>
     <p class="xs dim">圖片在你的裝置產生，不會上傳；也可以直接長按圖片儲存。</p>
     <p class="xs dim">每個類別保留最新選出的冠軍。想換一部，就回到該類別再玩一次。</p>
+    <button class="btn" id="collectionCopyLink" type="button">複製我的紀錄連結（換手機／瀏覽器用）</button>
+    <p class="xs dim transfer-msg" id="collectionTransferMsg" role="status" aria-live="polite"></p>
     <button class="champions-clear" id="collectionClear">清除我的冠軍清單</button>
   </section>
 
@@ -2087,6 +2139,40 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       count:function () { return values().length; },
       revision:function () { return revision; },
       persistent:function () { return available; },
+      exportData:function () { return values().map(function (r) { return [r.pool, r.film, r.version]; }); },
+      inspectImport:function (items) {
+        var valid = [], added = 0, conflicts = 0, unchanged = 0;
+        if (!Array.isArray(items)) return { valid: valid, added: 0, conflicts: 0, unchanged: 0 };
+        items.slice(0, pools.length).forEach(function (it) {
+          var pid = Array.isArray(it) ? it[0] : it && it.pool;
+          var fid = Array.isArray(it) ? it[1] : it && it.film;
+          var ver = Array.isArray(it) ? it[2] : it && it.version;
+          if (typeof pid !== 'string' || typeof fid !== 'string' || typeof ver !== 'string') return;
+          var pool = pools.find(function (p) { return p.id === pid; });
+          if (!pool || ver !== version(pool) || !canonical(pool, fid)) return;
+          valid.push({ pool: pool.id, film: fid, version: ver });
+          var cur = records[pool.id];
+          if (!cur) added++;
+          else if (cur.film === fid) unchanged++;
+          else conflicts++;
+        });
+        return { valid: valid, added: added, conflicts: conflicts, unchanged: unchanged };
+      },
+      merge:function (items, overwrite) {
+        var info = this.inspectImport(items), added = 0, updated = 0, kept = 0;
+        info.valid.forEach(function (r) {
+          var cur = records[r.pool];
+          if (!cur) { records[r.pool] = r; added++; }
+          else if (cur.film === r.film) { kept++; }
+          else if (overwrite) { records[r.pool] = r; updated++; }
+          else { kept++; }
+        });
+        if (added || updated) {
+          revision++;
+          try { if (available) storage.setItem(KEY, JSON.stringify(values())); } catch (e) { available = false; }
+        }
+        return { added: added, updated: updated, kept: kept };
+      },
       clear:function () {
         // 先清除這一個清單，絕不清除此來源的其他資料；失敗時保留目前清單供重試。
         try { if (storage) storage.removeItem(KEY); } catch (e) { return false; }
@@ -2269,11 +2355,70 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       },
       /** 傳入先前的 unlockedIds()，回這次新解鎖的成就。 */
       newSince:function (before) { var b = {}; (before || []).forEach(function (id) { b[id] = true; }); return list().filter(function (a) { return a.unlocked && !b[a.id]; }); },
+      exportData:function () {
+        var validEv = Object.create(null); EVENT_DEFS.forEach(function (e) { validEv[e.id] = true; });
+        return {
+          t: ids.filter(function (id) { return !!got[id]; }),
+          e: Object.keys(evState.u).filter(function (id) { return !!evState.u[id] && !!validEv[id]; }),
+          m: Object.keys(evState.modes).filter(function (k) { return (k === 'ko' || k === 'arena') && !!evState.modes[k]; })
+        };
+      },
+      inspectImport:function (obj) {
+        var validEv = Object.create(null); EVENT_DEFS.forEach(function (e) { validEv[e.id] = true; });
+        var tags = obj && Array.isArray(obj.t) ? obj.t.filter(function (id) { return typeof id === 'string' && !!defs[id]; }) : [];
+        var evs = obj && Array.isArray(obj.e) ? obj.e.filter(function (id) { return typeof id === 'string' && !!validEv[id]; }) : [];
+        var newTags = tags.filter(function (id) { return !got[id]; }).length;
+        var newEvents = evs.filter(function (id) { return !evState.u[id]; }).length;
+        return { total: tags.length + evs.length, newTags: newTags, newEvents: newEvents };
+      },
+      merge:function (obj) {
+        var validEv = Object.create(null); EVENT_DEFS.forEach(function (e) { validEv[e.id] = true; });
+        var addedTags = 0, addedEvents = 0, evChanged = false;
+        if (obj && Array.isArray(obj.t)) {
+          obj.t.forEach(function (id) { if (typeof id === 'string' && defs[id] && !got[id]) { got[id] = true; addedTags++; } });
+        }
+        if (obj && Array.isArray(obj.e)) {
+          obj.e.forEach(function (id) { if (typeof id === 'string' && validEv[id] && !evState.u[id]) { evState.u[id] = true; addedEvents++; evChanged = true; } });
+        }
+        if (obj && Array.isArray(obj.m)) {
+          obj.m.forEach(function (k) { if ((k === 'ko' || k === 'arena') && !evState.modes[k]) { evState.modes[k] = true; evChanged = true; } });
+          if (evState.modes.ko && evState.modes.arena && unlockEv('all-rounder')) { addedEvents++; evChanged = true; }
+        }
+        if (addedTags) save();
+        if (evChanged) saveEv();
+        return { addedTags: addedTags, addedEvents: addedEvents };
+      },
       persistent:function () { return available; },
       clear:function () { try { if (storage) { storage.removeItem(TAG_KEY); storage.removeItem(EVENT_KEY); } } catch (e) { return false; } got = Object.create(null); evState = { u: {}, modes: {}, wDay: '', wCnt: 0 }; return true; }
     };
   }
-  root.PKChampions = {create:create,browserStore:browserStore,achievements:achievements};
+  function toBase64Url(str) {
+    var bin = unescape(encodeURIComponent(str));
+    return (typeof btoa === 'function' ? btoa(bin) : Buffer.from(bin, 'binary').toString('base64')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function fromBase64Url(code) {
+    var b64 = String(code || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    var bin = typeof atob === 'function' ? atob(b64) : Buffer.from(b64, 'base64').toString('binary');
+    return decodeURIComponent(escape(bin));
+  }
+  function encodeTransfer(champions, ach) {
+    var payload = { v: 1, c: champions ? champions.exportData() : [], a: ach ? ach.exportData() : { t: [], e: [], m: [] } };
+    return toBase64Url(JSON.stringify(payload));
+  }
+  function decodeTransfer(input) {
+    var raw = String(input || '').trim();
+    if (!raw || raw.length > 8000) return null;
+    var m = raw.match(/(?:#|&|\?)save=([A-Za-z0-9_-]+)/) || raw.match(/^save=([A-Za-z0-9_-]+)$/);
+    var token = m ? m[1] : raw;
+    if (!/^[A-Za-z0-9_-]{4,8000}$/.test(token)) return null;
+    try {
+      var obj = JSON.parse(fromBase64Url(token));
+      if (!obj || obj.v !== 1 || !Array.isArray(obj.c)) return null;
+      return { v: 1, c: obj.c, a: obj.a && typeof obj.a === 'object' ? obj.a : { t: [], e: [], m: [] } };
+    } catch (e) { return null; }
+  }
+  root.PKChampions = {create:create,browserStore:browserStore,achievements:achievements,encodeTransfer:encodeTransfer,decodeTransfer:decodeTransfer};
   if (typeof module !== 'undefined') module.exports = root.PKChampions;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
@@ -4778,6 +4923,10 @@ var PKPreferences = (function () {
         var item=el('div','champions-item');item.appendChild(el('strong','',slot.pool.display_name));
         item.appendChild(el('span',slot.entry?'':'dim',slot.entry?slot.entry.title:'還沒選出冠軍'));list.appendChild(item);
       });
+      var hasSave = count > 0 || achs.some(function (a) { return a.unlocked; });
+      var copyBtn = $(prefix+'TransferCopy'), shareBtn = $(prefix+'TransferShare');
+      if (copyBtn) { copyBtn.disabled = !hasSave; copyBtn.textContent = hasSave ? '複製我的紀錄連結' : '先玩完一場再複製紀錄連結'; }
+      if (shareBtn) { shareBtn.hidden = !hasSave || typeof navigator.share !== 'function'; }
     });
   }
   function collectionStatus(text, error) { $('collectionMsg').textContent=text;$('collectionMsg').classList.toggle('err',!!error); }
@@ -4868,6 +5017,145 @@ var PKPreferences = (function () {
     if(!myChampions.clear() || !myAch.clear()) { collectionStatus('目前無法清除保存資料，請稍後重試。',true);return; }
     ++collectionSeq;collectionCanvas=null;collectionPages=[];collectionPage=0;renderHome();show(currentCategory?'vHome':'vEntry');
   });
+
+  /* ---------- 紀錄搬家（專屬紀錄連結：純 #save=... 片段，不經伺服器） ---------- */
+  function setTransferMsg(node, text, kind) {
+    if (!node) return;
+    node.textContent = text || '';
+    node.classList.toggle('ok', kind === 'ok');
+    node.classList.toggle('err', kind === 'err');
+  }
+  function buildTransferUrl() {
+    var token = PKChampions.encodeTransfer(myChampions, myAch);
+    var base = /^https?:$/i.test(window.location.protocol)
+      ? (window.location.origin + window.location.pathname)
+      : siteUrl('');
+    return base + '#save=' + token;
+  }
+  function clearTransferHash() {
+    if (/^#save=/.test(window.location.hash || '') && window.history && typeof window.history.replaceState === 'function') {
+      try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+    }
+  }
+  function copyTextFallback(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return execCopy(text); });
+    }
+    return Promise.resolve(execCopy(text));
+  }
+  function execCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy'); ta.remove(); return !!ok;
+    } catch (e) { return false; }
+  }
+  function handleCopyTransfer(msgNode) {
+    var hasSave = myChampions.count() > 0 || myAch.unlockedIds().length > 0;
+    if (!hasSave) { setTransferMsg(msgNode, '目前還沒有紀錄喔，先玩完一場再來複製！', 'err'); return; }
+    var url = buildTransferUrl();
+    copyTextFallback(url).then(function (ok) {
+      if (ok) setTransferMsg(msgNode, '已複製紀錄連結！貼到 Safari／Chrome 或傳給自己的 LINE 打開，冠軍與成就就會自動帶過去。', 'ok');
+      else setTransferMsg(msgNode, '這個瀏覽器不支援自動複製，請改用「直接傳給自己」或換瀏覽器試試。', 'err');
+    });
+  }
+  function handleShareTransfer(msgNode) {
+    var hasSave = myChampions.count() > 0 || myAch.unlockedIds().length > 0;
+    if (!hasSave || typeof navigator.share !== 'function') return;
+    var url = buildTransferUrl();
+    navigator.share({ title: '我的 2026 影視 PK 紀錄', text: '打開這個連結就能把我的冠軍和成就帶到新瀏覽器繼續累積：', url: url })
+      .then(function () { setTransferMsg(msgNode, '已開啟分享，可以傳到自己的 LINE Keep 或備忘錄保存！', 'ok'); })
+      .catch(function (e) { if (e && e.name !== 'AbortError') setTransferMsg(msgNode, '分享未完成，可以改按「複製我的紀錄連結」。', 'err'); });
+  }
+  function closeTransferBanner(clearHash) {
+    $('transferBanner').hidden = true;
+    if (clearHash) clearTransferHash();
+  }
+  function openTransferImport(raw, sourceMsgNode) {
+    var payload = PKChampions.decodeTransfer(raw);
+    if (!payload) {
+      if (sourceMsgNode) setTransferMsg(sourceMsgNode, '這不是有效的紀錄連結，請確認有完整複製。', 'err');
+      clearTransferHash();
+      return false;
+    }
+    var cInfo = myChampions.inspectImport(payload.c);
+    var aInfo = myAch.inspectImport(payload.a);
+    var totalInLink = cInfo.valid.length + aInfo.total;
+    if (totalInLink === 0) {
+      if (sourceMsgNode) setTransferMsg(sourceMsgNode, '這份連結裡沒有可匯入的冠軍或成就紀錄。', 'err');
+      clearTransferHash();
+      return false;
+    }
+    var summaryParts = [];
+    if (cInfo.valid.length) summaryParts.push(cInfo.valid.length + ' 類冠軍');
+    if (aInfo.total) summaryParts.push(aInfo.total + ' 項成就標籤');
+    var detail = '這份連結裡有 ' + summaryParts.join('、') + '。';
+    if (cInfo.conflicts > 0) {
+      detail += '這個瀏覽器裡有 ' + cInfo.conflicts + ' 個類別已經選過不同的冠軍，請選擇要保留哪一邊（兩邊已解鎖的成就都會全部保留）。';
+    } else if (cInfo.added === 0 && aInfo.newTags === 0 && aInfo.newEvents === 0) {
+      detail += '這些紀錄在這個瀏覽器都已經有了，不需要重複匯入。';
+    } else {
+      detail += '按下「帶入這份紀錄」就會合併到這個瀏覽器，可以繼續累積。';
+    }
+    $('transferBannerTitle').textContent = '偵測到你帶過來的紀錄！';
+    $('transferBannerDesc').textContent = detail;
+    var btns = $('transferBannerBtns'); btns.textContent = '';
+    function doMerge(overwrite) {
+      var cm = myChampions.merge(payload.c, overwrite);
+      var am = myAch.merge(payload.a);
+      renderChampionsHome();
+      clearTransferHash();
+      var doneParts = [];
+      if (cm.added) doneParts.push('新增 ' + cm.added + ' 類冠軍');
+      if (cm.updated) doneParts.push('更新 ' + cm.updated + ' 類冠軍');
+      var newAchCnt = am.addedTags + am.addedEvents;
+      if (newAchCnt) doneParts.push('新增 ' + newAchCnt + ' 項成就紀錄');
+      $('transferBannerTitle').textContent = '紀錄已帶入完成！';
+      $('transferBannerDesc').textContent = doneParts.length
+        ? '已' + doneParts.join('、') + '，並清除網址上的紀錄代碼。現在可以在這個瀏覽器繼續累積囉！'
+        : '所有紀錄已同步完成，並清除網址上的紀錄代碼。';
+      btns.textContent = '';
+      var okBtn = el('button', 'btn', '太好了，關閉提示');
+      okBtn.type = 'button';
+      okBtn.addEventListener('click', function () { closeTransferBanner(true); });
+      btns.appendChild(okBtn);
+      if (sourceMsgNode) setTransferMsg(sourceMsgNode, '紀錄已成功還原！', 'ok');
+    }
+    if (cInfo.conflicts > 0) {
+      var bKeep = el('button', 'btn go', '合併（保留現在的冠軍）'); bKeep.type = 'button'; bKeep.addEventListener('click', function () { doMerge(false); });
+      var bOver = el('button', 'btn', '合併（改用連結裡的冠軍）'); bOver.type = 'button'; bOver.addEventListener('click', function () { doMerge(true); });
+      var bNo = el('button', 'btn', '先不要'); bNo.type = 'button'; bNo.addEventListener('click', function () { closeTransferBanner(true); });
+      btns.appendChild(bKeep); btns.appendChild(bOver); btns.appendChild(bNo);
+    } else if (cInfo.added > 0 || aInfo.newTags > 0 || aInfo.newEvents > 0) {
+      var bGo = el('button', 'btn go', '帶入這份紀錄'); bGo.type = 'button'; bGo.addEventListener('click', function () { doMerge(false); });
+      var bCancel = el('button', 'btn', '先不要'); bCancel.type = 'button'; bCancel.addEventListener('click', function () { closeTransferBanner(true); });
+      btns.appendChild(bGo); btns.appendChild(bCancel);
+    } else {
+      var bDone = el('button', 'btn', '知道了'); bDone.type = 'button'; bDone.addEventListener('click', function () { closeTransferBanner(true); });
+      btns.appendChild(bDone);
+    }
+    $('transferBanner').hidden = false;
+    window.scrollTo(0, 0);
+    return true;
+  }
+  ['entry', 'home'].forEach(function (prefix) {
+    var copyBtn = $(prefix + 'TransferCopy'), shareBtn = $(prefix + 'TransferShare');
+    var input = $(prefix + 'TransferInput'), importBtn = $(prefix + 'TransferImport'), msg = $(prefix + 'TransferMsg');
+    if (copyBtn) copyBtn.addEventListener('click', function () { handleCopyTransfer(msg); });
+    if (shareBtn) shareBtn.addEventListener('click', function () { handleShareTransfer(msg); });
+    if (importBtn && input) {
+      importBtn.addEventListener('click', function () {
+        if (!input.value.trim()) { setTransferMsg(msg, '請先貼上之前複製的紀錄連結。', 'err'); return; }
+        if (openTransferImport(input.value, msg)) input.value = '';
+      });
+    }
+  });
+  if ($('collectionCopyLink')) $('collectionCopyLink').addEventListener('click', function () { handleCopyTransfer($('collectionTransferMsg')); });
+  function checkTransferHash() {
+    if (/^#save=/.test(window.location.hash || '')) openTransferImport(window.location.hash, null);
+  }
+  window.addEventListener('hashchange', checkTransferHash);
 
   function currentShareIndex() {
     var key=cardStyle;
@@ -5135,7 +5423,7 @@ var PKPreferences = (function () {
     }
     items.push('三張動漫主視覺由本站載入，來源為 CD PROJEKT RED、Re:Zero 與 BLEACH 官方網站。');
     items.push('其餘海報縮圖從 TMDB（image.tmdb.org）載入；載入圖片時，TMDB 會看到你的連線來源（IP），這是網頁載入外部圖片都會發生的事。');
-    items.push('冠軍清單只保存類別、作品編號與片單版本，不保存身分識別或逐場對戰紀錄。可在合輯頁清除；清除瀏覽器資料也會失去清單，換裝置不會自動同步。不使用 cookie，不放廣告、追蹤或第三方分析程式。');
+    items.push('冠軍清單只保存類別、作品編號與片單版本，不保存身分識別或逐場對戰紀錄。可在合輯頁清除；清除瀏覽器資料也會失去清單，換裝置不會自動同步，但可用「帶走我的紀錄」產生連結手動轉移（資料僅留在連結的 # 片段中，不會傳送到任何伺服器）。不使用 cookie，不放廣告、追蹤或第三方分析程式。');
     var sentKinds = [V.collect ? '投票' : '', V.suggest ? '建議' : '', V.views ? '瀏覽次數' : ''].filter(Boolean);
     if (sentKinds.length) items.push('上面提到的' + sentKinds.join('、') + '都送到同一個收票小程式，由 Cloudflare 代管。');
     items.push('結果卡圖片在你的手機上產生，不會上傳。');
@@ -5327,6 +5615,7 @@ var PKPreferences = (function () {
 
   $('pPreferenceNotice').hidden=!PKPreferences.enabled(D);
   routeEntry();
+  checkTransferHash();
   renderFooter();
   // 僅本機可用的結果卡預覽。config 已停用所有收票／建議／計數，不會送出測試票。
   if (PK_LOCAL_PREVIEW) {
