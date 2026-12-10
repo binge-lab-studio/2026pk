@@ -9,7 +9,7 @@ window.PK_DATA = {
  "lineup_version": "review-2026-12-04a",
  "lineup_version_date": "2026-12-04",
  "data_cutoff": "2026-11-29",
- "amounts_cutoff": "2026-11-29",
+ "amounts_cutoff": "2026-12-06",
  "amounts_note": "票房金額＝官方開放資料的累計金額（totalAmounts）。依官方公告慣例為新臺幣，官方開放資料欄位說明未註明單位。只在結果頁顯示。",
  "site_url": "binge-lab-studio.github.io/2026pk/",
  "site_url_note": "正式網址：https://binge-lab-studio.github.io/2026pk/（2026-12-03 起）。改網址只改這裡＋index.html 的 canonical/og/twitter 四個 meta，並同步收票後端允許來源。",
@@ -122,7 +122,7 @@ window.PK_DATA = {
      "release": "2026-07-28",
      "total_tickets": 1928896,
      "tickets_text": "1,928,896",
-     "total_amounts": 600981809,
+     "total_amounts": 601113273,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -138,7 +138,7 @@ window.PK_DATA = {
      "release": "2026-07-16",
      "total_tickets": 1298706,
      "tickets_text": "1,298,706",
-     "total_amounts": 458065641,
+     "total_amounts": 458200389,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -170,7 +170,7 @@ window.PK_DATA = {
      "release": "2026-06-17",
      "total_tickets": 1007431,
      "tickets_text": "1,007,431",
-     "total_amounts": 286280711,
+     "total_amounts": 286282586,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -234,7 +234,7 @@ window.PK_DATA = {
      "release": "2026-06-24",
      "total_tickets": 720130,
      "tickets_text": "720,130",
-     "total_amounts": 216198024,
+     "total_amounts": 216203814,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -250,7 +250,7 @@ window.PK_DATA = {
      "release": "2026-07-25",
      "total_tickets": 624960,
      "tickets_text": "624,960",
-     "total_amounts": 175076054,
+     "total_amounts": 175450850,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -282,7 +282,7 @@ window.PK_DATA = {
      "release": "2026-09-17",
      "total_tickets": 517092,
      "tickets_text": "517,092",
-     "total_amounts": 157829359,
+     "total_amounts": 157873209,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -378,7 +378,7 @@ window.PK_DATA = {
      "release": "2026-11-02",
      "total_tickets": 329071,
      "tickets_text": "329,071",
-     "total_amounts": 106198160,
+     "total_amounts": 114741659,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -442,7 +442,7 @@ window.PK_DATA = {
      "release": "2026-08-07",
      "total_tickets": 213416,
      "tickets_text": "213,416",
-     "total_amounts": 57233142,
+     "total_amounts": 57245722,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -474,7 +474,7 @@ window.PK_DATA = {
      "release": "2026-10-21",
      "total_tickets": 169642,
      "tickets_text": "169,642",
-     "total_amounts": 50353187,
+     "total_amounts": 50779902,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -506,7 +506,7 @@ window.PK_DATA = {
      "release": "2026-09-17",
      "total_tickets": 164855,
      "tickets_text": "164,855",
-     "total_amounts": 45320006,
+     "total_amounts": 45419151,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -538,7 +538,7 @@ window.PK_DATA = {
      "release": "2026-08-14",
      "total_tickets": 157055,
      "tickets_text": "157,055",
-     "total_amounts": 41416524,
+     "total_amounts": 41442324,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -554,7 +554,7 @@ window.PK_DATA = {
      "release": "2026-11-20",
      "total_tickets": 156927,
      "tickets_text": "156,927",
-     "total_amounts": 50268880,
+     "total_amounts": 68225641,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -634,7 +634,7 @@ window.PK_DATA = {
      "release": "2026-11-06",
      "total_tickets": 154572,
      "tickets_text": "154,572",
-     "total_amounts": 42384733,
+     "total_amounts": 45387832,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
@@ -734,7 +734,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/xPYHFCmiz9Oc4ZrIxpxIqGuzWF0.jpg",
-     "poster_for": "劇場版「暗殺教室」：我們的時光"
+     "poster_for": "劇場版「暗殺教室」：我們的時光",
+     "total_amounts": 33052307
     },
     {
      "seed": null,
@@ -749,7 +750,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/x6XQgaPlE3QuW9pW0ETX6fmDZwi.jpg",
-     "poster_for": "天眼浩劫"
+     "poster_for": "天眼浩劫",
+     "total_amounts": 28300232
     },
     {
      "seed": null,
@@ -764,7 +766,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/rtzmIrrIaPMd1cOZb3g4rmtkHSO.jpg",
-     "poster_for": "另一個媽咪"
+     "poster_for": "另一個媽咪",
+     "total_amounts": 31274266
     },
     {
      "seed": null,
@@ -779,7 +782,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/1ROEjeeLfFtUvBuF3a28Iffe0ht.jpg",
-     "poster_for": "曼達洛人與古古"
+     "poster_for": "曼達洛人與古古",
+     "total_amounts": 32348873
     },
     {
      "seed": null,
@@ -794,7 +798,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/uqN6xWv2gardy3WAhzCfu4imzFZ.jpg",
-     "poster_for": "催眠麥克風 "
+     "poster_for": "催眠麥克風 ",
+     "total_amounts": 48597591
     },
     {
      "seed": null,
@@ -809,7 +814,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/x2xLnSgaMN2ODozYBzCdV5mKmyO.jpg",
-     "poster_for": "劇場版 魔法少女小圓〈瓦爾普吉斯的迴天〉"
+     "poster_for": "劇場版 魔法少女小圓〈瓦爾普吉斯的迴天〉",
+     "total_amounts": 30447623
     },
     {
      "seed": null,
@@ -824,7 +830,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/ixASE2x4h11tujN4sVHRtXPBCqg.jpg",
-     "poster_for": "神木之島"
+     "poster_for": "神木之島",
+     "total_amounts": 23676086
     },
     {
      "seed": null,
@@ -839,7 +846,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/iYqvffPL1wjG1J4Vs3pTRsL13kP.jpg",
-     "poster_for": "超人再起"
+     "poster_for": "超人再起",
+     "total_amounts": 21015845
     },
     {
      "seed": null,
@@ -854,7 +862,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/bXF1reJMru7iEMCtAnjfFBKeha0.jpg",
-     "poster_for": "希望：末日血戰"
+     "poster_for": "希望：末日血戰",
+     "total_amounts": 27157206
     },
     {
      "seed": null,
@@ -869,7 +878,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/oCwmjNr1e9jnkyZwi5LJqS6ulnx.jpg",
-     "poster_for": "挖掘者"
+     "poster_for": "挖掘者",
+     "total_amounts": 21224995
     },
     {
      "seed": null,
@@ -884,7 +894,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/ckzyaJz1GteVpTAP9vXVDatKkKQ.jpg",
-     "poster_for": "天劫倒數 2：大遷徙"
+     "poster_for": "天劫倒數 2：大遷徙",
+     "total_amounts": 17697936
     },
     {
      "seed": null,
@@ -899,7 +910,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/1yk2HwZrKcA18nYtli6X2doHtO5.jpg",
-     "poster_for": "超少女"
+     "poster_for": "超少女",
+     "total_amounts": 19705496
     },
     {
      "seed": null,
@@ -914,7 +926,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/nSNHGYHXDckxSxLsVithEX7hiuy.jpg",
-     "poster_for": "新劇場版 銀魂 -吉原大炎上-"
+     "poster_for": "新劇場版 銀魂 -吉原大炎上-",
+     "total_amounts": 17802588
     },
     {
      "seed": null,
@@ -929,7 +942,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/e1RmParkuc0hCrR6GwoX9Q1Grvz.jpg",
-     "poster_for": "尋秦記"
+     "poster_for": "尋秦記",
+     "total_amounts": 17543017
     },
     {
      "seed": null,
@@ -944,7 +958,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/a36QoC1NGUJ1BzK6PmvC63wQaHv.jpg",
-     "poster_for": "關鍵公敵"
+     "poster_for": "關鍵公敵",
+     "total_amounts": 17051264
     },
     {
      "seed": null,
@@ -959,7 +974,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/myDhMRgMKe0jBNVZu7k7ZwZIkQE.jpg",
-     "poster_for": "怎麼可能我家的祖先是你家的鬼"
+     "poster_for": "怎麼可能我家的祖先是你家的鬼",
+     "total_amounts": 16757291
     },
     {
      "seed": null,
@@ -974,7 +990,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/oRXf8V8B3i80u3ZHmIOpRsKae0k.jpg",
-     "poster_for": "驚聲尖笑"
+     "poster_for": "驚聲尖笑",
+     "total_amounts": 16353430
     },
     {
      "seed": null,
@@ -989,7 +1006,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/wn2qOzSgNHXJRzx5m9XgFTLT5hx.jpg",
-     "poster_for": "關於我轉生變成史萊姆這檔事 劇場版 蒼海之淚篇"
+     "poster_for": "關於我轉生變成史萊姆這檔事 劇場版 蒼海之淚篇",
+     "total_amounts": 15288069
     },
     {
      "seed": null,
@@ -1004,7 +1022,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/pV5ha7kF0vKCXMKrGbFWbyCEx0V.jpg",
-     "poster_for": "死亡賭局"
+     "poster_for": "死亡賭局",
+     "total_amounts": 14673738
     },
     {
      "seed": null,
@@ -1019,7 +1038,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/dOXzlJeEXGNMkxiLOfmujY136zP.jpg",
-     "poster_for": "死亡之握：鬼牽手"
+     "poster_for": "死亡之握：鬼牽手",
+     "total_amounts": 14595882
     },
     {
      "seed": null,
@@ -1034,7 +1054,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/6DTLKFQFldVHzcoGqxDxWPgKcsy.jpg",
-     "poster_for": "快打旋風"
+     "poster_for": "快打旋風",
+     "total_amounts": 15473681
     },
     {
      "seed": null,
@@ -1049,7 +1070,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/4iWnb67ay2UeGNURe4WmF4MEwtO.jpg",
-     "poster_for": "陰兒房：穿越陰深處"
+     "poster_for": "陰兒房：穿越陰深處",
+     "total_amounts": 14076155
     },
     {
      "seed": null,
@@ -1064,7 +1086,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/eaqgejzhxIJHAwC7kBbwZ2dBJgH.jpg",
-     "poster_for": "藍色監獄"
+     "poster_for": "藍色監獄",
+     "total_amounts": 15591541
     },
     {
      "seed": null,
@@ -1079,7 +1102,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/fE9a8aPUQp1qECNtPy1iYvtm8N0.jpg",
-     "poster_for": "太空超人"
+     "poster_for": "太空超人",
+     "total_amounts": 13638297
     },
     {
      "seed": null,
@@ -1094,7 +1118,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/wFpjismmcLQVkciNA0ZK1PRQt8c.jpg",
-     "poster_for": "火遮眼"
+     "poster_for": "火遮眼",
+     "total_amounts": 11850876
     },
     {
      "seed": null,
@@ -1109,7 +1134,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/trYFD8GsLSyZdgiuoAZy9zbpppw.jpg",
-     "poster_for": "逃出鯨吞"
+     "poster_for": "逃出鯨吞",
+     "total_amounts": 13780644
     },
     {
      "seed": null,
@@ -1124,7 +1150,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/cczZ6zhA1dvMZl57xMM4uEQZwDg.jpg",
-     "poster_for": "致遙不可及彼方的你"
+     "poster_for": "致遙不可及彼方的你",
+     "total_amounts": 12997145
     },
     {
      "seed": null,
@@ -1139,7 +1166,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/7vMJYmGU4MsKwHK3Wzk2bvhfApc.jpg",
-     "poster_for": "腎上腺 母侵"
+     "poster_for": "腎上腺 母侵",
+     "total_amounts": 10225042
     },
     {
      "seed": null,
@@ -1154,7 +1182,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/n4gmLgQKu1ykcwKAsaG5N4P5FoQ.jpg",
-     "poster_for": "真人快打 II"
+     "poster_for": "真人快打 II",
+     "total_amounts": 12748196
     },
     {
      "seed": null,
@@ -1169,7 +1198,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/xtahqv4AAP8x6S1oRAbsIeiCOzV.jpg",
-     "poster_for": "祭弒"
+     "poster_for": "祭弒",
+     "total_amounts": 11670257
     },
     {
      "seed": null,
@@ -1184,7 +1214,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/roOo3p5xBdeBYcq3BB8xtvVA7ri.jpg",
-     "poster_for": "宛如星辰的你"
+     "poster_for": "宛如星辰的你",
+     "total_amounts": 12383005
     },
     {
      "seed": null,
@@ -1199,7 +1230,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/3idr7umw1eZ6NdSbn1eClvUZjc6.jpg",
-     "poster_for": "機動戰士鋼彈 閃光的哈薩威 喀耳刻的魔女"
+     "poster_for": "機動戰士鋼彈 閃光的哈薩威 喀耳刻的魔女",
+     "total_amounts": 15549047
     },
     {
      "seed": null,
@@ -1214,7 +1246,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/9M81vtMrg52IwgO0LX1928j8KyZ.jpg",
-     "poster_for": "神奇數字馬戲團 最終章"
+     "poster_for": "神奇數字馬戲團 最終章",
+     "total_amounts": 14073881
     },
     {
      "seed": null,
@@ -1229,7 +1262,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/rpVackYVz9HGfMz7uKjIGH7W2YI.jpg",
-     "poster_for": "重返沉默之丘"
+     "poster_for": "重返沉默之丘",
+     "total_amounts": 10637434
     },
     {
      "seed": null,
@@ -1244,7 +1278,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/9vubI8KwZIOKye9tOoHVpftPNt3.jpg",
-     "poster_for": "劇場版 「BanG Dream! Ave Mujica prima aurora」"
+     "poster_for": "劇場版 「BanG Dream! Ave Mujica prima aurora」",
+     "total_amounts": 11210499
     },
     {
      "seed": null,
@@ -1259,7 +1294,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/tzD1L95oAVJHx8v6n366g6uyQVG.jpg",
-     "poster_for": "犯罪101 "
+     "poster_for": "犯罪101 ",
+     "total_amounts": 10113864
     },
     {
      "seed": null,
@@ -1274,7 +1310,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/unI9jtFPFOmvm6bk4qwKAEr361j.jpg",
-     "poster_for": "劇場版 我內心的糟糕念頭"
+     "poster_for": "劇場版 我內心的糟糕念頭",
+     "total_amounts": 11020952
     },
     {
      "seed": null,
@@ -1289,7 +1326,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/iMseJtWiyjT7gzxb0cUvOKxOtCO.jpg",
-     "poster_for": "驀然回首"
+     "poster_for": "驀然回首",
+     "total_amounts": 10075789
     },
     {
      "seed": null,
@@ -1304,7 +1342,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/2cYFk836eE4iFz2n5yU2VOeU0hr.jpg",
-     "poster_for": "咆哮山莊"
+     "poster_for": "咆哮山莊",
+     "total_amounts": 10517679
     },
     {
      "seed": null,
@@ -1319,7 +1358,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/57r3NnX7c4f9XJ5Fhth7VwhjDw4.jpg",
-     "poster_for": "青春豬頭少年不會夢到親愛好朋友"
+     "poster_for": "青春豬頭少年不會夢到親愛好朋友",
+     "total_amounts": 11995692
     }
    ]
   },
@@ -1434,7 +1474,7 @@ window.PK_DATA = {
      "release": "2026-09-10",
      "total_tickets": 62781,
      "tickets_text": "62,781",
-     "total_amounts": 16696216,
+     "total_amounts": 16757291,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
@@ -1532,7 +1572,7 @@ window.PK_DATA = {
      "release": "2026-04-09",
      "total_tickets": 35786,
      "tickets_text": "35,786",
-     "total_amounts": 9004579,
+     "total_amounts": 9070589,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
@@ -1548,7 +1588,7 @@ window.PK_DATA = {
      "release": "2026-10-28",
      "total_tickets": 34443,
      "tickets_text": "34,443",
-     "total_amounts": 8162232,
+     "total_amounts": 8480091,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
@@ -1564,7 +1604,7 @@ window.PK_DATA = {
      "release": "2026-04-19",
      "total_tickets": 26509,
      "tickets_text": "26,509",
-     "total_amounts": 6602572,
+     "total_amounts": 6657772,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
@@ -1616,7 +1656,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/aUDcTCDOSOucqFwmJFMCpoCnmRa.jpg",
-     "poster_for": "NO GOOD！歐吉桑"
+     "poster_for": "NO GOOD！歐吉桑",
+     "total_amounts": 6592990
     },
     {
      "seed": null,
@@ -1631,7 +1672,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/yiT8kjxJsmE8nFY7DEmNUxcJ4bF.jpg",
-     "poster_for": "消失的金鳳娜"
+     "poster_for": "消失的金鳳娜",
+     "total_amounts": 6028812
     },
     {
      "seed": null,
@@ -1646,7 +1688,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/bUNL6Q2q51CSOnakCGp1QwtwaJt.jpg",
-     "poster_for": "深度安靜"
+     "poster_for": "深度安靜",
+     "total_amounts": 5706881
     },
     {
      "seed": null,
@@ -1661,7 +1704,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/aPLhGGm76wHwovwJEj3bxzWwgrL.jpg",
-     "poster_for": "恨女的逆襲"
+     "poster_for": "恨女的逆襲",
+     "total_amounts": 4195986
     },
     {
      "seed": null,
@@ -1676,7 +1720,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/hS0NzRWzwsYxjOKuC3OfX1LGLMA.jpg",
-     "poster_for": "為一切人，成為一切"
+     "poster_for": "為一切人，成為一切",
+     "total_amounts": 3773704
     },
     {
      "seed": null,
@@ -1691,7 +1736,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/n8KXk9x90zlPoGMTYDaOIPyQfNm.jpg",
-     "poster_for": "傳奇女伶 高菊花"
+     "poster_for": "傳奇女伶 高菊花",
+     "total_amounts": 3418782
     },
     {
      "seed": null,
@@ -1706,7 +1752,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/m3O2tKCLc0wD0HzU1tt5g9WD25w.jpg",
-     "poster_for": "農曆三月二十三"
+     "poster_for": "農曆三月二十三",
+     "total_amounts": 3531283
     },
     {
      "seed": null,
@@ -1721,7 +1768,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/ky1delC3DRqYe9fZmlKHrIKP5pz.jpg",
-     "poster_for": "啵me之我的青春住了鬼"
+     "poster_for": "啵me之我的青春住了鬼",
+     "total_amounts": 3324602
     },
     {
      "seed": null,
@@ -1736,7 +1784,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/tHINVPIf3CA3C71J2fIXaQdYk5Q.jpg",
-     "poster_for": "我未許願先吹蠟燭"
+     "poster_for": "我未許願先吹蠟燭",
+     "total_amounts": 3112080
     },
     {
      "seed": null,
@@ -1751,7 +1800,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/xjjrfXB0EULSb6rxPHkxzpeWDkE.jpg",
-     "poster_for": "終戰那一天"
+     "poster_for": "終戰那一天",
+     "total_amounts": 2470334
     },
     {
      "seed": null,
@@ -1766,7 +1816,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/g6jkQEEuAehKDjc72S0fR6namf4.jpg",
-     "poster_for": "大仙尪仔"
+     "poster_for": "大仙尪仔",
+     "total_amounts": 2513890
     },
     {
      "seed": null,
@@ -1781,7 +1832,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/48Ey8H01aCY2hbfkdC0RRn5NA8R.jpg",
-     "poster_for": "晚窒息"
+     "poster_for": "晚窒息",
+     "total_amounts": 5546014
     },
     {
      "seed": null,
@@ -1796,7 +1848,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/f2AHd0mWJrLLwc6elLcSNVbsy8f.jpg",
-     "poster_for": "有用的人"
+     "poster_for": "有用的人",
+     "total_amounts": 2255993
     },
     {
      "seed": null,
@@ -1811,7 +1864,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/xLufM4biBMbKk73LEoXqrgEYPwW.jpg",
-     "poster_for": "高雄有顆藍寶石"
+     "poster_for": "高雄有顆藍寶石",
+     "total_amounts": 1867459
     },
     {
      "seed": null,
@@ -1826,7 +1880,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/ctoY2dhrVO5cAUXa7IqzDmaarK5.jpg",
-     "poster_for": "讓建築歌唱～徐亞英的交響人生"
+     "poster_for": "讓建築歌唱～徐亞英的交響人生",
+     "total_amounts": 1824954
     },
     {
      "seed": null,
@@ -1841,7 +1896,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/sRSZtTdedeWvnT9A1eBN4tfnbOo.jpg",
-     "poster_for": "甘露水"
+     "poster_for": "甘露水",
+     "total_amounts": 1846352
     },
     {
      "seed": null,
@@ -1856,7 +1912,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/vsGqejvE9PJNd97rVk5AfyD981Z.jpg",
-     "poster_for": "重返巔峰北壁"
+     "poster_for": "重返巔峰北壁",
+     "total_amounts": 2199133
     },
     {
      "seed": null,
@@ -1871,7 +1928,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/bh7u42Po7j9pvvCNsEKDn9c5mC8.jpg",
-     "poster_for": "歡迎來到朵莉之家"
+     "poster_for": "歡迎來到朵莉之家",
+     "total_amounts": 1612732
     },
     {
      "seed": null,
@@ -1886,7 +1944,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/qE20aji4cgguHQuXpmoVknjC1uT.jpg",
-     "poster_for": "人吶，為什麼要跑步？"
+     "poster_for": "人吶，為什麼要跑步？",
+     "total_amounts": 1372139
     },
     {
      "seed": null,
@@ -1901,7 +1960,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/h1uFrDyCQJvcmMjEgmG7pjKiyhi.jpg",
-     "poster_for": "空姐復仇記"
+     "poster_for": "空姐復仇記",
+     "total_amounts": 1237371
     },
     {
      "seed": null,
@@ -1916,7 +1976,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/gqzWjCxzyv2O4ac7oEEH8fY9rGv.jpg",
-     "poster_for": "人生海海"
+     "poster_for": "人生海海",
+     "total_amounts": 1175711
     },
     {
      "seed": null,
@@ -1931,7 +1992,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/psRE5vZYCLZZxJqJaLErQTOeaHW.jpg",
-     "poster_for": "告別的年代"
+     "poster_for": "告別的年代",
+     "total_amounts": 1233103
     },
     {
      "seed": null,
@@ -1946,7 +2008,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/eBQGvJltUSPcaGacNF8cHnvAYD2.jpg",
-     "poster_for": "大海浮夢"
+     "poster_for": "大海浮夢",
+     "total_amounts": 1039416
     },
     {
      "seed": null,
@@ -1961,7 +2024,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/nadIQIDx6H3tdmoqplrF3mM3hUX.jpg",
-     "poster_for": "三清：有祢我不怕"
+     "poster_for": "三清：有祢我不怕",
+     "total_amounts": 1001463
     }
    ]
   },
@@ -1998,7 +2062,7 @@ window.PK_DATA = {
      "release": "2026-07-28",
      "total_tickets": 1928896,
      "tickets_text": "1,928,896",
-     "total_amounts": 600981809,
+     "total_amounts": 601113273,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -2014,7 +2078,7 @@ window.PK_DATA = {
      "release": "2026-07-16",
      "total_tickets": 1298706,
      "tickets_text": "1,298,706",
-     "total_amounts": 458065641,
+     "total_amounts": 458200389,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -2046,7 +2110,7 @@ window.PK_DATA = {
      "release": "2026-06-17",
      "total_tickets": 1007431,
      "tickets_text": "1,007,431",
-     "total_amounts": 286280711,
+     "total_amounts": 286282586,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -2110,7 +2174,7 @@ window.PK_DATA = {
      "release": "2026-09-17",
      "total_tickets": 517092,
      "tickets_text": "517,092",
-     "total_amounts": 157829359,
+     "total_amounts": 157873209,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -2190,7 +2254,7 @@ window.PK_DATA = {
      "release": "2026-09-17",
      "total_tickets": 164855,
      "tickets_text": "164,855",
-     "total_amounts": 45320006,
+     "total_amounts": 45419151,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -2206,7 +2270,7 @@ window.PK_DATA = {
      "release": "2026-11-20",
      "total_tickets": 156927,
      "tickets_text": "156,927",
-     "total_amounts": 50268880,
+     "total_amounts": 68225641,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -2254,7 +2318,7 @@ window.PK_DATA = {
      "release": "2026-08-14",
      "total_tickets": 157055,
      "tickets_text": "157,055",
-     "total_amounts": 41416524,
+     "total_amounts": 41442324,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
@@ -2400,7 +2464,7 @@ window.PK_DATA = {
      "release": "2026-10-21",
      "total_tickets": 169642,
      "tickets_text": "169,642",
-     "total_amounts": 50353187,
+     "total_amounts": 50779902,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -2418,7 +2482,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/rtzmIrrIaPMd1cOZb3g4rmtkHSO.jpg",
-     "poster_for": "另一個媽咪"
+     "poster_for": "另一個媽咪",
+     "total_amounts": 31274266
     },
     {
      "seed": null,
@@ -2433,7 +2498,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/1ROEjeeLfFtUvBuF3a28Iffe0ht.jpg",
-     "poster_for": "曼達洛人與古古"
+     "poster_for": "曼達洛人與古古",
+     "total_amounts": 32348873
     },
     {
      "seed": null,
@@ -2448,7 +2514,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/oCwmjNr1e9jnkyZwi5LJqS6ulnx.jpg",
-     "poster_for": "挖掘者"
+     "poster_for": "挖掘者",
+     "total_amounts": 21224995
     },
     {
      "seed": null,
@@ -2463,7 +2530,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/ckzyaJz1GteVpTAP9vXVDatKkKQ.jpg",
-     "poster_for": "天劫倒數 2：大遷徙"
+     "poster_for": "天劫倒數 2：大遷徙",
+     "total_amounts": 17697936
     },
     {
      "seed": null,
@@ -2478,7 +2546,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/1yk2HwZrKcA18nYtli6X2doHtO5.jpg",
-     "poster_for": "超少女"
+     "poster_for": "超少女",
+     "total_amounts": 19705496
     },
     {
      "seed": null,
@@ -2493,7 +2562,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/a36QoC1NGUJ1BzK6PmvC63wQaHv.jpg",
-     "poster_for": "關鍵公敵"
+     "poster_for": "關鍵公敵",
+     "total_amounts": 17051264
     },
     {
      "seed": null,
@@ -2508,7 +2578,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/oRXf8V8B3i80u3ZHmIOpRsKae0k.jpg",
-     "poster_for": "驚聲尖笑"
+     "poster_for": "驚聲尖笑",
+     "total_amounts": 16353430
     },
     {
      "seed": null,
@@ -2523,7 +2594,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/6DTLKFQFldVHzcoGqxDxWPgKcsy.jpg",
-     "poster_for": "快打旋風"
+     "poster_for": "快打旋風",
+     "total_amounts": 15473681
     },
     {
      "seed": null,
@@ -2538,7 +2610,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/4iWnb67ay2UeGNURe4WmF4MEwtO.jpg",
-     "poster_for": "陰兒房：穿越陰深處"
+     "poster_for": "陰兒房：穿越陰深處",
+     "total_amounts": 14076155
     },
     {
      "seed": null,
@@ -2553,7 +2626,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/fE9a8aPUQp1qECNtPy1iYvtm8N0.jpg",
-     "poster_for": "太空超人"
+     "poster_for": "太空超人",
+     "total_amounts": 13638297
     },
     {
      "seed": null,
@@ -2568,7 +2642,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/trYFD8GsLSyZdgiuoAZy9zbpppw.jpg",
-     "poster_for": "逃出鯨吞"
+     "poster_for": "逃出鯨吞",
+     "total_amounts": 13780644
     },
     {
      "seed": null,
@@ -2583,7 +2658,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/n4gmLgQKu1ykcwKAsaG5N4P5FoQ.jpg",
-     "poster_for": "真人快打 II"
+     "poster_for": "真人快打 II",
+     "total_amounts": 12748196
     },
     {
      "seed": null,
@@ -2598,7 +2674,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/rpVackYVz9HGfMz7uKjIGH7W2YI.jpg",
-     "poster_for": "重返沉默之丘"
+     "poster_for": "重返沉默之丘",
+     "total_amounts": 10637434
     },
     {
      "seed": null,
@@ -2613,7 +2690,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/tzD1L95oAVJHx8v6n366g6uyQVG.jpg",
-     "poster_for": "犯罪101 "
+     "poster_for": "犯罪101 ",
+     "total_amounts": 10113864
     },
     {
      "seed": null,
@@ -2628,7 +2706,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/2cYFk836eE4iFz2n5yU2VOeU0hr.jpg",
-     "poster_for": "咆哮山莊"
+     "poster_for": "咆哮山莊",
+     "total_amounts": 10517679
     },
     {
      "seed": null,
@@ -2643,7 +2722,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/28fsM6AloV9qNQO7chv0dTHvx80.jpg",
-     "poster_for": "墜2"
+     "poster_for": "墜2",
+     "total_amounts": 8872072
     },
     {
      "seed": null,
@@ -2658,7 +2738,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/p6jaXBXPG0qXSTRNVTtW91uxeny.jpg",
-     "poster_for": "即刻狂飆"
+     "poster_for": "即刻狂飆",
+     "total_amounts": 8461915
     },
     {
      "seed": null,
@@ -2673,7 +2754,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/6MYR8uHe9bDvHJT7tDscaLAiiF9.jpg",
-     "poster_for": "不存在的罪人"
+     "poster_for": "不存在的罪人",
+     "total_amounts": 9255755
     },
     {
      "seed": null,
@@ -2688,7 +2770,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/msX6Gv6MzP9IMbuV6XbUC9U2xCu.jpg",
-     "poster_for": "日租家庭"
+     "poster_for": "日租家庭",
+     "total_amounts": 8504839
     },
     {
      "seed": null,
@@ -2703,7 +2786,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/ifwgHdNobcGGSnL3neGH4n5Y4WB.jpg",
-     "poster_for": "屍變焚場"
+     "poster_for": "屍變焚場",
+     "total_amounts": 8695983
     },
     {
      "seed": null,
@@ -2718,7 +2802,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/rMi7SFRIC2qATaHtcLfPaBpW7up.jpg",
-     "poster_for": "綿羊偵探團"
+     "poster_for": "綿羊偵探團",
+     "total_amounts": 8321820
     },
     {
      "seed": null,
@@ -2733,7 +2818,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/6101Vi0RXKjzjzu92PiXQg8ZkkP.jpg",
-     "poster_for": "弒婚遊戲：2度開局"
+     "poster_for": "弒婚遊戲：2度開局",
+     "total_amounts": 7300401
     },
     {
      "seed": null,
@@ -2748,7 +2834,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/wcm09e232izMfEPqhgS1hRILFqK.jpg",
-     "poster_for": "荒島囚救"
+     "poster_for": "荒島囚救",
+     "total_amounts": 7108208
     },
     {
      "seed": null,
@@ -2763,7 +2850,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/vzwT9kHTAM9tMFmBjwO1hej1k0M.jpg",
-     "poster_for": "聖誕驚奇夜"
+     "poster_for": "聖誕驚奇夜",
+     "total_amounts": 7219961
     },
     {
      "seed": null,
@@ -2778,7 +2866,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/dDvmQrgC8ZTL4W1T96nE13xOCiP.jpg",
-     "poster_for": "實境誘捕"
+     "poster_for": "實境誘捕",
+     "total_amounts": 6385381
     },
     {
      "seed": null,
@@ -2793,7 +2882,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/v9T6BETu3lrf6lwuJVCZ0kqRFel.jpg",
-     "poster_for": "驚聲尖叫 7"
+     "poster_for": "驚聲尖叫 7",
+     "total_amounts": 6561267
     },
     {
      "seed": null,
@@ -2808,7 +2898,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/xHLVXu5gZAY0jeQ5BTktDA7ZlSW.jpg",
-     "poster_for": "28年毀滅倒數：人骨聖殿"
+     "poster_for": "28年毀滅倒數：人骨聖殿",
+     "total_amounts": 5946649
     },
     {
      "seed": null,
@@ -2823,7 +2914,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/wWIISQlBzChesOSCFlWVHTNF7WQ.jpg",
-     "poster_for": "72小時即刻救援"
+     "poster_for": "72小時即刻救援",
+     "total_amounts": 5087532
     },
     {
      "seed": null,
@@ -2838,7 +2930,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/7m66kXWc767whPoBl0vTTmvsqa3.jpg",
-     "poster_for": "誤闖遺忘島"
+     "poster_for": "誤闖遺忘島",
+     "total_amounts": 5542639
     },
     {
      "seed": null,
@@ -2853,7 +2946,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/yE1pA1w2zdi1igLjp9YWI8TO2tv.jpg",
-     "poster_for": "特種快遞"
+     "poster_for": "特種快遞",
+     "total_amounts": 5171000
     },
     {
      "seed": null,
@@ -2868,7 +2962,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/wPWumCUIYvtzTbiZjn5B9Z3pPIQ.jpg",
-     "poster_for": "鬼上車"
+     "poster_for": "鬼上車",
+     "total_amounts": 5590488
     },
     {
      "seed": null,
@@ -2883,7 +2978,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/rpWtiPEzeKWjMslwIf4f9ZOfNNL.jpg",
-     "poster_for": "金劫任務"
+     "poster_for": "金劫任務",
+     "total_amounts": 5029256
     },
     {
      "seed": null,
@@ -2898,7 +2994,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/mhCYb5x6NW2jK6yoJPtQqZAYPO2.jpg",
-     "poster_for": "寂地"
+     "poster_for": "寂地",
+     "total_amounts": 5381882
     }
    ]
   },
@@ -2935,7 +3032,7 @@ window.PK_DATA = {
      "release": "2026-09-17",
      "total_tickets": 517092,
      "tickets_text": "517,092",
-     "total_amounts": 157829359,
+     "total_amounts": 157873209,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -2997,7 +3094,7 @@ window.PK_DATA = {
      "release": "2026-10-08",
      "total_tickets": 107742,
      "tickets_text": "107,742",
-     "total_amounts": 31266266,
+     "total_amounts": 31274266,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
@@ -3031,7 +3128,7 @@ window.PK_DATA = {
      "release": "2026-08-19",
      "total_tickets": 50748,
      "tickets_text": "50,748",
-     "total_amounts": 14069780,
+     "total_amounts": 14076155,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -3079,7 +3176,7 @@ window.PK_DATA = {
      "release": "2026-07-08",
      "total_tickets": 32572,
      "tickets_text": "32,572",
-     "total_amounts": 8692608,
+     "total_amounts": 8695983,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -3259,7 +3356,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/9XHBlpDp9c60uNlhMyjMOymsCAn.jpg",
-     "poster_for": "屍速禁區"
+     "poster_for": "屍速禁區",
+     "total_amounts": 233799368
     },
     {
      "seed": null,
@@ -3274,7 +3372,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/tbUaqYEUArfPppJ14Tgvr5D1tlS.jpg",
-     "poster_for": "血鬼村"
+     "poster_for": "血鬼村",
+     "total_amounts": 3291126
     },
     {
      "seed": null,
@@ -3289,7 +3388,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/rZ6C1U1NTDDT0ZMUJ0wwEO2RFRs.jpg",
-     "poster_for": "鬼聲泣0"
+     "poster_for": "鬼聲泣0",
+     "total_amounts": 3141744
     },
     {
      "seed": null,
@@ -3304,7 +3404,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/rKJokgwIyxp29phgkHGRiIb2HOw.jpg",
-     "poster_for": "開棺2：家族詛咒"
+     "poster_for": "開棺2：家族詛咒",
+     "total_amounts": 2816561
     },
     {
      "seed": null,
@@ -3319,7 +3420,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/a6HlN2x472krH34s7SFhJAS5fPb.jpg",
-     "poster_for": "鬼入獄"
+     "poster_for": "鬼入獄",
+     "total_amounts": 2677946
     },
     {
      "seed": null,
@@ -3334,7 +3436,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/bRBTI97wFPJ77Z4cY616Q4hGtJt.jpg",
-     "poster_for": "鬼靈居"
+     "poster_for": "鬼靈居",
+     "total_amounts": 2632573
     },
     {
      "seed": null,
@@ -3349,7 +3452,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/uulUVUs0ucwrvXv36mgctWmtSOw.jpg",
-     "poster_for": "鬼娃娃"
+     "poster_for": "鬼娃娃",
+     "total_amounts": 2290072
     },
     {
      "seed": null,
@@ -3364,7 +3468,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/19ULSlHwnrl7u6bFLnE0gNfP3S.jpg",
-     "poster_for": "鬼汙"
+     "poster_for": "鬼汙",
+     "total_amounts": 2203184
     },
     {
      "seed": null,
@@ -3379,7 +3484,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/hFTeRrpwEYbsMi6nRSFQwtCr5xa.jpg",
-     "poster_for": "全境屍控"
+     "poster_for": "全境屍控",
+     "total_amounts": 2883322
     },
     {
      "seed": null,
@@ -3394,7 +3500,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/hoIwuX4tk22hfnAGXT4yHn2ePmw.jpg",
-     "poster_for": "蠱降"
+     "poster_for": "蠱降",
+     "total_amounts": 3440628
     },
     {
      "seed": null,
@@ -3409,7 +3516,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/6u8F23BammMeCWLvWITbFM2Nwbe.jpg",
-     "poster_for": "粽邪 4：坤蒂拉娜"
+     "poster_for": "粽邪 4：坤蒂拉娜",
+     "total_amounts": 81676937
     },
     {
      "seed": null,
@@ -3424,7 +3532,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/myDhMRgMKe0jBNVZu7k7ZwZIkQE.jpg",
-     "poster_for": "怎麼可能我家的祖先是你家的鬼"
+     "poster_for": "怎麼可能我家的祖先是你家的鬼",
+     "total_amounts": 16757291
     },
     {
      "seed": null,
@@ -3439,7 +3548,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/7vMJYmGU4MsKwHK3Wzk2bvhfApc.jpg",
-     "poster_for": "腎上腺 母侵"
+     "poster_for": "腎上腺 母侵",
+     "total_amounts": 10225042
     },
     {
      "seed": null,
@@ -3454,7 +3564,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/ky1delC3DRqYe9fZmlKHrIKP5pz.jpg",
-     "poster_for": "啵me之我的青春住了鬼"
+     "poster_for": "啵me之我的青春住了鬼",
+     "total_amounts": 3324602
     }
    ]
   },
@@ -3489,7 +3600,7 @@ window.PK_DATA = {
      "release": "2026-06-24",
      "total_tickets": 720130,
      "tickets_text": "720,130",
-     "total_amounts": 216198024,
+     "total_amounts": 216203814,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -3505,7 +3616,7 @@ window.PK_DATA = {
      "release": "2026-07-25",
      "total_tickets": 624960,
      "tickets_text": "624,960",
-     "total_amounts": 175076054,
+     "total_amounts": 175450850,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -3521,7 +3632,7 @@ window.PK_DATA = {
      "release": "2026-08-07",
      "total_tickets": 213416,
      "tickets_text": "213,416",
-     "total_amounts": 57233142,
+     "total_amounts": 57245722,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -3551,7 +3662,7 @@ window.PK_DATA = {
      "release": "2026-11-06",
      "total_tickets": 154572,
      "tickets_text": "154,572",
-     "total_amounts": 42384733,
+     "total_amounts": 45387832,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
@@ -3580,7 +3691,7 @@ window.PK_DATA = {
      "release": "2026-04-29",
      "total_tickets": 97766,
      "tickets_text": "97,766",
-     "total_amounts": 48046551,
+     "total_amounts": 48597591,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
@@ -3601,7 +3712,7 @@ window.PK_DATA = {
      "release": "2026-09-04",
      "total_tickets": 94874,
      "tickets_text": "94,874",
-     "total_amounts": 30442373,
+     "total_amounts": 30447623,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -3665,7 +3776,7 @@ window.PK_DATA = {
      "release": "2026-11-06",
      "total_tickets": 33198,
      "tickets_text": "33,198",
-     "total_amounts": 10223595,
+     "total_amounts": 11995692,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -3676,7 +3787,7 @@ window.PK_DATA = {
      "release": "2026-11-20",
      "total_tickets": 23310,
      "tickets_text": "23,310",
-     "total_amounts": 6820422,
+     "total_amounts": 8684064,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
@@ -3692,7 +3803,7 @@ window.PK_DATA = {
      "release": "2026-10-08",
      "total_tickets": 15732,
      "tickets_text": "15,732",
-     "total_amounts": 3938874,
+     "total_amounts": 3951806,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
@@ -3749,7 +3860,7 @@ window.PK_DATA = {
      "release": "2026-10-23",
      "total_tickets": 45982,
      "tickets_text": "45,982",
-     "total_amounts": 12740616,
+     "total_amounts": 12997145,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -3781,7 +3892,7 @@ window.PK_DATA = {
      "release": "2026-10-16",
      "total_tickets": 38298,
      "tickets_text": "38,298",
-     "total_amounts": 11201609,
+     "total_amounts": 11210499,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata"
@@ -3799,7 +3910,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/jY2q4kzzdYyZ243iJpAvhDh5wwV.jpg",
-     "poster_for": "電影屁屁偵探：星星與月亮"
+     "poster_for": "電影屁屁偵探：星星與月亮",
+     "total_amounts": 4835455
     },
     {
      "seed": null,
@@ -3814,7 +3926,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/8hiGHxwhSwsQl6COfCQouZwiHun.jpg",
-     "poster_for": "劇場版 少女樂團吶喊吧【後篇】-嗨, 未來-"
+     "poster_for": "劇場版 少女樂團吶喊吧【後篇】-嗨, 未來-",
+     "total_amounts": 5427352
     },
     {
      "seed": null,
@@ -3829,7 +3942,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/stmlwSRHQGLC3jx8Z2NG1F5cyWP.jpg",
-     "poster_for": "劇場版 少女樂團吶喊吧【前篇】-青春狂走曲-"
+     "poster_for": "劇場版 少女樂團吶喊吧【前篇】-青春狂走曲-",
+     "total_amounts": 5200961
     },
     {
      "seed": null,
@@ -3844,7 +3958,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/eaqgejzhxIJHAwC7kBbwZ2dBJgH.jpg",
-     "poster_for": "藍色監獄"
+     "poster_for": "藍色監獄",
+     "total_amounts": 15591541
     },
     {
      "seed": null,
@@ -3859,7 +3974,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/roOo3p5xBdeBYcq3BB8xtvVA7ri.jpg",
-     "poster_for": "宛如星辰的你"
+     "poster_for": "宛如星辰的你",
+     "total_amounts": 12383005
     },
     {
      "seed": null,
@@ -3874,7 +3990,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/2FjTdAsPqRhQqaA2aM2Vv2bMngT.jpg",
-     "poster_for": "妳最後留下的歌"
+     "poster_for": "妳最後留下的歌",
+     "total_amounts": 7306812
     },
     {
      "seed": null,
@@ -3889,7 +4006,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/uCB8ojKvSqS8tztj8nTYYAwlQCY.jpg",
-     "poster_for": "劇場版 來自深淵: 覺醒的神祕"
+     "poster_for": "劇場版 來自深淵: 覺醒的神祕",
+     "total_amounts": 8684064
     },
     {
      "seed": null,
@@ -3904,7 +4022,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/1n8FIPX2iiVhHhLEhtXOGIzMlCa.jpg",
-     "poster_for": "偶像學園!X星光樂園 THE MOVIE -相遇的奇蹟-"
+     "poster_for": "偶像學園!X星光樂園 THE MOVIE -相遇的奇蹟-",
+     "total_amounts": 4162225
     },
     {
      "seed": null,
@@ -3919,7 +4038,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/gQOebdabicgw4NsAtjGIS92ahE9.jpg",
-     "poster_for": "劇場版《魔法科高中的劣等生 四葉繼承篇》"
+     "poster_for": "劇場版《魔法科高中的劣等生 四葉繼承篇》",
+     "total_amounts": 4010478
     },
     {
      "seed": null,
@@ -3934,7 +4054,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/dtSrLSFuBgSXh3txUvMxGucA217.jpg",
-     "poster_for": "攻殼機動隊 2026"
+     "poster_for": "攻殼機動隊 2026",
+     "total_amounts": 2428595
     },
     {
      "seed": null,
@@ -3949,7 +4070,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/lzjxRjOkhif7ofjaTVEtSwGKZO9.jpg",
-     "poster_for": "樂園追放 心之共鳴"
+     "poster_for": "樂園追放 心之共鳴",
+     "total_amounts": 4009947
     },
     {
      "seed": null,
@@ -3964,7 +4086,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/3yJDUQ71qCGC5A63znFFjormKTs.jpg",
-     "poster_for": "麵包超人電影版：潘坦與約定之星"
+     "poster_for": "麵包超人電影版：潘坦與約定之星",
+     "total_amounts": 2180014
     },
     {
      "seed": null,
@@ -3979,7 +4102,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/4wY0Hv5sVONOYS524UAnhkSquCH.jpg",
-     "poster_for": "鏈鋸人 總集篇 前篇+鏈鋸人 總集篇 後篇"
+     "poster_for": "鏈鋸人 總集篇 前篇+鏈鋸人 總集篇 後篇",
+     "total_amounts": 2596378
     },
     {
      "seed": null,
@@ -3994,7 +4118,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/6MeOQiciVhuoGLpuN6Plyesrz2h.jpg",
-     "poster_for": "最終樂章 吹響吧！上低音號 前篇"
+     "poster_for": "最終樂章 吹響吧！上低音號 前篇",
+     "total_amounts": 1411064
     },
     {
      "seed": null,
@@ -4009,7 +4134,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/sbD1r307nLUfJsLAj9H2n5tpLfb.jpg",
-     "poster_for": "Love Live! 蓮之空女學院學園偶像俱樂部Bloom Garden Party"
+     "poster_for": "Love Live! 蓮之空女學院學園偶像俱樂部Bloom Garden Party",
+     "total_amounts": 1348795
     },
     {
      "seed": null,
@@ -4024,7 +4150,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/tX2WwEkOgE90HAtPcPli2quY1En.jpg",
-     "poster_for": "花綠青綻放之時"
+     "poster_for": "花綠青綻放之時",
+     "total_amounts": 1306519
     }
    ]
   },
@@ -4079,7 +4206,8 @@ window.PK_DATA = {
      "poster": "/bXF1reJMru7iEMCtAnjfFBKeha0.jpg",
      "poster_for": "希望：末日血戰",
      "seed": 2,
-     "seed_label": "2"
+     "seed_label": "2",
+     "total_amounts": 27157206
     },
     {
      "film_id": "f1647816fcd",
@@ -4088,7 +4216,7 @@ window.PK_DATA = {
      "release": "2026-10-01",
      "total_tickets": 72326,
      "tickets_text": "72,326",
-     "total_amounts": 21209289,
+     "total_amounts": 21224995,
      "wildcard": false,
      "note": "",
      "source": "tfai_opendata",
@@ -4110,7 +4238,8 @@ window.PK_DATA = {
      "poster": "/msX6Gv6MzP9IMbuV6XbUC9U2xCu.jpg",
      "poster_for": "日租家庭",
      "seed": 4,
-     "seed_label": "4"
+     "seed_label": "4",
+     "total_amounts": 8504839
     },
     {
      "film_id": "fcc8a184ddc",
@@ -4183,7 +4312,7 @@ window.PK_DATA = {
      "release": "2026-11-20",
      "total_tickets": 18715,
      "tickets_text": "18,715",
-     "total_amounts": 4248211,
+     "total_amounts": 5948634,
      "wildcard": false,
      "wildcard_label": "票數未公布",
      "note": "",
@@ -4200,7 +4329,7 @@ window.PK_DATA = {
      "release": "2026-12-04",
      "total_tickets": 16293,
      "tickets_text": "16,293",
-     "total_amounts": null,
+     "total_amounts": 5213093,
      "wildcard": false,
      "note": "",
      "source": "theater_pages",
@@ -4334,7 +4463,8 @@ window.PK_DATA = {
      "poster": "/1NfC6CrQlVYbnMqct7H3bVu3Q99.jpg",
      "poster_for": "善男信女",
      "seed": 18,
-     "seed_label": "18"
+     "seed_label": "18",
+     "total_amounts": 1466101
     },
     {
      "title": "後來，有個克里夫",
@@ -4342,7 +4472,7 @@ window.PK_DATA = {
      "release": "2026-11-25",
      "total_tickets": 5672,
      "tickets_text": "5,672",
-     "total_amounts": null,
+     "total_amounts": 2237954,
      "wildcard": false,
      "note": "",
      "source": "lineup_review",
@@ -4397,7 +4527,8 @@ window.PK_DATA = {
      "poster": "/psRE5vZYCLZZxJqJaLErQTOeaHW.jpg",
      "poster_for": "告別的年代",
      "seed": 22,
-     "seed_label": "22"
+     "seed_label": "22",
+     "total_amounts": 1233103
     },
     {
      "title": "聽見墜落之聲",
@@ -4609,7 +4740,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/n7hXlfOT1bJa3USzGFICRq9nTgb.jpg",
-     "poster_for": "蕭邦！蕭邦！"
+     "poster_for": "蕭邦！蕭邦！",
+     "total_amounts": 2687461
     },
     {
      "seed": null,
@@ -4624,7 +4756,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/tnaYXRSHS7OcJwAKpTDbmDEO9ev.jpg",
-     "poster_for": "紐倫堡"
+     "poster_for": "紐倫堡",
+     "total_amounts": 1635572
     },
     {
      "seed": null,
@@ -4639,7 +4772,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/8OvZwErvvtZD59pneeaJzfHGOug.jpg",
-     "poster_for": "小雨愛蜜莉"
+     "poster_for": "小雨愛蜜莉",
+     "total_amounts": 1207925
     },
     {
      "seed": null,
@@ -4654,7 +4788,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/iYfxiX7SDmSPuft2kj1bO9dwRpQ.jpg",
-     "poster_for": "動物農莊"
+     "poster_for": "動物農莊",
+     "total_amounts": 1952773
     },
     {
      "seed": null,
@@ -4669,7 +4804,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/2cYFk836eE4iFz2n5yU2VOeU0hr.jpg",
-     "poster_for": "咆哮山莊"
+     "poster_for": "咆哮山莊",
+     "total_amounts": 10517679
     },
     {
      "seed": null,
@@ -4684,7 +4820,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/fA9JIl0WSsUtE26kd4XK2FOp7IK.jpg",
-     "poster_for": "懺悔"
+     "poster_for": "懺悔",
+     "total_amounts": 1890249
     },
     {
      "seed": null,
@@ -4699,7 +4836,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/iMseJtWiyjT7gzxb0cUvOKxOtCO.jpg",
-     "poster_for": "驀然回首"
+     "poster_for": "驀然回首",
+     "total_amounts": 10075789
     },
     {
      "seed": null,
@@ -4714,7 +4852,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/d93SXuPhvd4LOLOufFddcsD9wep.jpg",
-     "poster_for": "出賣影子的女人"
+     "poster_for": "出賣影子的女人",
+     "total_amounts": 3834360
     },
     {
      "seed": null,
@@ -4729,7 +4868,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/f2AHd0mWJrLLwc6elLcSNVbsy8f.jpg",
-     "poster_for": "有用的人"
+     "poster_for": "有用的人",
+     "total_amounts": 2255993
     },
     {
      "seed": null,
@@ -4744,7 +4884,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/sRSZtTdedeWvnT9A1eBN4tfnbOo.jpg",
-     "poster_for": "甘露水"
+     "poster_for": "甘露水",
+     "total_amounts": 1846352
     },
     {
      "seed": null,
@@ -4759,7 +4900,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/eBQGvJltUSPcaGacNF8cHnvAYD2.jpg",
-     "poster_for": "大海浮夢"
+     "poster_for": "大海浮夢",
+     "total_amounts": 1039416
     },
     {
      "seed": null,
@@ -4774,7 +4916,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/xjjrfXB0EULSb6rxPHkxzpeWDkE.jpg",
-     "poster_for": "終戰那一天"
+     "poster_for": "終戰那一天",
+     "total_amounts": 2470334
     },
     {
      "seed": null,
@@ -4789,7 +4932,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/bUNL6Q2q51CSOnakCGp1QwtwaJt.jpg",
-     "poster_for": "深度安靜"
+     "poster_for": "深度安靜",
+     "total_amounts": 5706881
     },
     {
      "seed": null,
@@ -4804,7 +4948,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/hS0NzRWzwsYxjOKuC3OfX1LGLMA.jpg",
-     "poster_for": "為一切人，成為一切"
+     "poster_for": "為一切人，成為一切",
+     "total_amounts": 3773704
     },
     {
      "seed": null,
@@ -4819,7 +4964,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/kY3pGqJu62TPDINS2KZ0uQbTkz4.jpg",
-     "poster_for": "野獸之心"
+     "poster_for": "野獸之心",
+     "total_amounts": 45419151
     },
     {
      "seed": null,
@@ -4834,7 +4980,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/ue2Orwc7nNYFixoOLBHpse2H1uX.jpg",
-     "poster_for": "Jim Queen：肌情四射"
+     "poster_for": "Jim Queen：肌情四射",
+     "total_amounts": 4408131
     },
     {
      "seed": null,
@@ -4849,7 +4996,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/vfGgLfBmsLV2VEB8vFnc1ws1ifN.jpg",
-     "poster_for": "再生家族"
+     "poster_for": "再生家族",
+     "total_amounts": 1491312
     },
     {
      "seed": null,
@@ -4864,7 +5012,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/rjRI3z3lFepMlxk9ScUvlfNxrR3.jpg",
-     "poster_for": "天鵝與蝙蝠"
+     "poster_for": "天鵝與蝙蝠",
+     "total_amounts": 1439674
     },
     {
      "seed": null,
@@ -4879,7 +5028,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/vpZv6mKYIJj2KO9sODQOLtHrUls.jpg",
-     "poster_for": "皎潔深宵之月"
+     "poster_for": "皎潔深宵之月",
+     "total_amounts": 2088103
     },
     {
      "seed": null,
@@ -4894,7 +5044,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/vXYD0OxLjHT75cyHdiStucQfN4B.jpg",
-     "poster_for": "祈念之樹"
+     "poster_for": "祈念之樹",
+     "total_amounts": 4006549
     },
     {
      "seed": null,
@@ -4909,7 +5060,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/6wu3fL8U1LXWWRwP6Bw3c2yxNxj.jpg",
-     "poster_for": "A KITE風箏"
+     "poster_for": "A KITE風箏",
+     "total_amounts": 3503843
     },
     {
      "seed": null,
@@ -4924,7 +5076,8 @@ window.PK_DATA = {
      "note": "",
      "source": "tfai_opendata",
      "poster": "/ctoyA1jozIeNu3TZZS3VnvSlzb3.jpg",
-     "poster_for": "出口成髒"
+     "poster_for": "出口成髒",
+     "total_amounts": 2084415
     },
     {
      "seed": null,
@@ -5083,7 +5236,8 @@ window.PK_DATA = {
      "poster": "/6MYR8uHe9bDvHJT7tDscaLAiiF9.jpg",
      "poster_for": "不存在的罪人",
      "seed": null,
-     "seed_label": "候補"
+     "seed_label": "候補",
+     "total_amounts": 9255755
     }
    ]
   },
