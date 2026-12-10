@@ -1036,7 +1036,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <div class="modes" role="group" aria-label="選擇玩法">
       <button type="button" class="mode-card" id="modePk" aria-pressed="false"><span class="mode-no">#01</span><span class="mode-art"><svg viewBox="0 0 160 76" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M8 10h26v18h22M8 46h26V28M8 66h26V50h22M56 28v22h24M80 39h20"/></g><circle cx="122" cy="39" r="18" fill="#F7D548"/></svg></span><b>淘汰賽</b><span class="mode-sub">選類型，兩兩對決</span><span class="mode-go">選類型 →</span></button>
       <button type="button" class="mode-card" id="modeArena"><span class="mode-no">#02</span><span class="mode-art"><svg viewBox="0 0 160 76" aria-hidden="true"><rect x="52" y="30" width="56" height="46" rx="4" fill="#F7D548"/><rect x="10" y="50" width="42" height="26" rx="4" fill="#111"/><rect x="108" y="50" width="42" height="26" rx="4" fill="#111"/><path d="M62 24l8-16 10 12 10-12 8 16z" fill="#111"/></svg></span><b>擂台</b><span class="mode-sub" id="modeArenaSub"></span><span class="mode-go">開打 →</span></button>
-      <button type="button" class="mode-card" id="modeTier"><span class="mode-no">#03</span><span class="mode-art"><svg viewBox="0 0 160 76" aria-hidden="true"><rect x="4" y="2" width="152" height="18" rx="5" fill="#F7D548"/><rect x="4" y="28" width="112" height="18" rx="5" fill="#F4A6C8"/><rect x="4" y="54" width="70" height="18" rx="5" fill="#111"/></svg></span><b>分級排行</b><span class="mode-sub" id="modeTierSub"></span><span class="mode-go">開始排 →</span></button>
+      <button type="button" class="mode-card" id="modeTier"><span class="mode-no">#03</span><span class="mode-art"><svg viewBox="0 0 160 76" aria-hidden="true"><rect x="4" y="2" width="152" height="18" rx="5" fill="#F7D548"/><rect x="4" y="28" width="112" height="18" rx="5" fill="#F4A6C8"/><rect x="4" y="54" width="70" height="18" rx="5" fill="#111"/></svg></span><b>分級排行</b><span class="mode-sub" id="modeTierSub">從夯到拉 選出你的片單</span><span class="mode-go">開始排 →</span></button>
     </div>
     <div id="pkPools" hidden>
       <h2 class="section-title" id="pkPoolsTitle" tabindex="-1">選一個類型開打</h2>
@@ -3021,9 +3021,8 @@ var PKPreferences = (function () {
       // 已經在最上面選過電影／影集了，這裡不用再包一張分類卡佔版面，直接把場次列出來
       if (pools.length) {
         box.appendChild(poolList(pools));
-        var big = PKBig.pool(D, cat.id);
         $('modeArenaSub').textContent = '勝者守擂，' + PKBig.ARENA_ROUNDS + ' 場分勝負';
-        $('modeTierSub').textContent = '全部 ' + big.size + ' 部排 S 到 D';
+        $('modeTierSub').textContent = '從夯到拉 選出你的片單';
       } else {
         box.appendChild(el('p', 'sm dim soon-note', cat.soon_text
           || '片單整理中。影集沒有票房數字可以排名次，所以開賽後的對陣會是隨機抽的。'));
