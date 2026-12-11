@@ -719,7 +719,7 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 #vArena #aNotice{min-height:48px;padding:12px 16px;background:#111111;color:#FFFFFF;border-radius:12px;pointer-events:none;font-weight:800}
 .arena-skip{display:block;margin:8px 0 0 auto;min-height:44px;padding:6px 14px;font-size:14px;font-weight:800;color:#111111;background:#FFD23F;border:1.5px solid #111111;border-radius:999px;cursor:pointer}
 .arena-quiz{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,17,17,.55)}.arena-quiz[hidden]{display:none}#vArena.quiz-open>:not(.bhead):not(#aQuiz){visibility:hidden}.arena-quiz .aqcard{position:relative;width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow:auto;padding:20px 18px 18px;border:2px solid #111111;border-radius:20px;background:#FBF7F2;color:#111111;box-shadow:0 6px 0 #111111}.arena-quiz .aqh{margin:0 0 4px;font-size:20px;font-weight:900}.arena-quiz .aqskip{position:absolute;top:10px;right:10px;min-height:32px;padding:4px 10px;border:0;background:none;color:#555555;font-size:13px;text-decoration:underline;cursor:pointer}.arena-quiz .aqt{margin:8px 0 6px;font-weight:800}.arena-quiz .aqo{display:flex;flex-wrap:wrap;gap:6px}.arena-quiz .aqb{min-height:44px;padding:6px 12px;border:1.5px solid #111111;border-radius:999px;background:#FFFFFF;color:#111111;font-size:14px;cursor:pointer}.arena-quiz .aqb.on{background:#111111;color:#FFFFFF}
-.arena-persona{margin:14px 0;padding:14px 16px;border:2px solid #111111;border-radius:16px;background:#FBF7F2;color:#111111}.arena-persona .phead{display:flex;align-items:center;justify-content:space-between;gap:12px}.arena-persona .phead-text{flex:1;min-width:0}.arena-persona .part{width:96px;height:96px;flex:0 0 96px;border-radius:14px;object-fit:contain;mix-blend-mode:multiply}.arena-persona .pt{font-size:22px;font-weight:900}.arena-persona .ps{margin-top:4px;font-weight:700}.arena-persona p{margin:6px 0 0;overflow-wrap:anywhere}.arena-persona .pf{margin-top:8px;padding-top:8px;border-top:1px dashed #111111}.arena-persona .pf strong{display:block}.arena-persona .pf span{display:block;overflow-wrap:anywhere}
+.arena-persona{margin:14px 0;padding:14px 16px;border:2px solid #111111;border-radius:16px;background:#FBF7F2;color:#111111}.arena-persona .phead{display:flex;align-items:center;justify-content:space-between;gap:12px}.arena-persona .phead-text{flex:1;min-width:0}.arena-persona .part{width:96px;height:96px;flex:0 0 96px;object-fit:contain}.arena-persona .pt{font-size:22px;font-weight:900}.arena-persona .ps{margin-top:4px;font-weight:700}.arena-persona p{margin:6px 0 0;overflow-wrap:anywhere}.arena-persona .pf{margin-top:8px;padding-top:8px;border-top:1px dashed #111111}.arena-persona .pf strong{display:block}.arena-persona .pf span{display:block;overflow-wrap:anywhere}
 .arena-persona .pstats{display:flex;gap:8px;margin:12px 0 4px}.arena-persona .pstat{flex:1;min-width:0;background:#FFFFFF;border:2px solid #111111;border-radius:14px;padding:8px 10px}.arena-persona .pstat .pv{font-size:30px;font-weight:900;line-height:1.1}.arena-persona .pstat .pv small{font-size:14px;margin-left:2px}
 .arena-rules{padding:12px;background:#FBF7F2;border:2px solid #111111;border-radius:16px;line-height:1.7}
 .arena-rules summary{display:flex;align-items:center;cursor:pointer;font-weight:800}
@@ -2025,7 +2025,7 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       var top = left.slice(0, Math.min(2, left.length));
       return top[Math.floor(rnd(key + ':rescue') * top.length)];
     }
-    var STAGE1 = 0;
+    var STAGE1 = 0, playedActions = [];
     function firstPair() {
       // 開場：依開場答案排池子（同分隨機），取前兩池各一部代表作（池內＋全池加權，留部分王牌給壓軸）。
       var gs = groups.slice().sort(function (a, b) { return prior(b) - prior(a) || rnd('o' + a.id) - rnd('o' + b.id); });
@@ -2040,9 +2040,9 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       var match = records.length + 1, key = 'm' + match + 's' + skipped.length;
       var seen = seenGroups(), unseen = groups.filter(function (g) { return !seen[g.id]; });
       var hgroups = gid(holder);
-      // 計算連續跳過次數（從最近一次動作往回算）與剛被跳過的池子
+      // 注意：replay 重播時只能看「截至目前這一步」的 playedActions，絕不能偷看未來 actions，否則過往出題順序會被改寫造成重複出題！
       var consecSkips = 0;
-      for (var ai = actions.length - 1; ai >= 0 && actions[ai].type === 'skip'; ai--) consecSkips++;
+      for (var ai = playedActions.length - 1; ai >= 0 && playedActions[ai].type === 'skip'; ai--) consecSkips++;
       var recentSkipGids = [];
       for (var si = Math.max(0, skipped.length - Math.min(consecSkips, 3)); si < skipped.length; si++) {
         gid(skipped[si]).forEach(function (id) { if (recentSkipGids.indexOf(id) < 0) recentSkipGids.push(id); });
@@ -2065,7 +2065,7 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       });
       skipped.forEach(function (e) { gid(e).forEach(function (id) { skipsByG[id]++; }); });
       var leadSkips = skipsByG[lead.id] || 0, leadWins = winsByG[lead.id] || 0;
-      var recentSkips = actions.slice(-3).filter(function (a) { return a.type === 'skip'; }).length;
+      var recentSkips = playedActions.slice(-3).filter(function (a) { return a.type === 'skip'; }).length;
       // 連跳 3 次以上啟動「國民片救場」，避開剛連跳的池子，避免玩家連按沒看過產生挫敗感。
       if (consecSkips >= 3) {
         var r0 = pickRescue(key, recentSkipGids, sc);
@@ -2073,37 +2073,38 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       }
       var target, g, pickOpts = null;
       var closeRival = !!(second && sc[second.id] > 0 && (sc[second.id] >= sc[lead.id] * .6 || winsByG[second.id] >= 2));
-      // 第三段（最後 3 場決賽圈）：聚焦領先池（與緊咬的第二池）的剩餘王牌強片，不亂塞無關池子。
-      if (togo <= 3) {
+      // 決賽圈（最後 2 場）：倒數第 2 場若擂主已在主池，優先派第二池強棒換口味測試；最後 1 場派王牌終極對決。
+      if (togo <= 2) {
         if (togo === 1) {
           g = (closeRival && hgroups.indexOf(lead.id) >= 0) ? second : lead;
           target = 1;
-        } else if (togo === 2) {
-          g = (closeRival && hgroups.indexOf(second.id) >= 0) ? lead : lead;
-          target = (depthPref() === 2 && leadSkips === 0 && consecSkips === 0) ? .82 : .98;
         } else {
-          g = (closeRival && hgroups.indexOf(lead.id) >= 0) ? second : lead;
-          target = (depthPref() === 2 && leadSkips === 0 && consecSkips === 0) ? .78 : .95;
+          var testSecond = second && hgroups.indexOf(lead.id) >= 0 && (skipsByG[second.id] || 0) < 2;
+          g = testSecond ? second : lead;
+          target = testSecond ? .92 : ((depthPref() === 2 && leadSkips === 0 && consecSkips === 0) ? .82 : .96);
         }
-        // 若決賽圈剛好連跳主池，先切第二池拉回熟悉度
         if (consecSkips >= 2 && second && g === lead) { g = second; target = 1; }
-        pickOpts = { gw: .25, topK: 2 };
+        pickOpts = { gw: .25, topK: 3 };
       } else if (stage2 % 2 === 0) {
-        // 中段偶數場（精準交叉驗證）：保留台劇／陸劇互斥；把 0 勝又輸過／跳過的池子打入冷宮不再硬塞。
+        // 中段偶數場（交叉驗證）：一定要從主池／擂主池以外抽題維持新鮮感！
+        // 只有「0 勝且被跳過 ≥2 次（或敗+跳 ≥3 次）」才暫列冷門池；第一段只輸過 1 次絕不打入冷宮。
         var rival = { twd: 'cn', cn: 'twd' }[lead.id], shown = order.filter(function (e) { return gid(e).indexOf(rival) >= 0; }).length;
-        var others = groups.filter(function (x) { return x !== lead && hgroups.indexOf(x.id) < 0 && !(x.id === rival && shown >= 1); });
-        var warm = others.filter(function (x) { return winsByG[x.id] >= 1 || (lossesByG[x.id] === 0 && skipsByG[x.id] === 0); });
-        if (warm.length) {
-          var chosenOther = warm.reduce(function (b, x) { var v = sc[x.id] + .8 / Math.sqrt(cnt[x.id]) + rnd(key + x.id) * .1; return !b || v > b.v ? { g: x, v: v } : b; }, null);
-          g = chosenOther ? chosenOther.g : second;
-          target = recentSkips >= 1 ? .95 : .86;
-          pickOpts = { gw: .45, topK: 3 };
-        } else {
-          // 其他池都進冷宮（玩家極專一）：留在領先池出中上段作品，把最高王牌留到最後 3 場。
-          g = lead;
-          target = recentSkips >= 1 ? .85 : (depthPref() === 2 && leadSkips === 0 ? .55 : .7);
-          pickOpts = { gw: .15, topK: 3 };
-        }
+        var others = groups.filter(function (x) { return x !== lead && hgroups.indexOf(x.id) < 0 && !(x.id === rival && shown >= 2); });
+        if (!others.length) others = groups.filter(function (x) { return x !== lead; });
+        var warm = others.filter(function (x) {
+          return !(skipsByG[x.id] >= 2 || (winsByG[x.id] === 0 && (lossesByG[x.id] + skipsByG[x.id]) >= 3));
+        });
+        var poolSet = warm.length ? warm : others;
+        // 統計進入第二段後各池已被抽出來挑戰過幾次，避免一直派同一個副池上來送頭，讓交叉驗證自然輪轉不同類型
+        var s2Count = {}; groups.forEach(function (g) { s2Count[g.id] = 0; });
+        records.slice(STAGE1).forEach(function (r) { gid(r.challenger).forEach(function (id) { s2Count[id] = (s2Count[id] || 0) + 1; }); });
+        var chosenOther = poolSet.reduce(function (b, x) {
+          var v = sc[x.id] + 1.25 / Math.sqrt(cnt[x.id]) - (s2Count[x.id] || 0) * .75 + rnd(key + x.id) * .18;
+          return !b || v > b.v ? { g: x, v: v } : b;
+        }, null);
+        g = chosenOther ? chosenOther.g : (second || lead);
+        target = recentSkips >= 1 ? .95 : .85;
+        pickOpts = { gw: .4, topK: 4 };
       } else {
         // 中段奇數場（動態深挖）：有勝場才慢慢往下探，一按沒看過立刻拉高；主池連跳 2 次或跳過太多就暫切第二池。
         var leadRecentSkip = lastSkipGid === lead.id && consecSkips >= 2;
@@ -2114,21 +2115,22 @@ if (typeof module !== 'undefined') module.exports = PKTags;
         else if (recentSkips >= 1) baseTarget += recentSkips * .15;
         var floor = (depthPref() === 0 && leadWins < 3) ? .45 : .15;
         target = Math.max(floor, Math.min(1, fallbackSecond ? Math.max(.82, baseTarget) : baseTarget));
-        pickOpts = { gw: fallbackSecond ? .35 : .1, topK: 3 };
+        pickOpts = { gw: fallbackSecond ? .35 : .1, topK: 4 };
       }
       var c = pickFrom(g, target, key, null, pickOpts);
       if (c) return c;
-      for (var k = 0; k < rank.length; k++) { c = pickFrom(rank[k], target, key + k, null, { gw: .3, topK: 3 }); if (c) return c; }
+      for (var k = 0; k < rank.length; k++) { c = pickFrom(rank[k], target, key + k, null, { gw: .3, topK: 4 }); if (c) return c; }
       return left[Math.floor(rnd(key + 'any') * left.length)];
     }
     function replay() {
-      records = []; skipped = []; streak = 0;
+      records = []; skipped = []; streak = 0; playedActions = [];
       if (adaptive) { used = new Set(); STAGE1 = 0; order = firstPair(); used = new Set(order); }
       else used = new Set(order.slice(0, 2));
       holder = order[0];
       var slot = 1;
       actions.forEach(function (act) {
         var challenger = order[slot];
+        playedActions.push(act);
         if (act.type === 'skip') { skipped.push(challenger); }
         else {
           var winner = act.entry, swapped = winner !== holder, loser = swapped ? holder : challenger;
@@ -3651,16 +3653,17 @@ var PKPreferences = (function () {
         .filter(function (t) { return !(R.persona && R.persona.type === 'unseen' && t.id === 'why_play'); });
     } catch (e) { return []; }
   }
+  var PERSONA_ART_VER = '20261211cutout';
   var PERSONA_ART_MAP = {
-    tw: 'tw.jpg', horror: 'horror.jpg', anime: 'anime.jpg', arthouse: 'arthouse.jpg',
-    spectacle: 'spectacle.jpg', thriller: 'thriller.jpg', drama: 'drama.jpg', explorer: 'explorer.jpg',
-    'anime:series': 'anime-series.jpg', 'thriller:series': 'thriller-series.jpg',
-    'world:series': 'world-series.jpg', 'comfort:series': 'comfort-series.jpg',
-    'drama:series': 'drama-series.jpg', 'explorer:series': 'explorer.jpg', unseen: 'unseen.jpg'
+    tw: 'tw.png', horror: 'horror.png', anime: 'anime.png', arthouse: 'arthouse.png',
+    spectacle: 'spectacle.png', thriller: 'thriller.png', drama: 'drama.png', explorer: 'explorer.png',
+    'anime:series': 'anime-series.png', 'thriller:series': 'thriller-series.png',
+    'world:series': 'world-series.png', 'comfort:series': 'comfort-series.png',
+    'drama:series': 'drama-series.png', 'explorer:series': 'explorer.png', unseen: 'unseen.png'
   };
   function arenaPersonaArt(P) {
     var f = PERSONA_ART_MAP[arenaPersonaKey(P)];
-    return f ? 'assets/personas/' + f : '';
+    return f ? 'assets/personas/' + f + '?v=' + PERSONA_ART_VER : '';
   }
   var personaArtCache = new Map();
   function loadPersonaArt(P) {
@@ -4875,15 +4878,11 @@ var PKPreferences = (function () {
       });
       return y + h;
     }
-    // 人格插畫：優先畫孔版印刷小插畫（multiply 融入米白紙底），未載入時退回原生幾何象徵物。
+    // 人格插畫：優先畫已去背的透明 PNG 小插畫，未載入時退回原生幾何象徵物。
     function drawPersonaSymbol(x, y, size, P) {
       var pImg = opt && opt.personaImg;
       if (pImg && pImg.naturalWidth > 0) {
-        ctx.save();
-        ctx.beginPath(); ctx.roundRect(x, y, size, size, 18); ctx.clip();
-        ctx.globalCompositeOperation = 'multiply';
         ctx.drawImage(pImg, x, y, size, size);
-        ctx.restore();
         return;
       }
       const source = typeof PK_TAGS !== 'undefined' && PK_TAGS.share_persona;
