@@ -1971,8 +1971,8 @@ window.PK_TAGS = {
   "fbbdfa33dc1": {
    "region": "日本",
    "genres": [
-    "動畫",
-    "喜劇愛情"
+    "喜劇愛情",
+    "劇情"
    ]
   },
   "f633de2f443": {
