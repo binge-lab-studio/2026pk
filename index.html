@@ -1846,10 +1846,12 @@ if (typeof module !== 'undefined') module.exports = PKTags;
           if (!seedNorm.has(e.film_id) || seedNorm.get(e.film_id) < s) seedNorm.set(e.film_id, Math.max(0, Math.min(1, s)));
         });
       });
+      var rawGroups = [];
       GROUPS[category].forEach(function (def) {
-        var members = [];
+        var members = [], altIds = new Set();
         data.pools.filter(function (p) { return def.pools.indexOf(p.id) >= 0; }).forEach(function (p) {
           p.entries.forEach(function (e) { var x = byId.get(e.film_id); if (x && members.indexOf(x) < 0) members.push(x); });
+          (p.alternates || []).forEach(function (e) { altIds.add(e.film_id); });
           if (def.useAlternates) {
             var alts = (p.alternates || []).filter(function (e) { return !byId.has(e.film_id); });
             alts.sort(function (a, b) { return (b.total_tickets || 0) - (a.total_tickets || 0) || popOf(b) - popOf(a); });
@@ -1860,6 +1862,28 @@ if (typeof module !== 'undefined') module.exports = PKTags;
             });
           }
         });
+        rawGroups.push({ def: def, members: members, altIds: altIds });
+      });
+      // 補回僅在綜合場（票房 32／Netflix 32）當正選、未進分類場正選的 12 部遺珠：先對照分類場備選，再依國別與類型歸池。
+      var assigned = new Set();
+      rawGroups.forEach(function (rg) { rg.members.forEach(function (e) { assigned.add(e); }); });
+      var tagMap = (opts.tags || (root.PK_TAGS && root.PK_TAGS.films) || {});
+      pool.entries.forEach(function (orig) {
+        var e = byId.get(orig.film_id);
+        if (!e || assigned.has(e)) return;
+        var hit = rawGroups.filter(function (rg) { return rg.altIds.has(e.film_id); });
+        if (!hit.length) {
+          var cty = String(e.country || ''), tg = tagMap[e.film_id] || {}, gs = tg.genres || [];
+          var targetId = category === 'series'
+            ? (/台灣|中華民國/.test(cty) ? 'twd' : /韓國/.test(cty) ? 'kr' : /日本/.test(cty) ? (gs.indexOf('動畫') >= 0 ? 'anime' : 'jp') : /中國/.test(cty) ? 'cn' : 'west')
+            : (/台灣|中華民國/.test(cty) ? 'tw' : (/日本/.test(cty) && gs.indexOf('動畫') >= 0) ? 'anime' : gs.indexOf('恐怖') >= 0 ? 'horror' : 'hollywood');
+          var found = rawGroups.find(function (rg) { return rg.def.id === targetId; }) || rawGroups[0];
+          if (found) hit = [found];
+        }
+        hit.forEach(function (rg) { if (rg.members.indexOf(e) < 0) { rg.members.push(e); assigned.add(e); } });
+      });
+      rawGroups.forEach(function (rg) {
+        var def = rg.def, members = rg.members;
         if (members.length < 2) return;
         // 池內知名度（poolFame）：
         // 電影＝有票數依台灣票數排、缺票數依 seed 相對位置插入（正選優先於備選）；
@@ -1992,15 +2016,25 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       var pf = fame.get(e) || 0, gf = globalFame.has(e) ? globalFame.get(e) : pf;
       return gw ? pf * (1 - gw) + gf * gw : pf;
     }
+    // 依池子規模動態放大抽樣視窗（避免 32 部大池被小 topK 卡死），並微降雙棲片在第一段的重複壟斷。
+    function poolTopK(g, baseK, ratio) {
+      return Math.max(baseK, Math.round(((g && g.members ? g.members.length : 16)) * (ratio || .25)));
+    }
     // 從某池挑：target＝想要的知名度（1 最知名），在最接近 target 的前 topK 部裡依種子抽一部。
     function pickFrom(g, target, key, want, opts) {
       var left = remaining().filter(function (e) { return g.members.indexOf(e) >= 0; });
       if (!left.length) return null;
       if (want) { var w = left.filter(want); if (w.length) left = w; }   // 有指定子類（如藝術恐怖）就先從子類挑
       var gw = opts && typeof opts.gw === 'number' ? opts.gw : 0;
-      var topK = opts && opts.topK > 0 ? opts.topK : 3;
+      var topK = opts && opts.topK > 0 ? opts.topK : poolTopK(g, 5, .22);
+      var singleGroupFirst = opts && opts.preferExclusive;
       var nope = function (e) { return category === 'series' && unsubscribed(e) ? 1 : 0; };   // 推斷沒訂的平台，後面少出它的劇
-      left.sort(function (a, b) { return nope(a) - nope(b) || Math.abs(blendedFame(a, gw) - target) - Math.abs(blendedFame(b, gw) - target) || rnd(key + a.film_id) - rnd(key + b.film_id); });
+      var multiPenalty = function (e) { return singleGroupFirst && (groupOf.get(e) || []).length > 1 ? .06 : 0; };
+      left.sort(function (a, b) {
+        return nope(a) - nope(b)
+          || (Math.abs(blendedFame(a, gw) - target) + multiPenalty(a)) - (Math.abs(blendedFame(b, gw) - target) + multiPenalty(b))
+          || rnd(key + a.film_id) - rnd(key + b.film_id);
+      });
       var top = left.slice(0, Math.min(topK, left.length));
       return top[Math.floor(rnd(key + ':pick') * top.length)];
     }
@@ -2027,10 +2061,11 @@ if (typeof module !== 'undefined') module.exports = PKTags;
     }
     var STAGE1 = 0, playedActions = [];
     function firstPair() {
-      // 開場：依開場答案排池子（同分隨機），取前兩池各一部代表作（池內＋全池加權，留部分王牌給壓軸）。
+      // 開場：依開場答案排池子（同分隨機），取前兩池各一部代表作（放寬 topK 並微降雙棲片壟斷，留部分王牌給壓軸）。
       var gs = groups.slice().sort(function (a, b) { return prior(b) - prior(a) || rnd('o' + a.id) - rnd('o' + b.id); });
-      var a = pickFrom(gs[0], .92, 'f0', null, { gw: .35, topK: 4 }); used.add(a);
-      var b = pickFrom(gs.find(function (g) { return g !== gs[0] && g.members.indexOf(a) < 0; }) || gs[1], .92, 'f1', null, { gw: .35, topK: 4 });
+      var a = pickFrom(gs[0], .90, 'f0', null, { gw: .35, topK: poolTopK(gs[0], 6, .28), preferExclusive: true }); used.add(a);
+      var g1 = gs.find(function (g) { return g !== gs[0] && g.members.indexOf(a) < 0; }) || gs[1];
+      var b = pickFrom(g1, .90, 'f1', null, { gw: .35, topK: poolTopK(g1, 6, .28), preferExclusive: true });
       used.delete(a);
       return [a, b];
     }
@@ -2048,10 +2083,14 @@ if (typeof module !== 'undefined') module.exports = PKTags;
         gid(skipped[si]).forEach(function (id) { if (recentSkipGids.indexOf(id) < 0) recentSkipGids.push(id); });
       }
       var lastSkipGid = skipped.length ? (gid(skipped[skipped.length - 1])[0] || null) : null;
-      // 第一段：還有池子沒上台就輪到它（依開場答案優先），出高知名度代表作。
+      // 第一段：還有池子沒上台就輪到它（依開場答案優先），放寬代表作抽樣視窗。
       if (unseen.length) {
         unseen.sort(function (a, b) { return prior(b) - prior(a) || rnd(key + a.id) - rnd(key + b.id); });
-        for (var u = 0; u < unseen.length; u++) { var c0 = pickFrom(unseen[u], .92, key, null, { gw: .35, topK: 4 }); if (c0) return c0; }
+        for (var u = 0; u < unseen.length; u++) {
+          var ug = unseen[u];
+          var c0 = pickFrom(ug, .90, key, null, { gw: .35, topK: poolTopK(ug, 6, .28), preferExclusive: true });
+          if (c0) return c0;
+        }
       }
       if (!STAGE1) STAGE1 = records.length;
       var sc = groupScores(), cnt = groupScores.n;
@@ -2072,54 +2111,58 @@ if (typeof module !== 'undefined') module.exports = PKTags;
         if (r0) return r0;
       }
       var target, g, pickOpts = null;
-      var closeRival = !!(second && sc[second.id] > 0 && (sc[second.id] >= sc[lead.id] * .6 || winsByG[second.id] >= 2));
-      // 決賽圈（最後 2 場）：倒數第 2 場若擂主已在主池，優先派第二池強棒換口味測試；最後 1 場派王牌終極對決。
-      if (togo <= 2) {
-        if (togo === 1) {
-          g = (closeRival && hgroups.indexOf(lead.id) >= 0) ? second : lead;
-          target = 1;
-        } else {
-          var testSecond = second && hgroups.indexOf(lead.id) >= 0 && (skipsByG[second.id] || 0) < 2;
-          g = testSecond ? second : lead;
-          target = testSecond ? .92 : ((depthPref() === 2 && leadSkips === 0 && consecSkips === 0) ? .82 : .96);
-        }
-        if (consecSkips >= 2 && second && g === lead) { g = second; target = 1; }
-        pickOpts = { gw: .25, topK: 3 };
-      } else if (stage2 % 2 === 0) {
-        // 中段偶數場（交叉驗證）：一定要從主池／擂主池以外抽題維持新鮮感！
-        // 只有「0 勝且被跳過 ≥2 次（或敗+跳 ≥3 次）」才暫列冷門池；第一段只輸過 1 次絕不打入冷宮。
-        var rival = { twd: 'cn', cn: 'twd' }[lead.id], shown = order.filter(function (e) { return gid(e).indexOf(rival) >= 0; }).length;
-        var others = groups.filter(function (x) { return x !== lead && hgroups.indexOf(x.id) < 0 && !(x.id === rival && shown >= 2); });
-        if (!others.length) others = groups.filter(function (x) { return x !== lead; });
-        var warm = others.filter(function (x) {
-          return !(skipsByG[x.id] >= 2 || (winsByG[x.id] === 0 && (lossesByG[x.id] + skipsByG[x.id]) >= 3));
-        });
-        var poolSet = warm.length ? warm : others;
-        // 統計進入第二段後各池已被抽出來挑戰過幾次，避免一直派同一個副池上來送頭，讓交叉驗證自然輪轉不同類型
-        var s2Count = {}; groups.forEach(function (g) { s2Count[g.id] = 0; });
-        records.slice(STAGE1).forEach(function (r) { gid(r.challenger).forEach(function (id) { s2Count[id] = (s2Count[id] || 0) + 1; }); });
-        var chosenOther = poolSet.reduce(function (b, x) {
-          var v = sc[x.id] + 1.25 / Math.sqrt(cnt[x.id]) - (s2Count[x.id] || 0) * .75 + rnd(key + x.id) * .18;
-          return !b || v > b.v ? { g: x, v: v } : b;
-        }, null);
-        g = chosenOther ? chosenOther.g : (second || lead);
-        target = recentSkips >= 1 ? .95 : .85;
-        pickOpts = { gw: .4, topK: 4 };
-      } else {
-        // 中段奇數場（動態深挖）：有勝場才慢慢往下探，一按沒看過立刻拉高；主池連跳 2 次或跳過太多就暫切第二池。
+      var closeRival = !!(second && sc[second.id] > 0 && sc[second.id] >= sc[lead.id] * .6 && winsByG[second.id] >= 2 && (skipsByG[second.id] || 0) < 2);
+      // 動態深挖（主池深挖與外池冷宮全滿時共用）：有勝場慢慢往下探，保底降到 .03 讓 32 部大池池底也能登場。
+      function setupDeepDive() {
         var leadRecentSkip = lastSkipGid === lead.id && consecSkips >= 2;
         var fallbackSecond = second && (leadRecentSkip || (leadSkips >= 2 && leadWins <= leadSkips));
         g = fallbackSecond ? second : lead;
-        var baseTarget = .84 - depthPref() * .16 - Math.min(leadWins, 6) * .08;
+        var baseTarget = .82 - depthPref() * .16 - Math.min(leadWins, 7) * .10;
         if (consecSkips >= 1) baseTarget += consecSkips * .25;
         else if (recentSkips >= 1) baseTarget += recentSkips * .15;
-        var floor = (depthPref() === 0 && leadWins < 3) ? .45 : .15;
-        target = Math.max(floor, Math.min(1, fallbackSecond ? Math.max(.82, baseTarget) : baseTarget));
-        pickOpts = { gw: fallbackSecond ? .35 : .1, topK: 4 };
+        var floor = (depthPref() === 0 && leadWins < 3) ? .38 : .03;
+        target = Math.max(floor, Math.min(1, fallbackSecond ? Math.max(.80, baseTarget) : baseTarget));
+        pickOpts = { gw: fallbackSecond ? .35 : .08, topK: poolTopK(g, 5, .22) };
+      }
+      // 最後 2 場神仙打架：第二池真的緊咬（closeRival）才打跨池準決賽／決賽；否則最後 2 場全出主池剩餘最大王牌。
+      if (togo <= 2) {
+        if (closeRival) {
+          g = hgroups.indexOf(lead.id) >= 0 ? second : lead;
+          target = togo === 1 ? 1 : .95;
+        } else {
+          g = lead;
+          target = togo === 1 ? 1 : ((depthPref() === 2 && leadSkips === 0 && consecSkips === 0) ? .88 : .96);
+        }
+        if (lastSkipGid === lead.id && consecSkips >= 2 && second && g === lead) { g = second; target = 1; }
+        pickOpts = { gw: .2, topK: 3 };
+      } else if (stage2 % 3 === 0) {
+        // 中段節奏 2:1（2 場主池深挖 ↔ 1 場外池交叉驗證）：
+        // 真・冷宮放行：外池只輸 1 次不進冷宮；若 0 勝且被測了 ≥2 次（敗+跳 ≥2）或被跳過 ≥2 次則進冷宮；warm 全空就回到主池深挖。
+        var rival = { twd: 'cn', cn: 'twd' }[lead.id], shown = order.filter(function (e) { return gid(e).indexOf(rival) >= 0; }).length;
+        var others = groups.filter(function (x) { return x !== lead && hgroups.indexOf(x.id) < 0 && !(x.id === rival && shown >= 2); });
+        var warm = others.filter(function (x) {
+          return !(skipsByG[x.id] >= 2 || (winsByG[x.id] === 0 && (lossesByG[x.id] + skipsByG[x.id]) >= 2));
+        });
+        if (warm.length) {
+          // 輕扣分聚焦第二喜好：優先測有好感的第 2、第 3 池，不硬湊冷門第 5 池。
+          var s2Count = {}; groups.forEach(function (x) { s2Count[x.id] = 0; });
+          records.slice(STAGE1).forEach(function (r) { gid(r.challenger).forEach(function (id) { s2Count[id] = (s2Count[id] || 0) + 1; }); });
+          var chosenOther = warm.reduce(function (b, x) {
+            var v = sc[x.id] + .60 / Math.sqrt(cnt[x.id]) - (s2Count[x.id] || 0) * .30 + rnd(key + x.id) * .15;
+            return !b || v > b.v ? { g: x, v: v } : b;
+          }, null);
+          g = chosenOther ? chosenOther.g : second;
+          target = recentSkips >= 1 ? .94 : .82;
+          pickOpts = { gw: .35, topK: poolTopK(g, 5, .22) };
+        } else {
+          setupDeepDive();
+        }
+      } else {
+        setupDeepDive();
       }
       var c = pickFrom(g, target, key, null, pickOpts);
       if (c) return c;
-      for (var k = 0; k < rank.length; k++) { c = pickFrom(rank[k], target, key + k, null, { gw: .3, topK: 4 }); if (c) return c; }
+      for (var k = 0; k < rank.length; k++) { c = pickFrom(rank[k], target, key + k, null, { gw: .25, topK: poolTopK(rank[k], 5, .22) }); if (c) return c; }
       return left[Math.floor(rnd(key + 'any') * left.length)];
     }
     function replay() {
