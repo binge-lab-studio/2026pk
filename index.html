@@ -1205,7 +1205,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <div class="share-carousel" id="shareCarousel" role="region" aria-roledescription="輪播" aria-label="年度回顧分享卡，使用左右方向鍵切換" tabindex="0">
       <figure class="share-slide" data-share="a"><img id="galleryA" alt="我的年度冠軍" draggable="false"><figcaption>年度冠軍</figcaption></figure>
       <figure class="share-slide" data-share="b"><img id="galleryB" alt="年度冠軍海報版" draggable="false"><figcaption>海報珍藏</figcaption></figure>
-      <figure class="share-slide" data-share="c"><img id="galleryC" alt="年度冠軍宣言版" draggable="false"><figcaption>年度宣言</figcaption></figure>
+      <figure class="share-slide" data-share="c"><img id="galleryC" alt="年度四強海報" draggable="false"><figcaption>四強海報</figcaption></figure>
       <figure class="share-slide" data-share="d"><img id="galleryD" alt="年度冠軍與決選作品" draggable="false"><figcaption>決選名單</figcaption></figure>
     </div>
     <div class="share-dots" id="shareDots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
@@ -4390,7 +4390,7 @@ var PKPreferences = (function () {
   var SHARE_PAGES = [
     { key:'a', image:'galleryA', label:'年度冠軍' },
     { key:'b', image:'galleryB', label:'海報珍藏' },
-    { key:'c', image:'galleryC', label:'年度宣言' },
+    { key:'c', image:'galleryC', label:'四強海報' },
     { key:'d', image:'galleryD', label:'決選名單' }
   ];
   // 樣式 B 海報位置：0 ＝ 靠上對齊（海報頂端不裁，海報上方常印片名）；單位是「海報高度的比例」，每次 ±0.05。
@@ -4469,9 +4469,10 @@ var PKPreferences = (function () {
   function cardFinalists(R) {
     return [R.champion, R.runnerUp].concat(R.thirdPlace ? [R.thirdPlace, R.fourthPlace] : R.semis || []);
   }
-  function loadCardPhotos(R, big) {
-    return Promise.all((R.mode === 'arena' ? [R.champion] : cardFinalists(R)).map(function (entry, i) {
-      return loadCardPoster(entry, big && i === 0);
+  function loadCardPhotos(R, style) {
+    const entries = R.mode === 'arena' ? [R.champion] : cardFinalists(R);
+    return Promise.all(entries.map(function (entry, i) {
+      return loadCardPoster(entry, style === 'b' && i === 0);
     }));
   }
 
@@ -4633,17 +4634,35 @@ var PKPreferences = (function () {
     function statsH(maxW) { return statsFit(maxW).size + 34; }
     
     
+    function poster(photo, x, y, w, h, fallback) {
+      const T=c.theme;
+      if (!photo) {
+        rr(x,y,w,h,18,T.primary);
+        bigNum([fallback],x+16,y+16,w-32,h-32,T.text);
+        return;
+      }
+      const scale=Math.min(1,w/photo.naturalWidth,h/photo.naturalHeight);
+      const dw=photo.naturalWidth*scale, dh=photo.naturalHeight*scale;
+      const dx=x+(w-dw)/2, dy=y+h-dh;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(dx,dy,dw,dh,14);
+      ctx.clip();
+      ctx.drawImage(photo,0,0,photo.naturalWidth,photo.naturalHeight,dx,dy,dw,dh);
+      ctx.restore();
+    }
+
     function A2(c, stats, img) {
       const T = c.theme;
       rect(0, 0, W, H, PAPER);
       // 頂端大字 2026 使用墨黑實心字，確保對比
-      bigNum(['2026'], M - 6, 44, W - 2 * M + 12, 250, INK);
-      let y = 330;
+      bigNum(['2026'], M - 6, 44, W - 2 * M + 12, isArena ? 250 : 202, INK);
+      let y = isArena ? 330 : 280;
       y = txt(one(heading, hasArenaPersona ? 60 : 40, 800), M, y, { lh: 1.25 }) + 6;
       const pool = fit(c.pool, W - 2 * M, 2, 32, 24, 700);
       y = txt(pool, M, y, { lh: 1.12 }) + 22;
       hline(M, W - M, y, 10); y += 38;
-      const champ = fitTitle(c.champion, W - 2 * M, 124);
+      const champ = fitTitle(c.champion, W - 2 * M, isArena ? 124 : 112);
       y = txt(champ, M, y, { lh: 1.1 }) + 26;
       if (stats) y = statsPill(M, y, W - 2 * M, T.accent, T) + 30;
       else y += 8;
@@ -4672,7 +4691,25 @@ var PKPreferences = (function () {
       }
       // 右：名次欄，三列平均分配高度
       const rx = px + pw + 56, rw = W - M - rx;
-      if (isArena && R.persona) {
+      const photos=opt && opt.photos || [img];
+      if (!isArena) {
+        const ranks=items(c), thumbW=140, tx=rx+thumbW+22;
+        const titles=listFits(c,W-M-tx,36,3);
+        const minimums=titles.map(title=>Math.max(168,72+th(title,1.18)));
+        const extra=Math.max(0,zH-minimums.reduce((sum,h)=>sum+h,0))/ranks.length;
+        let rowY=py;
+        ranks.forEach((rank,i)=>{
+          const rowH=minimums[i]+extra;
+          const thumbH=Math.min(thumbW*1.5,rowH-20);
+          poster(photos[i+1],rx,rowY+(rowH-thumbH)/2,thumbW,thumbH,i===0 || R.thirdPlace ? rank.n : rank.label);
+          const textY=rowY+(rowH-50-12-th(titles[i],1.18))/2;
+          if (i===0 || R.thirdPlace) txtMid(one(rank.n,32,800),tx,textY+25);
+          labelPill(tx+54,textY+25,rank.label,i===0?T.accent:PAPER,T);
+          txt(titles[i],tx,textY+62,{lh:1.18});
+          rowY+=rowH;
+          if (i<ranks.length-1) hline(rx,W-M,rowY,3);
+        });
+      } else if (R.persona) {
         profilePanel(rx, py, rw, ph, {label:'我的觀影人格', big:52});
       } else {
       const its = items(c);
@@ -4692,7 +4729,7 @@ var PKPreferences = (function () {
       }
       }
       hline(M, W - M, footTop - 26, 3);
-      footer(M, W - M, H - 60, PAPER, !!img);
+      footer(M, W - M, H - 60, PAPER, photos.some(Boolean));
     }
     
     
@@ -4705,7 +4742,9 @@ var PKPreferences = (function () {
       const its = items(c);
       const colGap = 36, colW = its.length ? (W - 2 * M - colGap * (its.length - 1)) / its.length : W - 2 * M;
       const lf = its.length ? listFits(c, colW, 34, 3) : [];
-      const colH = isArena && R.persona ? 510 : its.length ? 72 + 14 + 50 + 18 + Math.max(...lf.map(f => th(f, 1.2))) : 0;
+      const photos=opt && opt.photos || [img];
+      const thumbH=184;
+      const colH = !isArena ? 70 + thumbH + Math.max(...lf.map(f => th(f, 1.2))) : isArena && R.persona ? 510 : its.length ? 72 + 14 + 50 + 18 + Math.max(...lf.map(f => th(f, 1.2))) : 0;
       const sH = stats ? statsH(W - 2 * M) + 30 : 0;
       const lowH = 60 + colH + 40 + sH + 30 + FOOT_H + 60;
       const bT = H - lowH - bandH;
@@ -4735,14 +4774,24 @@ var PKPreferences = (function () {
       else its.forEach((it, i) => {
         const x = M + i * (colW + colGap);
         if (i) rect(x - colGap / 2 - 1.5, y, 3, colH, INK);
-        if (it.n) txt(one(it.n, 72, 800), x, y, { decor: true, lh: 1 });
-        labelPill(x, y + 72 + 14 + 25, it.label, !isArena && i === 0 ? T.accent : PAPER, T);
-        txt(lf[i], x, y + 72 + 14 + 50 + 18, { lh: 1.2 });
+        if (!isArena) {
+          const ranked=i===0 || !!R.thirdPlace;
+          const cx=x+colW/2;
+          if (ranked) txtMid(one(it.n,40,800),cx-80,y+25);
+          labelPill(cx-24,y+25,it.label,i===0?T.accent:PAPER,T);
+          const thumbW=136;
+          poster(photos[i+1],cx-thumbW/2,y+56,thumbW,thumbH,ranked?it.n:it.label);
+          txt(lf[i],cx,y+70+thumbH,{align:'center',lh:1.2});
+        } else {
+          if (it.n) txt(one(it.n, 72, 800), x, y, { decor: true, lh: 1 });
+          labelPill(x, y + 72 + 14 + 25, it.label, !isArena && i === 0 ? T.accent : PAPER, T);
+          txt(lf[i], x, y + 72 + 14 + 50 + 18, { lh: 1.2 });
+        }
       });
       y += colH + 40;
       if (stats) y = statsPill(M, y, W - 2 * M, T.accent, T) + 30;
       hline(M, W - M, H - 60 - FOOT_H - 30, 3);
-      footer(M, W - M, H - 60, PAPER, !!img);
+      footer(M, W - M, H - 60, PAPER, photos.some(Boolean));
     }
     
     
@@ -4824,15 +4873,17 @@ var PKPreferences = (function () {
     function C2(c, stats, img) {
       if (hasArenaPersona) return arenaReport(true, img);
       const T = c.theme;
+      const photos=opt && opt.photos || [img];
+      const thumbW=104, thumbH=148, thumbSpace=thumbW+18;
       rect(0, 0, W, H, PAPER);
       const head = one(heading, 38, 800), pool = fit(c.pool, W - 2 * M - 80, 2, 32, 24, 700);
       const champ = fitTitle(c.champion, W - 2 * M, 120), champH = 34 + th(champ, 1.1) + 34;
       const sfBg = safeBg(T.secondary, T);
       const half = (W - 2 * M - 24 * (Math.max(1,c.semis.length) - 1)) / Math.max(1,c.semis.length);
-      const lf = listFits(c, isArena ? c.semis.map(() => half - 56) : [W - 2 * M - 56 - 124, half - 56, half - 56], 36, 3);
-      const ruH = isArena ? -22 : Math.max(50, th(lf[0], 1.2)) + 50;
+      const lf = listFits(c, isArena ? c.semis.map(() => half - 56) : [W - 2 * M - 56 - 124 - thumbSpace, half - 56 - thumbSpace, half - 56 - thumbSpace], 36, 3);
+      const ruH = isArena ? -22 : Math.max(isArena ? 50 : thumbH, th(lf[0], 1.2)) + 36;
       const sfFits = isArena ? lf : lf.slice(1);
-      const sfH = c.semis.length ? 28 + 50 + 16 + Math.max(...sfFits.map(f=>th(f,1.2))) + 30 : -22;
+      const sfH = c.semis.length ? Math.max(isArena ? 0 : thumbH + 36, 28 + 50 + 16 + Math.max(...sfFits.map(f=>th(f,1.2))) + 30) : -22;
       const sH = stats ? statsH(W - 2 * M) + 26 : 0;
       // 頂端：標題（墨框膠囊）＋場次（主色大貼紙）
       F(38, 800);
@@ -4875,18 +4926,21 @@ var PKPreferences = (function () {
       // 亞軍貼紙（擂台模式不顯示亞軍）
       if (!isArena) {
         rr(M, y, W - 2 * M, ruH, 30, safeBg(T.accent, T), INK, 5);
-        labelPill(M + 26, y + ruH / 2, '亞軍', PAPER, T);
-        txt(lf[0], M + 26 + 124, y + ruH / 2 - th(lf[0], 1.2) / 2 + lf[0].size * 0.08, { lh: 1.2, bg: safeBg(T.accent, T) });
+        poster(photos[1],M+22,y+(ruH-thumbH)/2,thumbW,thumbH,'02');
+        labelPill(M + 26 + thumbSpace, y + ruH / 2, '亞軍', PAPER, T);
+        txt(lf[0], M + 26 + 124 + (isArena ? 0 : thumbSpace), y + ruH / 2 - th(lf[0], 1.2) / 2 + lf[0].size * 0.08, { lh: 1.2, bg: safeBg(T.accent, T) });
         y += ruH + 22;
       }
       c.semis.forEach((_,i) => {
         const x = M + i * (half + 24);
         rr(x, y, half, sfH, 30, sfBg, INK, 5);
-        labelPill(x + 26, y + 28 + 25, isArena ? '擊敗' : c.thirdPlace ? (i === 0 ? '季軍' : '殿軍') : '四強', PAPER, T);
-        txt(sfFits[i], x + 28, y + 28 + 50 + 16, { lh: 1.2, bg: sfBg, color: textOn(sfBg, T) });
+        const label=isArena ? '擊敗' : c.thirdPlace ? (i===0?'季軍':'殿軍') : '四強';
+        if (!isArena) poster(photos[i+2],x+22,y+(sfH-thumbH)/2,thumbW,thumbH,c.thirdPlace?'0'+(i+3):label);
+        labelPill(x+26+(isArena?0:thumbSpace),y+53,label,PAPER,T);
+        txt(sfFits[i], x + 28 + (isArena ? 0 : thumbSpace), y + 28 + 50 + 16, { lh: 1.2, bg: sfBg, color: textOn(sfBg, T) });
       });
       hline(M, W - M, footTop - 26, 3);
-      footer(M, W - M, H - 60, PAPER, !!img);
+      footer(M, W - M, H - 60, PAPER, photos.some(Boolean));
     }
     // 分享資料只取本局既有紀錄。敘述讀 tags.js；不把勝率當人格強度或觀看比例。
     function profileData() {
@@ -5132,23 +5186,6 @@ var PKPreferences = (function () {
       let top=O+headH+G;
       if(S.mode==='ok') top=statsPill(O,top,IW,PAPER,T)+G;
       const footH=FOOT_H+60, footY=H-O-footH;
-      function poster(photo, x, y, w, h, fallback) {
-        if (!photo) {
-          rr(x,y,w,h,18,T.primary);
-          bigNum([fallback],x+16,y+16,w-32,h-32,T.text);
-          return;
-        }
-        const scale=Math.min(1,w/photo.naturalWidth,h/photo.naturalHeight);
-        const dw=photo.naturalWidth*scale, dh=photo.naturalHeight*scale;
-        const dx=x+(w-dw)/2, dy=y+h-dh;
-        ctx.save();
-        ctx.beginPath();
-        ctx.roundRect(dx,dy,dw,dh,14);
-        ctx.clip();
-        ctx.drawImage(photo,0,0,photo.naturalWidth,photo.naturalHeight,dx,dy,dw,dh);
-        ctx.restore();
-      }
-
       const heroH=640, heroBg=safeBg(T.accent,T);
       rr(O,top,IW,heroH,36,heroBg,INK,6);
       poster(photos[0],O+26,top+26,424,heroH-52,'01');
@@ -5183,8 +5220,8 @@ var PKPreferences = (function () {
       rr(O,footY,IW,footH,36,PAPER,INK,6);
       footer(O+32,W-O-32,H-O-34,PAPER,photos.some(Boolean));
     }
-    if (!isArena) finalistsCard();
-    else ({a:A2,b:B2,c:C1,d:C2}[style] || A2)(c, false, img);
+    if (!isArena && style === 'c') finalistsCard();
+    else ({a:A2,b:B2,c:C1,d:C2}[style] || A2)(c, !isArena && S.mode==='ok', img);
   }
 
 
@@ -5609,7 +5646,7 @@ var PKPreferences = (function () {
     if (!rail.querySelectorAll) return; // 畫布測試環境沒有瀏覽器版面。
     var state=JSON.stringify(cardStats(R))+'|'+cardPosY+'|'+previewNoPoster;
     if (galleryCachedGame===g && galleryCachedState===state) return;
-    Promise.all([loadCardPhotos(R,false), R.persona ? loadPersonaArt(R.persona) : null]).then(function (images) {
+    Promise.all([loadCardPhotos(R, 'c'), R.persona ? loadPersonaArt(R.persona) : null]).then(function (images) {
       if (galleryBuild!==seq || game!==g) return;
       SHARE_PAGES.forEach(function (p) {
         if (p.key===SHARE_PAGES[currentShareIndex()].key) return;
@@ -5648,11 +5685,11 @@ var PKPreferences = (function () {
     var seq = ++cardSeq, g = game, R = resultInfo();
     updateShareSelection();
     if (cardPosGame !== g) { cardPosGame = g; cardPosY = 0; }   // 換一局：海報回到靠上
-    $('posAdj').hidden = cardStyle !== 'b' || R.mode !== 'arena';
+    $('posAdj').hidden = cardStyle !== 'b';
     $('kImgBox').classList.remove('on');
     $('kTextBox').classList.remove('on');
     setCardBusy(true);
-    Promise.all([loadCardPhotos(R, cardStyle === 'b'), R.persona ? loadPersonaArt(R.persona) : null]).then(function (images) {
+    Promise.all([loadCardPhotos(R, cardStyle), R.persona ? loadPersonaArt(R.persona) : null]).then(function (images) {
       if (seq !== cardSeq || game !== g) return;
       var photos=images[0], img=photos[0], pImg=images[1];
       var url;
