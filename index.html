@@ -15,10 +15,10 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261209interfaceicons"></script>
-<script src="data/tmdb.js?v=20261209interfaceicons"></script>
+<script src="data/pools.js?v=20261212anime"></script>
+<script src="data/tmdb.js?v=20261212top4"></script>
 <!-- 擂台／分級大池用的地區與類型標籤；改標籤時 ?v= 也要改 -->
-<script src="data/tags.js?v=20261211persona"></script>
+<script src="data/tags.js?v=20261212anime"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PK_LOCAL_PREVIEW = (function () {
@@ -4318,7 +4318,7 @@ var PKPreferences = (function () {
     function addRow(k, v) { var r = el('div', 'r'); r.appendChild(el('span', 'k', k)); r.appendChild(el('span', '', v)); rows.appendChild(r); }
     var ruAmt = amountText(R.runnerUp.total_amounts);
     addRow('亞軍', q(R.runnerUp.title) + (ruAmt ? '・累計票房 ' + ruAmt + (!chAmt && D.amounts_cutoff ? '（截至 ' + D.amounts_cutoff + '）' : '') : ''));
-    if (R.thirdPlace) { addRow('季軍', q(R.thirdPlace.title)); addRow('第四名', q(R.fourthPlace.title)); }
+    if (R.thirdPlace) { addRow('季軍', q(R.thirdPlace.title)); addRow('殿軍', q(R.fourthPlace.title)); }
     else addRow('四強', R.semis.map(function (e) { return q(e.title); }).join('、'));
     rows.appendChild(pathRow(R.path));
     renderKoTags(R.tags);
@@ -4465,6 +4465,16 @@ var PKPreferences = (function () {
     return cardPosters.get(key);
   }
 
+  // 既有賽果若尚未完成季軍賽，只標四強，不推論第三、四名。
+  function cardFinalists(R) {
+    return [R.champion, R.runnerUp].concat(R.thirdPlace ? [R.thirdPlace, R.fourthPlace] : R.semis || []);
+  }
+  function loadCardPhotos(R, big) {
+    return Promise.all((R.mode === 'arena' ? [R.champion] : cardFinalists(R)).map(function (entry, i) {
+      return loadCardPoster(entry, big && i === 0);
+    }));
+  }
+
   /** Canvas only: theme fills remain opaque so companion colors never blend into a new hue. */
   function drawCard(cv, style, R, S, img, opt) {
     const W = 1080, H = 1920, M=64, PAPER='#FBF7F2', INK='#111111';
@@ -4591,7 +4601,7 @@ var PKPreferences = (function () {
       }
     }
     function items(c) {
-      const beaten = c.semis.map((t,i)=>({ n: isArena ? '' : '0'+(i+3), label: isArena ? '擊敗' : c.thirdPlace ? (i === 0 ? '季軍' : '第四名') : '四強', t }));
+      const beaten = c.semis.map((t,i)=>({ n: isArena ? '' : '0'+(i+3), label: isArena ? '擊敗' : c.thirdPlace ? (i === 0 ? '季軍' : '殿軍') : '四強', t }));
       return isArena ? beaten : [{ n: '02', label: '亞軍', t: c.runnerUp }].concat(beaten);
     }
     /** 三部片一起決定字級（整塊一致），每部最多 maxLines 行，放不下整塊一起縮，最小 24px。 */
@@ -4802,7 +4812,7 @@ var PKPreferences = (function () {
       c.semis.forEach((_,i) => {
         const w = (IW - G * (c.semis.length - 1)) / c.semis.length, x = O + i * (w + G);
         rr(x, y, w, sfH, R, sfBg, INK, LW);
-        labelPill(x + 28, y + 30 + 25, isArena ? '擊敗' : c.thirdPlace ? (i === 0 ? '季軍' : '第四名') : '四強', PAPER, T);
+        labelPill(x + 28, y + 30 + 25, isArena ? '擊敗' : c.thirdPlace ? (i === 0 ? '季軍' : '殿軍') : '四強', PAPER, T);
         txt(sfFits[i], x + 28, y + 30 + 50 + 18, { lh: 1.2, bg: sfBg, color: textOn(sfBg, T) });
       });
       y += sfH + G;
@@ -4872,7 +4882,7 @@ var PKPreferences = (function () {
       c.semis.forEach((_,i) => {
         const x = M + i * (half + 24);
         rr(x, y, half, sfH, 30, sfBg, INK, 5);
-        labelPill(x + 26, y + 28 + 25, isArena ? '擊敗' : c.thirdPlace ? (i === 0 ? '季軍' : '第四名') : '四強', PAPER, T);
+        labelPill(x + 26, y + 28 + 25, isArena ? '擊敗' : c.thirdPlace ? (i === 0 ? '季軍' : '殿軍') : '四強', PAPER, T);
         txt(sfFits[i], x + 28, y + 28 + 50 + 16, { lh: 1.2, bg: sfBg, color: textOn(sfBg, T) });
       });
       hline(M, W - M, footTop - 26, 3);
@@ -5107,7 +5117,74 @@ var PKPreferences = (function () {
       rr(O,footY,IW,footH,36,PAPER,INK,6);
       footer(O+32,W-O-32,H-O-34,PAPER,!!img);
     }
-    ({a:A2,b:B2,c:C1,d:C2}[style] || A2)(c, !isArena && S.mode==='ok', img);
+    function finalistsCard() {
+      const T=c.theme, O=40, G=20, IW=W-O*2;
+      const photos=opt && opt.photos || [img], entries=cardFinalists(R);
+      const names=['冠軍','亞軍',R.thirdPlace?'季軍':'四強',R.thirdPlace?'殿軍':'四強'];
+      rect(0,0,W,H,style==='a'||style==='d'?PAPER:T.primary);
+      grain(0,0,280,300,T.accent,101);
+      const headH=166;
+      rr(O,O,IW,headH,36,PAPER,INK,6);
+      txt(one(heading,42,800),O+32,O+34);
+      txt(fit(c.pool,IW-300,2,30,24,700),O+32,O+91,{lh:1.12});
+      txt(one(cardYear,56,800),W-O-32,O+43,{align:'right'});
+      star(W-O-192,O+75,22,T.accent,INK,4);
+      let top=O+headH+G;
+      if(S.mode==='ok') top=statsPill(O,top,IW,PAPER,T)+G;
+      const footH=FOOT_H+60, footY=H-O-footH;
+      function poster(photo, x, y, w, h, fallback) {
+        if (!photo) {
+          rr(x,y,w,h,18,T.primary);
+          bigNum([fallback],x+16,y+16,w-32,h-32,T.text);
+          return;
+        }
+        const scale=Math.min(1,w/photo.naturalWidth,h/photo.naturalHeight);
+        const dw=photo.naturalWidth*scale, dh=photo.naturalHeight*scale;
+        const dx=x+(w-dw)/2, dy=y+h-dh;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(dx,dy,dw,dh,14);
+        ctx.clip();
+        ctx.drawImage(photo,0,0,photo.naturalWidth,photo.naturalHeight,dx,dy,dw,dh);
+        ctx.restore();
+      }
+
+      const heroH=640, heroBg=safeBg(T.accent,T);
+      rr(O,top,IW,heroH,36,heroBg,INK,6);
+      poster(photos[0],O+26,top+26,424,heroH-52,'01');
+      const heroX=O+488, heroW=IW-520;
+      const championTitle=fitTitle(entries[0].title,heroW,100);
+      const heroTextY=top+(heroH-156-th(championTitle,1.1))/2;
+      txt(one('01',100,800),heroX,heroTextY,{lh:1});
+      labelPill(heroX+148,heroTextY+53,names[0],PAPER,T);
+      hline(heroX,heroX+heroW,heroTextY+117,4);
+      txt(championTitle,heroX,heroTextY+156,{lh:1.1});
+
+      const lowerY=top+heroH+G, base=footY-G;
+      rr(O,lowerY,IW,base-lowerY,36,PAPER,INK,6);
+      const columnW=IW/3;
+      const lowerTitles=entries.slice(1).map(entry=>fit(entry.title,columnW-48,3,38,24,800));
+      const titleH=Math.max(...lowerTitles.map(title=>th(title,1.18)));
+      const posterBase=base-titleH-56;
+      const tallest=posterBase-lowerY-91;
+      lowerTitles.forEach((title,j)=>{
+        const i=j+1, ranked=i===1 || !!R.thirdPlace;
+        const x=O+j*columnW, cx=x+columnW/2;
+        const posterH=tallest-(R.thirdPlace?j:Math.min(j,1))*48;
+        const posterY=posterBase-posterH;
+        const posterW=Math.min(columnW-48,posterH*0.67);
+        if(j) rect(x-1,lowerY+26,2,base-lowerY-52,'#D9D1C8');
+        const rankY=lowerY+53;
+        labelPill(x+24,rankY,names[i],i===1?T.accent:PAPER,T);
+        if(ranked) txtMid(one('0'+(i+1),44,800),x+columnW-24,rankY,{align:'right'});
+        poster(photos[i],cx-posterW/2,posterY,posterW,posterH,ranked?'0'+(i+1):names[i]);
+        txt(title,cx,posterBase+23,{lh:1.18,align:'center'});
+      });
+      rr(O,footY,IW,footH,36,PAPER,INK,6);
+      footer(O+32,W-O-32,H-O-34,PAPER,photos.some(Boolean));
+    }
+    if (!isArena) finalistsCard();
+    else ({a:A2,b:B2,c:C1,d:C2}[style] || A2)(c, false, img);
   }
 
 
@@ -5532,13 +5609,13 @@ var PKPreferences = (function () {
     if (!rail.querySelectorAll) return; // 畫布測試環境沒有瀏覽器版面。
     var state=JSON.stringify(cardStats(R))+'|'+cardPosY+'|'+previewNoPoster;
     if (galleryCachedGame===g && galleryCachedState===state) return;
-    Promise.all([loadCardPoster(R.champion,false), loadPersonaArt(R.persona)]).then(function (images) {
+    Promise.all([loadCardPhotos(R,false), R.persona ? loadPersonaArt(R.persona) : null]).then(function (images) {
       if (galleryBuild!==seq || game!==g) return;
       SHARE_PAGES.forEach(function (p) {
         if (p.key===SHARE_PAGES[currentShareIndex()].key) return;
         var cv=document.createElement('canvas'), url;
         try {
-          drawCard(cv,p.key,R,cardStats(R),images[0],{posY:cardPosY,personaImg:images[1]});
+          drawCard(cv,p.key,R,cardStats(R),images[0][0],{posY:cardPosY,personaImg:images[1],photos:images[0]});
           url=cv.toDataURL('image/png');
         } catch (e) { return; }
         $(p.image).src=url;
@@ -5554,10 +5631,10 @@ var PKPreferences = (function () {
     ['kShareImg', 'kDownload'].forEach(function (id) { $(id).disabled = b; });
     if (b) msg('結果卡產生中…'); else msg('');
   }
-  function paintCard(R, img, personaImg) {
+  function paintCard(R, img, personaImg, photos) {
     var cv = document.createElement('canvas');
     cv.id = 'cv'; cv.hidden = true; cv.className = 'cv'; cv.style.display = 'none';
-    var opt = { posY: cardPosY, personaImg: personaImg || null };
+    var opt = { posY: cardPosY, personaImg: personaImg || null, photos: photos };
     drawCard(cv, cardStyle, R, cardStats(R), img, opt);
     cardPosMax = opt.out ? opt.out.posMax : 0;
     cardPosY = Math.min(cardPosY, cardPosMax);
@@ -5571,15 +5648,15 @@ var PKPreferences = (function () {
     var seq = ++cardSeq, g = game, R = resultInfo();
     updateShareSelection();
     if (cardPosGame !== g) { cardPosGame = g; cardPosY = 0; }   // 換一局：海報回到靠上
-    $('posAdj').hidden = cardStyle !== 'b';
+    $('posAdj').hidden = cardStyle !== 'b' || R.mode !== 'arena';
     $('kImgBox').classList.remove('on');
     $('kTextBox').classList.remove('on');
     setCardBusy(true);
-    Promise.all([loadCardPoster(R.champion, cardStyle === 'b'), loadPersonaArt(R.persona)]).then(function (images) {
+    Promise.all([loadCardPhotos(R, cardStyle === 'b'), R.persona ? loadPersonaArt(R.persona) : null]).then(function (images) {
       if (seq !== cardSeq || game !== g) return;
-      var img=images[0], pImg=images[1];
+      var photos=images[0], img=photos[0], pImg=images[1];
       var url;
-      try { url = paintCard(R, img, pImg); } catch (e) { url = null; }
+      try { url = paintCard(R, img, pImg, photos); } catch (e) { url = null; }
       if (!url) { try { url = paintCard(R, null, null); } catch (e2) { url = null; } }   // 退回無海報版
       if (url) {
         $('cardPreview').src = url;
@@ -5640,7 +5717,7 @@ var PKPreferences = (function () {
     if (R.mode === 'arena') return champLabel(R.pool) + '（擂台模式）：' + q(R.champion.title) + (R.persona ? '\n我的觀影人格：' + arenaPersonaLabel(R.persona) : '') + '\n擊敗 ' + R.defeatedCount + ' 部\n你的冠軍是哪一部？ ' + siteUrl('share');
     return (D.is_draft ? '【原型測試・片單暫定】\n' : '') +
       champLabel(R.pool) + '：' + q(R.champion.title) + '\n' +
-      '亞軍 ' + q(R.runnerUp.title) + '・' + (R.thirdPlace ? '季軍 ' + q(R.thirdPlace.title) + '・第四名 ' + q(R.fourthPlace.title) : '四強 ' + R.semis.map(function (e) { return q(e.title); }).join('、')) + '\n' +
+      '亞軍 ' + q(R.runnerUp.title) + '・' + (R.thirdPlace ? '季軍 ' + q(R.thirdPlace.title) + '・殿軍 ' + q(R.fourthPlace.title) : '四強 ' + R.semis.map(function (e) { return q(e.title); }).join('、')) + '\n' +
       '你的冠軍是哪一部？ ' + siteUrl('share');
   }
   function msg(t, err) { var m = $('kMsg'); m.textContent = t; m.classList.toggle('err', !!err); }
