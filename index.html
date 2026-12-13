@@ -5936,15 +5936,15 @@ var PKPreferences = (function () {
     else if (e.key === 'Backspace') { e.preventDefault(); $('bUndo').click(); }
   });
 
-  // 只在有可公開的群體排行時才顯示；送出狀態、未滿 30 局等站方資訊不給玩家看。
+  // 只在有可公開的群體排行時才顯示；送出狀態、未滿 5 局等站方資訊不給玩家看。
   function preferenceFeedback(box,r) {
     box.textContent='';box.hidden=true;
     if(!r.ok || !PKVote.config(D).stats || !r.stats || r.stats.status!=='ok')return;
-    box.hidden=false;if(box.id==='statsLive')$('statsTitle').hidden=false;
+    box.hidden=false;if(box.id==='statsLive'){$('statsTitle').textContent='大家的選擇';$('statsTitle').hidden=false;}
     box.appendChild(el('p','sm','同玩法、同片單的參與結果（'+r.stats.band+' 局以上，每10分鐘更新）'));
     (r.stats.top||[]).forEach(function(t,i){box.appendChild(el('p','sm',(i+1)+'. '+t.title+' · '+t.pct+'% 選為冠軍'));});
     (r.stats.films||[]).forEach(function(t){box.appendChild(el('p','sm',t.title+' · 五級占比 '+t.pct.join('／')+'%（'+t.band+' 份以上）'));});
-    if(r.stats.films&&!r.stats.films.length)box.appendChild(el('p','sm dim','你評的作品各自尚未累積30份分級，先不顯示分布。'));
+    if(r.stats.films&&!r.stats.films.length)box.appendChild(el('p','sm dim','你評的作品各自尚未累積5份分級，先不顯示分布。'));
     box.appendChild(el('p','xs dim','只代表參與結果，不是不重複人數；各玩法及片單分開統計。'));
   }
   function preferenceGame(event) {
