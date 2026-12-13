@@ -616,6 +616,8 @@ button:focus-visible,.s.tap:focus-visible{outline:3px solid #111111;outline-offs
 .share-dots span{width:7px;height:7px;border-radius:50%;background:var(--rule)}
 .share-dots .on{background:var(--ink);width:20px;border-radius:5px}
 #styleHint{text-align:center;min-height:22px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#bAsk[hidden],#bMini[hidden]{display:none!important}
 .champions-home{margin:22px 0;padding:20px;border:1.5px solid var(--ink);border-radius:16px;background:var(--paper)}
 .champions-top{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:18px;align-items:center}
 .champions-home h2{margin:6px 0 12px;font-size:clamp(22px,4vw,32px);line-height:1.2;letter-spacing:-.04em}
@@ -770,7 +772,9 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 .tier-drop{display:flex;flex-wrap:wrap;gap:7px;padding:9px;align-content:flex-start;min-width:0}.tier-drop:empty::after{content:'點左側級別放入，或拖曳到這裡';font-size:12px;color:#555;align-self:center}
 .tier-drop .tier-film{width:78px;align-self:flex-start}.tier-drop .tier-film img{height:104px;aspect-ratio:auto}
 .tier-row.dragover{outline:3px solid #2855db;outline-offset:-3px}
-.tier-tray{border:2px dashed #777;border-radius:10px;min-height:95px}.tier-tray .tier-film{width:86px}.tier-tray:empty::after{content:"這裡目前沒有待分類作品。"}
+.tier-tray{border:2px dashed #777;border-radius:10px;min-height:95px}.tier-tray .tier-film{width:86px}.tier-tray:empty::after{content:"可選片單目前沒有作品。"}
+#vCard #kShareImg{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;box-shadow:0 4px 14px rgba(17,17,17,.28)}
+.tier-bar{position:sticky;bottom:0;z-index:7;margin:16px -4px 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border:2px solid #111;border-radius:14px;box-shadow:0 -3px 0 rgba(17,17,17,.08);justify-content:space-between;flex-wrap:nowrap}.tier-bar #tierProgress{flex:1;min-width:0;font-weight:700}.tier-bar .btn{flex:none;margin:0}.tier-bar.ready{background:var(--accent)}
 .tier-focus{position:sticky;top:0;z-index:6;background:#fff8e8;border:2px solid #111;padding:10px;border-radius:10px;box-shadow:2px 2px 0 #111}.tier-focus p{margin:0}.tier-focus .tier-tools{margin:8px 0 0}
 .tier-hint{margin:0 0 10px;padding:8px 12px;background:#fff8e8;border:2px solid #111;border-radius:10px;font-weight:700;font-size:14px}
 .tier-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tier-chips[hidden]{display:none}.tier-chip{min-height:44px;padding:8px 12px;border:2px solid #111;border-radius:999px;background:#fff;color:#111;font:inherit;font-size:14px;cursor:pointer;max-width:100%}.tier-chip[aria-pressed=true]{background:#111;color:#fff}
@@ -1082,6 +1086,8 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <div class="bhead"><button class="x" id="pBack">← 換一場</button><span class="pn" id="pPool"></span></div>
     <h2 class="section-title">這一場的賽程</h2>
     <div class="pv-facts" id="pFacts"></div>
+    <div class="seg row2" id="pLength" role="group" aria-label="賽制長度" hidden><button type="button" id="pFull" aria-pressed="true">完整 32 強</button><button type="button" id="pQuick" aria-pressed="false">快速 16 強</button></div>
+    <p class="sm dim" id="pLengthHint" hidden></p>
     <p class="sm dim" id="pPreferenceNotice" hidden>開始、完成、製圖等操作會計次；完成遊戲後將作品名次與對戰結果納入偏好統計，分級在製作分享圖時送出。完整結果短期保存約24小時供更新，之後保留加總與去重收據。</p>
     <div class="row2"><button class="btn go" id="pGo">開打 →</button></div>
     <div class="preview-schedule" role="group" aria-label="賽程圖與對陣操作">
@@ -1108,17 +1114,16 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <div class="bhead"><button class="x" id="tierBack">← 換玩法</button><span class="pn" id="tierPool"></span></div>
     <p class="visual-kicker">TIER LIST / 01</p><h2 id="tierBoardTitle">我的分級排行</h2><p class="sm dim" id="tierPreferenceStatus" role="status" hidden></p>
     <div class="tier-tools tier-styles" id="tierStyles" role="group" aria-label="排名標籤風格"></div>
-    <p class="sm dim">點作品後選級別，或直接拖曳。沒看過的留在待分類，不會放進分享圖。</p>
-    <div class="tier-focus" id="tierFocus" hidden><p id="tierFocusName"></p><div class="tier-tools" id="tierDestinations"></div><div class="tier-tools"><button class="btn" id="tierEarlier">← 往前</button><button class="btn" id="tierLater">往後 →</button><button class="btn" id="tierUnrank">移回待分類</button><button class="btn" id="tierDeselect">取消選取</button></div></div>
+    <div class="tier-focus" id="tierFocus" hidden><p id="tierFocusName"></p><div class="tier-tools" id="tierDestinations"></div><div class="tier-tools"><button class="btn" id="tierEarlier">← 往前</button><button class="btn" id="tierLater">往後 →</button><button class="btn" id="tierUnrank">移回可選片單</button><button class="btn" id="tierDeselect">取消選取</button></div></div>
     <div id="tierBoard"></div>
-    <div class="tier-tools"><button class="btn go" id="tierMake">製作分享圖 →</button><span class="sm" id="tierProgress" role="status"></span></div>
-    <h3>待分類 <span id="tierPendingCount"></span></h3><p class="tier-hint">只排你看過的就好，沒看過的留在這裡，不用全部放滿。</p><input class="tier-input" id="tierSearch" type="search" placeholder="搜尋待分類作品" aria-label="搜尋待分類作品"><p class="tier-chip-label" id="tierRegionLabel">地區</p><div class="tier-chips" id="tierKindChips" role="group" aria-labelledby="tierRegionLabel"></div><p class="tier-chip-label" id="tierGenreLabel">類型</p><div class="tier-chips" id="tierGenreChips" role="group" aria-labelledby="tierGenreLabel"></div><div class="tier-drop tier-tray" id="tierPending"></div><p id="tierNoMatch" hidden>找不到符合的待分類作品，換個關鍵字或篩選試試。</p>
+    <h3>可選片單 <span id="tierPendingCount"></span></h3><p class="tier-hint">只排你看過的就好，沒看過的留在這裡，不用全部放滿。</p><input class="tier-input" id="tierSearch" type="search" placeholder="搜尋可選片單" aria-label="搜尋可選片單"><p class="tier-chip-label" id="tierRegionLabel">地區</p><div class="tier-chips" id="tierKindChips" role="group" aria-labelledby="tierRegionLabel"></div><p class="tier-chip-label" id="tierGenreLabel">類型</p><div class="tier-chips" id="tierGenreChips" role="group" aria-labelledby="tierGenreLabel"></div><div class="tier-drop tier-tray" id="tierPending"></div><p id="tierNoMatch" hidden>可選片單裡找不到符合的作品，換個關鍵字或篩選試試。</p>
     <p class="xs dim">編排暫存在這個頁面，重新整理後會清除。</p>
+    <div class="tier-tools tier-bar" id="tierBar"><span class="sm" id="tierProgress" role="status"></span><button class="btn go" id="tierMake">製作分享圖 →</button></div>
   </section>
   <section class="view" id="vTierShare" aria-labelledby="tierShareTitle">
     <div class="bhead"><button class="x" id="tierShareBack">← 繼續編排</button></div><h2 id="tierShareTitle">分享我的分級排行</h2>
     <label for="tierTitle">分享圖標題</label><input class="tier-input" id="tierTitle" maxlength="44">
-    <div class="tier-tools"><button class="btn go" id="tierDownload" disabled>下載圖片</button><button class="btn" id="tierNativeShare" disabled>分享圖片</button></div>
+    <div class="tier-tools"><button class="btn go" id="tierNativeShare" disabled>分享圖片</button><button class="btn" id="tierDownload" disabled>下載圖片</button></div>
     <p class="sm" id="tierShareStatus" role="status"></p><div id="tierCommunity" role="status" hidden></div><img class="tier-share-img" id="tierShareImage" alt="我的五級分級排行分享圖" hidden>
   </section>
 
@@ -1143,8 +1148,8 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <span class="pn" id="bPool"></span>
       <span class="rd" id="bRound"></span>
     </div>
-    <div class="mini" id="bMini" aria-hidden="true"></div>
-    <p class="ask" id="bAsk">兩部選一部：你比較喜歡哪一部？</p>
+    <div class="mini" id="bMini" aria-hidden="true" hidden></div>
+    <p class="ask" id="bAsk" hidden>兩部選一部：你比較喜歡哪一部？</p>
     <div class="duel">
       <button class="fcard" id="cardA" data-side="0"><span class="poster" aria-hidden="true"></span><span class="t"></span><span class="m"></span><span class="up" aria-hidden="true">晉級</span></button>
       <div class="vs">VS</div>
@@ -1173,7 +1178,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <div class="sm dim" id="cNote"></div>
     </div>
     <div class="result-actions">
-    <button class="btn go" id="cToCard">做成結果卡（可分享）</button>
+    <button class="btn go" id="cToCard">分享我的冠軍 →</button>
       <button class="btn" id="cOther">再玩別場</button>
       <button class="btn" id="cShuffle">換個對陣再打</button>
     </div>
@@ -1202,7 +1207,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
   <section class="view" id="vCard">
     <div class="bhead">
       <button class="x" id="kBack">← 冠軍</button>
-      <span class="pn">結果卡（在你的手機上產生，不會上傳）</span>
+      <span class="pn"></span>
     </div>
     <h2 class="share-heading">留下你的年度最愛</h2>
     <p class="sm dim share-sub">左右滑動，挑一張最想分享的回顧。</p>
@@ -1213,22 +1218,21 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <figure class="share-slide" data-share="d"><img id="galleryD" alt="年度冠軍與決選作品" draggable="false"><figcaption>決選名單</figcaption></figure>
     </div>
     <div class="share-dots" id="shareDots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
-    <p id="styleHint" class="sm dim" aria-live="polite">1 / 4 · 年度冠軍</p>
+    <p id="styleHint" class="sm dim visually-hidden" aria-live="polite">1 / 4 · 年度冠軍</p>
     <!-- 樣式 B 專用：海報上下微調（每按一次移海報高度 5%，到底就停；不是動畫，沒有動態效果） -->
     <div class="row2" id="posAdj" hidden>
       <button class="btn" id="posUp" aria-label="海報往上移，多看海報下面一點">▲ 海報往上</button>
       <button class="btn" id="posDown" aria-label="海報往下移，多看海報上面一點">▼ 海報往下</button>
     </div>
-    <p class="xs dim">直式限動圖片（1080×1920）</p>
     <div hidden><img id="cardPreview" alt=""><canvas hidden style="display:none" class="cv" id="cv" width="1080" height="1920"></canvas></div>
-    <p class="xs dim">如果按了沒反應，請長按圖片儲存，或用右上角選單『用瀏覽器開啟』</p>
     <div class="msg" id="kMsg" role="status"></div>
-    <button class="btn go" id="kShareImg">分享圖片</button>
+    <button class="btn go" id="kShareImg">分享這張到限動／LINE</button>
     <div class="row2">
       <button class="btn" id="kDownload">下載圖片</button>
       <button class="btn" id="kCopy">複製文字</button>
     </div>
     <button class="btn" id="kShareText">分享連結</button>
+    <p class="xs dim">按了沒反應？長按圖片就能儲存。</p>
     <div class="fallback" id="kImgBox">
       <p class="sm dim">也可以長按下面的圖片，選「儲存影像」。</p>
       <img id="kImg" alt="結果卡圖片">
@@ -1239,7 +1243,6 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     </div>
     <div class="next">
       <button class="btn" id="kOther">再玩別場</button>
-      <p class="sm dim" style="text-align:center">下一步預告：「年度回顧」（今年票房前 100 名你看了幾部）準備中。</p>
     </div>
     <section class="fbx" id="feedbackR" aria-labelledby="fbResH" hidden>
       <h2 class="fbx-h" id="fbResH">意見回饋</h2>
@@ -3366,10 +3369,13 @@ var PKPreferences = (function () {
 
   /** 這一場目前的片單（可能被換過）與還沒用到的候補片 */
   var preEntries = null, preBench = null, preSwaps = 0, preDrawSeed = 1;
+  var preQuick = false;   // 32 部場次的「快速 16 強」：只打種子 1–16，不計入參加者投票
   var justSwapped = -1;   // 換片清單裡「剛剛換上」的那一列（-1＝沒有）
   var swapTarget = null;  // 玩家點了第一輪哪一部、準備換掉（null＝還沒點）
 
   function preview(pool, mode, keep) {
+    var quickReplay = !!(pool && pool.quick);   // 從快速 16 強的結果頁「換個對陣再打」回來
+    if (quickReplay) pool = pool._base;
     preSel = { pool: pool, mode: mode };
     $('fbPrePool').textContent = pool.display_name;
     if (pool.id !== fbPrePoolId) { fbPrePoolId = pool.id; fbPre.reset(); }
@@ -3380,22 +3386,34 @@ var PKPreferences = (function () {
       justSwapped = -1;
       swapTarget = null;
       preDrawSeed = Math.floor(Math.random() * 4294967296);
+      preQuick = quickReplay;
     }
+    var canQuick = pool.size === 32 && !pool.big;
+    if (!canQuick) preQuick = false;
     var working = workingPool(pool);
+    if (preQuick) {
+      working.entries = preEntries.slice().sort(function (a, b) { return a.seed - b.seed; }).slice(0, 16);
+      working.size = 16; working.quick = true; working._base = pool;
+    }
     // 重畫時沿用抽籤亂數，換一部只更新原本那一格。
     var drawState = preDrawSeed;
     var g = PKPodium.create(working, { mode: mode, rng: function () {
       drawState = (Math.imul(drawState, 1664525) + 1013904223) >>> 0;
       return drawState / 4294967296;
     } });
-    g.swapped = preSwaps > 0;      // 換過片單的那一局不送統計（種子對應的片已經不是官方片單）
+    g.swapped = preSwaps > 0 || preQuick;      // 換過片單或快速 16 強：不送統計（種子對應的片已經不是官方 32 強片單）
+    g.quick = preQuick;
+    $('pLength').hidden = !canQuick; $('pLengthHint').hidden = !canQuick;
+    $('pFull').classList.toggle('on', !preQuick); $('pFull').setAttribute('aria-pressed', String(!preQuick));
+    $('pQuick').classList.toggle('on', preQuick); $('pQuick').setAttribute('aria-pressed', String(preQuick));
+    $('pLengthHint').textContent = preQuick ? '只打種子 1–16，選 16 次就出冠軍；這一局不計入參加者投票。' : '時間不多？可以改打快速 16 強，選 16 次就出冠軍。';
     preGame = g;
     $('pPool').textContent = pool.display_name +
       (mode === 'shuffle' && !isRandomPool(pool) ? '・隨機對陣' : '');
     var facts = $('pFacts');
     facts.textContent = '';
-    [[String(pool.size) + ' 部', 1], [Math.round(Math.log(pool.size) / Math.LN2) + ' 輪', 0],
-     ['每場 2 選 1', 0], ['共選 ' + pool.size + ' 次（含季軍賽）', 1]].forEach(function (x) {
+    [[String(working.size) + ' 部', 1], [Math.round(Math.log(working.size) / Math.LN2) + ' 輪', 0],
+     ['每場 2 選 1', 0], ['共選 ' + working.size + ' 次（含季軍賽）', 1]].forEach(function (x) {
       facts.appendChild(el('span', x[1] ? 'hi' : '', x[0]));
     });
     $('pShuffle').textContent = '重抽 ↻';
@@ -3404,8 +3422,8 @@ var PKPreferences = (function () {
     box.appendChild(bracketEl(roundsOf(g), {
       onSwap: preBench.length ? swapAt : null,
       justSwapped: justSwapped >= 0 ? roundsOf(g)[0].indexOf(preEntries[justSwapped]) : -1,
-      rowH: preBench.length ? 52 : Math.max(22, Math.min(52, Math.round(375 / (pool.size / 2)))),
-      fit: fitCols(previewWidth(), Math.round(Math.log(pool.size) / Math.LN2))
+      rowH: preBench.length ? 52 : Math.max(22, Math.min(52, Math.round(375 / (working.size / 2)))),
+      fit: fitCols(previewWidth(), Math.round(Math.log(working.size) / Math.LN2))
     }));
     box.querySelector('.bk').appendChild(shuffleControl);
     renderSwap();
@@ -3787,6 +3805,9 @@ var PKPreferences = (function () {
   });
   function backToPools() { preSel = preGame = null; preEntries = preBench = null; preSwaps = 0; leaveToHome(); }
   $('pBack').addEventListener('click', backToPools);
+  function setQuick(on) { if (!preSel || preQuick === on) return; preQuick = on; justSwapped = -1; swapTarget = null; preview(preSel.pool, preSel.mode, true); }
+  $('pFull').addEventListener('click', function () { setQuick(false); });
+  $('pQuick').addEventListener('click', function () { setQuick(true); });
 
   /* ---------- 3. 對戰 ---------- */
   function start(pool, mode, prepared) {
@@ -4004,10 +4025,9 @@ var PKPreferences = (function () {
   function renderLadder() {
     if (!game || game.done()) return;
     var c = game.current(), left = game.totalMatches - game.picksCount();
-    $('ladSum').textContent = '賽程：' + c.roundName + ' ' + c.match + '／' + c.matchCount +
-      '・還剩 ' + left + ' 次選擇';
+    $('ladSum').textContent = '賽程';
     if (!$('ladBox').open) return;        // 收著就不用畫
-    $('ladNote').textContent = c.bronze ? '季軍賽：' + c.a.title + ' vs ' + c.b.title + '。選出第三名後進入冠軍戰。' : '畫掉的是已經出局的片；亮起來的那一組就是現在這一場。';
+    $('ladNote').textContent = c.bronze ? '季軍賽：' + c.a.title + ' vs ' + c.b.title + '。選出第三名後進入冠軍戰。' : '';
     var box = $('ladBracket');
     box.textContent = '';
     var bk = bracketEl(roundsOf(game), {
@@ -4182,8 +4202,8 @@ var PKPreferences = (function () {
     }
     if (state.status === 'skipped') {
       // 開打前換過片單：這一局的種子序號已經不對應官方片單，不送出也不顯示排名
-      box.appendChild(el('p', '', '你開打前換過片單，所以這一局不計入參加者投票，也不顯示這一場的投票結果。'));
-      box.appendChild(el('p', 'sm dim', '想看投票結果的話，用原本的片單再打一場就可以。'));
+      box.appendChild(el('p', '', game && game.quick ? '快速 16 強不計入參加者投票，也不顯示這一場的投票結果。' : '你開打前換過片單，所以這一局不計入參加者投票，也不顯示這一場的投票結果。'));
+      box.appendChild(el('p', 'sm dim', game && game.quick ? '想看投票結果的話，打一場完整 32 強就可以。' : '想看投票結果的話，用原本的片單再打一場就可以。'));
       return;
     }
     if (!state.sent) {
@@ -4230,8 +4250,7 @@ var PKPreferences = (function () {
   /** 打完一場只送一次（背景送，不擋冠軍畫面與結果卡）。收票開關關著時完全不送。 */
   function showStats(R) {
     if(PKPreferences.enabled(D)){
-      $('statsTitle').hidden=false;$('statsTitle').textContent='作品偏好紀錄';$('statsPreview').hidden=true;$('statsLive').hidden=false;
-      $('statsLive').textContent='整局結果會納入作品偏好統計，群體排行將另行開放。';return;
+      $('statsTitle').hidden=true;$('statsTitle').textContent='大家的選擇';$('statsPreview').hidden=true;$('statsLive').hidden=true;$('statsLive').textContent='';return;
     }
     var previewDetails = $('statsPreview').querySelector('details');
     if (previewDetails) previewDetails.open = false;
@@ -5917,12 +5936,11 @@ var PKPreferences = (function () {
     else if (e.key === 'Backspace') { e.preventDefault(); $('bUndo').click(); }
   });
 
+  // 只在有可公開的群體排行時才顯示；送出狀態、未滿 30 局等站方資訊不給玩家看。
   function preferenceFeedback(box,r) {
-    box.textContent=r.ok?'已計入作品偏好統計。':'目前無法確認是否計入作品偏好統計，遊戲與分享不受影響。';
-    if(!r.ok || !PKVote.config(D).stats)return;
-    if(r.stats && r.stats.reason==='outside_public_scope'){box.appendChild(el('p','sm dim','這個版本或自選片單不在公開統計範圍；已收集的結果仍可供站方分析。'));return;}
-    if(r.stats && r.stats.status==='few'){box.appendChild(el('p','sm dim','這個玩法與片單的完整結果尚未滿30局，先不顯示群體統計。'));return;}
-    if(!r.stats || r.stats.status!=='ok')return;
+    box.textContent='';box.hidden=true;
+    if(!r.ok || !PKVote.config(D).stats || !r.stats || r.stats.status!=='ok')return;
+    box.hidden=false;if(box.id==='statsLive')$('statsTitle').hidden=false;
     box.appendChild(el('p','sm','同玩法、同片單的參與結果（'+r.stats.band+' 局以上，每10分鐘更新）'));
     (r.stats.top||[]).forEach(function(t,i){box.appendChild(el('p','sm',(i+1)+'. '+t.title+' · '+t.pct+'% 選為冠軍'));});
     (r.stats.films||[]).forEach(function(t){box.appendChild(el('p','sm',t.title+' · 五級占比 '+t.pct.join('／')+'%（'+t.band+' 份以上）'));});
@@ -5934,7 +5952,7 @@ var PKPreferences = (function () {
     var subject=game;
     PKPreferences.mark(D,subject,subject.mode,subject.pool,event).then(function(r){
       if(game!==subject||event!=='completed')return;
-      var box=$('statsLive');if(subject.mode==='arena'){box.hidden=false;$('statsTitle').hidden=true;$('statsPreview').hidden=true;}
+      var box=$('statsLive');$('statsPreview').hidden=true;
       preferenceFeedback(box,r);
     });
   }
@@ -5943,8 +5961,8 @@ var PKPreferences = (function () {
     var subject=tierState;
     PKPreferences.mark(D,subject,'tier',subject.pool,event).then(function(r){
       if(tierState!==subject || event==='started')return;
-      preferenceFeedback($('tierCommunity'),r);$('tierCommunity').hidden=!r.ok||!PKVote.config(D).stats;
-      $('tierPreferenceStatus').textContent=r.ok?'分級已計入作品偏好統計；24 小時內修改後再次製圖會更新同一份結果。':r.reason==='expired'?'這份結果已超過可更新期限，本次修改只用於分享圖。':'目前無法確認分級是否計入統計，分享圖仍可使用。';
+      preferenceFeedback($('tierCommunity'),r);
+      $('tierPreferenceStatus').hidden=!!r.ok;$('tierPreferenceStatus').textContent=r.ok?'':r.reason==='expired'?'這份結果已超過可更新期限，本次修改只用於分享圖。':'目前無法確認分級是否計入統計，分享圖仍可使用。';
     });
   }
   /* 分級排行：獨立於對戰及收票，只保留本頁記憶體。 */
@@ -6016,8 +6034,7 @@ var PKPreferences = (function () {
   tierDropZone($('tierPending'),-1);
   function tierRenderBoard(){
     if(tierActive!==null && !tierState.selected.has(tierActive))tierActive=null;
-    $('tierPreferenceStatus').hidden=!PKPreferences.enabled(D);
-    if(PKPreferences.enabled(D)&&!$('tierPreferenceStatus').textContent)$('tierPreferenceStatus').textContent='製作分享圖時，已分類作品會納入偏好統計；完整結果短期保存約24小時供更新，之後保留加總。';
+    $('tierPreferenceStatus').hidden=!PKPreferences.enabled(D)||!$('tierPreferenceStatus').textContent;
     var labels=tierLabels(),box=$('tierBoard');box.textContent='';$('tierPool').textContent=tierState.pool.display_name;
     $('tierStyles').textContent='';
     [['en','英文'],['zh','中文'],['bpmf','注音']].forEach(function(pair){var b=el('button','btn',pair[1]);b.setAttribute('aria-pressed',String(tierState.style===pair[0]));b.addEventListener('click',function(){tierState.style=pair[0];tierRenderBoard();});$('tierStyles').appendChild(b);});
@@ -6036,7 +6053,7 @@ var PKPreferences = (function () {
       $('tierEarlier').disabled=!row || at===0;$('tierLater').disabled=!row || at===row.length-1;$('tierUnrank').disabled=!row;
     }
     var ranked=tierState.selected.size-pending.length;
-    $('tierMake').disabled=!ranked;$('tierProgress').textContent='已分類 '+ranked+'／'+tierState.selected.size+' 部'+(pending.length?'，分享圖只包含已分類作品。':'');
+    $('tierMake').disabled=!ranked;$('tierBar').classList.toggle('ready',!!ranked);$('tierProgress').textContent=ranked?('已分 '+ranked+' 部・'+(pending.length?'不用分完，現在就能出圖':'全部分完了')):'分幾部你看過的，就能出圖';
   }
   $('tierDeselect').addEventListener('click',function(){tierActive=null;tierRenderBoard();});
   $('tierUnrank').addEventListener('click',function(){if(tierActive!==null)tierPlace(tierActive,-1);});
@@ -6119,7 +6136,7 @@ var PKPreferences = (function () {
   $('tierDownload').addEventListener('click',function(){if(!tierBlob)return;preferenceTier('download');var a=el('a');a.href=tierImageUrl;a.download='2026-tier-'+tierState.pool.id+'.png';document.body.appendChild(a);a.click();a.remove();});
   $('tierNativeShare').addEventListener('click',async function(){if(!tierBlob)return;preferenceTier('share');try{await navigator.share({files:[new File([tierBlob],'my-tier-list.png',{type:'image/png'})],title:$('tierTitle').value});}catch(e){if(e.name!=='AbortError')$('tierShareStatus').textContent='分享未完成，請改用下載圖片。';}});
 
-  $('pPreferenceNotice').hidden=!PKPreferences.enabled(D);
+  $('pPreferenceNotice').hidden=true;
   routeEntry();
   checkTransferHash();
   renderFooter();
