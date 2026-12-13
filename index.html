@@ -983,6 +983,9 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
   .mode-card .mode-go{font-size:11px;padding:6px}.champions-top{grid-template-columns:minmax(0,1fr) 80px;gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.entry-choice{transition:none}.entry-choice:hover{transform:none}}
+.plays{margin:18px 0;padding:16px 18px;border:1.5px solid var(--ink);border-radius:14px;background:#fffcf6}
+.plays h2{font-size:18px;margin:0 0 6px}.plays ol{list-style:none;margin:0;padding:0}
+.plays li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--rule)}.plays li b{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1003,6 +1006,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <button type="button" class="entry-choice" id="entrySeries"><span class="entry-kind">追劇時光</span><span class="entry-illustration entry-series" aria-hidden="true"><i class="object-screen"></i><i class="object-stand"></i></span><span class="entry-copy"><strong>你是影集派</strong><span id="seriesCount"></span></span><span class="entry-arrow" aria-hidden="true">→</span></button>
     </div>
     <p class="entry-note">進入後可以隨時切換另一邊。</p>
+    <section class="plays" id="entryPlays" aria-labelledby="entryPlaysTitle" hidden><h2 id="entryPlaysTitle">大家正在玩</h2><ol id="entryPlaysList"></ol><p class="xs dim">各類別累計開玩次數</p></section>
     <section class="champions-home" aria-labelledby="entryChampionsTitle">
       <div class="champions-top"><div><p class="xs dim">MY 2026 / 我的年度最愛</p><h2 id="entryChampionsTitle">我的各類冠軍</h2><p class="sm" id="entryChampionsProgress">玩完一場，留下你的第一個年度冠軍。</p><button class="btn" id="entryChampionsOpen" disabled>分享冠軍合輯</button></div><img class="champions-thumb" id="entryChampionsThumb" alt="我的各類冠軍清單預覽"></div>
       <p class="xs dim" id="entryChampionsStorage"></p>
@@ -6150,6 +6154,33 @@ var PKPreferences = (function () {
     fbResultPool();
     show('vCard');
   }
+})();
+</script>
+<script id="pk-plays">
+(function () {
+  'use strict';
+  var NAMES = { 'film-all': '全部電影', 'series-all': '全部影集', 'boxoffice-32': '票房大片', 'taiwan-8': '台灣電影', 'hollywood-16': '好萊塢電影',
+    'horror-16': '恐怖片', 'anime-16': '日本動畫', 'cinephile-32': '獨立／藝術', 'tw-drama-16': '台劇', 'series-all-32': 'Netflix 影集',
+    'series-west-16': '歐美影集', 'series-kr-16': '韓劇', 'series-jp-16': '日劇', 'series-cn-16': '陸劇', 'series-anime-16': '動漫',
+    'series-disney-16': 'Disney+ 影集', 'series-hbo-8': 'HBO Max 影集' };
+  var MIN = 5;   // 不滿 5 次的類別先不顯示
+  function show(plays) {
+    var rows = Object.keys(plays || {}).filter(function (id) { return NAMES[id] && plays[id] >= MIN; })
+      .sort(function (a, b) { return plays[b] - plays[a]; });
+    var list = document.getElementById('entryPlaysList');
+    list.textContent = '';
+    rows.forEach(function (id) {
+      var li = document.createElement('li'), name = document.createElement('span'), n = document.createElement('b');
+      name.textContent = NAMES[id]; n.textContent = '玩了 ' + Number(plays[id]) + ' 次';
+      li.appendChild(name); li.appendChild(n); list.appendChild(li);
+    });
+    document.getElementById('entryPlays').hidden = !rows.length;
+  }
+  if (window.PK_PLAYS_SNAPSHOT) { show(window.PK_PLAYS_SNAPSHOT); return; }
+  var c = window.PK_DATA && PKVote.config(window.PK_DATA);
+  if (!c || !c.stats) return;
+  window.fetch(c.origin + '/plays', { credentials: 'omit', referrerPolicy: 'origin' })
+    .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) show(j.plays); }).catch(function () {});
 })();
 </script>
 </body>
