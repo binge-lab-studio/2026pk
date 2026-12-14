@@ -128,7 +128,7 @@ var PKVote = (function () {
 
   /* 不記名瀏覽計數：只送「站別 pk＋來源分類」。來源只看網址的 ?src=，不在清單裡或沒帶＝direct。
      不送網址、不送來源頁、不帶 cookie、不寫瀏覽器儲存；失敗、逾時都不重試，也不影響遊戲。 */
-  var VIEW_SRCS = ['threads', 'instagram', 'youtube', 'line', 'dashboard', 'direct'];
+  var VIEW_SRCS = ['threads', 'instagram', 'youtube', 'line', 'dashboard', 'share', 'direct'];
   function viewSource(search) {
     var v = '';
     try { v = String(new URLSearchParams(search || '').get('src') || ''); } catch (e) { v = ''; }
@@ -5868,6 +5868,7 @@ var PKPreferences = (function () {
   $('kDownload').addEventListener('click', function () { preferenceGame('download');download(); });
 
   $('kCopy').addEventListener('click', function () {
+    preferenceGame('share');  // 複製文字也是分享意圖，和分享鈕記在同一格
     var t = shareText();
     function manual() { $('kText').value = t; $('kTextBox').classList.add('on'); msg('請手動複製下面的文字。', true); }
     function legacy() {
