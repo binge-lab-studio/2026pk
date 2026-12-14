@@ -912,6 +912,24 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 .result-stats{padding:20px;border:2px solid var(--ink);border-radius:24px;background:var(--paper);margin:26px 0}
 .result-stats:has(#statsTitle[hidden]):has(#statsLive[hidden]):has(#statsPreview[hidden]){display:none}
 .result-stats .section-title{margin:0 0 16px;font-size:20px}
+.sv-top{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:10px}
+.sv-row{display:grid;grid-template-columns:26px minmax(0,1fr) 48px;align-items:end;gap:10px}
+.sv-rank{width:26px;height:26px;border-radius:50%;border:2px solid #111;display:grid;place-items:center;font-weight:800;font-size:13px;background:#fff}
+.sv-first .sv-rank{background:#F7D548}
+.sv-name{display:block;font-size:14px;font-weight:700;margin-bottom:4px;overflow-wrap:anywhere}
+.sv-track{height:14px;border:2px solid #111;border-radius:99px;background:#fff;overflow:hidden}
+.sv-fill{height:100%;background:#F4A6C8;border-radius:99px;transition:width .6s ease}.sv-first .sv-fill{background:#F7D548}
+.sv-pct{font-weight:800;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.sv-you{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;margin:4px 0 16px;padding:12px;border:2px solid #111;border-radius:16px;background:#fff}
+.sv-ring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#F7D548 calc(var(--p)*1%),#eee6d6 0);border:2px solid #111}
+.sv-ring b{width:58px;height:58px;border-radius:50%;background:#fff;border:2px solid #111;display:grid;place-items:center;font-size:17px;font-variant-numeric:tabular-nums}
+.sv-you-h{margin:0 0 4px;font-weight:800;font-size:16px}.sv-you-t .sm{margin:0}
+.sv-sub{margin:14px 0 2px;font-size:13px;font-weight:800}
+.sv-mine .sv-name{color:#2855db}.sv-mine .sv-track{outline:2px solid #2855db;outline-offset:2px}
+.sv-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:14px 0 8px;font-size:12px}
+.sv-key::before{content:'';display:inline-block;width:10px;height:10px;border:1.5px solid #111;border-radius:3px;background:var(--c);margin-right:4px;vertical-align:-1px}
+.sv-film{margin:0 0 10px}.sv-stack{display:flex;height:22px;border:2px solid #111;border-radius:8px;overflow:hidden;background:#fff}
+.sv-seg{display:grid;place-items:center;font-size:11px;font-weight:700;color:#111;min-width:0;border-right:1.5px solid #111}.sv-seg:last-child{border-right:0}
 .result-stats .stats-note{border:0;border-radius:0;padding:0;background:var(--paper)}
 #vChamp .stats-top{border-width:2px}
 #vChamp .stats-top .pct{font-size:20px}
@@ -5959,12 +5977,26 @@ var PKPreferences = (function () {
   function preferenceFeedback(box,r) {
     box.textContent='';box.hidden=true;
     if(!r.ok || !PKVote.config(D).stats || !r.stats || r.stats.status!=='ok')return;
+    var S=r.stats,top=S.top||[],wins=S.wins||[],yours=S.yours;
+    // 分級分布先不公開；沒有冠軍／勝率資料就整塊不顯示。
+    if(!top.length&&!wins.length&&!yours)return;
     box.hidden=false;if(box.id==='statsLive'){$('statsTitle').textContent='大家的選擇';$('statsTitle').hidden=false;}
-    box.appendChild(el('p','sm','同玩法、同片單的參與結果（'+r.stats.band+' 局以上，每10分鐘更新）'));
-    (r.stats.top||[]).forEach(function(t,i){box.appendChild(el('p','sm',(i+1)+'. '+t.title+' · '+t.pct+'% 選為冠軍'));});
-    (r.stats.films||[]).forEach(function(t){box.appendChild(el('p','sm',t.title+' · 五級占比 '+t.pct.join('／')+'%（'+t.band+' 份以上）'));});
-    if(r.stats.films&&!r.stats.films.length)box.appendChild(el('p','sm dim','你評的作品各自尚未累積5份分級，先不顯示分布。'));
-    box.appendChild(el('p','xs dim','只代表參與結果，不是不重複人數；各玩法及片單分開統計。'));
+    if(yours){var y=el('div','sv-you'),ring=el('div','sv-ring'),pc=Math.max(0,Math.min(100,+yours.pct||0));
+      ring.style.setProperty('--p',pc);ring.setAttribute('role','img');ring.setAttribute('aria-label',pc+'% 的參與者冠軍也是'+yours.title);
+      ring.appendChild(el('b','',pc+'%'));y.appendChild(ring);var yt=el('div','sv-you-t');
+      yt.appendChild(el('p','sv-you-h',pc>=50?'你和多數人站同一邊':pc>=20?'你的冠軍很有人氣':pc>=5?'你的眼光有點獨特':'你是少數派'));
+      yt.appendChild(el('p','sm','有 '+pc+'% 的參與者，冠軍也選了《'+yours.title+'》'+(yours.win!=null?'；它在擂台單挑的勝率是 '+yours.win+'%':'')+'。'));
+      y.appendChild(yt);box.appendChild(y);}
+    function bars(list,label,mine){if(!list.length)return;box.appendChild(el('p','sv-sub',label));
+      var mx=Math.max.apply(null,list.map(function(t){return +t.pct||0}).concat([1])),ol=el('ol','sv-top');ol.setAttribute('aria-label',label);
+      list.forEach(function(t,i){var li=el('li','sv-row'+(i===0?' sv-first':'')+(mine&&t.film===mine?' sv-mine':''));li.appendChild(el('span','sv-rank',String(i+1)));
+        var mid=el('div','sv-mid');mid.appendChild(el('span','sv-name',t.title+(mine&&t.film===mine?'（你的冠軍）':'')));var tr=el('div','sv-track'),f=el('div','sv-fill');
+        f.style.width=Math.max(4,(+t.pct||0)/mx*100)+'%';tr.appendChild(f);mid.appendChild(tr);li.appendChild(mid);
+        li.appendChild(el('span','sv-pct',t.pct+'%'));ol.appendChild(li);});box.appendChild(ol);}
+    var mine=yours&&yours.film;
+    bars(top,'最多人選的冠軍',mine);
+    bars(wins,'擂台單挑勝率（至少 5 場對戰）',mine);
+    box.appendChild(el('p','xs dim','同玩法、同片單的參與結果（'+S.band+' 局以上，每10分鐘更新）；以局數計算，不是不重複人數。'));
   }
   function preferenceGame(event) {
     if(!game || !PKPreferences.enabled(D))return;
