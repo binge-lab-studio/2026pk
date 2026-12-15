@@ -3561,6 +3561,7 @@ var PKPreferences = (function () {
   function startArena(category) {
     if (game) return;
     game = PKArena.create(PKBig.pool(D, category), arenaOpts());
+    if(typeof PKPreferences!=='undefined'&&PKPreferences.enabled(D))PKPreferences.mark(D,{},'visit',PKBig.pool(D,category),'category'); // 大池沒有預覽頁：進入即記點進類別
     preSel = preGame = null; busy = false;preferenceGame('started');
     if (!(history.state && history.state.pk)) history.pushState({ pk: 'game' }, '');
     $('aNotice').textContent = arenaFirstNotice();
@@ -6072,6 +6073,7 @@ var PKPreferences = (function () {
   /** 分級：直接用這一版的大池（不經過選類型）。同一版回來時保留已排好的結果。 */
   function openTier(category){
     if(game)return;
+    if(typeof PKPreferences!=='undefined'&&PKPreferences.enabled(D))PKPreferences.mark(D,{},'visit',PKBig.pool(D,category),'category');
     var big=PKBig.pool(D,category,{includeAlternates:true});
     if(!tierState || tierState.pool.id!==big.id)tierState=PKTier.create(big);
     tierActive=null;$('tierSearch').value='';tierFilter={region:'all',genre:'all'};
