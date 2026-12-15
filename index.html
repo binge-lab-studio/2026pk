@@ -2055,17 +2055,21 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       var pf = fame.get(e) || 0, gf = globalFame.has(e) ? globalFame.get(e) : pf;
       return gw ? pf * (1 - gw) + gf * gw : pf;
     }
+    // 2026-12-15 依真實出現率再放寬：開場約四成（仍偏大家認得的片）、中段約四成五，讓同類的片輪流上台。
     // 依池子規模動態放大抽樣視窗（避免 32 部大池被小 topK 卡死），並微降雙棲片在第一段的重複壟斷。
     function poolTopK(g, baseK, ratio) {
       return Math.max(baseK, Math.round(((g && g.members ? g.members.length : 16)) * (ratio || .25)));
     }
+    // 同時屬於兩類的片（例：好萊塢＋恐怖），每局只隨機歸一類出題，避免有兩倍的抽中機會；計分仍算兩類。
+    function homeOf(e) { var gs = groupOf.get(e) || []; return gs.length < 2 ? gs[0] : gs[Math.floor(rnd('home' + e.film_id) * gs.length)]; }
     // 從某池挑：target＝想要的知名度（1 最知名），在最接近 target 的前 topK 部裡依種子抽一部。
     function pickFrom(g, target, key, want, opts) {
       var left = remaining().filter(function (e) { return g.members.indexOf(e) >= 0; });
       if (!left.length) return null;
+      var own = left.filter(function (e) { return homeOf(e) === g; }); if (own.length) left = own;   // 這類只剩借來的片時才放行
       if (want) { var w = left.filter(want); if (w.length) left = w; }   // 有指定子類（如藝術恐怖）就先從子類挑
       var gw = opts && typeof opts.gw === 'number' ? opts.gw : 0;
-      var topK = opts && opts.topK > 0 ? opts.topK : poolTopK(g, 5, .22);
+      var topK = opts && opts.topK > 0 ? opts.topK : poolTopK(g, 5, .44);
       var singleGroupFirst = opts && opts.preferExclusive;
       var nope = function (e) { return category === 'series' && unsubscribed(e) ? 1 : 0; };   // 推斷沒訂的平台，後面少出它的劇
       var multiPenalty = function (e) { return singleGroupFirst && (groupOf.get(e) || []).length > 1 ? .06 : 0; };
@@ -2095,16 +2099,16 @@ if (typeof module !== 'undefined') module.exports = PKTags;
         scoreMap.set(e, gf * .6 + pf * .3 + Math.min(.3, gBonus * .1));
       });
       left.sort(function (a, b) { return nope(a) - nope(b) || scoreMap.get(b) - scoreMap.get(a) || rnd(key + a.film_id) - rnd(key + b.film_id); });
-      var top = left.slice(0, Math.min(2, left.length));
+      var top = left.slice(0, Math.min(6, left.length));
       return top[Math.floor(rnd(key + ':rescue') * top.length)];
     }
     var STAGE1 = 0, playedActions = [];
     function firstPair() {
       // 開場：依開場答案排池子（同分隨機），取前兩池各一部代表作（放寬 topK 並微降雙棲片壟斷，留部分王牌給壓軸）。
       var gs = groups.slice().sort(function (a, b) { return prior(b) - prior(a) || rnd('o' + a.id) - rnd('o' + b.id); });
-      var a = pickFrom(gs[0], .90, 'f0', null, { gw: .35, topK: poolTopK(gs[0], 6, .28), preferExclusive: true }); used.add(a);
+      var a = pickFrom(gs[0], .90, 'f0', null, { gw: .35, topK: poolTopK(gs[0], 6, .40), preferExclusive: true }); used.add(a);
       var g1 = gs.find(function (g) { return g !== gs[0] && g.members.indexOf(a) < 0; }) || gs[1];
-      var b = pickFrom(g1, .90, 'f1', null, { gw: .35, topK: poolTopK(g1, 6, .28), preferExclusive: true });
+      var b = pickFrom(g1, .90, 'f1', null, { gw: .35, topK: poolTopK(g1, 6, .40), preferExclusive: true });
       used.delete(a);
       return [a, b];
     }
@@ -2127,7 +2131,7 @@ if (typeof module !== 'undefined') module.exports = PKTags;
         unseen.sort(function (a, b) { return prior(b) - prior(a) || rnd(key + a.id) - rnd(key + b.id); });
         for (var u = 0; u < unseen.length; u++) {
           var ug = unseen[u];
-          var c0 = pickFrom(ug, .90, key, null, { gw: .35, topK: poolTopK(ug, 6, .28), preferExclusive: true });
+          var c0 = pickFrom(ug, .90, key, null, { gw: .35, topK: poolTopK(ug, 6, .40), preferExclusive: true });
           if (c0) return c0;
         }
       }
@@ -2161,7 +2165,7 @@ if (typeof module !== 'undefined') module.exports = PKTags;
         else if (recentSkips >= 1) baseTarget += recentSkips * .15;
         var floor = (depthPref() === 0 && leadWins < 3) ? .38 : .03;
         target = Math.max(floor, Math.min(1, fallbackSecond ? Math.max(.80, baseTarget) : baseTarget));
-        pickOpts = { gw: fallbackSecond ? .35 : .08, topK: poolTopK(g, 5, .22) };
+        pickOpts = { gw: fallbackSecond ? .35 : .08, topK: poolTopK(g, 5, .44) };
       }
       // 最後 2 場神仙打架：第二池真的緊咬（closeRival）才打跨池準決賽／決賽；否則最後 2 場全出主池剩餘最大王牌。
       if (togo <= 2) {
@@ -2173,7 +2177,7 @@ if (typeof module !== 'undefined') module.exports = PKTags;
           target = togo === 1 ? 1 : ((depthPref() === 2 && leadSkips === 0 && consecSkips === 0) ? .88 : .96);
         }
         if (lastSkipGid === lead.id && consecSkips >= 2 && second && g === lead) { g = second; target = 1; }
-        pickOpts = { gw: .2, topK: 3 };
+        pickOpts = { gw: .2, topK: poolTopK(g, 5, .28) };   // 壓軸從前段強片裡抽，不再固定同三部
       } else if (stage2 % 3 === 0) {
         // 中段節奏 2:1（2 場主池深挖 ↔ 1 場外池交叉驗證）：
         // 真・冷宮放行：外池只輸 1 次不進冷宮；若 0 勝且被測了 ≥2 次（敗+跳 ≥2）或被跳過 ≥2 次則進冷宮；warm 全空就回到主池深挖。
@@ -2192,7 +2196,7 @@ if (typeof module !== 'undefined') module.exports = PKTags;
           }, null);
           g = chosenOther ? chosenOther.g : second;
           target = recentSkips >= 1 ? .94 : .82;
-          pickOpts = { gw: .35, topK: poolTopK(g, 5, .22) };
+          pickOpts = { gw: .35, topK: poolTopK(g, 5, .44) };
         } else {
           setupDeepDive();
         }
@@ -2201,7 +2205,7 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       }
       var c = pickFrom(g, target, key, null, pickOpts);
       if (c) return c;
-      for (var k = 0; k < rank.length; k++) { c = pickFrom(rank[k], target, key + k, null, { gw: .25, topK: poolTopK(rank[k], 5, .22) }); if (c) return c; }
+      for (var k = 0; k < rank.length; k++) { c = pickFrom(rank[k], target, key + k, null, { gw: .25, topK: poolTopK(rank[k], 5, .44) }); if (c) return c; }
       return left[Math.floor(rnd(key + 'any') * left.length)];
     }
     function replay() {
