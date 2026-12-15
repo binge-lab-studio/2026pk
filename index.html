@@ -553,6 +553,9 @@ button:focus-visible,.s.tap:focus-visible{outline:3px solid #111111;outline-offs
 .pool-number{position:absolute;top:18px;left:18px;font-size:12px;letter-spacing:.1em}
 .pool-art{position:absolute;top:48px;left:18px;width:142px;height:85px;pointer-events:none}.pool-art svg{width:100%;height:100%}
 .pool-wide .pool-art{left:auto;right:16px;top:92px;width:42%;height:110px}
+.plays-pill{position:absolute;padding:4px 10px;border:1.5px solid #111;border-radius:999px;background:#F7D548;color:#111;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap;z-index:2}
+.plays-pill.pill-entry{right:58px;top:20px}.plays-pill.pill-mode{right:14px;top:14px}
+@media(max-width:700px){.plays-pill{font-size:11px;padding:3px 8px}.plays-pill.pill-entry{right:44px;top:12px}.plays-pill.pill-mode{right:8px;top:8px}.mode-card:has(.plays-pill) .mode-no{display:none}}
 .pool-plays{position:absolute;right:12px;top:13px;padding:4px 10px;border:1.5px solid #111;border-radius:999px;background:#F7D548;color:#111;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap}
 .pool[aria-pressed=true] .pool-plays,.pool:focus-visible .pool-plays{display:none}
 .pool-selected{display:none;position:absolute;right:12px;top:13px;padding:5px 10px;border-radius:22px;background:#111111;color:#FFFFFF;font-size:12px}
@@ -896,6 +899,9 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 #vChamp .arena-persona .pt{font-size:28px;line-height:1.2;letter-spacing:-.035em}
 #vChamp .arena-persona .ps{font-size:17px;line-height:1.5;margin:10px 0}
 #vChamp .arena-persona p{font-size:15px;line-height:1.65}
+.pfit{margin-top:14px;padding-top:12px;border-top:1.5px solid #111111}.pfit-q{margin:0 0 8px;font-size:15px;font-weight:800}
+.pfit-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pfit-opts button{min-height:48px;padding:10px;border:1.5px solid #111111;border-radius:999px;background:#FFFFFF;color:#111111;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.pfit-opts button[aria-pressed=true]{background:#111111;color:#FFFFFF}.pfit-msg{margin:8px 0 0;font-size:13px;min-height:1.5em}
 #vChamp .pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 8px}
 #vChamp .pstat{background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;border-top:5px solid var(--primary);padding:12px 8px}
 #vChamp .pstat .xs{font-size:12px;line-height:1.4}
@@ -1039,7 +1045,6 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <button type="button" class="entry-choice" id="entrySeries"><span class="entry-kind">追劇時光</span><span class="entry-illustration entry-series" aria-hidden="true"><i class="object-screen"></i><i class="object-stand"></i></span><span class="entry-copy"><strong>你是影集派</strong><span id="seriesCount"></span></span><span class="entry-arrow" aria-hidden="true">→</span></button>
     </div>
     <p class="entry-note">進入後可以隨時切換另一邊。</p>
-    <section class="plays" id="entryPlays" aria-labelledby="entryPlaysTitle" hidden><h2 id="entryPlaysTitle">大家正在玩</h2><ol id="entryPlaysList"></ol><p class="xs dim">各類別累計開玩次數</p></section>
     <section class="champions-home" aria-labelledby="entryChampionsTitle">
       <div class="champions-top"><div><p class="xs dim">MY 2026 / 我的年度最愛</p><h2 id="entryChampionsTitle">我的各類冠軍</h2><p class="sm" id="entryChampionsProgress">玩完一場，留下你的第一個年度冠軍。</p><button class="btn" id="entryChampionsOpen" disabled>分享冠軍合輯</button></div><img class="champions-thumb" id="entryChampionsThumb" alt="我的各類冠軍清單預覽"></div>
       <p class="xs dim" id="entryChampionsStorage"></p>
@@ -1117,7 +1122,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <div class="pv-facts" id="pFacts"></div>
     <div class="seg row2" id="pLength" role="group" aria-label="賽制長度" hidden><button type="button" id="pFull" aria-pressed="true">完整 32 強</button><button type="button" id="pQuick" aria-pressed="false">快速 16 強</button></div>
     <p class="sm dim" id="pLengthHint" hidden></p>
-    <p class="sm dim" id="pPreferenceNotice" hidden>開始、完成、製圖等操作會計次；完成遊戲後將作品名次與對戰結果納入偏好統計，分級在製作分享圖時送出。完整結果短期保存約24小時供更新，之後保留加總與去重收據。</p>
+    <p class="sm dim" id="pPreferenceNotice" hidden>開始、完成、製圖等操作會計次；完成遊戲後將作品名次、對戰結果與擂台人格納入偏好統計，分級在製作分享圖時送出。完整結果短期保存約24小時供更新，之後保留加總與去重收據。</p>
     <div class="row2"><button class="btn go" id="pGo">開打 →</button></div>
     <div class="preview-schedule" role="group" aria-label="賽程圖與對陣操作">
     <div id="pBracket"><div class="schedule-redraw"><button type="button" class="btn" id="pShuffle" aria-describedby="redrawHint">重抽 ↻</button><small id="redrawHint">不滿意賽程？</small></div></div>
@@ -1242,6 +1247,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <figure class="share-slide" data-share="b"><img id="galleryB" alt="年度冠軍海報版" draggable="false"><figcaption>海報珍藏</figcaption></figure>
       <figure class="share-slide" data-share="c"><img id="galleryC" alt="年度四強海報" draggable="false"><figcaption>四強海報</figcaption></figure>
       <figure class="share-slide" data-share="d"><img id="galleryD" alt="年度冠軍與決選作品" draggable="false"><figcaption>決選名單</figcaption></figure>
+      <figure class="share-slide" data-share="e" hidden><img id="galleryE" alt="有多少人的冠軍和你一樣" draggable="false"><figcaption>同冠軍比例</figcaption></figure>
     </div></div>
     <div class="share-dots" id="shareDots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
     <p id="styleHint" class="sm dim visually-hidden" aria-live="polite">1 / 4 · 年度冠軍</p>
@@ -2879,6 +2885,9 @@ var PKBig = (function () {
 var PKPreferences = (function () {
   'use strict';
   var states=new WeakMap();
+  // 人格判定規則的版本：改了 personaCore 的算法或門檻就要加一號，後台才分得出新舊。
+  var PERSONA_VERSION='v1';
+  function personaOf(g){var P=g.mode==='arena'&&g.result().persona;return P&&P.personaKey?PERSONA_VERSION+'|'+P.personaKey:null;}
   function enabled(D){return !PK_LOCAL_PREVIEW && !!(D && D.preferences_enabled===true && PKVote.config(D).collect);}
   function freshId(){var bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return Array.from(bytes,function(b){return b.toString(16).padStart(2,'0');}).join('');}
   function gameResult(g){
@@ -2896,9 +2905,10 @@ var PKPreferences = (function () {
     if(complete&&!state.events.includes('completed'))state.events.push('completed');
     if((event==='download'||event==='share')&&!state.events.includes('card'))state.events.push('card');
     var data=complete&&kind!=='tier'?gameResult(subject):null;
+    var persona=complete&&kind==='arena'?personaOf(subject):null;
     return {state:state,payload:{schema:1,id:state.id,revision:0,pool:pool.id,version:String(pool.lineup_version||D.lineup_version),mode:kind,
       order:data?data.order:kind==='tier'?subject.entries.map(function(e){return e.film_id;}):kind==='visit'?pool.entries.map(function(e){return e.film_id;}):subject.order().map(function(e){return e.film_id;}),
-      events:state.events.slice(),result:complete?(kind==='tier'?{rows:subject.rows.map(function(row){return row.map(function(id){return subject.entries[id].film_id;});})}:data.result):null}};
+      events:state.events.slice(),result:complete?(kind==='tier'?{rows:subject.rows.map(function(row){return row.map(function(id){return subject.entries[id].film_id;});})}:data.result):null,...(persona?{persona:persona}:{}),...(persona&&state.fit?{persona_fit:state.fit}:{})}};
   }
   function post(D,payload){
     return new Promise(function(resolve){
@@ -2931,7 +2941,15 @@ var PKPreferences = (function () {
       return s.queue;
     }catch(e){return Promise.resolve({ok:false,reason:'unavailable'});}
   }
-  return {enabled:enabled,mark:mark,gameResult:gameResult};
+  // 「這個人格像你嗎？」：同一局可改選，跟著同一份結果更新，不另算一局。
+  function fit(D,subject,pool,value,transport){
+    if(value!=='yes'&&value!=='no')return Promise.resolve({ok:false,reason:'invalid'});
+    if(!enabled(D)||!personaOf(subject))return Promise.resolve({ok:false,reason:'disabled'});
+    if(!states.has(subject))body(D,subject,'arena',pool,'completed');
+    states.get(subject).fit=value;
+    return mark(D,subject,'arena',pool,'completed',transport);
+  }
+  return {enabled:enabled,mark:mark,fit:fit,gameResult:gameResult};
 })();
 </script>
 
@@ -3775,6 +3793,26 @@ var PKPreferences = (function () {
     }
     return personaArtCache.get(src);
   }
+  // 人格準不準：可不答、可改選；沒開收集時不顯示。
+  var personaFits = new WeakMap();
+  function renderPersonaFit(box) {
+    if (!game || !PKPreferences.enabled(D)) return;
+    var g = game, wrap = el('div', 'pfit'), q = el('p', 'pfit-q', '這個人格像你嗎？'), opts = el('div', 'pfit-opts'), msg = el('p', 'pfit-msg', ''), turn = 0;
+    q.id = 'pfitQ'; opts.setAttribute('role', 'group'); opts.setAttribute('aria-labelledby', 'pfitQ'); msg.setAttribute('role', 'status');
+    var btns = [['yes', '像我'], ['no', '不太像']].map(function (o) {
+      var b = el('button', '', o[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(personaFits.get(g) === o[0]));
+      b.addEventListener('click', function () {
+        var mine = ++turn; personaFits.set(g, o[0]);
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        msg.textContent = '送出中…';
+        PKPreferences.fit(D, g, g.pool, o[0]).then(function (r) {
+          if (mine === turn) msg.textContent = r && r.ok ? '收到，謝謝你！' : '沒有送出成功，可以再點一次。';
+        });
+      });
+      opts.appendChild(b); return b;
+    });
+    wrap.appendChild(q); wrap.appendChild(opts); wrap.appendChild(msg); box.appendChild(wrap);
+  }
   function renderArenaPersona(R) {
     var box = $('cPersona'), P = R.persona; box.textContent = '';
     renderKoTags(arenaTags(R), true);
@@ -3802,6 +3840,7 @@ var PKPreferences = (function () {
     (P.platforms || []).forEach(function (t) {   // 影集平台標籤
       var r = el('div', 'pf'); r.appendChild(el('strong', '', t.label)); r.appendChild(el('span', 'sm dim', t.evidence)); box.appendChild(r);
     });
+    renderPersonaFit(box);
     box.hidden = false;
   }
   function arenaDefense(R) { return R.defenses === 0 ? '最後一場攻下擂台' : '連續守擂 ' + R.defenses + ' 場'; }
@@ -4451,7 +4490,8 @@ var PKPreferences = (function () {
     { key:'a', image:'galleryA', label:'年度冠軍' },
     { key:'b', image:'galleryB', label:'海報珍藏' },
     { key:'c', image:'galleryC', label:'四強海報' },
-    { key:'d', image:'galleryD', label:'決選名單' }
+    { key:'d', image:'galleryD', label:'決選名單' },
+    { key:'e', image:'galleryE', label:'同冠軍比例' }
   ];
   // 樣式 B 海報位置：0 ＝ 靠上對齊（海報頂端不裁，海報上方常印片名）；單位是「海報高度的比例」，每次 ±0.05。
   // 換一局就回到 0；上限由海報實際可移動的範圍決定（cardPosMax），不會移出空白。
@@ -4537,7 +4577,60 @@ var PKPreferences = (function () {
   }
 
   /** Canvas only: theme fills remain opaque so companion colors never blend into a new hue. */
+  /* ---------- 第 5 張：同冠軍比例（只在公開回饋有 yours 時出現） ---------- */
+  var sameChamp=null;
+  function sameData(){return sameChamp&&sameChamp.game===game?sameChamp.stats:null;}
+  function sameSlideSync(){
+    var on=!!sameData(),fig=document.querySelector&&document.querySelector('.share-slide[data-share="e"]');
+    if(fig)fig.hidden=!on;
+    var dots=$('shareDots');if(dots&&dots.children&&dots.children.length===SHARE_PAGES.length-1&&on)dots.appendChild(document.createElement('span'));
+    if(dots&&dots.children&&dots.children.length===SHARE_PAGES.length&&!on)dots.removeChild(dots.lastChild);
+    if(!on&&cardStyle==='e')cardStyle='a';
+  }
+  function sameMood(p){return p>=50?'你和多數人站同一邊':p>=20?'你的冠軍很有人氣':p>=5?'你的眼光有點獨特':'你是少數派';}
+  function drawSame(cv,R,S,img){
+    const W=1080,H=1920,INK='#111111',PAPER='#FBF7F2',YEL='#F7D548',PINK='#F4A6C8',BLUE='#2855db';
+    cv.width=W;cv.height=H;const x=cv.getContext('2d');
+    const T=PKVisual.themes[R.pool.id]||PKVisual.themes['boxoffice-32'];
+    const pct=Math.max(0,Math.min(100,+S.yours.pct||0));
+    function F(sz,w){x.font=(w||800)+' '+sz+'px '+FONT;}
+    function rr(a,b,w,h,r,fill,stroke,lw){x.beginPath();x.roundRect(a,b,w,h,r);if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw||6;x.stroke();}}
+    function fitLines(t,maxW,maxL,big,min){for(let z=big;z>=min;z-=4){F(z);const l=wrapLines(x,String(t),maxW);if(l.length<=maxL)return{z,l};}F(min);return{z:min,l:wrapLines(x,String(t),maxW)};}
+    x.fillStyle=PAPER;x.fillRect(0,0,W,H);
+    // 頂部色帶
+    rr(40,40,W-80,250,44,T.primary||BLUE,INK,6);
+    x.fillStyle=T.text||'#fff';x.textBaseline='top';x.textAlign='left';F(40,800);x.fillText('2026 影視 PK 賽',96,92);
+    F(30,700);x.fillText(R.pool.display_name+(R.mode==='arena'?'・擂台模式':''),96,152);
+    F(64,900);x.fillText(sameMood(pct),96,196);
+    // 大圓環
+    const cx=W/2,cy=640,ro=300,ri=192;
+    x.beginPath();x.arc(cx,cy,ro,0,Math.PI*2);x.fillStyle='#EEE6D6';x.fill();
+    x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,ro,-Math.PI/2,-Math.PI/2+Math.PI*2*pct/100);x.closePath();x.fillStyle=YEL;x.fill();
+    x.lineWidth=8;x.strokeStyle=INK;x.beginPath();x.arc(cx,cy,ro,0,Math.PI*2);x.stroke();
+    x.beginPath();x.arc(cx,cy,ri,0,Math.PI*2);x.fillStyle='#fff';x.fill();x.stroke();
+    x.fillStyle=INK;x.textAlign='center';x.textBaseline='middle';F(150,900);x.fillText(pct+'%',cx,cy-12);
+    F(34,700);x.fillText('的玩家冠軍',cx,cy+92);
+    // 冠軍卡
+    const top=1000,tx=img?84+196+40:104;
+    let f=fitLines('《'+R.champion.title+'》',W-128-(tx-64)-40,2,76,48);if(f.l.length>2)f=fitLines('《'+R.champion.title+'》',W-128-(tx-64)-40,3,48,36);
+    const bh=Math.max(img?330:220,92+f.l.length*f.z*1.15+40);rr(64,top,W-128,bh,36,'#fff',INK,6);
+    if(img){const pw=196,ph=290;try{x.save();x.beginPath();x.roundRect(84,top+20,pw,ph,18);x.clip();const r=Math.max(pw/img.width,ph/img.height);x.drawImage(img,84+(pw-img.width*r)/2,top+20,img.width*r,img.height*r);x.restore();rr(84,top+20,pw,ph,18,null,INK,4);}catch(e){x.restore();}}
+    x.textAlign='left';x.textBaseline='top';x.fillStyle='#666';F(32,700);x.fillText('也和你一樣選了',tx,top+40);
+    F(f.z);x.fillStyle=INK;f.l.forEach((l,i)=>x.fillText(l,tx,top+92+i*f.z*1.15));
+    // 前三名
+    const list=(S.top||[]).slice(0,3);let y=top+bh+50;
+    if(list.length){x.fillStyle=INK;F(36,900);x.fillText('最多人選的冠軍',64,y);y+=60;
+      const mx=Math.max(1,...list.map(t=>+t.pct||0));
+      list.forEach((t,i)=>{const mine=t.film===S.yours.film;F(32,800);x.fillStyle=mine?BLUE:INK;const nm=fitLines((i+1)+'. '+t.title+(mine?'（你）':''),W-128-140,1,32,24);F(nm.z);x.fillText(nm.l[0],64,y);
+        x.textAlign='right';F(36,900);x.fillStyle=INK;x.fillText(t.pct+'%',W-64,y-2);x.textAlign='left';
+        rr(64,y+48,W-128,26,13,'#fff',mine?BLUE:INK,4);rr(64,y+48,Math.max(30,(W-128)*(+t.pct||0)/mx),26,13,i===0?YEL:PINK);y+=96;});}
+    // 頁尾
+    rr(64,H-210,W-128,140,70,INK);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';F(44,900);x.fillText('你的冠軍是哪一部？',W/2,H-160);
+    F(28,600);x.fillText(String(D.site_url||'').replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,H-110);
+    x.textAlign='left';x.textBaseline='top';x.fillStyle='#888';F(22,500);x.fillText('以局數計算，不是不重複人數；同玩法、同片單 '+S.band+' 局以上',64,H-56);
+  }
   function drawCard(cv, style, R, S, img, opt) {
+    if (style==='e') { const st=sameData(); if (st) return drawSame(cv,R,st,img); style='a'; }
     const W = 1080, H = 1920, M=64, PAPER='#FBF7F2', INK='#111111';
     cv.width=W; cv.height=H;
     const ctx=cv.getContext('2d');
@@ -5927,7 +6020,7 @@ var PKPreferences = (function () {
     // 文字依 data/pools.js 的開關決定：開關關著就不能說有送資料，開著就不能說「不會傳到任何地方」。
     var items = ['不用登入，不要求填寫姓名或 email。'];
     if(PKPreferences.enabled(D)){
-      items.push('完成遊戲或製作分級分享圖時，會送出類別、片單版本、作品編號、對戰結果或分級。開始、完成、製圖、下載與點分享另計操作次數。每局使用隨機結果編號，不用來跨局辨識玩家。完整結果保留約24小時供去重與分級更新，逾期由每小時清理移除；保留作品彙總及去重收據，用於本站統計與影視偏好分析。未分類不視為負評，操作次數不是人數或實際社群分享量。');
+      items.push('完成遊戲或製作分級分享圖時，會送出類別、片單版本、作品編號、對戰結果或分級；擂台另送出這局得到的觀影人格類型；若你回答「這個人格像你嗎？」也會送出答案，用來檢查人格判定是否準確。開始、完成、製圖、下載與點分享另計操作次數。每局使用隨機結果編號，不用來跨局辨識玩家。完整結果保留約24小時供去重與分級更新，逾期由每小時清理移除；保留作品彙總及去重收據，用於本站統計與影視偏好分析。未分類不視為負評，操作次數不是人數或實際社群分享量。');
     } else if (!V.collect && !V.suggest) {
       items.push('逐場對戰的選擇只留在分頁記憶體，不會送出。每類最新冠軍另外保存在這個瀏覽器，讓你下次回來繼續累積合輯，不會因此額外上傳。');
     } else {
@@ -6010,6 +6103,8 @@ var PKPreferences = (function () {
       if(game!==subject||event!=='completed')return;
       var box=$('statsLive');$('statsPreview').hidden=true;
       preferenceFeedback(box,r);
+      sameChamp=(r&&r.ok&&r.stats&&r.stats.status==='ok'&&r.stats.yours)?{game:subject,stats:r.stats}:null;
+      sameSlideSync();
     });
   }
   function preferenceTier(event) {
@@ -6233,25 +6328,42 @@ var PKPreferences = (function () {
 <script id="pk-plays">
 (function () {
   'use strict';
-  var NAMES = { 'film-all': '全部電影', 'series-all': '全部影集', 'boxoffice-32': '票房大片', 'taiwan-8': '台灣電影', 'hollywood-16': '好萊塢電影',
-    'horror-16': '恐怖片', 'anime-16': '日本動畫', 'cinephile-32': '獨立／藝術', 'tw-drama-16': '台劇', 'series-all-32': 'Netflix 影集',
-    'series-west-16': '歐美影集', 'series-kr-16': '韓劇', 'series-jp-16': '日劇', 'series-cn-16': '陸劇', 'series-anime-16': '動漫',
-    'series-disney-16': 'Disney+ 影集', 'series-hbo-8': 'HBO Max 影集' };
   var MIN = 5;   // 不滿 5 次的類別先不顯示
-  function show(plays) {
-    var rows = Object.keys(plays || {}).filter(function (id) { return NAMES[id] && plays[id] >= MIN; })
-      .sort(function (a, b) { return plays[b] - plays[a]; });
-    var list = document.getElementById('entryPlaysList');
-    list.textContent = '';
-    rows.forEach(function (id) {
-      var li = document.createElement('li'), name = document.createElement('span'), n = document.createElement('b');
-      name.textContent = NAMES[id]; n.textContent = '玩了 ' + Number(plays[id]) + ' 次';
-      li.appendChild(name); li.appendChild(n); list.appendChild(li);
+  var MODES = null, CAT = { 'film-all': 'film', 'series-all': 'series' };
+  (window.PK_DATA && window.PK_DATA.pools || []).forEach(function (p) { CAT[p.id] = p.category; });
+  function badge(host, n, cls) {
+    var old = host.querySelector(':scope > .plays-pill'); if (old) old.remove();
+    if (!(n >= MIN)) return;
+    var p = document.createElement('span'); p.className = 'plays-pill ' + (cls || '');
+    p.textContent = n.toLocaleString('zh-TW') + ' 人次玩過'; host.appendChild(p);
+  }
+  // 依分類（film／series）與玩法加總；modes 是後台新格式，沒有時玩法方塊不顯示。
+  function sum(cat, modes) {
+    var t = 0;
+    Object.keys(PLAYS || {}).forEach(function (id) {
+      if (CAT[id] !== cat) return;
+      if (!modes) { t += Number(PLAYS[id]) || 0; return; }
+      var m = MODES && MODES[id]; if (!m) return;
+      modes.forEach(function (k) { t += Number(m[k]) || 0; });
     });
-    document.getElementById('entryPlays').hidden = !rows.length;
-    PLAYS = plays || {};
+    return t;
+  }
+  function paintHome() {
+    var e;
+    if ((e = document.getElementById('entryMovie'))) badge(e, sum('film'), 'pill-entry');
+    if ((e = document.getElementById('entrySeries'))) badge(e, sum('series'), 'pill-entry');
+    var cat = location.hash === '#series' ? 'series' : location.hash === '#movie' ? 'film' : null;
+    [['modePk', ['seeded', 'shuffle']], ['modeArena', ['arena']], ['modeTier', ['tier']]].forEach(function (m) {
+      var el = document.getElementById(m[0]); if (!el) return;
+      badge(el, cat && MODES ? sum(cat, m[1]) : 0, 'pill-mode');
+    });
+  }
+  function show(plays, modes) {
+    PLAYS = plays || {}; MODES = modes || null;
+    paintHome();
     document.querySelectorAll('.pool[data-pool]').forEach(pill);
   }
+  window.addEventListener('hashchange', function () { if (PLAYS) paintHome(); });
   // 類型方框右上角的黃色小膠囊：「N 人次玩過」，未滿 MIN 不顯示。卡片之後才畫也會補上。
   var PLAYS = null;
   function pill(card) {
@@ -6263,11 +6375,11 @@ var PKPreferences = (function () {
     card.appendChild(p);
   }
   window.PKPlaysPill = function (card) { if (PLAYS) pill(card); };
-  if (window.PK_PLAYS_SNAPSHOT) { show(window.PK_PLAYS_SNAPSHOT); return; }
+  if (window.PK_PLAYS_SNAPSHOT) { show(window.PK_PLAYS_SNAPSHOT, window.PK_PLAYS_MODES_SNAPSHOT); return; }
   var c = window.PK_DATA && PKVote.config(window.PK_DATA);
   if (!c || !c.stats) return;
   window.fetch(c.origin + '/plays', { credentials: 'omit', referrerPolicy: 'origin' })
-    .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) show(j.plays); }).catch(function () {});
+    .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) show(j.plays, j.modes); }).catch(function () {});
 })();
 </script>
 </body>
