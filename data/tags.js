@@ -198,6 +198,12 @@ window.PK_TAGS = {
     "懸疑驚悚"
    ]
   },
+  "fcc7f037206": {
+   "region": "台灣",
+   "genres": [
+    "劇情"
+   ]
+  },
   "f3c48ccaac7": {
    "region": "台灣",
    "genres": [
