@@ -2791,7 +2791,8 @@ window.PK_TAGS = {
   "fc9e3bd7d48": {
    "region": "歐美",
    "genres": [
-    "劇情"
+    "動作冒險",
+    "科幻奇幻"
    ]
   },
   "f66adaf7f4a": {

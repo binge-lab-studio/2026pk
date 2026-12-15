@@ -15,10 +15,10 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261213kr"></script>
+<script src="data/pools.js?v=20261215seeds"></script>
 <script src="data/tmdb.js?v=20261212top4"></script>
 <!-- 擂台／分級大池用的地區與類型標籤；改標籤時 ?v= 也要改 -->
-<script src="data/tags.js?v=20261212boxoffice"></script>
+<script src="data/tags.js?v=20261215seeds"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PK_LOCAL_PREVIEW = (function () {
@@ -554,10 +554,13 @@ button:focus-visible,.s.tap:focus-visible{outline:3px solid #111111;outline-offs
 .pool-art{position:absolute;top:48px;left:18px;width:142px;height:85px;pointer-events:none}.pool-art svg{width:100%;height:100%}
 .pool-wide .pool-art{left:auto;right:16px;top:92px;width:42%;height:110px}
 .plays-pill{position:absolute;padding:4px 10px;border:1.5px solid #111;border-radius:999px;background:#F7D548;color:#111;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap;z-index:2}
-.plays-pill.pill-entry{right:58px;top:20px}.plays-pill.pill-mode{right:14px;top:14px}
-@media(max-width:700px){.plays-pill{font-size:11px;padding:3px 8px}.plays-pill.pill-entry{right:44px;top:12px}.plays-pill.pill-mode{right:8px;top:8px}.mode-card:has(.plays-pill) .mode-no{display:none}}
+.plays-pill.pill-entry{right:58px;top:20px;margin:0}.plays-pill .pill-tail{display:inline;margin:0;font:inherit}.plays-pill.pill-mode{right:14px;top:14px}
+@media(max-width:700px){.plays-pill{font-size:11px;padding:3px 8px}.plays-pill.pill-entry{left:12px;right:auto;top:12px}.entry-choice:has(.plays-pill) .entry-kind{visibility:hidden}.plays-pill.pill-mode{left:8px;right:auto;top:8px}.mode-card:has(.plays-pill) .mode-no{display:none}.pill-mode .pill-tail{display:none}}
+@media(max-width:430px){.pill-entry .pill-tail{display:none}}
 .pool-plays{position:absolute;right:12px;top:13px;padding:4px 10px;border:1.5px solid #111;border-radius:999px;background:#F7D548;color:#111;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap}
 .pool[aria-pressed=true] .pool-plays,.pool:focus-visible .pool-plays{display:none}
+/* 手機：膠囊放到左上角、取代編號，並和標題拉開距離 */
+@media(max-width:700px){.pool-plays{left:12px;right:auto;top:12px;font-size:11px;padding:3px 8px}.pool:has(.pool-plays) .pool-number{display:none}#cats .pool:has(.pool-plays){padding-top:46px}}
 .pool-selected{display:none;position:absolute;right:12px;top:13px;padding:5px 10px;border-radius:22px;background:#111111;color:#FFFFFF;font-size:12px}
 #cats .pool[aria-pressed=true],#cats .pool:focus-visible{border-color:#111111}.pool[aria-pressed=true] .pool-selected,.pool:focus-visible .pool-selected{display:flex;align-items:center;gap:5px}.pool-check{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#111111;color:#FFFFFF;border:1px solid #FFFFFF}
 .bhead{position:relative;padding:18px 0 18px 18px;border-left:10px solid var(--primary);margin:20px 0;flex-wrap:wrap}.pn{min-width:0;color:var(--ink)}
@@ -921,16 +924,19 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 .result-stats:has(#statsTitle[hidden]):has(#statsLive[hidden]):has(#statsPreview[hidden]){display:none}
 .result-stats .section-title{margin:0 0 16px;font-size:20px}
 .sv-top{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:10px}
-.sv-row{display:grid;grid-template-columns:26px minmax(0,1fr) 48px;align-items:end;gap:10px}
+.sv-row{display:grid;grid-template-columns:26px 48px minmax(0,1fr) 48px;align-items:center;gap:10px}
+.sv-poster{display:block;width:48px;aspect-ratio:2/3;border:2px solid #111;border-radius:8px;overflow:hidden;background:#eee6d6}
+.sv-poster img{display:block;width:100%;height:100%;object-fit:cover}.sv-poster img[hidden]{display:none}
 .sv-rank{width:26px;height:26px;border-radius:50%;border:2px solid #111;display:grid;place-items:center;font-weight:800;font-size:13px;background:#fff}
 .sv-first .sv-rank{background:#F7D548}
 .sv-name{display:block;font-size:14px;font-weight:700;margin-bottom:4px;overflow-wrap:anywhere}
 .sv-track{height:14px;border:2px solid #111;border-radius:99px;background:#fff;overflow:hidden}
 .sv-fill{height:100%;background:#F4A6C8;border-radius:99px;transition:width .6s ease}.sv-first .sv-fill{background:#F7D548}
 .sv-pct{font-weight:800;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
-.sv-you{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;margin:4px 0 16px;padding:12px;border:2px solid #111;border-radius:16px;background:#fff}
-.sv-ring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#F7D548 calc(var(--p)*1%),#eee6d6 0);border:2px solid #111}
-.sv-ring b{width:58px;height:58px;border-radius:50%;background:#fff;border:2px solid #111;display:grid;place-items:center;font-size:17px;font-variant-numeric:tabular-nums}
+.sv-you .sv-poster{width:64px}
+.sv-you{display:grid;grid-template-columns:64px 76px minmax(0,1fr);gap:12px;align-items:center;margin:4px 0 16px;padding:12px;border:2px solid #111;border-radius:16px;background:#fff}
+.sv-ring{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#F7D548 calc(var(--p)*1%),#eee6d6 0);border:2px solid #111}
+.sv-ring b{width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid #111;display:grid;place-items:center;font-size:17px;font-variant-numeric:tabular-nums}
 .sv-you-h{margin:0 0 4px;font-weight:800;font-size:16px}.sv-you-t .sm{margin:0}
 .sv-sub{margin:14px 0 2px;font-size:13px;font-weight:800}
 .sv-mine .sv-name{color:#2855db}.sv-mine .sv-track{outline:2px solid #2855db;outline-offset:2px}
@@ -4582,6 +4588,12 @@ var PKPreferences = (function () {
     }));
   }
 
+  /** 「同冠軍比例」分享圖要用的前三名海報；沒有統計時不載入。 */
+  function loadTopPhotos() {
+    const st = sameData();
+    return st ? Promise.all((st.top || []).slice(0, 3).map(function (t) { return loadCardPoster(statEntry(t.film), false); })) : Promise.resolve(null);
+  }
+
   /** Canvas only: theme fills remain opaque so companion colors never blend into a new hue. */
   /* ---------- 第 5 張：同冠軍比例（只在公開回饋有 yours 時出現） ---------- */
   var sameChamp=null;
@@ -4594,7 +4606,7 @@ var PKPreferences = (function () {
     if(!on&&cardStyle==='e')cardStyle='a';
   }
   function sameMood(p){return p>=50?'你和多數人站同一邊':p>=20?'你的冠軍很有人氣':p>=5?'你的眼光有點獨特':'你是少數派';}
-  function drawSame(cv,R,S,img){
+  function drawSame(cv,R,S,img,tops){
     const W=1080,H=1920,INK='#111111',PAPER='#FBF7F2',YEL='#F7D548',PINK='#F4A6C8',BLUE='#2855db';
     cv.width=W;cv.height=H;const x=cv.getContext('2d');
     const T=PKVisual.themes[R.pool.id]||PKVisual.themes['boxoffice-32'];
@@ -4624,19 +4636,21 @@ var PKPreferences = (function () {
     x.textAlign='left';x.textBaseline='top';x.fillStyle='#666';F(32,700);x.fillText('也和你一樣選了',tx,top+40);
     F(f.z);x.fillStyle=INK;f.l.forEach((l,i)=>x.fillText(l,tx,top+92+i*f.z*1.15));
     // 前三名
-    const list=(S.top||[]).slice(0,3);let y=top+bh+50;
+    const list=(S.top||[]).slice(0,3);let y=top+bh+28;
     if(list.length){x.fillStyle=INK;F(36,900);x.fillText('最多人選的冠軍',64,y);y+=60;
       const mx=Math.max(1,...list.map(t=>+t.pct||0));
-      list.forEach((t,i)=>{const mine=t.film===S.yours.film;F(32,800);x.fillStyle=mine?BLUE:INK;const nm=fitLines((i+1)+'. '+t.title+(mine?'（你）':''),W-128-140,1,32,24);F(nm.z);x.fillText(nm.l[0],64,y);
+      list.forEach((t,i)=>{const mine=t.film===S.yours.film,pic=tops&&tops[i],lx=pic?64+72:64,bw=W-64-lx;
+        if(pic){x.save();x.beginPath();x.roundRect(64,y-4,54,81,8);x.clip();const k=Math.max(54/pic.width,81/pic.height);x.drawImage(pic,64+(54-pic.width*k)/2,y-4,pic.width*k,pic.height*k);x.restore();rr(64,y-4,54,81,8,null,INK,3);}
+        F(32,800);x.fillStyle=mine?BLUE:INK;const nm=fitLines((i+1)+'. '+t.title+(mine?'（你）':''),bw-140,1,32,24);F(nm.z);x.fillText(nm.l[0],lx,y);
         x.textAlign='right';F(36,900);x.fillStyle=INK;x.fillText(t.pct+'%',W-64,y-2);x.textAlign='left';
-        rr(64,y+48,W-128,26,13,'#fff',mine?BLUE:INK,4);rr(64,y+48,Math.max(30,(W-128)*(+t.pct||0)/mx),26,13,i===0?YEL:PINK);y+=96;});}
+        rr(lx,y+48,bw,26,13,'#fff',mine?BLUE:INK,4);rr(lx,y+48,Math.max(30,bw*(+t.pct||0)/mx),26,13,i===0?YEL:PINK);y+=96;});}
     // 頁尾
     rr(64,H-210,W-128,140,70,INK);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';F(44,900);x.fillText('你的冠軍是哪一部？',W/2,H-160);
     F(28,600);x.fillText(String(D.site_url||'').replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,H-110);
     x.textAlign='left';x.textBaseline='top';x.fillStyle='#888';F(22,500);x.fillText('以局數計算，不是不重複人數；同玩法、同片單 '+S.band+' 局以上',64,H-56);
   }
   function drawCard(cv, style, R, S, img, opt) {
-    if (style==='e') { const st=sameData(); if (st) return drawSame(cv,R,st,img); style='a'; }
+    if (style==='e') { const st=sameData(); if (st) return drawSame(cv,R,st,img,opt&&opt.tops); style='a'; }
     const W = 1080, H = 1920, M=64, PAPER='#FBF7F2', INK='#111111';
     cv.width=W; cv.height=H;
     const ctx=cv.getContext('2d');
@@ -5806,13 +5820,13 @@ var PKPreferences = (function () {
     if (!rail.querySelectorAll) return; // 畫布測試環境沒有瀏覽器版面。
     var state=JSON.stringify(cardStats(R))+'|'+cardPosY+'|'+previewNoPoster;
     if (galleryCachedGame===g && galleryCachedState===state) return;
-    Promise.all([loadCardPhotos(R, 'c'), R.persona ? loadPersonaArt(R.persona) : null]).then(function (images) {
+    Promise.all([loadCardPhotos(R, 'c'), R.persona ? loadPersonaArt(R.persona) : null, loadTopPhotos()]).then(function (images) {
       if (galleryBuild!==seq || game!==g) return;
       SHARE_PAGES.forEach(function (p) {
         if (p.key===SHARE_PAGES[currentShareIndex()].key) return;
         var cv=document.createElement('canvas'), url;
         try {
-          drawCard(cv,p.key,R,cardStats(R),images[0][0],{posY:cardPosY,personaImg:images[1],photos:images[0]});
+          drawCard(cv,p.key,R,cardStats(R),images[0][0],{posY:cardPosY,personaImg:images[1],photos:images[0],tops:images[2]});
           url=cv.toDataURL('image/png');
         } catch (e) { return; }
         $(p.image).src=url;
@@ -5828,10 +5842,10 @@ var PKPreferences = (function () {
     ['kShareImg', 'kDownload'].forEach(function (id) { $(id).disabled = b; });
     if (b) msg('結果卡產生中…'); else msg('');
   }
-  function paintCard(R, img, personaImg, photos) {
+  function paintCard(R, img, personaImg, photos, tops) {
     var cv = document.createElement('canvas');
     cv.id = 'cv'; cv.hidden = true; cv.className = 'cv'; cv.style.display = 'none';
-    var opt = { posY: cardPosY, personaImg: personaImg || null, photos: photos };
+    var opt = { posY: cardPosY, personaImg: personaImg || null, photos: photos, tops: tops };
     drawCard(cv, cardStyle, R, cardStats(R), img, opt);
     cardPosMax = opt.out ? opt.out.posMax : 0;
     cardPosY = Math.min(cardPosY, cardPosMax);
@@ -5849,11 +5863,11 @@ var PKPreferences = (function () {
     $('kImgBox').classList.remove('on');
     $('kTextBox').classList.remove('on');
     setCardBusy(true);
-    Promise.all([loadCardPhotos(R, cardStyle), R.persona ? loadPersonaArt(R.persona) : null]).then(function (images) {
+    Promise.all([loadCardPhotos(R, cardStyle), R.persona ? loadPersonaArt(R.persona) : null, loadTopPhotos()]).then(function (images) {
       if (seq !== cardSeq || game !== g) return;
       var photos=images[0], img=photos[0], pImg=images[1];
       var url;
-      try { url = paintCard(R, img, pImg, photos); } catch (e) { url = null; }
+      try { url = paintCard(R, img, pImg, photos, images[2]); } catch (e) { url = null; }
       if (!url) { try { url = paintCard(R, null, null); } catch (e2) { url = null; } }   // 退回無海報版
       if (url) {
         $('cardPreview').src = url;
@@ -6077,6 +6091,16 @@ var PKPreferences = (function () {
     else if (e.key === 'Backspace') { e.preventDefault(); $('bUndo').click(); }
   });
 
+  // 統計只回作品編號：從片單找回那部作品（含備選），才有海報可放。
+  function statEntry(id){
+    for(var i=0;i<D.pools.length;i++){var p=D.pools[i],hit=p.entries.concat(p.alternates||[]).find(function(e){return e.film_id===id&&e.poster;});if(hit)return hit;}
+    return null;
+  }
+  function statPoster(id){
+    var box=el('span','sv-poster'),entry=statEntry(id),src=entry?PKVisual.poster(entry,'w185'):'';box.setAttribute('aria-hidden','true');
+    if(src){var img=el('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.addEventListener('error',function(){img.hidden=true;});img.src=src;box.appendChild(img);}
+    return box;
+  }
   // 只在有可公開的群體排行時才顯示；送出狀態、未滿 5 局等站方資訊不給玩家看。
   function preferenceFeedback(box,r) {
     box.textContent='';box.hidden=true;
@@ -6087,13 +6111,13 @@ var PKPreferences = (function () {
     box.hidden=false;if(box.id==='statsLive'){$('statsTitle').textContent='大家的選擇';$('statsTitle').hidden=false;}
     if(yours){var y=el('div','sv-you'),ring=el('div','sv-ring'),pc=Math.max(0,Math.min(100,+yours.pct||0));
       ring.style.setProperty('--p',pc);ring.setAttribute('role','img');ring.setAttribute('aria-label',pc+'% 的參與者冠軍也是'+yours.title);
-      ring.appendChild(el('b','',pc+'%'));y.appendChild(ring);var yt=el('div','sv-you-t');
+      ring.appendChild(el('b','',pc+'%'));y.appendChild(statPoster(yours.film));y.appendChild(ring);var yt=el('div','sv-you-t');
       yt.appendChild(el('p','sv-you-h',pc>=50?'你和多數人站同一邊':pc>=20?'你的冠軍很有人氣':pc>=5?'你的眼光有點獨特':'你是少數派'));
       yt.appendChild(el('p','sm','有 '+pc+'% 的參與者，冠軍也選了《'+yours.title+'》'+(yours.win!=null?'；它在擂台單挑的勝率是 '+yours.win+'%':'')+'。'));
       y.appendChild(yt);box.appendChild(y);}
     function bars(list,label,mine){if(!list.length)return;box.appendChild(el('p','sv-sub',label));
       var mx=Math.max.apply(null,list.map(function(t){return +t.pct||0}).concat([1])),ol=el('ol','sv-top');ol.setAttribute('aria-label',label);
-      list.forEach(function(t,i){var li=el('li','sv-row'+(i===0?' sv-first':'')+(mine&&t.film===mine?' sv-mine':''));li.appendChild(el('span','sv-rank',String(i+1)));
+      list.forEach(function(t,i){var li=el('li','sv-row'+(i===0?' sv-first':'')+(mine&&t.film===mine?' sv-mine':''));li.appendChild(el('span','sv-rank',String(i+1)));li.appendChild(statPoster(t.film));
         var mid=el('div','sv-mid');mid.appendChild(el('span','sv-name',t.title+(mine&&t.film===mine?'（你的冠軍）':'')));var tr=el('div','sv-track'),f=el('div','sv-fill');
         f.style.width=Math.max(4,(+t.pct||0)/mx*100)+'%';tr.appendChild(f);mid.appendChild(tr);li.appendChild(mid);
         li.appendChild(el('span','sv-pct',t.pct+'%'));ol.appendChild(li);});box.appendChild(ol);}
@@ -6341,7 +6365,9 @@ var PKPreferences = (function () {
     var old = host.querySelector(':scope > .plays-pill'); if (old) old.remove();
     if (!(n >= MIN)) return;
     var p = document.createElement('span'); p.className = 'plays-pill ' + (cls || '');
-    p.textContent = n.toLocaleString('zh-TW') + ' 人次玩過'; host.appendChild(p);
+    p.textContent = n.toLocaleString('zh-TW') + ' 人次';
+    var tail = document.createElement('span'); tail.className = 'pill-tail'; tail.textContent = '玩過'; p.appendChild(tail);   // 手機窄，入口與玩法方塊只留「N 人次」
+    host.appendChild(p);
   }
   // 依分類（film／series）與玩法加總；modes 是後台新格式，沒有時玩法方塊不顯示。
   function sum(cat, modes) {
