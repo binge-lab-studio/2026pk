@@ -40,12 +40,13 @@
       h('div', { class: 'kinds' }, ['film', 'series'].map(function (k) { return h('button', { class: 'kind ' + k, onclick: function () { start(k); } }, k === 'film' ? '電影版' : '影集版', h('small', {}, '開始出題 →')); })),
       draft && h('button', { class: 'btn', onclick: function () { D = draft; go('make'); } }, '繼續上次沒出完的' + kindName[draft.kind] + '題'),
       mine.length > 0 && h('section', { class: 'mine' }, h('h2', {}, '我出過的題'), mine.slice(0, 5).map(function (m) { return h('button', { onclick: function () { go('q=' + m.id); } }, h('span', {}, kindName[m.kind] + '版・' + m.at), '看結果 →'); })),
-      all, foot(), tools({ at: 'home', again: home })));
+      all, pkLink('film', 'pkhome'), foot(), tools({ at: 'home', again: home })));
     api('/stats').then(function (s) {
       var n = (s.film && s.film.made || 0) + (s.series && s.series.made || 0); if (!['film', 'series'].some(function (k) { return s[k] && s[k].boards.length; })) return;
       all.append(h('button', { class: 'btn', onclick: function () { go('stats'); } }, '看大家的年度之最', n > 0 && h('small', {}, '已經出了 ' + n.toLocaleString() + ' 份題目')));
     }).catch(function () {});
   }
+  function pkLink(kind, name) { return h('a', { class: 'pk', href: 'https://binge-lab-studio.github.io/2026pk/', onclick: function () { count(kind, name); } }, h('b', {}, '2026 影視 PK 賽'), h('span', {}, '兩部挑一部，選出你的年度冠軍 →')); }
   function foot() { return h('p', { class: 'foot' }, h('button', { class: 'link', onclick: function () { go('privacy'); } }, '資料與隱私'), h('br'), 'This product uses the TMDB API but is not endorsed or certified by TMDB.'); }
 
   /* ---------- 出題 ---------- */
@@ -302,7 +303,7 @@
       h('section', { class: 'result pop' }, h('p', {}, '你是' + v.nick + '的'), h('h1', {}, t), h('p', { class: 'score' }, '猜中 ' + score + '／' + all + (v.beat >= 50 ? '，贏過 ' + v.beat + '% 的朋友' : '')), h('p', {}, B.LINES[B.level(score, all)].replace('{w}', v.nick))),
       h('button', { class: 'btn go', onclick: function () { go(''); } }, '換我出題，讓' + v.nick + '猜'),
       h('button', { class: 'btn', onclick: function () { shareText('我是' + v.nick + '的「' + t + '」，猜中 ' + score + ' 個！你呢？', id); } }, '分享結果'),
-      results(v), h('button', { class: 'btn', onclick: busy(function () { return friendPage(id); }) }, '更新排名'),
+      results(v), h('button', { class: 'btn', onclick: busy(function () { return friendPage(id); }) }, '更新排名'), pkLink(v.kind, 'pkdone'),
       wipe('刪除我的紀錄', '你會從排名消失', async function () { await api('/quiz/' + id + '/delete', { player: store.get('play', {})[id] }); var p = store.get('play', {}); delete p[id]; store.set('play', p); go(''); toast('已刪除'); }, v.expires),
       store.get('mine', []).some(function (m) { return m.id === id; }) && tools({ at: 'friend', back: function () { go('q=' + id); } })));
   }
@@ -354,7 +355,7 @@
     show(h('div', { class: 'page' }, mast(), h('h1', {}, '資料與隱私'),
       part('不用登入', ['不收姓名、email、電話、LINE 帳號、年齡或性別。', '暱稱可以隨便取，不要填真名或聯絡方式。']),
       part('保留 30 天', ['出題者的暱稱、題目、選項、答案、理由，和朋友的暱稱、猜測、反應，會存在本站後台，用來顯示排名。', '拿到連結的人都能猜題；猜完的人會看到答案、理由和所有人的猜測。', '建立 30 天後自動刪除。出題者可以提前刪除整份題目，朋友可以刪除自己的紀錄。']),
-      part('長期只留加總', ['我們會統計每部作品被選幾次、猜中幾次、「我也是／只有你／沒看過」各幾次、題目被換掉幾次、快捷理由幾次，以及每天開始、完成、分享的次數。', '這些數字沒有暱稱和題目編號，提前刪除題目後仍會保留。', '你自己寫的理由和自己打的片名，只有拿到連結的人看得到，不會進入統計或公開排行。']),
+      part('長期只留加總', ['我們會統計每部作品被選幾次、猜中幾次、「我也是／只有你／沒看過」各幾次、題目被換掉幾次、快捷理由幾次，以及每天開始、完成、分享、點去 PK 賽的次數。', '這些數字沒有暱稱和題目編號，提前刪除題目後仍會保留。', '你自己寫的理由和自己打的片名，只有拿到連結的人看得到，不會進入統計或公開排行。']),
       part('你的瀏覽器', ['草稿、出過的題目和猜題紀錄的鑰匙存在這個瀏覽器。清除瀏覽資料後，就不能再管理那些題目。', '不使用 cookie，沒有廣告或第三方分析程式。分享圖在你的手機上產生，不會上傳。']),
       part('其他服務', ['後台由 Cloudflare 代管，傳輸時會看到你的連線來源（IP）。我們只用它短暫判斷是否送出太頻繁，不存進資料庫。', '海報從 TMDB 載入，TMDB 也會看到你的連線來源。']),
       h('button', { class: 'btn', onclick: function () { go(''); } }, '回首頁')));
