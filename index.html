@@ -2920,12 +2920,12 @@ var PKPreferences = (function () {
     var skips=complete&&kind==='arena'&&pool.big?(subject.result().skipped||[]).map(function(e){return e.film_id;}):null;
     return {state:state,payload:{schema:1,id:state.id,revision:0,pool:pool.id,version:String(pool.lineup_version||D.lineup_version),mode:kind,
       order:data?data.order:kind==='tier'?subject.entries.map(function(e){return e.film_id;}):kind==='visit'?pool.entries.map(function(e){return e.film_id;}):subject.order().map(function(e){return e.film_id;}),
-      events:state.events.slice(),result:complete?(kind==='tier'?{rows:subject.rows.map(function(row){return row.map(function(id){return subject.entries[id].film_id;});})}:data.result):null,...(persona?{persona:persona}:{}),...(persona&&state.fit?{persona_fit:state.fit}:{}),...(skips?{skips:skips}:{})}};
+      events:state.events.slice(),result:complete?(kind==='tier'?{rows:subject.rows.map(function(row){return row.map(function(id){return subject.entries[id].film_id;});})}:data.result):null,...(persona?{persona:persona}:{}),...(persona&&state.fit?{persona_fit:state.fit}:{}),...(skips?{skips:skips}:{}),...(!complete&&state.left?{left:state.left}:{})}};
   }
   function post(D,payload){
     return new Promise(function(resolve){
       var ctrl=new AbortController(),timer=setTimeout(function(){ctrl.abort();resolve({ok:false,reason:'unavailable'});},5000);
-      window.fetch(PKVote.config(D).origin+'/results',{method:'POST',credentials:'omit',mode:'cors',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),signal:ctrl.signal})
+      window.fetch(PKVote.config(D).origin+'/results',{method:'POST',credentials:'omit',mode:'cors',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',keepalive:!!payload.left,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),signal:ctrl.signal})
       .then(function(r){return r.json();}).then(function(r){clearTimeout(timer);resolve(r);},function(){clearTimeout(timer);resolve({ok:false,reason:'unavailable'});});
     });
   }
@@ -2942,6 +2942,8 @@ var PKPreferences = (function () {
           if(!r || r.reason==='unavailable')r=await send(D,pending.payload);
           if(r && r.ok===true && r.revision===pending.payload.revision){s.revision=pending.payload.revision;s.last=pending.semantic;s.lastResponse=r;s.pending=null;}
           else if(r && (r.reason==='revision'||r.reason==='expired'))s.frozen=true;
+          // 停留題數只是附帶資訊：被明確拒收就丟掉，不能擋住後面的完成結果。
+          else if(r && pending.payload.left && r.reason!=='unavailable')s.pending=null;
           return r||{ok:false,reason:'unavailable'};
         }
         // Resolve a possibly committed request before sending a newer snapshot.
@@ -2961,7 +2963,14 @@ var PKPreferences = (function () {
     states.get(subject).fit=value;
     return mark(D,subject,'arena',pool,'completed',transport);
   }
-  return {enabled:enabled,mark:mark,fit:fit,gameResult:gameResult};
+  // 沒打完就離開（關頁、切走或按離開）：記下停在第幾題。同一局只留最後一次，回來打完就自動取消。
+  function leave(D,subject,pool,position,transport){
+    var state=states.get(subject);
+    if(!enabled(D)||!state||subject.done()||state.left===position||(state.leaves||0)>=30)return Promise.resolve({ok:false,reason:'skipped'});
+    state.left=position;state.leaves=(state.leaves||0)+1;
+    return mark(D,subject,subject.mode,pool,'started',transport);
+  }
+  return {enabled:enabled,mark:mark,leave:leave,fit:fit,gameResult:gameResult};
 })();
 </script>
 
@@ -4197,6 +4206,7 @@ var PKPreferences = (function () {
   function quitBattle() {
     if (game && !game.done() && (game.mode === 'arena' || game.picksCount() > 0) &&
         !window.confirm('離開這場？你的選擇不會被保存，下次要從頭開始。')) return false;
+    preferenceLeave();
     game = null;
     renderHome();
     show('vHome');
@@ -6040,7 +6050,7 @@ var PKPreferences = (function () {
     // 文字依 data/pools.js 的開關決定：開關關著就不能說有送資料，開著就不能說「不會傳到任何地方」。
     var items = ['不用登入，不要求填寫姓名或 email。'];
     if(PKPreferences.enabled(D)){
-      items.push('完成遊戲或製作分級分享圖時，會送出類別、片單版本、作品編號、對戰結果或分級；擂台另送出按過「沒看過」的作品，以及這局得到的觀影人格類型；若你回答「這個人格像你嗎？」也會送出答案，用來檢查人格判定是否準確。開始、完成、製圖、下載與點分享另計操作次數。每局使用隨機結果編號，不用來跨局辨識玩家。完整結果保留約24小時供去重與分級更新，逾期由每小時清理移除；保留作品彙總及去重收據，用於本站統計與影視偏好分析。未分類不視為負評，操作次數不是人數或實際社群分享量。');
+      items.push('完成遊戲或製作分級分享圖時，會送出類別、片單版本、作品編號、對戰結果或分級；擂台另送出按過「沒看過」的作品，以及這局得到的觀影人格類型；若你回答「這個人格像你嗎？」也會送出答案，用來檢查人格判定是否準確。對戰沒打完就離開或切到別的畫面時，會送出停在第幾題，用來改善賽制長度，回來打完就會取消這筆。開始、完成、製圖、下載與點分享另計操作次數。每局使用隨機結果編號，不用來跨局辨識玩家。完整結果保留約24小時供去重與分級更新，逾期由每小時清理移除；保留作品彙總及去重收據，用於本站統計與影視偏好分析。未分類不視為負評，操作次數不是人數或實際社群分享量。');
     } else if (!V.collect && !V.suggest) {
       items.push('逐場對戰的選擇只留在分頁記憶體，不會送出。每類最新冠軍另外保存在這個瀏覽器，讓你下次回來繼續累積合輯，不會因此額外上傳。');
     } else {
@@ -6137,6 +6147,13 @@ var PKPreferences = (function () {
       sameSlideSync();
     });
   }
+  // 停在第幾題：畫面上正在等玩家選的那一題（1 起算）。
+  function preferenceLeave() {
+    if(!game || game.done() || !PKPreferences.enabled(D))return;
+    PKPreferences.leave(D,game,game.pool,game.mode==='arena'?game.current().match:game.picksCount()+1);
+  }
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')preferenceLeave();});
+  window.addEventListener('pagehide',preferenceLeave);
   function preferenceTier(event) {
     if(!tierState || !PKPreferences.enabled(D))return;
     var subject=tierState;
