@@ -19,6 +19,8 @@
 <script src="data/tmdb.js?v=20261212top4"></script>
 <!-- 擂台／分級大池用的地區與類型標籤；改標籤時 ?v= 也要改 -->
 <script src="data/tags.js?v=20261215seedsd"></script>
+<!-- 電影擂台出場權重（依真實「沒看過」率）；改權重時 ?v= 也要改 -->
+<script src="data/seen.js?v=20261217a"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PK_LOCAL_PREVIEW = (function () {
@@ -2068,6 +2070,14 @@ if (typeof module !== 'undefined') module.exports = PKTags;
     }
     // 同時屬於兩類的片（例：好萊塢＋恐怖），每局只隨機歸一類出題，避免有兩倍的抽中機會；計分仍算兩類。
     function homeOf(e) { var gs = groupOf.get(e) || []; return gs.length < 2 ? gs[0] : gs[Math.floor(rnd('home' + e.film_id) * gs.length)]; }
+    // 入圍名單裡抽一部：沒看過率高的片權重較低（data/seen.js；沒列到＝1），不會完全不出。沒有權重檔時等同原本的平均抽。
+    var weightOf = opts.weights || root.PK_ARENA_WEIGHT || {};
+    function drawFrom(top, key) {
+      var ws = top.map(function (e) { var v = weightOf[e.film_id]; return typeof v === 'number' && v > 0 ? v : 1; });
+      var at = rnd(key) * ws.reduce(function (a, b) { return a + b; }, 0);
+      for (var i = 0; i < top.length; i++) { at -= ws[i]; if (at < 0) return top[i]; }
+      return top[top.length - 1];
+    }
     // 從某池挑：target＝想要的知名度（1 最知名），在最接近 target 的前 topK 部裡依種子抽一部。
     function pickFrom(g, target, key, want, opts) {
       var left = remaining().filter(function (e) { return g.members.indexOf(e) >= 0; });
@@ -2085,7 +2095,7 @@ if (typeof module !== 'undefined') module.exports = PKTags;
           || rnd(key + a.film_id) - rnd(key + b.film_id);
       });
       var top = left.slice(0, Math.min(topK, left.length));
-      return top[Math.floor(rnd(key + ':pick') * top.length)];
+      return drawFrom(top, key + ':pick');
     }
     // 連跳救場：依使用者已展現的池子偏好加權全大池知名度，避開剛連跳的池子，優先拉出台灣大眾最有感的強片。
     function pickRescue(key, avoidGids, sc) {
@@ -2106,7 +2116,7 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       });
       left.sort(function (a, b) { return nope(a) - nope(b) || scoreMap.get(b) - scoreMap.get(a) || rnd(key + a.film_id) - rnd(key + b.film_id); });
       var top = left.slice(0, Math.min(6, left.length));
-      return top[Math.floor(rnd(key + ':rescue') * top.length)];
+      return drawFrom(top, key + ':rescue');
     }
     var STAGE1 = 0, playedActions = [];
     function firstPair() {
