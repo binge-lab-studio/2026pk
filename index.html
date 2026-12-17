@@ -788,7 +788,11 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 .tier-drop .tier-film{width:78px;align-self:flex-start}.tier-drop .tier-film img{height:104px;aspect-ratio:auto}
 .tier-row.dragover{outline:3px solid #2855db;outline-offset:-3px}
 .tier-tray{border:2px dashed #777;border-radius:10px;min-height:95px}.tier-tray .tier-film{width:86px}.tier-tray:empty::after{content:"可選片單目前沒有作品。"}
-#vChamp #cToCard{font-size:18px;margin:16px 0 0;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;box-shadow:0 4px 14px rgba(17,17,17,.28)}
+#vChamp .share-tile{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 0;padding:12px 14px;border:2px solid var(--ink);border-radius:18px;background:var(--paper);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+#vChamp .share-tile img{display:block;width:72px;aspect-ratio:9/16;object-fit:cover;border:2px solid var(--ink);border-radius:8px;background:#eee6d6}
+#vChamp .share-tile b{display:block;font-size:17px;line-height:1.4}#vChamp .share-tile .sm{display:block;margin-top:2px}
+#vChamp .ach-toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+#vChamp #cShare{font-size:18px;margin:16px 0 0;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;box-shadow:0 4px 14px rgba(17,17,17,.28)}
 #vCard #kShareImg{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;box-shadow:0 4px 14px rgba(17,17,17,.28)}
 .tier-filter{margin:0 0 10px}.tier-filter>summary{min-height:40px;display:flex;align-items:center;font-size:14px;font-weight:800;cursor:pointer;list-style:none}.tier-filter>summary::-webkit-details-marker{display:none}.tier-filter[open]>summary{margin-bottom:6px}.tier-pick-h{margin:14px 0 2px}
 .tier-bar{position:sticky;bottom:0;z-index:7;margin:16px -4px 0;padding:8px 0 calc(10px + env(safe-area-inset-bottom));background:transparent;border:0;border-radius:0;box-shadow:none;justify-content:space-between;flex-wrap:nowrap}.tier-bar #tierProgress:empty{display:none}.tier-bar #tierProgress{flex:1;min-width:0;font-weight:700}.tier-bar .btn{flex:1;margin:0;box-shadow:0 4px 14px rgba(17,17,17,.28)}.tier-bar[hidden]{display:none}
@@ -1219,6 +1223,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     </div>
     <div class="arena-persona" id="cPersona" hidden></div>
     <div class="persona-line" id="cPersonaLine" hidden><span class="pl-k">你的觀影人格</span><strong class="pl-name" id="cPersonaName"></strong><span class="pl-why" id="cPersonaWhy"></span></div>
+    <button type="button" class="share-tile" id="cToCard"><img id="cThumb" alt=""><span><b>你的分享圖</b><span class="sm dim">換樣式、下載 →</span></span></button>
     <p class="sm dim" id="cStat" style="text-align:center"></p>
     </div>
     <div class="result-insights">
@@ -1226,7 +1231,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <div class="ko-tags" id="cTags" aria-label="這一局怎麼選" hidden></div>
     <div class="result-actions result-more"><button class="btn" id="cOther">再玩別場</button><button class="btn" id="cShuffle">換個對陣再打</button></div>
     </div></div>
-    <button class="btn go" id="cToCard">分享我的冠軍 →</button>
+    <button class="btn go" id="cShare">分享給朋友比比看</button>
     <div class="ach-toast" id="achToast" role="status" aria-live="polite" hidden><span id="achToastText"></span><button type="button" id="achToastClose" aria-label="關閉成就提示">×</button></div>
 
 
@@ -3043,6 +3048,8 @@ var PKPreferences = (function () {
     window.scrollTo(0, 0);
     if (id === 'vCard') requestAnimationFrame(alignShareCarousel);
   }
+  /** 分享用連結：朋友打開直接到同一場（大池則到該版首頁）。go 只在瀏覽器裡用，不會送出。 */
+  function shareUrl(pool) { return siteUrl('share') + (pool && pool.id ? '&go=' + encodeURIComponent(pool.id) : ''); }
   function siteUrl(src) {
     var u = String(D.site_url || '');
     if (!/^https?:\/\//.test(u)) u = 'https://' + u;
@@ -3329,6 +3336,22 @@ var PKPreferences = (function () {
     });
     renderHome();
     show(currentCategory ? 'vHome' : 'vEntry');
+  }
+  /** 從朋友的分享連結進來（?go=場次）：直接開那一場的預覽；大池開該版首頁。看不懂的值就照常進首頁。 */
+  function openSharedPool() {
+    if (game || PK_LOCAL_PREVIEW || window.location.hash) return;
+    var params = new URLSearchParams(window.location.search), id = params.get('go');
+    if (!id) return;
+    var big = { 'film-all': 'film', 'series-all': 'series' }[id];
+    var pool = D.pools.find(function (p) { return p.id === id && p.visible !== false; });
+    if (!big && !pool) return;
+    params.delete('go');   // 用過就拿掉，回首頁或重新整理不會一直跳回這一場
+    var rest = params.toString();
+    history.replaceState(history.state, '', window.location.pathname + (rest ? '?' + rest : '') + ((big || pool.category) === 'series' ? '#series' : '#movie'));
+    routeEntry();
+    if (!pool) return;
+    preview(pool, defaultMode(pool));
+    if (PKPreferences.enabled(D)) PKPreferences.mark(D, {}, 'visit', pool, 'category');
   }
   $('entryMovie').addEventListener('click', function () { selectCategory('film'); });
   $('entrySeries').addEventListener('click', function () { selectCategory('series'); });
@@ -3891,6 +3914,7 @@ var PKPreferences = (function () {
     renderArenaPersona(R);
     try { FX.champion(); } catch (e) { /* 裝飾失敗不影響結果 */ }
     show('vChamp');
+    renderCard();
   }
 
   $('pGo').addEventListener('click', function () {
@@ -4448,6 +4472,7 @@ var PKPreferences = (function () {
     renderKoTags(R.tags);
     $('cStat').textContent = R.stat;
     show('vChamp');
+    renderCard();
   }
   /** 淘汰賽小標籤：標籤名＋一句證據。 */
   function setPersonaLine(name, why) {
@@ -4464,7 +4489,17 @@ var PKPreferences = (function () {
     });
     box.hidden = !(tags && tags.length);
   }
-  $('cToCard').addEventListener('click', function () { renderCard(); fbResultPool(); show('vCard');preferenceGame('card'); });
+  function openCard() { show('vCard'); renderCard(); fbResultPool(); preferenceGame('card'); }
+  $('cToCard').addEventListener('click', openCard);
+  // 圖片已先備好：按一下直接開手機分享選單。還沒好，或瀏覽器不能分享圖片，就到分享頁。
+  $('cShare').addEventListener('click', function () {
+    var file = null;
+    try { if (cardBlob && cardBlobGame === game) file = new File([cardBlob], fileName(), { type: 'image/png' }); } catch (e) { file = null; }
+    if (!file || !navigator.share || !navigator.canShare || !navigator.canShare({ files: [file] })) return openCard();
+    preferenceGame('share');
+    navigator.share({ files: [file], text: shareText() }).then(trackShareAch)
+      .catch(function (e) { if (e && e.name !== 'AbortError') openCard(); });
+  });
   $('cOther').addEventListener('click', leaveToHome);
   function replayChampion() {
     if (game.mode !== 'arena') return preview(game.pool, 'shuffle');
@@ -5857,7 +5892,7 @@ var PKPreferences = (function () {
 
   /* 產生預覽：先等海報（最多約 6＋6 秒），再畫。每次都用新的畫布，
      因為畫布一旦被汙染（海報 CORS 出問題）就永遠不能匯出，換新畫布、改畫無海報版才救得回來。 */
-  var cardSeq = 0;
+  var cardSeq = 0, cardBlob = null, cardBlobGame = null;
   function setCardBusy(b) {
     ['kShareImg', 'kDownload'].forEach(function (id) { $(id).disabled = b; });
     if (b) msg('結果卡產生中…'); else msg('');
@@ -5877,6 +5912,8 @@ var PKPreferences = (function () {
   }
   function renderCard() {
     var seq = ++cardSeq, g = game, R = resultInfo();
+    cardBlob = null;
+    if (cardBlobGame !== g) $('cThumb').removeAttribute('src');
     updateShareSelection();
     if (cardPosGame !== g) { cardPosGame = g; cardPosY = 0; }   // 換一局：海報回到靠上
     $('posAdj').hidden = cardStyle !== 'b';
@@ -5892,10 +5929,12 @@ var PKPreferences = (function () {
       if (url) {
         $('cardPreview').src = url;
         $(SHARE_PAGES[currentShareIndex()].image).src=url;
+        $('cThumb').src = url;
+        toBlob(function (b) { if (seq === cardSeq && game === g) { cardBlob = b; cardBlobGame = g; } });
       }
       setCardBusy(!url);
       galleryBuild=seq;
-      renderGalleryPreviews(R,g,seq);
+      if ($('vCard').classList.contains('on')) renderGalleryPreviews(R,g,seq);   // 其他樣式等進分享頁再畫
       // 成功就用同一個提示區說一聲（不另畫一次畫布）；失敗訊息維持原樣
       if (url) msg('結果卡好了，可以分享或下載 ✓');
       else msg('結果卡產生失敗，可以換一種卡片樣式再試，或用『複製文字』分享。', true);
@@ -5948,11 +5987,11 @@ var PKPreferences = (function () {
   /* ---------- 7. 分享 ---------- */
   function shareText() {
     var R = resultInfo();
-    if (R.mode === 'arena') return champLabel(R.pool) + '（擂台模式）：' + q(R.champion.title) + (R.persona ? '\n我的觀影人格：' + arenaPersonaLabel(R.persona) : '') + '\n擊敗 ' + R.defeatedCount + ' 部\n你的冠軍是哪一部？ ' + siteUrl('share');
+    if (R.mode === 'arena') return champLabel(R.pool) + '（擂台模式）：' + q(R.champion.title) + (R.persona ? '\n我的觀影人格：' + arenaPersonaLabel(R.persona) : '') + '\n擊敗 ' + R.defeatedCount + ' 部\n你的冠軍是哪一部？ ' + shareUrl(R.pool);
     return (D.is_draft ? '【原型測試・片單暫定】\n' : '') +
       champLabel(R.pool) + '：' + q(R.champion.title) + '\n' +
       '亞軍 ' + q(R.runnerUp.title) + '・' + (R.thirdPlace ? '季軍 ' + q(R.thirdPlace.title) + '・殿軍 ' + q(R.fourthPlace.title) : '四強 ' + R.semis.map(function (e) { return q(e.title); }).join('、')) + '\n' +
-      '你的冠軍是哪一部？ ' + siteUrl('share');
+      '你的冠軍是哪一部？ ' + shareUrl(R.pool);
   }
   function msg(t, err) { var m = $('kMsg'); m.textContent = t; m.classList.toggle('err', !!err); }
   function fileName() { return 'pk2026-' + game.pool.id + '-' + cardStyle.toUpperCase() + '-' + '1080x1920' + '.png'; }
@@ -6343,10 +6382,11 @@ var PKPreferences = (function () {
   $('tierTitle').addEventListener('input',tierRenderShare);
   $('tierShareBack').addEventListener('click',function(){tierRenderSeq++;tierRenderBoard();show('vTier');});
   $('tierDownload').addEventListener('click',function(){if(!tierBlob)return;preferenceTier('download');var a=el('a');a.href=tierImageUrl;a.download='2026-tier-'+tierState.pool.id+'.png';document.body.appendChild(a);a.click();a.remove();});
-  $('tierNativeShare').addEventListener('click',async function(){if(!tierBlob)return;preferenceTier('share');try{await navigator.share({files:[new File([tierBlob],'my-tier-list.png',{type:'image/png'})],title:$('tierTitle').value});}catch(e){if(e.name!=='AbortError')$('tierShareStatus').textContent='分享未完成，請改用下載圖片。';}});
+  $('tierNativeShare').addEventListener('click',async function(){if(!tierBlob)return;preferenceTier('share');try{await navigator.share({files:[new File([tierBlob],'my-tier-list.png',{type:'image/png'})],title:$('tierTitle').value,text:$('tierTitle').value+'\n你會怎麼排？ '+shareUrl(tierState.pool)});}catch(e){if(e.name!=='AbortError')$('tierShareStatus').textContent='分享未完成，請改用下載圖片。';}});
 
   $('pPreferenceNotice').hidden=true;
   routeEntry();
+  openSharedPool();
   checkTransferHash();
   renderFooter();
   // 僅本機可用的結果卡預覽。config 已停用所有收票／建議／計數，不會送出測試票。
