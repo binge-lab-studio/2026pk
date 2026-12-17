@@ -3485,7 +3485,8 @@ var PKPreferences = (function () {
       justSwapped = -1;
       swapTarget = null;
       preDrawSeed = Math.floor(Math.random() * 4294967296);
-      preQuick = quickReplay;
+      // 票房場預設快速 16 強（完成率偏低）；從完整 32 強的結果頁再打時，維持 32 強。
+      preQuick = quickReplay || (pool.id === 'boxoffice-32' && !(game && game.pool.id === pool.id));
     }
     var canQuick = pool.size === 32 && !pool.big;
     if (!canQuick) preQuick = false;
@@ -3505,7 +3506,7 @@ var PKPreferences = (function () {
     $('pLength').hidden = !canQuick; $('pLengthHint').hidden = !canQuick;
     $('pFull').classList.toggle('on', !preQuick); $('pFull').setAttribute('aria-pressed', String(!preQuick));
     $('pQuick').classList.toggle('on', preQuick); $('pQuick').setAttribute('aria-pressed', String(preQuick));
-    $('pLengthHint').textContent = preQuick ? '只打種子 1–16，選 16 次就出冠軍；這一局不計入參加者投票。' : '時間不多？可以改打快速 16 強，選 16 次就出冠軍。';
+    $('pLengthHint').textContent = preQuick ? '前 16 名對決，選 16 次就出冠軍；不計入參加者投票。' : '時間不多？可以改打快速 16 強，選 16 次就出冠軍。';
     preGame = g;
     $('pPool').textContent = pool.display_name +
       (mode === 'shuffle' && !isRandomPool(pool) ? '・隨機對陣' : '');
