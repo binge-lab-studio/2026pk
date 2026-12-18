@@ -624,7 +624,7 @@ button:focus-visible,.s.tap:focus-visible{outline:3px solid #111111;outline-offs
 .share-slide{margin:0;flex:0 0 var(--card-width);min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
 .share-slide img{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:var(--paper);border:1px solid var(--ink);box-shadow:0 5px 14px #11111118}
 .share-slide figcaption{text-align:center;font-size:13px;font-weight:700;margin-top:10px}
-.share-stage{position:relative}.share-arrow{position:absolute;top:42%;z-index:3;width:48px;height:48px;box-shadow:0 3px 10px rgba(17,17,17,.3);border-radius:50%;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-size:26px;line-height:1;font-weight:900;cursor:pointer;flex:none}.share-arrow.prev{left:2px}.share-arrow.next{right:2px}.share-arrow:disabled{display:none}
+.share-stage{position:relative}.share-arrow{position:absolute;top:44%;transform:translateY(-50%);margin:0;z-index:3;width:44px;height:44px;box-shadow:0 3px 10px rgba(17,17,17,.3);border-radius:50%;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-size:24px;line-height:1;font-weight:900;cursor:pointer;flex:none;display:grid;place-items:center}.share-arrow.prev{left:6px}.share-arrow.next{right:6px}.share-arrow:disabled{display:none}
 .share-dots{display:flex;justify-content:center;gap:9px;margin:4px 0 12px}
 .share-dots span{width:7px;height:7px;border-radius:50%;background:var(--rule)}
 .share-dots .on{background:var(--ink);width:20px;border-radius:5px}
@@ -653,7 +653,7 @@ button:focus-visible,.s.tap:focus-visible{outline:3px solid #111111;outline-offs
 .ach-badge.rare{background:#FFF4CC;border-color:#B7791F}
 .ach-badge.hidden-ach{background:#EFE7FF;border-color:#5B21B6}
 .ach-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.ach-item{min-width:0;padding:8px 0;border-top:1px solid var(--rule)}.ach-item strong{display:block;font-size:14px}.ach-item span{display:block;font-size:13px;overflow-wrap:anywhere}
+.ach-item{min-width:0;padding:8px 0;border-top:1px solid var(--rule)}.ach-item strong{display:block;font-size:14px}.ach-item>span{display:block;font-size:13px;overflow-wrap:anywhere}
 .ach-item.rare strong{color:#8A5A00}
 .ach-item.hidden-ach strong{color:#5B21B6}
 .ach-item.todo{color:var(--muted);opacity:.82}
@@ -661,8 +661,10 @@ button:focus-visible,.s.tap:focus-visible{outline:3px solid #111111;outline-offs
 .ach-tier{display:inline-block;margin-left:5px;padding:0 5px;border-radius:999px;font-size:11px;font-weight:800;vertical-align:middle;border:1px solid currentColor}
 .ach-prog{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:var(--muted)}
 .ach-bar{flex:1;height:5px;background:var(--rule);border-radius:999px;overflow:hidden}.ach-bar i{display:block;height:100%;background:var(--ink);border-radius:999px}
-.ach-toast{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);font-weight:800;transition:opacity .4s}
-.ach-toast[hidden]{display:none}.ach-toast.fade{opacity:0}.ach-toast button{margin-left:auto;min-width:44px;min-height:44px;border:0;background:none;font-size:18px;cursor:pointer}
+.ach-toast{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:480px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid var(--ink);border-radius:16px;background:#F7D548;color:var(--ink);font-weight:800;box-shadow:0 6px 18px rgba(17,17,17,.26);transition:opacity .4s}
+.ach-toast.rare{background:#FFE88A;border-color:#B7791F}
+.ach-toast.hidden-ach{background:#EFE7FF;border-color:#5B21B6;color:#2E1065}
+.ach-toast[hidden]{display:none}.ach-toast.fade{opacity:0}.ach-toast button{margin-left:auto;min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:18px;cursor:pointer}
 @media(max-width:360px){.ach-list{grid-template-columns:minmax(0,1fr)}}
 .champions-clear{display:block;margin:20px auto;border:0;background:none;text-decoration:underline;min-height:44px}
 .transfer-banner{margin:0 0 18px;padding:16px 18px;border:2px solid var(--ink);border-radius:20px;background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
@@ -788,12 +790,47 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 .tier-drop .tier-film{width:78px;align-self:flex-start}.tier-drop .tier-film img{height:104px;aspect-ratio:auto}
 .tier-row.dragover{outline:3px solid #2855db;outline-offset:-3px}
 .tier-tray{border:2px dashed #777;border-radius:10px;min-height:95px}.tier-tray .tier-film{width:86px}.tier-tray:empty::after{content:"可選片單目前沒有作品。"}
-#vChamp .share-tile{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 0;padding:12px 14px;border:2px solid var(--ink);border-radius:18px;background:var(--paper);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-#vChamp .share-tile img{display:block;width:72px;aspect-ratio:9/16;object-fit:cover;border:2px solid var(--ink);border-radius:8px;background:#eee6d6}
-#vChamp .share-tile b{display:block;font-size:17px;line-height:1.4}#vChamp .share-tile .sm{display:block;margin-top:2px}
+#vChamp #posAdj{margin-top:10px}#vChamp .pos-adj-note{grid-column:1/-1;margin:0 0 2px;font-size:13px;font-weight:700;text-align:center;color:var(--ink)}
 #vChamp .ach-toast{bottom:calc(84px + env(safe-area-inset-bottom))}
-#vChamp #cShare{font-size:18px;margin:16px 0 0;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;box-shadow:0 4px 14px rgba(17,17,17,.28)}
-#vCard #kShareImg{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;box-shadow:0 4px 14px rgba(17,17,17,.28)}
+#vChamp #kShareImg{font-size:18px;margin:16px 0 0;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;box-shadow:0 4px 14px rgba(17,17,17,.28)}
+#vChamp .champ-mini{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 12px;padding:12px 16px;border:2px solid var(--ink);border-radius:18px;background:var(--paper);text-align:center}
+#vChamp .champ-mini .lb{margin:0;padding:4px 10px;border:1.5px solid var(--ink);border-radius:999px;background:#F7D548;color:var(--ink);font-size:12px;font-weight:800;transform:none}
+#vChamp .champ-mini .ct{position:relative;margin:0;padding:0;border:0;background:none;color:var(--ink);font-size:clamp(22px,5.2vw,30px);font-weight:900;line-height:1.25;letter-spacing:-.03em;overflow-wrap:anywhere}
+#vChamp .champ-mini #cNote{margin:0;padding:0;border:0;background:none;color:var(--muted);font-size:13px;line-height:1.45}
+#vChamp .champ-mini #cNote:empty{display:none}
+#vChamp .share-sub{margin:0 0 10px;font-size:13px;text-align:center}
+#vChamp .share-carousel{--card-width:clamp(190px,62vw,255px);padding-block:18px;background:var(--primary);border:3px solid var(--ink);border-radius:24px}
+#vChamp .share-slide figcaption{display:table;margin:10px auto 0;padding:4px 12px;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px}
+#vChamp .share-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+#vChamp .share-tools .btn{margin:0;padding:10px 6px;font-size:14px;min-height:44px}
+#vChamp .share-tip{margin:8px 0 0;text-align:center}
+.result-ach{padding:14px 16px;border:2px solid var(--ink);border-radius:18px;background:var(--paper)}
+.result-ach-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.result-ach-title{margin:0;font-size:15px;font-weight:900}
+.result-ach-count{font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap}
+.result-ach-new{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.result-ach-new[hidden]{display:none}
+.result-ach-more{margin-top:8px;border-top:1px dashed var(--rule);padding-top:6px}
+.result-ach-more>summary,.result-fold>summary{min-height:40px;display:flex;align-items:center;font-size:14px;font-weight:800;cursor:pointer;list-style:none}
+.result-ach-more>summary::-webkit-details-marker,.result-fold>summary::-webkit-details-marker{display:none}
+.result-ach-more>summary:after,.result-fold>summary:after{content:'＋';margin-left:auto}
+.result-ach-more[open]>summary:after,.result-fold[open]>summary:after{content:'−'}
+.result-fold{padding:6px 16px;border:1.5px solid var(--ink);border-radius:16px;background:var(--paper)}
+.result-fold[open]{padding-bottom:16px}
+.result-fold-body{display:grid;gap:14px;margin-top:10px}
+.result-fold .arena-persona{margin:0;padding:14px;border:1.5px solid var(--ink);border-radius:14px;border-top:5px solid var(--primary)}
+.result-fold .result-records{padding:0;border:0;border-radius:0;background:none}
+.result-fold .ko-tags{margin:0}
+.result-fold .ko-tags .tag{padding:12px 14px;border-width:1.5px;border-radius:14px}
+.result-fb-wrap{margin-top:14px}
+.result-fb-wrap[hidden]{display:none}
+.result-fb-wrap .fbx{margin:8px 0 0;padding:0;border:0;background:none}
+.pfit-card{padding:14px 16px;border:2px solid var(--ink);border-radius:18px;background:#FFF6D6}
+.pfit-card[hidden]{display:none}
+.pfit-card .pfit{margin:0;padding:0;border:0;background:none}
+.pfit-card .pfit-who{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--ink)}
+.pfit-card .pfit-who strong{font-size:16px;font-weight:900}
+@media(max-width:700px){#vChamp .share-carousel{border-radius:20px;padding-block:14px;--card-width:clamp(185px,64vw,240px)}#vChamp .share-tools .btn{font-size:13px}}
 .tier-filter{margin:0 0 10px}.tier-filter>summary{min-height:40px;display:flex;align-items:center;font-size:14px;font-weight:800;cursor:pointer;list-style:none}.tier-filter>summary::-webkit-details-marker{display:none}.tier-filter[open]>summary{margin-bottom:6px}.tier-pick-h{margin:14px 0 2px}
 .tier-bar{position:sticky;bottom:0;z-index:7;margin:16px -4px 0;padding:8px 0 calc(10px + env(safe-area-inset-bottom));background:transparent;border:0;border-radius:0;box-shadow:none;justify-content:space-between;flex-wrap:nowrap}.tier-bar #tierProgress:empty{display:none}.tier-bar #tierProgress{flex:1;min-width:0;font-weight:700}.tier-bar .btn{flex:1;margin:0;box-shadow:0 4px 14px rgba(17,17,17,.28)}.tier-bar[hidden]{display:none}
 .tier-focus{position:sticky;top:0;z-index:6;background:#fff8e8;border:2px solid #111;padding:10px;border-radius:10px;box-shadow:2px 2px 0 #111}.tier-focus p{margin:0}.tier-focus .tier-tools{margin:8px 0 0}
@@ -908,9 +945,10 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 #vChamp .arena-persona .pt{font-size:28px;line-height:1.2;letter-spacing:-.035em}
 #vChamp .arena-persona .ps{font-size:17px;line-height:1.5;margin:10px 0}
 #vChamp .arena-persona p{font-size:15px;line-height:1.65}
-.pfit{margin-top:14px;padding-top:12px;border-top:1.5px solid #111111}.pfit-q{margin:0 0 8px;font-size:15px;font-weight:800}
-.pfit-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pfit-opts button{min-height:48px;padding:10px;border:1.5px solid #111111;border-radius:999px;background:#FFFFFF;color:#111111;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
-.pfit-opts button[aria-pressed=true]{background:#111111;color:#FFFFFF}.pfit-msg{margin:8px 0 0;font-size:13px;min-height:1.5em}
+.pfit{margin:14px 0 4px;padding:12px 14px;border:2px solid var(--ink);border-radius:16px;background:#FFF6D6}.pfit-q{margin:0 0 10px;font-size:15px;font-weight:900;display:flex;align-items:center;gap:8px}.pfit-q:before{content:'準不準';font-size:11px;font-weight:800;padding:2px 8px;border:1.5px solid var(--ink);border-radius:999px;background:#F7D548;flex:none}
+.pfit-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pfit-opts button{min-height:46px;padding:10px;border:2px solid var(--ink);border-radius:999px;background:#FFFFFF;color:#111111;font:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.pfit-opts button:active{transform:translateY(2px);box-shadow:none}
+.pfit-opts button[aria-pressed=true]{background:#111111;color:#FFFFFF;box-shadow:none;transform:translateY(1px)}.pfit-msg{margin:8px 0 0;font-size:13px;font-weight:700;min-height:1.4em}.pfit-msg:empty{margin:0;min-height:0}
 #vChamp .pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 8px}
 #vChamp .pstat{background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;border-top:5px solid var(--primary);padding:12px 8px}
 #vChamp .pstat .xs{font-size:12px;line-height:1.4}
@@ -1211,49 +1249,16 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
   <div id="fxSpread" aria-hidden="true"></div>
   <canvas id="fxConf" aria-hidden="true" width="1" height="1"></canvas>
 
-  <!-- ===== 5. 冠軍 ===== -->
+  <!-- ===== 5. 冠軍與結果卡（單頁整合） ===== -->
   <section class="view" id="vChamp">
     <div class="result-layout">
     <div class="result-lead">
-    <div class="champ"><span class="poster" aria-hidden="true"></span>
+    <div class="champ-mini visually-hidden">
       <div class="lb" id="cPool"></div>
-      <div class="sm dim champ-kicker">你的 2026 年度冠軍</div>
       <h1 class="ct" id="cTitle"></h1>
       <div class="sm dim" id="cNote"></div>
     </div>
-    <div class="arena-persona" id="cPersona" hidden></div>
-    <div class="persona-line" id="cPersonaLine" hidden><span class="pl-k">你的觀影人格</span><strong class="pl-name" id="cPersonaName"></strong><span class="pl-why" id="cPersonaWhy"></span></div>
-    <button type="button" class="share-tile" id="cToCard"><img id="cThumb" alt=""><span><b>你的分享圖</b><span class="sm dim">換樣式、下載 →</span></span></button>
-    <p class="sm dim" id="cStat" style="text-align:center"></p>
-    </div>
-    <div class="result-insights">
-    <section class="result-records" aria-labelledby="resultRecordsTitle"><h2 class="result-block-title" id="resultRecordsTitle">本局紀錄</h2><div class="rows" id="cRows"></div></section>
-    <div class="ko-tags" id="cTags" aria-label="這一局怎麼選" hidden></div>
-    <div class="result-actions result-more"><button class="btn" id="cOther">再玩別場</button><button class="btn" id="cShuffle">換個對陣再打</button></div>
-    </div></div>
-    <button class="btn go" id="cShare">分享給朋友比比看</button>
-    <div class="ach-toast" id="achToast" role="status" aria-live="polite" hidden><span id="achToastText"></span><button type="button" id="achToastClose" aria-label="關閉成就提示">×</button></div>
-
-
-    <section class="result-stats" aria-labelledby="statsTitle">
-    <h2 class="section-title" id="statsTitle">參加者投票結果（這一場）</h2>
-    <!-- 統計開關打開時才用：結果只在這裡顯示，不進結果卡與分享文字 -->
-    <div class="stats-note" id="statsLive" role="status" aria-live="polite" hidden></div>
-    <!-- 統計開關關著：不顯示任何數字，也不連線 -->
-    <div class="stats-note" id="statsPreview" role="status">
-      <p>大家的投票統計即將開放</p>
-    </div>
-    </section>
-  </section>
-
-  <!-- ===== 6–7. 結果卡＋分享 ===== -->
-  <section class="view" id="vCard">
-    <div class="bhead">
-      <button class="x" id="kBack">← 冠軍</button>
-      <span class="pn"></span>
-    </div>
-    <h2 class="share-heading">留下你的年度最愛</h2>
-    <p class="sm dim share-sub">左右滑動，挑一張最想分享的回顧。</p>
+    <p class="sm dim share-sub" id="cShareSub">左右滑動挑選分享圖，點下方就能直接分享或下載</p>
     <div class="share-stage"><button type="button" class="share-arrow prev" id="sharePrev" aria-label="上一種樣式">‹</button><button type="button" class="share-arrow next" id="shareNext" aria-label="下一種樣式">›</button>
     <div class="share-carousel" id="shareCarousel" role="region" aria-roledescription="輪播" aria-label="年度回顧分享卡，使用左右方向鍵切換" tabindex="0">
       <figure class="share-slide" data-share="a"><img id="galleryA" alt="我的年度冠軍" draggable="false"><figcaption>年度冠軍</figcaption></figure>
@@ -1266,18 +1271,18 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <p id="styleHint" class="sm dim visually-hidden" aria-live="polite">1 / 4 · 年度冠軍</p>
     <!-- 樣式 B 專用：海報上下微調（每按一次移海報高度 5%，到底就停；不是動畫，沒有動態效果） -->
     <div class="row2" id="posAdj" hidden>
+      <p class="pos-adj-note">這張的海報位置可以上下微調</p>
       <button class="btn" id="posUp" aria-label="海報往上移，多看海報下面一點">▲ 海報往上</button>
       <button class="btn" id="posDown" aria-label="海報往下移，多看海報上面一點">▼ 海報往下</button>
     </div>
     <div hidden><img id="cardPreview" alt=""><canvas hidden style="display:none" class="cv" id="cv" width="1080" height="1920"></canvas></div>
     <div class="msg" id="kMsg" role="status"></div>
-    <button class="btn go" id="kShareImg">分享這張到限動／LINE</button>
-    <div class="row2">
+    <div class="share-tools">
       <button class="btn" id="kDownload">下載圖片</button>
       <button class="btn" id="kCopy">複製文字</button>
+      <button class="btn" id="kShareText">分享連結</button>
     </div>
-    <button class="btn" id="kShareText">分享連結</button>
-    <p class="xs dim">按了沒反應？長按圖片就能儲存。</p>
+    <p class="xs dim share-tip">按了沒反應？長按上方圖片就能儲存。</p>
     <div class="fallback" id="kImgBox">
       <p class="sm dim">也可以長按下面的圖片，選「儲存影像」。</p>
       <img id="kImg" alt="結果卡圖片">
@@ -1286,17 +1291,50 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <p class="sm dim">這個瀏覽器不能自動複製：請長按下面的文字，全選後複製。</p>
       <textarea id="kText" readonly></textarea>
     </div>
-    <div class="next">
-      <button class="btn" id="kOther">再玩別場</button>
+    <p class="sm dim" id="cStat" style="text-align:center"></p>
     </div>
-    <section class="fbx" id="feedbackR" aria-labelledby="fbResH" hidden>
-      <h2 class="fbx-h" id="fbResH">意見回饋</h2>
-      <p class="sm"><span class="fbx-tag" id="fbResPool"></span></p>
-      <div class="fbx-l"><span class="fbx-warn">請勿填個人資料</span></div>
-      <textarea id="fbResMsg" aria-label="意見回饋" maxlength="100" rows="3" placeholder="問題或建議" autocomplete="off" aria-describedby="fbResCount fbResStatus"></textarea>
-      <div class="fbx-row"><span class="sm dim" id="fbResCount">0／100 字</span><button type="button" class="btn fbx-btn" id="fbResBtn" disabled>送出回饋</button></div>
-      <p class="sm dim fbx-st" id="fbResStatus" role="status"></p>
+    <div class="result-insights">
+    <div class="pfit-card" id="cPersonaFit" hidden></div>
+    <div class="persona-line" id="cPersonaLine" hidden><span class="pl-k">你的觀影人格</span><strong class="pl-name" id="cPersonaName"></strong><span class="pl-why" id="cPersonaWhy"></span></div>
+    <section class="result-ach" id="cAch" aria-labelledby="cAchTitle">
+      <div class="result-ach-head"><h2 class="result-ach-title" id="cAchTitle">🏆 我的成就</h2><span class="result-ach-count" id="cAchCount"></span></div>
+      <div class="result-ach-new" id="cAchNew" hidden></div>
+      <details class="result-ach-more" id="cAchMore"><summary id="cAchSummary">查看全部成就</summary><div class="ach-list" id="cAchList"></div></details>
     </section>
+    <div class="result-actions result-more"><button class="btn" id="cOther">再玩別場</button><button class="btn" id="cShuffle">換個對陣再打</button></div>
+    <details class="result-fold" id="cDetails">
+      <summary>查看本局紀錄</summary>
+      <div class="result-fold-body">
+        <div class="arena-persona" id="cPersona" hidden></div>
+        <section class="result-records" aria-labelledby="resultRecordsTitle"><h2 class="result-block-title" id="resultRecordsTitle">本局紀錄</h2><div class="rows" id="cRows"></div></section>
+        <div class="ko-tags" id="cTags" aria-label="這一局怎麼選" hidden style="display:none"></div>
+      </div>
+    </details>
+    </div></div>
+    <button class="btn go" id="kShareImg">分享這張到限動／LINE</button>
+    <div class="ach-toast" id="achToast" role="status" aria-live="polite" hidden><span id="achToastText"></span><button type="button" id="achToastClose" aria-label="關閉成就提示">×</button></div>
+
+
+    <section class="result-stats" aria-labelledby="statsTitle">
+    <h2 class="section-title" id="statsTitle">參加者投票結果（這一場）</h2>
+    <!-- 統計開關打開時才用：結果只在這裡顯示，不進結果卡與分享文字 -->
+    <div class="stats-note" id="statsLive" role="status" aria-live="polite" hidden></div>
+    <!-- 統計開關關著：不顯示任何數字，也不連線 -->
+    <div class="stats-note" id="statsPreview" role="status">
+      <p>大家的投票統計即將開放</p>
+    </div>
+    </section>
+    <details class="result-fold result-fb-wrap" id="feedbackR" hidden>
+      <summary>有建議或想補充片單？意見回饋</summary>
+      <section class="fbx" aria-labelledby="fbResH">
+        <h2 class="fbx-h visually-hidden" id="fbResH">意見回饋</h2>
+        <p class="sm"><span class="fbx-tag" id="fbResPool"></span></p>
+        <div class="fbx-l"><span class="fbx-warn">請勿填個人資料</span></div>
+        <textarea id="fbResMsg" aria-label="意見回饋" maxlength="100" rows="3" placeholder="問題或建議" autocomplete="off" aria-describedby="fbResCount fbResStatus"></textarea>
+        <div class="fbx-row"><span class="sm dim" id="fbResCount">0／100 字</span><button type="button" class="btn fbx-btn" id="fbResBtn" disabled>送出回饋</button></div>
+        <p class="sm dim fbx-st" id="fbResStatus" role="status"></p>
+      </section>
+    </details>
   </section>
 
   <section class="view" id="vCollection" aria-labelledby="collectionTitle">
@@ -2980,13 +3018,68 @@ var PKPreferences = (function () {
     if (isFinal) matchClock.finalMs = dt;
     matchClock.shownAt = 0;
   }
+  var lastGameAch = [];
+  function fillAchList(alist, achs) {
+    alist.textContent = '';
+    var hiddenLocked = 0;
+    achs.forEach(function (a) {
+      var tierCls = a.tier === 'rare' ? ' rare' : a.tier === 'hidden' ? ' hidden-ach' : '';
+      var icon = a.tier === 'rare' ? '★ ' : a.tier === 'hidden' ? '✦ ' : '🏆 ';
+      if (a.unlocked) {
+        var it = el('div', 'ach-item' + tierCls);
+        var st = el('strong', '', icon + a.name);
+        if (a.tier === 'rare') st.appendChild(el('span', 'ach-tier', '稀有'));
+        else if (a.tier === 'hidden') st.appendChild(el('span', 'ach-tier', '隱藏'));
+        it.appendChild(st); it.appendChild(el('span', 'dim', a.desc)); alist.appendChild(it);
+        return;
+      }
+      if (a.tier === 'hidden') { hiddenLocked++; return; }
+      var todo = el('div', 'ach-item todo' + tierCls);
+      var tst = el('strong', '', '○ ' + a.name);
+      if (a.tier === 'rare') tst.appendChild(el('span', 'ach-tier', '稀有'));
+      todo.appendChild(tst); todo.appendChild(el('span', 'dim', '解鎖後公布條件'));
+      alist.appendChild(todo);
+    });
+    if (hiddenLocked) alist.appendChild(el('div', 'ach-item locked', '✦ 還有 ' + hiddenLocked + ' 個隱藏成就——達成後才會公布名稱與條件'));
+  }
+  function renderResultAch(newlyUnlocked) {
+    var box = $('cAch'); if (!box) return;
+    var achs = myAch.list();
+    var unlockedCount = achs.filter(function (a) { return a.unlocked; }).length;
+    var list = (newlyUnlocked || []).slice();
+    var rank = { hidden: 0, rare: 1, common: 2 };
+    list.sort(function (a, b) { return (rank[a.tier] || 2) - (rank[b.tier] || 2); });
+    $('cAchTitle').textContent = list.length ? '🏆 本局解鎖 ' + list.length + ' 個成就' : '🏆 我的成就';
+    $('cAchCount').textContent = unlockedCount + '／' + achs.length;
+    var wrap = $('cAchNew'); wrap.textContent = '';
+    list.forEach(function (a) {
+      var tierCls = a.tier === 'rare' ? ' rare' : a.tier === 'hidden' ? ' hidden-ach' : '';
+      var prefix = a.tier === 'rare' ? '★ ' : a.tier === 'hidden' ? '✦ ' : '';
+      var badge = el('span', 'ach-badge' + tierCls, prefix + a.name);
+      badge.title = a.desc;
+      wrap.appendChild(badge);
+    });
+    wrap.hidden = !list.length;
+    $('cAchMore').open = false;
+    $('cAchSummary').textContent = '查看全部成就（' + unlockedCount + '／' + achs.length + '）';
+    fillAchList($('cAchList'), achs);
+  }
   function trackShareAch() {
     try {
       var before = myAch.unlockedIds();
-      if (myAch.recordShare()) { showAchToast(myAch.newSince(before)); renderChampionsHome(); }
+      if (myAch.recordShare()) {
+        var added = myAch.newSince(before);
+        if (added.length) {
+          var seen = {}; lastGameAch.forEach(function (x) { seen[x.id] = 1; });
+          added.forEach(function (x) { if (!seen[x.id]) lastGameAch.push(x); });
+          showAchToast(added);
+          renderResultAch(lastGameAch);
+        }
+        renderChampionsHome();
+      }
     } catch (e) { /* 成就失敗不影響分享 */ }
   }
-  /** 成就解鎖提示：一條小橫幅，4 秒淡出，可點掉；不擋按鈕。 */
+  /** 成就解鎖提示：一條小橫幅，5.5 秒淡出，可點掉；不擋按鈕。 */
   function showAchToast(list) {
     if (!list || !list.length) return;
     var rank = { hidden: 0, rare: 1, common: 2 };
@@ -2994,9 +3087,13 @@ var PKPreferences = (function () {
     var top = sorted.slice(0, 2);
     var head = sorted.length > 1 ? '🏆 解鎖 ' + sorted.length + ' 個成就：' : '🏆 解鎖成就：';
     var body = top.map(function (a) { return '「' + a.name + '」' + a.desc; }).join(' ／ ');
-    if (sorted.length > 2) body += '（＋另 ' + (sorted.length - 2) + ' 個，首頁可查看）';
+    if (sorted.length > 2) body += '（＋另 ' + (sorted.length - 2) + ' 個）';
     $('achToastText').textContent = head + body;
-    var t = $('achToast'); t.classList.remove('fade'); t.hidden = false; clearTimeout(achTimer);
+    var t = $('achToast');
+    t.classList.remove('fade', 'rare', 'hidden-ach');
+    if (sorted[0].tier === 'hidden') t.classList.add('hidden-ach');
+    else if (sorted[0].tier === 'rare') t.classList.add('rare');
+    t.hidden = false; clearTimeout(achTimer);
     achTimer = setTimeout(function () { t.classList.add('fade'); achTimer = setTimeout(function () { t.hidden = true; }, 400); }, 5500);
   }
   $('achToastClose').addEventListener('click', function () { clearTimeout(achTimer); $('achToast').hidden = true; });
@@ -3013,7 +3110,7 @@ var PKPreferences = (function () {
     document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('on', v.id === id); });
     if (id !== 'vAbout') lastView = id;
     window.scrollTo(0, 0);
-    if (id === 'vCard') requestAnimationFrame(alignShareCarousel);
+    if (id === 'vChamp') requestAnimationFrame(alignShareCarousel);
   }
   /** 分享用連結：朋友打開直接到同一場（大池則到該版首頁）。go 只在瀏覽器裡用，不會送出。 */
   function shareUrl(pool) { return siteUrl('share') + (pool && pool.id ? '&go=' + encodeURIComponent(pool.id) : ''); }
@@ -3836,19 +3933,29 @@ var PKPreferences = (function () {
     wrap.appendChild(q); wrap.appendChild(opts); wrap.appendChild(msg); box.appendChild(wrap);
   }
   function renderArenaPersona(R) {
-    var box = $('cPersona'), P = R.persona; box.textContent = '';
+    var box = $('cPersona'), fitBox = $('cPersonaFit'), P = R.persona;
+    box.textContent = '';
+    if (fitBox) { fitBox.textContent = ''; fitBox.hidden = true; }
     renderKoTags(arenaTags(R), true);
     if (!P) { box.hidden = true; return; }
-    setPersonaLine('');   // 擂台：完整人格卡直接放在冠軍下方，不另放摘要條
+    setPersonaLine('');   // 擂台：精簡提問卡在上方，完整分析在折疊明細裡
+    var label = arenaPersonaLabel(P);
+    if (fitBox && PKPreferences.enabled(D)) {
+      var who = el('p', 'pfit-who', '你的觀影人格：');
+      who.appendChild(el('strong', '', label));
+      fitBox.appendChild(who);
+      renderPersonaFit(fitBox);
+      fitBox.hidden = false;
+    }
     var head = el('div', 'phead'), htxt = el('div', 'phead-text');
     htxt.appendChild(el('div', 'xs dim', '你的觀影人格'));
-    htxt.appendChild(el('div', 'pt', arenaPersonaLabel(P)));
+    htxt.appendChild(el('div', 'pt', label));
     var lines = arenaPersonaLines(P, R);
     if (lines[0]) htxt.appendChild(el('div', 'ps', lines[0]));
     head.appendChild(htxt);
     var artSrc = arenaPersonaArt(P);
     if (artSrc) {
-      var im = el('img', 'part'); im.src = artSrc; im.alt = arenaPersonaLabel(P);
+      var im = el('img', 'part'); im.src = artSrc; im.alt = label;
       im.addEventListener('error', function () { im.hidden = true; });
       head.appendChild(im);
     }
@@ -3862,14 +3969,12 @@ var PKPreferences = (function () {
     (P.platforms || []).forEach(function (t) {   // 影集平台標籤
       var r = el('div', 'pf'); r.appendChild(el('strong', '', t.label)); r.appendChild(el('span', 'sm dim', t.evidence)); box.appendChild(r);
     });
-    renderPersonaFit(box);
     box.hidden = false;
   }
   function arenaDefense(R) { return R.defenses === 0 ? '最後一場攻下擂台' : '連續守擂 ' + R.defenses + ' 場'; }
   function showArenaChampion(R) {
     ['statsTitle', 'statsLive', 'statsPreview'].forEach(function (id) { $(id).hidden = true; });
     $('cPool').textContent = R.pool.display_name + '・擂台模式';
-    displayPoster($('cTitle').parentNode, R.champion);
     $('cShuffle').textContent = '再打一次擂台';
     $('cTitle').textContent = R.champion.title;
     $('cNote').textContent = '擊敗 ' + R.defeatedCount + ' 部・' + arenaDefense(R);
@@ -3881,6 +3986,7 @@ var PKPreferences = (function () {
     $('cStat').textContent = '';
     renderArenaPersona(R);
     try { FX.champion(); } catch (e) { /* 裝飾失敗不影響結果 */ }
+    fbResultPool();
     show('vChamp');
     renderCard();
   }
@@ -4369,8 +4475,8 @@ var PKPreferences = (function () {
       if (seq !== voteSeq || game !== g) return;
       lastStats = { game: g, res: res };
       renderStats(res, R);
-      // 玩家已經在看結果卡：結果回來後重畫一次（只會從「不畫」變成「畫」，不會出現假數字）
-      if ($('vCard').classList.contains('on')) renderCard();
+      // 玩家已經在看結果頁：結果回來後重畫一次（只會從「不畫」變成「畫」，不會出現假數字）
+      if ($('vChamp').classList.contains('on')) renderCard();
     });
   }
   /** 「一路打敗」改成冠軍之路：預設收合，按一下展開逐輪清單（資料就是 R.path，一輪一部，最後一部是冠軍戰的對手）。
@@ -4415,16 +4521,20 @@ var PKPreferences = (function () {
       myAch.recordTags(R.mode === 'arena' ? arenaTags(R) : R.tags);
       myAch.recordGame({ result: R, prevChampion: prevChamp, timing: matchClock.game === game ? matchClock : null, now: new Date() });
     } catch (e) { /* 成就失敗不影響結果 */ }
-    showAchToast(myAch.newSince(achBefore));
+    var newlyUnlocked = myAch.newSince(achBefore);
+    lastGameAch = newlyUnlocked.slice();
+    showAchToast(newlyUnlocked);
+    renderResultAch(lastGameAch);
     preferenceGame('completed');
     $('cPersona').hidden = true;
+    if ($('cPersonaFit')) $('cPersonaFit').hidden = true;
+    if ($('cDetails')) $('cDetails').open = false;
     if (R.mode === 'arena') return showArenaChampion(R);
     $('cShuffle').textContent = '換個對陣再打';
     try { FX.champion(); } catch (e) { /* 動態失敗不影響結果 */ }
     showStats(R);
     $('cPool').textContent = R.pool.display_name + '・' + R.pool.size + ' 強' +
       (R.mode === 'shuffle' && !isRandomPool(R.pool) ? '・隨機對陣' : '');
-    displayPoster($('cTitle').parentNode, R.champion);
     $('cTitle').textContent = R.champion.title;
     // 站長 2026-12-03：票房金額只放結果頁（冠軍、亞軍），分享卡／對戰頁／預覽頁都不放；查無就不顯示。
     var chAmt = amountText(R.champion.total_amounts);
@@ -4439,6 +4549,7 @@ var PKPreferences = (function () {
     rows.appendChild(pathRow(R.path));
     renderKoTags(R.tags);
     $('cStat').textContent = R.stat;
+    fbResultPool();
     show('vChamp');
     renderCard();
   }
@@ -4457,17 +4568,6 @@ var PKPreferences = (function () {
     });
     box.hidden = !(tags && tags.length);
   }
-  function openCard() { show('vCard'); renderCard(); fbResultPool(); preferenceGame('card'); }
-  $('cToCard').addEventListener('click', openCard);
-  // 圖片已先備好：按一下直接開手機分享選單。還沒好，或瀏覽器不能分享圖片，就到分享頁。
-  $('cShare').addEventListener('click', function () {
-    var file = null;
-    try { if (cardBlob && cardBlobGame === game) file = new File([cardBlob], fileName(), { type: 'image/png' }); } catch (e) { file = null; }
-    if (!file || !navigator.share || !navigator.canShare || !navigator.canShare({ files: [file] })) return openCard();
-    preferenceGame('share');
-    navigator.share({ files: [file], text: shareText() }).then(trackShareAch)
-      .catch(function (e) { if (e && e.name !== 'AbortError') openCard(); });
-  });
   $('cOther').addEventListener('click', leaveToHome);
   function replayChampion() {
     if (game.mode !== 'arena') return preview(game.pool, 'shuffle');
@@ -4626,6 +4726,7 @@ var PKPreferences = (function () {
     if(fig)fig.hidden=!on;
     var dots=$('shareDots');if(dots&&dots.children&&dots.children.length===SHARE_PAGES.length-1&&on)dots.appendChild(document.createElement('span'));
     if(dots&&dots.children&&dots.children.length===SHARE_PAGES.length&&!on)dots.removeChild(dots.lastChild);
+    var sub=$('cShareSub');if(sub)sub.textContent='左右滑動挑選 '+(on?SHARE_PAGES.length:SHARE_PAGES.length-1)+' 款分享圖，點下方就能分享或下載';
     if(!on&&cardStyle==='e')cardStyle='a';
   }
   function sameMood(p){return p>=50?'你和多數人站同一邊':p>=20?'你的冠軍很有人氣':p>=5?'你的眼光有點獨特':'你是少數派';}
@@ -5881,7 +5982,6 @@ var PKPreferences = (function () {
   function renderCard() {
     var seq = ++cardSeq, g = game, R = resultInfo();
     cardBlob = null;
-    if (cardBlobGame !== g) $('cThumb').removeAttribute('src');
     updateShareSelection();
     if (cardPosGame !== g) { cardPosGame = g; cardPosY = 0; }   // 換一局：海報回到靠上
     $('posAdj').hidden = cardStyle !== 'b';
@@ -5897,12 +5997,11 @@ var PKPreferences = (function () {
       if (url) {
         $('cardPreview').src = url;
         $(SHARE_PAGES[currentShareIndex()].image).src=url;
-        $('cThumb').src = url;
         toBlob(function (b) { if (seq === cardSeq && game === g) { cardBlob = b; cardBlobGame = g; } });
       }
       setCardBusy(!url);
       galleryBuild=seq;
-      if ($('vCard').classList.contains('on')) renderGalleryPreviews(R,g,seq);   // 其他樣式等進分享頁再畫
+      if ($('vChamp').classList.contains('on')) renderGalleryPreviews(R,g,seq);
       // 成功就用同一個提示區說一聲（不另畫一次畫布）；失敗訊息維持原樣
       if (url) msg('結果卡好了，可以分享或下載 ✓');
       else msg('結果卡產生失敗，可以換一種卡片樣式再試，或用『複製文字』分享。', true);
@@ -5916,11 +6015,11 @@ var PKPreferences = (function () {
   }
   $('shareCarousel').addEventListener('scroll',function () {
     var rail=this;
-    if (!$('vCard').classList.contains('on')) return;
+    if (!$('vChamp').classList.contains('on')) return;
     setCardBusy(true);
     clearTimeout(shareScrollTimer);
     shareScrollTimer=setTimeout(function () {
-      if (!$('vCard').classList.contains('on') || !game || !game.done()) return;
+      if (!$('vChamp').classList.contains('on') || !game || !game.done()) return;
       var slides=rail.querySelectorAll('.share-slide'),center=rail.scrollLeft+rail.clientWidth/2;
       var nearest=0,distance=Infinity;
       Array.from(slides).forEach(function (s,i) {
@@ -5945,12 +6044,10 @@ var PKPreferences = (function () {
     var index=SHARE_PAGES.findIndex(function (p) { return p.key===slide.dataset.share; });
     if (index!==currentShareIndex()) { selectSharePage(index); alignShareCarousel(); }
   });
-  if (typeof window!=='undefined') window.addEventListener('resize',function () { if ($('vCard').classList.contains('on')) alignShareCarousel(); });
+  if (typeof window!=='undefined') window.addEventListener('resize',function () { if ($('vChamp').classList.contains('on')) alignShareCarousel(); });
   // ▲ 海報往上＝看海報下面多一點（位置加 5%）；▼ 海報往下＝回頭看上面（減 5%）。範圍 0～cardPosMax。
   $('posUp').addEventListener('click', function () { cardPosY = Math.min(cardPosMax, Math.round((cardPosY + POS_STEP) * 100) / 100); renderCard(); });
   $('posDown').addEventListener('click', function () { cardPosY = Math.max(0, Math.round((cardPosY - POS_STEP) * 100) / 100); renderCard(); });
-  $('kBack').addEventListener('click', function () { show('vChamp'); });
-  $('kOther').addEventListener('click', leaveToHome);
 
   /* ---------- 7. 分享 ---------- */
   function shareText() {
@@ -6382,11 +6479,11 @@ var PKPreferences = (function () {
         top: leaders.map(function (e, i) { return { title: e.title, pct: [40, 25, 15][i], mine: e.seed === winner.seed }; }) };
     } else previewCardStats = { mode: 'off' };
     var previewNote = el('p', 'sm err', '本機預覽：統計是示範資料，這一局不送票、不計瀏覽次數。');
-    $('vCard').insertBefore(previewNote, $('vCard').firstChild);
+    $('vChamp').insertBefore(previewNote, $('vChamp').firstChild);
     showChampion();
     renderCard();
     fbResultPool();
-    show('vCard');
+    show('vChamp');
   }
 })();
 </script>
