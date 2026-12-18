@@ -2863,160 +2863,268 @@ window.PK_TAGS = {
     "懸疑驚悚",
     "科幻奇幻"
    ]
+  },
+  "f2c189108bc": {
+   "region": "歐美",
+   "genres": [
+    "懸疑驚悚",
+    "劇情"
+   ]
+  },
+  "f977d16e090": {
+   "region": "中港",
+   "genres": [
+    "動作冒險",
+    "懸疑驚悚"
+   ]
+  },
+  "f8a74507681": {
+   "region": "中港",
+   "genres": [
+    "劇情",
+    "科幻奇幻"
+   ]
+  },
+  "f70d5afb9ee": {
+   "region": "台灣",
+   "genres": [
+    "劇情"
+   ]
+  },
+  "f249abd8802": {
+   "region": "韓國",
+   "genres": [
+    "喜劇愛情",
+    "劇情"
+   ]
+  },
+  "fe7909e4337": {
+   "region": "歐美",
+   "genres": [
+    "劇情",
+    "懸疑驚悚"
+   ]
+  },
+  "f9ebdcf4406": {
+   "region": "歐美",
+   "genres": [
+    "喜劇愛情",
+    "劇情"
+   ]
+  },
+  "f8a95142df7": {
+   "region": "歐美",
+   "genres": [
+    "劇情",
+    "喜劇愛情"
+   ]
+  },
+  "fdac38828d3": {
+   "region": "歐美",
+   "genres": [
+    "劇情",
+    "喜劇愛情"
+   ]
+  },
+  "f2877eb757e": {
+   "region": "歐美",
+   "genres": [
+    "恐怖",
+    "喜劇愛情"
+   ]
+  },
+  "ff5ac197c3e": {
+   "region": "歐美",
+   "genres": [
+    "喜劇愛情"
+   ]
+  },
+  "f79d0677330": {
+   "region": "其他",
+   "genres": [
+    "劇情",
+    "動作冒險"
+   ]
+  },
+  "fbbe2f451e7": {
+   "region": "歐美",
+   "genres": [
+    "劇情",
+    "喜劇愛情",
+    "懸疑驚悚"
+   ]
+  },
+  "f3ae243b1b4": {
+   "region": "歐美",
+   "genres": [
+    "喜劇愛情",
+    "劇情"
+   ]
+  },
+  "fd93dd1edec": {
+   "region": "歐美",
+   "genres": [
+    "劇情"
+   ]
+  },
+  "f0a9d7b7a64": {
+   "region": "歐美",
+   "genres": [
+    "紀錄片",
+    "劇情"
+   ]
   }
  },
- "source": "地區依場次與片單國別，類型依 TMDB 類型對照（2026-12-08 查），少數人工補"
-};
-
-// 擂台分享卡的人格敘述：溫馨共鳴路線；與結果頁共用同一套人格骨架。
-window.PK_TAGS.share_persona = {
+ "source": "地區依場次與片單國別，類型依 TMDB 類型對照（2026-12-08 查），少數人工補",
+ "share_persona": {
   "profiles": {
-    "tw": "看到熟悉的街景跟口音特別有親切感，只要台灣有好作品上映，總想買張票進戲院支持。",
-    "horror": "喜歡跟著緊繃的氣氛屏住呼吸，享受那種心跳加速、又忍不住想繼續看下去的刺激感。",
-    "anime": "喜歡在戲院裡看作畫張力、聽配樂包圍的感覺，好動畫在大銀幕上看特別容易被觸動。",
-    "arthouse": "喜歡有餘韻的作品，散場後還會回想某個鏡頭或一句台詞，慢慢消化故事留下的後勁。",
-    "spectacle": "進電影院就想把日常暫時關在門外，節奏明快、畫面震撼的作品，最能讓你全心投入。",
-    "thriller": "特別著迷於層層鋪陳的伏筆與緊繃的節奏，一路跟著線索推敲接下來會怎麼發展。",
-    "drama": "最能打動你的永遠是人與人的連結，一段真誠的對話或細膩的情感轉折，就足以讓你記很久。",
-    "explorer": "從商業大片到小品佳作都能找到樂趣，只要故事說得好，什麼類型都願意給它一個機會。",
-    "anime:series": "換季看新番表已經成了一種儀式感，跟著喜歡的角色一週一週推進，是很療癒的日常陪伴。",
-    "thriller:series": "最愛那種每集結尾都留懸念的節奏，不論哪一國的劇，只要夠緊張、夠有張力就會想一直追下去。",
-    "world:series": "喜歡走進一套全新的規則與冒險裡，跟著角色跨季成長、看著伏筆慢慢回收，特別有成就感。",
-    "comfort:series": "忙碌一天後，打開一部讓人會心一笑或心動的劇，就是最舒服的充電時光。",
-    "drama:series": "最迷戀紮實的劇本與自然的演技，看著貼近真實生活的人物慢慢展開故事，總能找到共鳴。",
-    "explorer:series": "台韓日歐美通通在你的片單裡，只要口碑好、題材對味，就能帶你開啟一段新的追劇旅程。",
-    "unseen": "今年還有好多好作品等著跟你相遇，先把這局留下的冠軍收進待看清單，有空慢慢補起吧。"
+   "tw": "看到熟悉的街景跟口音特別有親切感，只要台灣有好作品上映，總想買張票進戲院支持。",
+   "horror": "喜歡跟著緊繃的氣氛屏住呼吸，享受那種心跳加速、又忍不住想繼續看下去的刺激感。",
+   "anime": "喜歡在戲院裡看作畫張力、聽配樂包圍的感覺，好動畫在大銀幕上看特別容易被觸動。",
+   "arthouse": "喜歡有餘韻的作品，散場後還會回想某個鏡頭或一句台詞，慢慢消化故事留下的後勁。",
+   "spectacle": "進電影院就想把日常暫時關在門外，節奏明快、畫面震撼的作品，最能讓你全心投入。",
+   "thriller": "特別著迷於層層鋪陳的伏筆與緊繃的節奏，一路跟著線索推敲接下來會怎麼發展。",
+   "drama": "最能打動你的永遠是人與人的連結，一段真誠的對話或細膩的情感轉折，就足以讓你記很久。",
+   "explorer": "從商業大片到小品佳作都能找到樂趣，只要故事說得好，什麼類型都願意給它一個機會。",
+   "anime:series": "換季看新番表已經成了一種儀式感，跟著喜歡的角色一週一週推進，是很療癒的日常陪伴。",
+   "thriller:series": "最愛那種每集結尾都留懸念的節奏，不論哪一國的劇，只要夠緊張、夠有張力就會想一直追下去。",
+   "world:series": "喜歡走進一套全新的規則與冒險裡，跟著角色跨季成長、看著伏筆慢慢回收，特別有成就感。",
+   "comfort:series": "忙碌一天後，打開一部讓人會心一笑或心動的劇，就是最舒服的充電時光。",
+   "drama:series": "最迷戀紮實的劇本與自然的演技，看著貼近真實生活的人物慢慢展開故事，總能找到共鳴。",
+   "explorer:series": "台韓日歐美通通在你的片單裡，只要口碑好、題材對味，就能帶你開啟一段新的追劇旅程。",
+   "unseen": "今年還有好多好作品等著跟你相遇，先把這局留下的冠軍收進待看清單，有空慢慢補起吧。"
   },
   "depth": {
-    "deep": "除了熱門話題作，你也很常把目光留給比較小眾、有意思的好作品。",
-    "casual": "從最有共鳴的熱門作品開始慢慢拓展片單，也是一種很舒服的看片節奏。"
+   "deep": "除了熱門話題作，你也很常把目光留給比較小眾、有意思的好作品。",
+   "casual": "從最有共鳴的熱門作品開始慢慢拓展片單，也是一種很舒服的看片節奏。"
   },
   "symbols": {
-    "tw": {
-      "motif": "shield",
-      "primary": "#E8553A",
-      "accent": "#F7D548",
-      "description": "電影票與盾牌：把支持的台灣作品留下來"
-    },
-    "horror": {
-      "motif": "candle",
-      "primary": "#8E1F2F",
-      "accent": "#F7D548",
-      "description": "燭火與深色投影：跟著氣氛屏住呼吸"
-    },
-    "anime": {
-      "motif": "action",
-      "primary": "#3BA55D",
-      "accent": "#F7D548",
-      "description": "動畫畫格與星芒：大銀幕看作畫的感動"
-    },
-    "arthouse": {
-      "motif": "seat",
-      "primary": "#8E1F2F",
-      "accent": "#F29CC0",
-      "description": "影廳座椅與票根：散場後慢慢消化餘韻"
-    },
-    "spectacle": {
-      "motif": "screen",
-      "primary": "#14224F",
-      "accent": "#F7D548",
-      "description": "銀幕與放射星芒：把沉浸感放大"
-    },
-    "thriller": {
-      "motif": "loupe",
-      "primary": "#181412",
-      "accent": "#F7D548",
-      "description": "畫格與放大鏡：不放過每個伏筆與轉折"
-    },
-    "drama": {
-      "motif": "mug",
-      "primary": "#3D5A98",
-      "accent": "#F7D548",
-      "description": "熱茶與票根：留住觸動人心的片段"
-    },
-    "anime:series": {
-      "motif": "headphones",
-      "primary": "#F7D548",
-      "accent": "#3BA55D",
-      "description": "耳機與更新片單：每季都有新的期待"
-    },
-    "thriller:series": {
-      "motif": "noir",
-      "primary": "#0F5C5C",
-      "accent": "#F7D548",
-      "description": "銀幕與場記板：每集結尾都讓人欲罷不能"
-    },
-    "world:series": {
-      "motif": "orbit",
-      "primary": "#2F5BEA",
-      "accent": "#F7D548",
-      "description": "行星軌道與星芒：走進龐大的世界觀"
-    },
-    "comfort:series": {
-      "motif": "mug",
-      "primary": "#F29CC0",
-      "accent": "#F7D548",
-      "description": "熱茶與小票根：下班後最舒服的充電時光"
-    },
-    "drama:series": {
-      "motif": "home",
-      "primary": "#F3753D",
-      "accent": "#F7D548",
-      "description": "屋簷與小銀幕：貼近生活的人物共鳴"
-    },
-    "twd": {
-      "motif": "home",
-      "primary": "#F3753D",
-      "accent": "#F7D548",
-      "description": "屋簷與小銀幕：熟悉生活裡的台劇共鳴"
-    },
-    "kr": {
-      "motif": "orbit",
-      "primary": "#F29CC0",
-      "accent": "#2F5BEA",
-      "description": "行星軌道與遙控器：最合頻率的韓劇宇宙"
-    },
-    "jp": {
-      "motif": "mug",
-      "primary": "#3D5A98",
-      "accent": "#F7D548",
-      "description": "熱茶與小票根：細膩溫暖的日劇時光"
-    },
-    "cn": {
-      "motif": "scroll",
-      "primary": "#C8261F",
-      "accent": "#F7D548",
-      "description": "長卷與書籤：沉浸在長線鋪陳的故事裡"
-    },
-    "west": {
-      "motif": "noir",
-      "primary": "#0F5C5C",
-      "accent": "#F7D548",
-      "description": "天線銀幕與場記板：緊跟歐美影集節奏"
-    },
-    "explorer": {
-      "motif": "passport",
-      "primary": "#3BA55D",
-      "accent": "#F7D548",
-      "description": "護照與摺頁地圖：讓品味跨越類型邊界"
-    },
-    "explorer:series": {
-      "motif": "passport",
-      "primary": "#3BA55D",
-      "accent": "#F7D548",
-      "description": "護照與摺頁地圖：跨區追劇的探險足跡"
-    },
-    "unseen": {
-      "motif": "sprout",
-      "primary": "#5CB8E6",
-      "accent": "#3BA55D",
-      "description": "膠卷與新芽：品味還有繼續生長的空間"
-    }
+   "tw": {
+    "motif": "shield",
+    "primary": "#E8553A",
+    "accent": "#F7D548",
+    "description": "電影票與盾牌：把支持的台灣作品留下來"
+   },
+   "horror": {
+    "motif": "candle",
+    "primary": "#8E1F2F",
+    "accent": "#F7D548",
+    "description": "燭火與深色投影：跟著氣氛屏住呼吸"
+   },
+   "anime": {
+    "motif": "action",
+    "primary": "#3BA55D",
+    "accent": "#F7D548",
+    "description": "動畫畫格與星芒：大銀幕看作畫的感動"
+   },
+   "arthouse": {
+    "motif": "seat",
+    "primary": "#8E1F2F",
+    "accent": "#F29CC0",
+    "description": "影廳座椅與票根：散場後慢慢消化餘韻"
+   },
+   "spectacle": {
+    "motif": "screen",
+    "primary": "#14224F",
+    "accent": "#F7D548",
+    "description": "銀幕與放射星芒：把沉浸感放大"
+   },
+   "thriller": {
+    "motif": "loupe",
+    "primary": "#181412",
+    "accent": "#F7D548",
+    "description": "畫格與放大鏡：不放過每個伏筆與轉折"
+   },
+   "drama": {
+    "motif": "mug",
+    "primary": "#3D5A98",
+    "accent": "#F7D548",
+    "description": "熱茶與票根：留住觸動人心的片段"
+   },
+   "anime:series": {
+    "motif": "headphones",
+    "primary": "#F7D548",
+    "accent": "#3BA55D",
+    "description": "耳機與更新片單：每季都有新的期待"
+   },
+   "thriller:series": {
+    "motif": "noir",
+    "primary": "#0F5C5C",
+    "accent": "#F7D548",
+    "description": "銀幕與場記板：每集結尾都讓人欲罷不能"
+   },
+   "world:series": {
+    "motif": "orbit",
+    "primary": "#2F5BEA",
+    "accent": "#F7D548",
+    "description": "行星軌道與星芒：走進龐大的世界觀"
+   },
+   "comfort:series": {
+    "motif": "mug",
+    "primary": "#F29CC0",
+    "accent": "#F7D548",
+    "description": "熱茶與小票根：下班後最舒服的充電時光"
+   },
+   "drama:series": {
+    "motif": "home",
+    "primary": "#F3753D",
+    "accent": "#F7D548",
+    "description": "屋簷與小銀幕：貼近生活的人物共鳴"
+   },
+   "twd": {
+    "motif": "home",
+    "primary": "#F3753D",
+    "accent": "#F7D548",
+    "description": "屋簷與小銀幕：熟悉生活裡的台劇共鳴"
+   },
+   "kr": {
+    "motif": "orbit",
+    "primary": "#F29CC0",
+    "accent": "#2F5BEA",
+    "description": "行星軌道與遙控器：最合頻率的韓劇宇宙"
+   },
+   "jp": {
+    "motif": "mug",
+    "primary": "#3D5A98",
+    "accent": "#F7D548",
+    "description": "熱茶與小票根：細膩溫暖的日劇時光"
+   },
+   "cn": {
+    "motif": "scroll",
+    "primary": "#C8261F",
+    "accent": "#F7D548",
+    "description": "長卷與書籤：沉浸在長線鋪陳的故事裡"
+   },
+   "west": {
+    "motif": "noir",
+    "primary": "#0F5C5C",
+    "accent": "#F7D548",
+    "description": "天線銀幕與場記板：緊跟歐美影集節奏"
+   },
+   "explorer": {
+    "motif": "passport",
+    "primary": "#3BA55D",
+    "accent": "#F7D548",
+    "description": "護照與摺頁地圖：讓品味跨越類型邊界"
+   },
+   "explorer:series": {
+    "motif": "passport",
+    "primary": "#3BA55D",
+    "accent": "#F7D548",
+    "description": "護照與摺頁地圖：跨區追劇的探險足跡"
+   },
+   "unseen": {
+    "motif": "sprout",
+    "primary": "#5CB8E6",
+    "accent": "#3BA55D",
+    "description": "膠卷與新芽：品味還有繼續生長的空間"
+   }
   },
   "versions": {
-    "a": "人格名片",
-    "b": "冠軍珍藏",
-    "c": "品味解析",
-    "d": "選擇足跡"
+   "a": "人格名片",
+   "b": "冠軍珍藏",
+   "c": "品味解析",
+   "d": "選擇足跡"
   }
+ }
 };
