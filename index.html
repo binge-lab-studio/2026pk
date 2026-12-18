@@ -19,8 +19,8 @@
 <script src="data/tmdb.js?v=20261212top4"></script>
 <!-- 擂台／分級大池用的地區與類型標籤；改標籤時 ?v= 也要改 -->
 <script src="data/tags.js?v=20261215seedsd"></script>
-<!-- 電影擂台出場權重（依真實「沒看過」率）；改權重時 ?v= 也要改 -->
-<script src="data/seen.js?v=20261217a"></script>
+<!-- 擂台出題參考（真實勝負強度與看過率）；更新時 ?v= 也要改 -->
+<script src="data/love.js?v=20261218a"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-vote">
 var PK_LOCAL_PREVIEW = (function () {
@@ -2068,170 +2068,137 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       var pf = fame.get(e) || 0, gf = globalFame.has(e) ? globalFame.get(e) : pf;
       return gw ? pf * (1 - gw) + gf * gw : pf;
     }
-    // 2026-12-15 依真實出現率再放寬：開場約四成（仍偏大家認得的片）、中段約四成五，讓同類的片輪流上台。
-    // 依池子規模動態放大抽樣視窗（避免 32 部大池被小 topK 卡死），並微降雙棲片在第一段的重複壟斷。
-    function poolTopK(g, baseK, ratio) {
-      return Math.max(baseK, Math.round(((g && g.members ? g.members.length : 16)) * (ratio || .25)));
+    // ---------- 出題（2026-12-18 v3「看過又在乎」固定 12 場）----------
+    // 每部片估兩個值，每次點選後重算：seen＝這位玩家看過的機率，care＝他在乎的程度。
+    //   看過：按「沒看過」＝沒看過；上台後分出勝負＝多半看過（落敗權重較低，因為可能是沒看過卻直接留擂主）。
+    //   在乎：只看對戰勝負；「沒看過」不當成不喜歡。輸給強擂主不會重扣同類片（另有單片項吸收）。
+    // 兩者都從知名度／真實紀錄起步，再依同類、題材、地區、平台的反應修正，所以沒出過的片也能推估。
+    // 節奏：先讓每類代表作上台 → 中段約八成打興趣、兩成試探 → 最後 4 場把保留的王牌由弱到強放出來。
+    var HEAT_OPEN = 0.9, HEAT_MID = 1, SEEN_W = 3, CARE_W = 1.6, ACE_J = 1.5, CARE_K = 0.5, EXP = 5, FINALE = 4, featCache = new Map();
+    // 已上映的年度話題大片（復仇者聯盟、沙丘）維持熱門，不套用剛上映扣分。
+    var HOT_NEW = { f7f96eae0be: 1, fe617d3327a: 1 };
+    function feats(e) {
+      var f = featCache.get(e); if (f) return f;
+      var gs = gid(e), t = (opts.tags || (root.PK_TAGS && root.PK_TAGS.films) || {})[e.film_id] || {}, gn = genresOf(e).slice(0, 3), p = category === 'series' ? soloPlat(e) : null;
+      f = gs.map(function (id) { return ['g:' + id, 1 / Math.sqrt(gs.length)]; })
+        .concat(gn.map(function (x) { return ['t:' + x, .7 / Math.sqrt(gn.length)]; }));
+      if (t.region) f.push(['r:' + t.region, .5]);
+      if (p) f.push(['p:' + p, .7]);
+      featCache.set(e, f); return f;
     }
-    // 同時屬於兩類的片（例：好萊塢＋恐怖），每局只隨機歸一類出題，避免有兩倍的抽中機會；計分仍算兩類。
-    function homeOf(e) { var gs = groupOf.get(e) || []; return gs.length < 2 ? gs[0] : gs[Math.floor(rnd('home' + e.film_id) * gs.length)]; }
-    // 入圍名單裡抽一部：沒看過率高的片權重較低（data/seen.js；沒列到＝1），不會完全不出。沒有權重檔時等同原本的平均抽。
-    var weightOf = opts.weights || root.PK_ARENA_WEIGHT || {};
-    function drawFrom(top, key) {
-      var ws = top.map(function (e) { var v = weightOf[e.film_id]; return typeof v === 'number' && v > 0 ? v : 1; });
-      var at = rnd(key) * ws.reduce(function (a, b) { return a + b; }, 0);
-      for (var i = 0; i < top.length; i++) { at -= ws[i]; if (at < 0) return top[i]; }
-      return top[top.length - 1];
-    }
-    // 從某池挑：target＝想要的知名度（1 最知名），在最接近 target 的前 topK 部裡依種子抽一部。
-    function pickFrom(g, target, key, want, opts) {
-      var left = remaining().filter(function (e) { return g.members.indexOf(e) >= 0; });
-      if (!left.length) return null;
-      var own = left.filter(function (e) { return homeOf(e) === g; }); if (own.length) left = own;   // 這類只剩借來的片時才放行
-      if (want) { var w = left.filter(want); if (w.length) left = w; }   // 有指定子類（如藝術恐怖）就先從子類挑
-      var gw = opts && typeof opts.gw === 'number' ? opts.gw : 0;
-      var topK = opts && opts.topK > 0 ? opts.topK : poolTopK(g, 5, .44);
-      var singleGroupFirst = opts && opts.preferExclusive;
-      var nope = function (e) { return category === 'series' && unsubscribed(e) ? 1 : 0; };   // 推斷沒訂的平台，後面少出它的劇
-      var multiPenalty = function (e) { return singleGroupFirst && (groupOf.get(e) || []).length > 1 ? .06 : 0; };
-      left.sort(function (a, b) {
-        return nope(a) - nope(b)
-          || (Math.abs(blendedFame(a, gw) - target) + multiPenalty(a)) - (Math.abs(blendedFame(b, gw) - target) + multiPenalty(b))
-          || rnd(key + a.film_id) - rnd(key + b.film_id);
-      });
-      var top = left.slice(0, Math.min(topK, left.length));
-      return drawFrom(top, key + ':pick');
-    }
-    // 連跳救場：依使用者已展現的池子偏好加權全大池知名度，避開剛連跳的池子，優先拉出台灣大眾最有感的強片。
-    function pickRescue(key, avoidGids, sc) {
-      var left = remaining();
-      if (!left.length) return null;
-      var nope = function (e) { return category === 'series' && unsubscribed(e) ? 1 : 0; };
-      var avoidSet = avoidGids && avoidGids.length ? new Set(avoidGids) : null;
-      if (avoidSet) {
-        var filtered = left.filter(function (e) { return !gid(e).some(function (id) { return avoidSet.has(id); }); });
-        if (filtered.length) left = filtered;
-      }
-      var scoreMap = new Map();
-      left.forEach(function (e) {
-        var gf = globalFame.has(e) ? globalFame.get(e) : (fame.get(e) || 0);
-        var pf = fame.get(e) || 0;
-        var gBonus = Math.max.apply(null, (groupOf.get(e) || []).map(function (g) { return Math.max(0, sc[g.id] || 0); }).concat([0]));
-        scoreMap.set(e, gf * .6 + pf * .3 + Math.min(.3, gBonus * .1));
-      });
-      left.sort(function (a, b) { return nope(a) - nope(b) || scoreMap.get(b) - scoreMap.get(a) || rnd(key + a.film_id) - rnd(key + b.film_id); });
-      var top = left.slice(0, Math.min(6, left.length));
-      return drawFrom(top, key + ':rescue');
-    }
-    var STAGE1 = 0, playedActions = [];
-    function firstPair() {
-      // 開場：依開場答案排池子（同分隨機），取前兩池各一部代表作（放寬 topK 並微降雙棲片壟斷，留部分王牌給壓軸）。
-      var gs = groups.slice().sort(function (a, b) { return prior(b) - prior(a) || rnd('o' + a.id) - rnd('o' + b.id); });
-      var a = pickFrom(gs[0], .90, 'f0', null, { gw: .35, topK: poolTopK(gs[0], 6, .40), preferExclusive: true }); used.add(a);
-      var g1 = gs.find(function (g) { return g !== gs[0] && g.members.indexOf(a) < 0; }) || gs[1];
-      var b = pickFrom(g1, .90, 'f1', null, { gw: .35, topK: poolTopK(g1, 6, .40), preferExclusive: true });
-      used.delete(a);
-      return [a, b];
-    }
-    function nextChallenger() {
-      var left = remaining();
-      if (!left.length) return null;
-      var match = records.length + 1, key = 'm' + match + 's' + skipped.length;
-      var seen = seenGroups(), unseen = groups.filter(function (g) { return !seen[g.id]; });
-      var hgroups = gid(holder);
-      // 注意：replay 重播時只能看「截至目前這一步」的 playedActions，絕不能偷看未來 actions，否則過往出題順序會被改寫造成重複出題！
-      var consecSkips = 0;
-      for (var ai = playedActions.length - 1; ai >= 0 && playedActions[ai].type === 'skip'; ai--) consecSkips++;
-      var recentSkipGids = [];
-      for (var si = Math.max(0, skipped.length - Math.min(consecSkips, 3)); si < skipped.length; si++) {
-        gid(skipped[si]).forEach(function (id) { if (recentSkipGids.indexOf(id) < 0) recentSkipGids.push(id); });
-      }
-      var lastSkipGid = skipped.length ? (gid(skipped[skipped.length - 1])[0] || null) : null;
-      // 第一段：還有池子沒上台就輪到它（依開場答案優先），放寬代表作抽樣視窗。
-      if (unseen.length) {
-        unseen.sort(function (a, b) { return prior(b) - prior(a) || rnd(key + a.id) - rnd(key + b.id); });
-        for (var u = 0; u < unseen.length; u++) {
-          var ug = unseen[u];
-          var c0 = pickFrom(ug, .90, key, null, { gw: .35, topK: poolTopK(ug, 6, .40), preferExclusive: true });
-          if (c0) return c0;
-        }
-      }
-      if (!STAGE1) STAGE1 = records.length;
-      var sc = groupScores(), cnt = groupScores.n;
-      var rank = rankedGroups(), lead = rank[0], second = rank.find(function (g) { return g !== lead; });
-      var stage2 = Math.max(1, match - STAGE1), togo = Math.min(maxMatches - records.length, left.length);
-      var winsByG = {}, lossesByG = {}, skipsByG = {};
-      groups.forEach(function (g) { winsByG[g.id] = 0; lossesByG[g.id] = 0; skipsByG[g.id] = 0; });
-      records.forEach(function (r) {
-        gid(r.winner).forEach(function (id) { winsByG[id]++; });
-        gid(r.loser).forEach(function (id) { lossesByG[id]++; });
-      });
-      skipped.forEach(function (e) { gid(e).forEach(function (id) { skipsByG[id]++; }); });
-      var leadSkips = skipsByG[lead.id] || 0, leadWins = winsByG[lead.id] || 0;
-      var recentSkips = playedActions.slice(-3).filter(function (a) { return a.type === 'skip'; }).length;
-      // 連跳 3 次以上啟動「國民片救場」，避開剛連跳的池子，避免玩家連按沒看過產生挫敗感。
-      if (consecSkips >= 3) {
-        var r0 = pickRescue(key, recentSkipGids, sc);
-        if (r0) return r0;
-      }
-      var target, g, pickOpts = null;
-      var closeRival = !!(second && sc[second.id] > 0 && sc[second.id] >= sc[lead.id] * .6 && winsByG[second.id] >= 2 && (skipsByG[second.id] || 0) < 2);
-      // 動態深挖（主池深挖與外池冷宮全滿時共用）：有勝場慢慢往下探，保底降到 .03 讓 32 部大池池底也能登場。
-      function setupDeepDive() {
-        var leadRecentSkip = lastSkipGid === lead.id && consecSkips >= 2;
-        var fallbackSecond = second && (leadRecentSkip || (leadSkips >= 2 && leadWins <= leadSkips));
-        g = fallbackSecond ? second : lead;
-        var baseTarget = .82 - depthPref() * .16 - Math.min(leadWins, 7) * .10;
-        if (consecSkips >= 1) baseTarget += consecSkips * .25;
-        else if (recentSkips >= 1) baseTarget += recentSkips * .15;
-        var floor = (depthPref() === 0 && leadWins < 3) ? .38 : .03;
-        target = Math.max(floor, Math.min(1, fallbackSecond ? Math.max(.80, baseTarget) : baseTarget));
-        pickOpts = { gw: fallbackSecond ? .35 : .08, topK: poolTopK(g, 5, .44) };
-      }
-      // 最後 2 場神仙打架：第二池真的緊咬（closeRival）才打跨池準決賽／決賽；否則最後 2 場全出主池剩餘最大王牌。
-      if (togo <= 2) {
-        if (closeRival) {
-          g = hgroups.indexOf(lead.id) >= 0 ? second : lead;
-          target = togo === 1 ? 1 : .95;
-        } else {
-          g = lead;
-          target = togo === 1 ? 1 : ((depthPref() === 2 && leadSkips === 0 && consecSkips === 0) ? .88 : .96);
-        }
-        if (lastSkipGid === lead.id && consecSkips >= 2 && second && g === lead) { g = second; target = 1; }
-        pickOpts = { gw: .2, topK: poolTopK(g, 5, .28) };   // 壓軸從前段強片裡抽，不再固定同三部
-      } else if (stage2 % 3 === 0) {
-        // 中段節奏 2:1（2 場主池深挖 ↔ 1 場外池交叉驗證）：
-        // 真・冷宮放行：外池只輸 1 次不進冷宮；若 0 勝且被測了 ≥2 次（敗+跳 ≥2）或被跳過 ≥2 次則進冷宮；warm 全空就回到主池深挖。
-        var rival = { twd: 'cn', cn: 'twd' }[lead.id], shown = order.filter(function (e) { return gid(e).indexOf(rival) >= 0; }).length;
-        var others = groups.filter(function (x) { return x !== lead && hgroups.indexOf(x.id) < 0 && !(x.id === rival && shown >= 2); });
-        var warm = others.filter(function (x) {
-          return !(skipsByG[x.id] >= 2 || (winsByG[x.id] === 0 && (lossesByG[x.id] + skipsByG[x.id]) >= 2));
+    // 大眾認識度：全池為主、類內為輔。
+    function known(e) { return blendedFame(e, .6); }
+    function sig(x) { return 1 / (1 + Math.exp(-x)); }
+    // 小型邏輯迴歸（含收縮）：obs＝{x:[[特徵,值]], base, y, w}；回傳各特徵權重。資料少時自動貼近 0。
+    function fit(obs, lambda) {
+      var w = {}, h = {};
+      obs.forEach(function (o) { var F = o.x.reduce(function (s, f) { return s + Math.abs(f[1]); }, 0); o.x.forEach(function (f) { w[f[0]] = 0; h[f[0]] = (h[f[0]] || lambda) + .25 * o.w * Math.abs(f[1]) * F; }); });
+      for (var it = 0; it < 30; it++) {
+        var g = {}; Object.keys(w).forEach(function (k) { g[k] = -lambda * w[k]; });
+        obs.forEach(function (o) {
+          var z = o.base; o.x.forEach(function (f) { z += w[f[0]] * f[1]; });
+          var d = o.w * (o.y - sig(z)); o.x.forEach(function (f) { g[f[0]] += d * f[1]; });
         });
-        if (warm.length) {
-          // 輕扣分聚焦第二喜好：優先測有好感的第 2、第 3 池，不硬湊冷門第 5 池。
-          var s2Count = {}; groups.forEach(function (x) { s2Count[x.id] = 0; });
-          records.slice(STAGE1).forEach(function (r) { gid(r.challenger).forEach(function (id) { s2Count[id] = (s2Count[id] || 0) + 1; }); });
-          var chosenOther = warm.reduce(function (b, x) {
-            var v = sc[x.id] + .60 / Math.sqrt(cnt[x.id]) - (s2Count[x.id] || 0) * .30 + rnd(key + x.id) * .15;
-            return !b || v > b.v ? { g: x, v: v } : b;
-          }, null);
-          g = chosenOther ? chosenOther.g : second;
-          target = recentSkips >= 1 ? .94 : .82;
-          pickOpts = { gw: .35, topK: poolTopK(g, 5, .44) };
-        } else {
-          setupDeepDive();
-        }
-      } else {
-        setupDeepDive();
+        Object.keys(w).forEach(function (k) { w[k] += g[k] / h[k]; });
       }
-      var c = pickFrom(g, target, key, null, pickOpts);
-      if (c) return c;
-      for (var k = 0; k < rank.length; k++) { c = pickFrom(rank[k], target, key + k, null, { gw: .25, topK: poolTopK(rank[k], 5, .44) }); if (c) return c; }
-      return left[Math.floor(rnd(key + 'any') * left.length)];
+      return w;
+    }
+    function dot(w, x) { return x.reduce(function (s, f) { return s + (w[f[0]] || 0) * f[1]; }, 0); }
+    // 上映日：還沒上映的幾乎不可能看過；剛上映且尚無真實看過紀錄的作品略降，熱門大片豁免。
+    var today = opts.today ? new Date(opts.today) : new Date();
+    function freshness(e) {
+      if (HOT_NEW[e.film_id]) return 0;
+      var d = /^\d{4}-\d{2}-\d{2}$/.test(e.release || '') ? (today - new Date(e.release + 'T00:00:00+08:00')) / 864e5 : 999;
+      return d < 0 ? -6 : -1.2 * Math.exp(-d / 10);
+    }
+    function seenBase(e) {
+      var boost = Math.max.apply(null, groupOf.get(e).map(prior));
+      var sv = (opts.seenRate || root.PK_SEEN || {})[e.film_id];   // 真實「沒看過」紀錄估出的看過率；沒有資料才用知名度＋上映日推估
+      var base = typeof sv === 'number' ? sv : (freshness(e) - 1.5 + 3 * known(e));
+      return base + (depthPref() - 1) * .4 + boost * .4;
+    }
+    function careBase(e) { var lv = (opts.love || root.PK_LOVE || {})[e.film_id]; return CARE_K * (typeof lv === 'number' ? lv : known(e) - .7) + .3 * Math.max.apply(null, groupOf.get(e).map(prior)); }
+    function readPlayer() {
+      var so = [], co = [], one = [['all', 1]];
+      skipped.forEach(function (e) { so.push({ x: one.concat(feats(e)), base: seenBase(e), y: 0, w: 1 }); });
+      var met = new Map();
+      records.forEach(function (r) { [r.winner, r.loser].forEach(function (e) { met.set(e, Math.max(met.get(e) || 0, e === r.winner ? 1 : .6)); }); });
+      met.forEach(function (w, e) { so.push({ x: one.concat(feats(e)), base: seenBase(e), y: 1, w: w }); });
+      records.forEach(function (r) {
+        var x = feats(r.winner).concat(feats(r.loser).map(function (f) { return [f[0], -f[1]]; }), [['e:' + r.winner.film_id, 1], ['e:' + r.loser.film_id, -1]]);
+        co.push({ x: x, base: careBase(r.winner) - careBase(r.loser), y: 1, w: 1 });
+      });
+      var sw = fit(so, .5), cw = fit(co, .8);
+      return {
+        seen: function (e) { return sig(seenBase(e) + (sw.all || 0) + dot(sw, feats(e))); },
+        care: function (e) { return careBase(e) + dot(cw, feats(e)); }
+      };
+    }
+    // 帶種子的抽籤：分數高的較常中，但不會每局都同一部。heat 越大越隨機。
+    function lottery(list, score, key, heat) {
+      var best = null, bv = -Infinity;
+      list.forEach(function (e) {
+        var u = Math.min(.999999, Math.max(1e-6, rnd(key + ':' + e.film_id))), v = score(e) - heat * Math.log(-Math.log(u));
+        if (v > bv) { bv = v; best = e; }
+      });
+      return best;
+    }
+    var playedActions = [];
+    function firstPair() {
+      // 開場：依開場答案排池子（同分隨機），取前兩池各一部大家最可能看過的片。
+      var P = readPlayer();
+      var gs = groups.slice().sort(function (a, b) { return prior(b) - prior(a) || rnd('o' + a.id) - rnd('o' + b.id); });
+      var opener = function (g, not, key) {
+        var pool0 = g.members.filter(function (e) { return e !== not && (!not || gid(not).indexOf(g.id) < 0); });
+        return lottery(pool0, function (e) { return 2 * SEEN_W * Math.log(P.seen(e) + .02) - ((groupOf.get(e) || []).length > 1 ? .7 : 0); }, key, HEAT_OPEN);
+      };
+      var a = opener(gs[0], null, 'f0'), b = null;
+      for (var i = 1; i < gs.length && !b; i++) b = opener(gs[i], a, 'f1');
+      return [a, b || candidates.find(function (e) { return e !== a; })];
+    }
+    // 重播時只看「截至目前這一步」的紀錄，絕不能偷看未來 actions，否則過往出題會被改寫。
+    function nextChallenger() {
+      var left = remaining(); if (!left.length) return null;
+      var key = 'm' + records.length + 's' + skipped.length, togo = maxMatches - records.length, seen = seenGroups();
+      var P = readPlayer(), ps = new Map(), cs = new Map();
+      left.forEach(function (e) { ps.set(e, P.seen(e) * (category === 'series' && unsubscribed(e) ? .5 : 1)); cs.set(e, P.care(e)); });
+      var run = 0; for (var i = playedActions.length - 1; i >= 0 && playedActions[i].type === 'skip'; i--) run++;
+      // 連按沒看過越多次，越只挑「看過」把握高的。
+      var ls = function (e) { return Math.log(ps.get(e) + .02) * (SEEN_W + Math.min(run, 4) * .5); };
+      var twin = function (e) { return (groupOf.get(e) || []).length > 1 ? .5 : 0; };   // 雙類型片有兩次機會，略扣回來
+      var fresh = groups.filter(function (g) { return !seen[g.id] && left.some(function (e) { return g.members.indexOf(e) >= 0; }); });
+      if (fresh.length && run < 3 && togo > FINALE) {
+        fresh.sort(function (a, b) { return prior(b) - prior(a) || rnd(key + a.id) - rnd(key + b.id); });
+        return lottery(left.filter(function (e) { return fresh[0].members.indexOf(e) >= 0; }), function (e) { return 2 * ls(e) - twin(e); }, key, HEAT_OPEN);
+      }
+      var power = function (e) { return ls(e) + CARE_W * cs.get(e); };
+      // 王牌：先以適中隨機挑出本局前 FINALE 張王牌（不同局有變化），進入壓軸時再純依 power 由弱到強出場。
+      var aces = left.slice().sort(function (a, b) { return (power(b) + ACE_J * rnd('ace' + b.film_id)) - (power(a) + ACE_J * rnd('ace' + a.film_id)); });
+      if (togo <= FINALE) {
+        var pack = aces.slice(0, Math.min(togo, aces.length)).sort(function (a, b) { return power(b) - power(a); });
+        return pack[pack.length - 1];
+      }
+      var keep = new Set(run >= 3 ? [] : aces.slice(0, FINALE)), mid = left.filter(function (e) { return !keep.has(e); });
+      if (!mid.length) mid = left;
+      // 試探：固定間隔出一部「目前領先類型以外、上台最少」的類型，避免太早把人鎖死在同一類。
+      if (run === 0 && records.length % EXP === 0) {
+        var lead = rankedGroups()[0], cnt = {}; groups.forEach(function (g) { cnt[g.id] = 0; });
+        order.forEach(function (e) { gid(e).forEach(function (id) { cnt[id]++; }); });
+        var probe = mid.filter(function (e) { return gid(e).indexOf(lead.id) < 0; });
+        if (probe.length) return lottery(probe, function (e) { return 2 * ls(e) - .5 * Math.min.apply(null, gid(e).map(function (id) { return cnt[id]; })) - twin(e); }, key, HEAT_MID);
+      }
+      return lottery(mid, function (e) { return power(e) - twin(e); }, key, HEAT_MID);
+    }
+    // 每次點選都會從頭重播；同一串操作的出題結果固定，記起來就不必重算。
+    var dealt = new Map();
+    function nextOnce() {
+      var k = JSON.stringify(answers) + playedActions.map(function (a) { return a.type === 'skip' ? '-' : a.entry.film_id; }).join();
+      if (!dealt.has(k)) dealt.set(k, nextChallenger());
+      return dealt.get(k);
     }
     function replay() {
       records = []; skipped = []; streak = 0; playedActions = [];
-      if (adaptive) { used = new Set(); STAGE1 = 0; order = firstPair(); used = new Set(order); }
+      if (adaptive) { used = new Set(); order = firstPair(); used = new Set(order); }
       else used = new Set(order.slice(0, 2));
       holder = order[0];
       var slot = 1;
@@ -2245,7 +2212,7 @@ if (typeof module !== 'undefined') module.exports = PKTags;
           streak = swapped ? 1 : streak + 1; holder = winner;
         }
         slot++;
-        if (adaptive && order.length <= slot && records.length < maxMatches) { var n = nextChallenger(); if (n) { order.push(n); used.add(n); } }
+        if (adaptive && order.length <= slot && records.length < maxMatches) { var n = nextOnce(); if (n) { order.push(n); used.add(n); } }
       });
     }
     replay();
@@ -2877,7 +2844,7 @@ var PKTier = (function () {
    擂台：PKArena 吃整個大池，maxMatches＝ARENA_ROUNDS 場打滿就結束（大池在 PK_TMDB.adaptive_pools 時自適應出題）。 */
 var PKBig = (function () {
   'use strict';
-  var ARENA_ROUNDS = 15, cache = {};
+  var ARENA_ROUNDS = 12, cache = {};
   var NAMES = { film: '2026 全部電影', series: '2026 全部影集' };
   function norm(t) { return String(t || '').replace(/\s+/g, ''); }
   function pool(D, category, opts) {
@@ -2935,7 +2902,7 @@ var PKPreferences = (function () {
     var skips=complete&&kind==='arena'&&pool.big?(subject.result().skipped||[]).map(function(e){return e.film_id;}):null;
     return {state:state,payload:{schema:1,id:state.id,revision:0,pool:pool.id,version:String(pool.lineup_version||D.lineup_version),mode:kind,
       order:data?data.order:kind==='tier'?subject.entries.map(function(e){return e.film_id;}):kind==='visit'?pool.entries.map(function(e){return e.film_id;}):subject.order().map(function(e){return e.film_id;}),
-      events:state.events.slice(),result:complete?(kind==='tier'?{rows:subject.rows.map(function(row){return row.map(function(id){return subject.entries[id].film_id;});})}:data.result):null,...(persona?{persona:persona}:{}),...(persona&&state.fit?{persona_fit:state.fit}:{}),...(skips?{skips:skips}:{}),...(!complete&&state.left?{left:state.left}:{})}};
+      events:state.events.slice(),result:complete?(kind==='tier'?{rows:subject.rows.map(function(row){return row.map(function(id){return subject.entries[id].film_id;});})}:data.result):null,...(persona?{persona:persona}:{}),...(persona&&state.fit?{persona_fit:state.fit}:{}),...(skips?{skips:skips}:{}),...(skips&&persona?{taste:1}:{}),...(!complete&&state.left?{left:state.left}:{})}};
   }
   function post(D,payload){
     return new Promise(function(resolve){
@@ -6100,7 +6067,7 @@ var PKPreferences = (function () {
     // 文字依 data/pools.js 的開關決定：開關關著就不能說有送資料，開著就不能說「不會傳到任何地方」。
     var items = ['不用登入，不要求填寫姓名或 email。'];
     if(PKPreferences.enabled(D)){
-      items.push('完成遊戲或製作分級分享圖時，會送出類別、片單版本、作品編號、對戰結果或分級；擂台另送出按過「沒看過」的作品，以及這局得到的觀影人格類型；若你回答「這個人格像你嗎？」也會送出答案，用來檢查人格判定是否準確。對戰沒打完就離開或切到別的畫面時，會送出停在第幾題，用來改善賽制長度，回來打完就會取消這筆。開始、完成、製圖、下載與點分享另計操作次數。每局使用隨機結果編號，不用來跨局辨識玩家。完整結果保留約24小時供去重與分級更新，逾期由每小時清理移除；保留作品彙總及去重收據，用於本站統計與影視偏好分析。未分類不視為負評，操作次數不是人數或實際社群分享量。');
+      items.push('完成遊戲或製作分級分享圖時，會送出類別、片單版本、作品編號、對戰結果或分級；擂台另送出按過「沒看過」的作品，以及這局得到的觀影人格類型（會和作品一起做匿名加總，例如「某類型玩家有多少人沒看過這部」）；若你回答「這個人格像你嗎？」也會送出答案，用來檢查人格判定是否準確。對戰沒打完就離開或切到別的畫面時，會送出停在第幾題，用來改善賽制長度，回來打完就會取消這筆。開始、完成、製圖、下載與點分享另計操作次數。每局使用隨機結果編號，不用來跨局辨識玩家。完整結果保留約24小時供去重與分級更新，逾期由每小時清理移除；保留作品彙總及去重收據，用於本站統計與影視偏好分析。未分類不視為負評，操作次數不是人數或實際社群分享量。');
     } else if (!V.collect && !V.suggest) {
       items.push('逐場對戰的選擇只留在分頁記憶體，不會送出。每類最新冠軍另外保存在這個瀏覽器，讓你下次回來繼續累積合輯，不會因此額外上傳。');
     } else {
