@@ -15,10 +15,10 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261218feedback"></script>
-<script src="data/tmdb.js?v=20261218feedback"></script>
+<script src="data/pools.js?v=20261215seedsf"></script>
+<script src="data/tmdb.js?v=20261212top4"></script>
 <!-- 擂台／分級大池用的地區與類型標籤；改標籤時 ?v= 也要改 -->
-<script src="data/tags.js?v=20261218feedback"></script>
+<script src="data/tags.js?v=20261215seedsd"></script>
 <!-- 擂台出題參考（真實勝負強度與看過率）；更新時 ?v= 也要改 -->
 <script src="data/love.js?v=20261218a"></script>
 <!-- ===== 收票／建議連線（預設關閉）：全頁只有這一段會連網，tools/test_engine.js 會直接拿這段來測 ===== -->
@@ -2076,8 +2076,22 @@ if (typeof module !== 'undefined') module.exports = PKTags;
     var holder, streak, records, skipped, used;
     function remaining() { return candidates.filter(function (e) { return !used.has(e); }); }
     var qset = adaptive ? QUESTIONS[category] || [] : [];
+    var priorPoolSet = new Set((opts.priors && opts.priors.poolIds) || []);
+    var priorChampSet = new Set((opts.priors && opts.priors.champIds) || []);
+    var priorGroupBoost = {};
+    if (adaptive && (priorPoolSet.size || priorChampSet.size)) {
+      var defsById = {}; (GROUPS[category] || []).forEach(function (d) { defsById[d.id] = d; });
+      groups.forEach(function (g) {
+        var d = defsById[g.id];
+        var hitPool = d && (d.pools || []).some(function (pid) { return priorPoolSet.has(pid); });
+        var hitChamp = g.members.some(function (e) { return priorChampSet.has(e.film_id); });
+        if (hitPool) priorGroupBoost[g.id] = 1.5;
+        else if (hitChamp) priorGroupBoost[g.id] = 1.2;
+      });
+    }
+    var hasPriorBoost = Object.keys(priorGroupBoost).length > 0;
     function chosen() { return qset.map(function (q) { return q.options.find(function (o) { return o.id === answers[q.id]; }); }).filter(Boolean); }
-    function prior(g) { return chosen().reduce(function (s, o) { return s + ((o.boost || {})[g.id] || 0); }, 0); }
+    function prior(g) { return (priorGroupBoost[g.id] || 0) + chosen().reduce(function (s, o) { return s + ((o.boost || {})[g.id] || 0); }, 0); }
     function depthPref() { var d = chosen().filter(function (o) { return typeof o.depth === 'number'; })[0]; return d ? d.depth : 1; }
     // 池子分數：跨池贏 +1、輸 −1（同池互打不計分也不稀釋分母 n），沒看過 −0.5；再除以跨池出場數平滑。
     function groupScores() {
@@ -2153,9 +2167,9 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       var boost = Math.max.apply(null, groupOf.get(e).map(prior));
       var sv = (opts.seenRate || root.PK_SEEN || {})[e.film_id];   // 真實「沒看過」紀錄估出的看過率；沒有資料才用知名度＋上映日推估
       var base = typeof sv === 'number' ? sv : (freshness(e) - 1.5 + 3 * known(e));
-      return base + (depthPref() - 1) * .4 + boost * .4;
+      return base + (depthPref() - 1) * .4 + boost * .4 + (priorChampSet.has(e.film_id) ? 2.2 : 0);
     }
-    function careBase(e) { var lv = (opts.love || root.PK_LOVE || {})[e.film_id]; return CARE_K * (typeof lv === 'number' ? lv : known(e) - .7) + .3 * Math.max.apply(null, groupOf.get(e).map(prior)); }
+    function careBase(e) { var lv = (opts.love || root.PK_LOVE || {})[e.film_id]; return CARE_K * (typeof lv === 'number' ? lv : known(e) - .7) + .3 * Math.max.apply(null, groupOf.get(e).map(prior)) + (priorChampSet.has(e.film_id) ? 1.2 : 0); }
     function readPlayer() {
       var so = [], co = [], one = [['all', 1]];
       skipped.forEach(function (e) { so.push({ x: one.concat(feats(e)), base: seenBase(e), y: 0, w: 1 }); });
@@ -2205,7 +2219,8 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       var ls = function (e) { return Math.log(ps.get(e) + .02) * (SEEN_W + Math.min(run, 4) * .5); };
       var twin = function (e) { return (groupOf.get(e) || []).length > 1 ? .5 : 0; };   // 雙類型片有兩次機會，略扣回來
       var fresh = groups.filter(function (g) { return !seen[g.id] && left.some(function (e) { return g.members.indexOf(e) >= 0; }); });
-      if (fresh.length && run < 3 && togo > FINALE) {
+      var freshSkipCap = hasPriorBoost ? 2 : 3;
+      if (fresh.length && run < freshSkipCap && togo > FINALE) {
         fresh.sort(function (a, b) { return prior(b) - prior(a) || rnd(key + a.id) - rnd(key + b.id); });
         return lottery(left.filter(function (e) { return fresh[0].members.indexOf(e) >= 0; }), function (e) { return 2 * ls(e) - twin(e); }, key, HEAT_OPEN);
       }
@@ -3694,10 +3709,25 @@ var PKPreferences = (function () {
 
   /* 擂台整合：狀態只留在記憶體；選片和結果都不進收集流程。 */
   /** 擂台：直接用這一版的大池（不經過選類型與預覽），打 PKBig.ARENA_ROUNDS 場。 */
-  function arenaOpts() { return { meta: typeof PK_TMDB !== 'undefined' ? PK_TMDB : null, maxMatches: PKBig.ARENA_ROUNDS }; }
+  function arenaPriors(category) {
+    if (typeof myChampions === 'undefined' || !myChampions.slots) return null;
+    var poolIds = [], champIds = [];
+    myChampions.slots().forEach(function (s) {
+      if (!s.entry || !s.pool || s.pool.category !== category || s.pool.big) return;
+      if (poolIds.indexOf(s.pool.id) < 0) poolIds.push(s.pool.id);
+      if (s.entry.film_id && champIds.indexOf(s.entry.film_id) < 0) champIds.push(s.entry.film_id);
+    });
+    return poolIds.length || champIds.length ? { poolIds: poolIds, champIds: champIds } : null;
+  }
+  function arenaOpts(category) {
+    var o = { meta: typeof PK_TMDB !== 'undefined' ? PK_TMDB : null, maxMatches: PKBig.ARENA_ROUNDS };
+    var pr = category ? arenaPriors(category) : null;
+    if (pr) o.priors = pr;
+    return o;
+  }
   function startArena(category) {
     if (game) return;
-    game = PKArena.create(PKBig.pool(D, category), arenaOpts());
+    game = PKArena.create(PKBig.pool(D, category), arenaOpts(category));
     if(typeof PKPreferences!=='undefined'&&PKPreferences.enabled(D))PKPreferences.mark(D,{},'visit',PKBig.pool(D,category),'category'); // 大池沒有預覽頁：進入即記點進類別
     preSel = preGame = null; busy = false;preferenceGame('started');
     if (!(history.state && history.state.pk)) history.pushState({ pk: 'game' }, '');
@@ -4571,7 +4601,7 @@ var PKPreferences = (function () {
   $('cOther').addEventListener('click', leaveToHome);
   function replayChampion() {
     if (game.mode !== 'arena') return preview(game.pool, 'shuffle');
-    game = PKArena.create(game.pool, game.pool.big ? arenaOpts() : { meta: typeof PK_TMDB !== 'undefined' ? PK_TMDB : null }); busy = false;preferenceGame('started');
+    game = PKArena.create(game.pool, game.pool.big ? arenaOpts(game.pool.category) : { meta: typeof PK_TMDB !== 'undefined' ? PK_TMDB : null }); busy = false;preferenceGame('started');
     $('aNotice').textContent = arenaFirstNotice();
     renderArena(); show('vArena');
   }
