@@ -21,7 +21,16 @@
   function tools(o) { return window.BuddyPreview ? window.BuddyPreview(h, o) : null; }
   // 避免重複點擊；失敗時顯示原因並恢復按鈕
   function busy(fn) { return async function (ev) { var b = ev.currentTarget; if (b.disabled) return; b.disabled = true; try { await fn(ev); } catch (e) { toast(e.message); } finally { b.disabled = false; } }; }
-  function mast(right) { return h('header', { class: 'mast' }, h('button', { onclick: function () { go(''); } }, '觀影好夥伴'), right && h('span', {}, right)); }
+  var EYES = '<g fill="var(--eye)"><rect x="50" y="54" width="9" height="20" rx="4.5"/><rect x="70" y="54" width="9" height="20" rx="4.5"/></g><g fill="#111"><rect x="122" y="86" width="9" height="20" rx="4.5"/><rect x="142" y="86" width="9" height="20" rx="4.5"/></g>';
+  var ART = { // 幾何圖形和 PK 賽同一套：圓、星芒、場記板、電視
+    brand: '<svg viewBox="0 0 34 31" aria-hidden="true"><g stroke="#111" stroke-width="2" stroke-linejoin="round"><path d="M4 13h27v15H4z" fill="var(--pri)"/><path d="m3 8 26-6 1.500 6L4.500 14z" fill="#FBF7F2"/></g><path d="m8 7 5 4.500 4-1-5-4.500zM17 5l5 4.500 4-1L21 4z"/></svg>',
+    buddies: '<svg viewBox="0 0 200 160" aria-hidden="true"><g stroke="#111" stroke-width="4" stroke-linejoin="round"><circle cx="58" cy="62" r="54" fill="var(--sec)"/><path d="' + BuddyCard.burst(141, 101, 55) + '" fill="var(--yel)"/></g>' + EYES + '</svg>',
+    film: '<svg viewBox="0 0 150 112" aria-hidden="true"><g stroke="#111" stroke-width="3" stroke-linejoin="round"><circle cx="98" cy="54" r="46" fill="#F7D548"/><circle cx="112" cy="82" r="8" fill="#FBF7F2"/><g transform="rotate(-8 60 70)"><path d="M8 40h100v62a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="#FBF7F2"/><g transform="rotate(-8 8 40)"><path d="M8 20h100v20H8z" fill="#FBF7F2"/><path d="m16 20 14 20h14L30 20zM44 20l14 20h14L58 20zM72 20l14 20h14L86 20z" fill="#111" stroke="none"/></g></g></g><text x="57" y="92" transform="rotate(-8 60 70)" text-anchor="middle" font-size="46" font-weight="900" fill="#111">？</text></svg>',
+    series: '<svg viewBox="0 0 150 112" aria-hidden="true"><g stroke="#111" stroke-width="3"><rect x="15" y="15" width="126" height="86" rx="15" fill="#111"/><rect x="8" y="8" width="126" height="86" rx="15" fill="#2F5BEA"/><rect x="19" y="20" width="82" height="62" rx="9" fill="#F7D548"/><circle cx="117" cy="36" r="5" fill="#FBF7F2"/><circle cx="117" cy="56" r="5" fill="#FBF7F2"/><path d="M50 102h44v7H50z" fill="#FBF7F2"/></g><text x="60" y="67" text-anchor="middle" font-size="44" font-weight="900" fill="#111">？</text></svg>'
+  };
+  function art(name) { var t = document.createElement('template'); t.innerHTML = ART[name]; return t.content.firstChild; }
+  function theme(kind) { document.documentElement.setAttribute('data-kind', kind || 'film'); } // 電影藍、影集粉
+  function mast(right) { return h('header', { class: 'mast' }, h('button', { class: 'brand', onclick: function () { go(''); } }, art('brand'), '觀影好夥伴'), right && h('span', {}, right)); }
   function poster(o, size) { var p = h('span', { class: 'ps' }, h('b', {}, o ? o.t : '')), u = o && BuddyCard.src(o, size); if (u) { var i = h('img', { alt: '', loading: 'lazy', decoding: 'async' }); i.onerror = function () { i.remove(); }; i.src = u; p.append(i); } return p; }
   var kindName = { film: '電影', series: '影集' }, pal = function (k) { return k === 'film' ? '觀影' : '追劇'; };
   function phrase(q, who) { return B.byId[q].t.replace('{w}', who); }
@@ -30,23 +39,24 @@
 
   /* ---------- 首頁 ---------- */
   function home() {
+    theme();
     needFilms().catch(function () {}); // 先在背景載入，按下出題就不用等
     var nick = h('input', { class: 'field', placeholder: '你的暱稱', 'aria-label': '你的暱稱', maxlength: 10, value: store.get('nick', ''), autocomplete: 'off' });
     function start(kind) { var n = nick.value.trim(); if (!n) { toast('先輸入暱稱'); nick.focus(); return; } store.set('nick', n); D = newDraft(kind, n); store.set('draft', D); go('make'); }
     var all = h('div', { class: 'stack' }), draft = loadDraft(), mine = store.get('mine', []);
     show(h('div', { class: 'page' }, mast(window.BuddyPreview && '本機預覽'),
-      h('section', { class: 'hero' }, h('p', {}, '頒出你的年度之最，讓朋友來猜'), h('h1', {}, '測測誰是你的', h('span', { class: 'nb' }, '觀影好夥伴'))),
+      h('section', { class: 'hero grain' }, h('div', {}, h('b', { class: 'yr' }, '2026'), h('h1', {}, '誰是你的', h('span', { class: 'nb' }, '觀影好夥伴？')), h('p', {}, '頒出你的年度之最，讓朋友來猜')), art('buddies')),
       nick,
-      h('div', { class: 'kinds' }, ['film', 'series'].map(function (k) { return h('button', { class: 'kind ' + k, onclick: function () { start(k); } }, k === 'film' ? '電影版' : '影集版', h('small', {}, '開始出題 →')); })),
+      h('div', { class: 'kinds' }, ['film', 'series'].map(function (k) { return h('button', { class: 'kind ' + k, onclick: function () { start(k); } }, h('i', { 'aria-hidden': 'true' }, '→'), art(k), h('span', {}, k === 'film' ? '電影版' : '影集版', h('small', {}, '出題給朋友猜'))); })),
       draft && h('button', { class: 'btn', onclick: function () { D = draft; go('make'); } }, '繼續上次沒出完的' + kindName[draft.kind] + '題'),
-      mine.length > 0 && h('section', { class: 'mine' }, h('h2', {}, '我出過的題'), mine.slice(0, 5).map(function (m) { return h('button', { onclick: function () { go('q=' + m.id); } }, h('span', {}, kindName[m.kind] + '版・' + m.at), '看結果 →'); })),
+      mine.length > 0 && h('section', { class: 'mine panel' }, h('h2', {}, '我出過的題'), mine.slice(0, 5).map(function (m) { return h('button', { onclick: function () { go('q=' + m.id); } }, h('span', {}, kindName[m.kind] + '版・' + m.at), '看結果 →'); })),
       all, pkLink('film', 'pkhome'), foot(), tools({ at: 'home', again: home })));
     api('/stats').then(function (s) {
       var n = (s.film && s.film.made || 0) + (s.series && s.series.made || 0); if (!['film', 'series'].some(function (k) { return s[k] && s[k].boards.length; })) return;
       all.append(h('button', { class: 'btn', onclick: function () { go('stats'); } }, '看大家的年度之最', n > 0 && h('small', {}, '已經出了 ' + n.toLocaleString() + ' 份題目')));
     }).catch(function () {});
   }
-  function pkLink(kind, name) { return h('a', { class: 'pk', href: 'https://binge-lab-studio.github.io/2026pk/', onclick: function () { count(kind, name); } }, h('b', {}, '2026 影視 PK 賽'), h('span', {}, '兩部挑一部，選出你的年度冠軍 →')); }
+  function pkLink(kind, name) { return h('a', { class: 'pk', href: 'https://binge-lab-studio.github.io/2026pk/', onclick: function () { count(kind, name); } }, h('b', {}, '2026 影視 PK 賽'), h('span', {}, '兩部挑一部，選出你的年度冠軍'), h('i', { 'aria-hidden': 'true' }, '→')); }
   function foot() { return h('p', { class: 'foot' }, h('button', { class: 'link', onclick: function () { go('privacy'); } }, '資料與隱私'), h('br'), 'This product uses the TMDB API but is not endorsed or certified by TMDB.'); }
 
   /* ---------- 出題 ---------- */
@@ -80,6 +90,7 @@
   }
   function make() {
     if (!D) D = loadDraft(); if (!D) return go('');
+    theme(D.kind);
     if (!FILMS) { show(h('div', { class: 'page' }, mast(), h('p', {}, '片單載入中…'))); return needFilms().then(function () { if (location.hash === '#make') make(); }).catch(fail); }
     if (D.step >= D.qs.length) return review();
     reached('s' + (D.step + 1));
@@ -174,14 +185,14 @@
             ui.slot = ui.slot === i ? 0 : i; ui.chip = ui.slot ? '相似的' : D.chip || '熱門'; ui.sub = ''; ui.text = search.value = ''; paintChips(); paintTray(); paintGrid(); } }, i === 0 && h('span', { class: 'tag' }, '答案'), poster(o, 'w185'));
         }), h('button', { class: 'btn go', disabled: !ready, onclick: function () { D.step++; save(); make(); } }, D.step < D.qs.length - 1 ? '下一題' : '完成')));
     }
-    show(h('div', { class: 'make' }, h('div', { class: 'make-top' },
+    show(h('div', { class: 'make' }, h('div', { class: 'make-top' }, h('div', { class: 'band' },
       h('div', { class: 'bar' }, h('button', { class: 'link', onclick: function () {
         if (D.step >= B.MIN && !cur.opts[0]) { D.qs.splice(D.step, 1); D.step = D.qs.length; save(); make(); } // 加題還沒選片就返回：不加了
         else if (D.step) { D.step--; save(); make(); } else go(''); } }, '← 返回'), dots(D.qs.length, D.step), (D.step + 1) + '／' + D.qs.length),
-      h('div', { class: 'ask' }, h('h2', {}, phrase(cur.q, '我')), D.step > 0 && h('button', { class: 'link', onclick: function () {
+      h('div', { class: 'ask' }, h('h2', {}, phrase(cur.q, '我')), D.step > 0 && h('button', { class: 'swap', onclick: function () {
         if (D.step >= B.MIN) return pickQ(D.step); // 自己加的題目從清單換
-        var n = B.swap(D.kind, cur.q, cur.seen, usedQ()); if (!n) return; (D.swaps = D.swaps || []).push(cur.q); if (cur.seen.indexOf(n) >= 0) cur.seen = []; cur.seen.push(n); cur.q = n; cur.opts = [null, null, null, null]; cur.own = []; cur.reason = cur.role = ''; save(); make(); } }, '換一題')),
-      def.hint && h('p', { class: 'sm dim' }, def.hint), platSel ? h('div', { class: 'find' }, search, platSel) : search, chips, subs), grid, tray));
+        var n = B.swap(D.kind, cur.q, cur.seen, usedQ()); if (!n) return; (D.swaps = D.swaps || []).push(cur.q); if (cur.seen.indexOf(n) >= 0) cur.seen = []; cur.seen.push(n); cur.q = n; cur.opts = [null, null, null, null]; cur.own = []; cur.reason = cur.role = ''; save(); make(); } }, '⟳ 換一題')),
+      def.hint && h('p', { class: 'sm dim' }, def.hint)), platSel ? h('div', { class: 'find' }, search, platSel) : search, chips, subs), grid, tray));
     paintChips(); paintGrid(); paintTray();
   }
   // 從清單挑題：at 是要換掉的那題，沒給就是加一題
@@ -231,15 +242,37 @@
     return h('div', { class: 'stack' }, b, box);
   }
 
+  // 年度之最一整套：總覽＋每題一張。先畫好第一張就顯示，其餘接著補上；JPEG 比較小，LINE 長按也存得下來
+  function answerSet(v) {
+    var n = v.questions.length + 1, box = h('div', { class: 'stack' }), b = h('button', { class: 'btn', onclick: busy(async function () {
+      await needFilms().catch(function () {}); // 片單拿不到就少幾行作品資料
+      if (FILMS) { v.info = {}; var want = {}; v.questions.forEach(function (x) { want[x.answer] = 1; }); FILMS.forEach(function (f) { if (want[f.id]) v.info[f.id] = f; }); }
+      var files = [], imgs = [], now = 0, at = h('span', {}, '1／' + n), all = h('button', { class: 'btn', disabled: true }, '圖片製作中…'), one = h('button', { class: 'btn', onclick: busy(function () { return send([files[now]]); }) }, '分享或儲存這張');
+      for (var i = 0; i < n; i++) imgs.push(h('img', { alt: i ? B.byId[v.questions[i - 1].q].s : '年度之最總覽' }));
+      var strip = h('div', { class: 'strip', tabindex: '0', 'aria-label': '年度之最圖片，左右滑動', onscroll: function () { now = Math.max(0, Math.min(n - 1, Math.round(strip.scrollLeft / (strip.scrollWidth / n)))); at.textContent = (now + 1) + '／' + n; one.disabled = !files[now]; } }, imgs);
+      async function send(l) {
+        l = l.filter(Boolean); if (!l.length) return; var can = false; try { can = navigator.canShare && navigator.canShare({ files: l }); } catch (e) {}
+        if (can) { try { await navigator.share({ files: l }); } catch (e) { if (e.name !== 'AbortError') toast('分享沒成功，請長按圖片存下來'); } return; }
+        for (var k = 0; k < l.length; k++) { var u = URL.createObjectURL(l[k]); h('a', { href: u, download: l[k].name }).click(); await wait(300); URL.revokeObjectURL(u); }
+      }
+      async function paint(i) {
+        var cv = await BuddyCard.draw(i ? 'one' : 'answers', v, i - 1), blob = await new Promise(function (ok) { cv.toBlob(ok, 'image/jpeg', .92); }); if (!blob) throw new Error('圖片產生失敗，請再試一次');
+        imgs[i].src = cv.toDataURL('image/jpeg', .92); files[i] = new File([blob], 'my-2026-' + (i + 1) + '.jpg', { type: 'image/jpeg' }); one.disabled = !files[now];
+      }
+      await paint(0); box.replaceChildren(strip, h('div', { class: 'strip-h' }, h('span', { class: 'sm dim' }, '左右滑看全部，長按可以存圖'), at), one, all); b.hidden = true;
+      (async function () { for (var i = 1; i < n; i++) await paint(i); all.replaceWith(h('button', { class: 'btn', onclick: busy(function () { return send(files); }) }, '全部分享或儲存（' + n + ' 張）')); })().catch(function (e) { all.remove(); toast(e.message); });
+    }) }, '做一套年度之最圖', h('small', {}, n + ' 張')); return h('div', { class: 'stack' }, b, box);
+  }
+
   /* ---------- 出題者頁 ---------- */
   async function ownerPage(id, m) {
-    var v = await api('/quiz/' + id, null, m.owner), n = v.stats.n;
+    var v = await api('/quiz/' + id, null, m.owner), n = v.stats.n; theme(v.kind);
     show(h('div', { class: 'page' }, mast(kindName[v.kind] + '版'),
-      h('section', { class: 'hero' }, h('h1', {}, n ? n + ' 個朋友猜完了' : '題目出好了'), !n && h('p', {}, '傳給朋友，看誰最懂你')),
+      h('section', { class: 'hero grain' }, h('div', {}, h('h1', {}, n ? n + ' 個朋友猜完了' : '題目出好了'), h('p', {}, n ? '看看誰最懂你' : '傳給朋友，看誰最懂你')), art('buddies')),
       h('button', { class: 'btn go', onclick: function () { count(v.kind, 'share'); shareText('我頒了 ' + v.questions.length + ' 個年度之最，你是我的' + pal(v.kind) + '好夥伴嗎？猜猜看', id); } }, '傳給朋友'),
       h('div', { class: 'linkbox' }, urlOf(id)),
       n > 0 && results(v), crowd(v), n > 0 && h('button', { class: 'btn', onclick: busy(function () { return ownerPage(id, m); }) }, '更新結果'),
-      imageBox('invite', '邀請圖', v), n > 0 && imageBox('board', '排行榜圖', v), imageBox('answers', '答案圖', v),
+      imageBox('invite', '邀請圖', v), n > 0 && imageBox('board', '排行榜圖', v), answerSet(v),
       wipe('刪除這份題目', '朋友也會看不到，刪了救不回來', async function () { await api('/quiz/' + id + '/delete', { owner: m.owner }); store.set('mine', store.get('mine', []).filter(function (x) { return x.id !== id; })); go(''); toast('已刪除'); }, v.expires),
       tools({ at: 'owner', id: id, friend: function () { var p = store.get('play', {}); delete p[id]; store.set('play', p); go('q=' + id + '&friend'); }, again: function () { ownerPage(id, m).catch(fail); } })));
   }
@@ -253,7 +286,7 @@
   function crowd(v) {
     var l = v.questions.map(function (x, i) { return { x: x, c: v.crowd && v.crowd[i] }; }).filter(function (y) { return y.c; }); if (!l.length) return null;
     l.sort(function (a, b) { return a.c.pct - b.c.pct; });
-    return h('section', { class: 'camp' }, h('h2', {}, '你的答案有多特別？'), l.slice(0, 3).map(row), l.length > 3 && h('button', { class: 'link', onclick: function (e) { e.currentTarget.replaceWith.apply(e.currentTarget, l.slice(3).map(row)); } }, '看其他 ' + (l.length - 3) + ' 題'));
+    return h('section', { class: 'camp panel' }, h('h2', {}, '你的答案有多特別？'), l.slice(0, 3).map(row), l.length > 3 && h('button', { class: 'link', onclick: function (e) { e.currentTarget.replaceWith.apply(e.currentTarget, l.slice(3).map(row)); } }, '看其他 ' + (l.length - 3) + ' 題'));
     function row(y) {
       var o = y.x.opts.find(function (o) { return o.id === y.x.answer; });
       return h('div', {}, poster(o, 'w185'), h('div', {}, h('p', { class: 'sm dim' }, B.byId[y.x.q].s), h('strong', {}, !y.c.same ? '目前只有你選這部' : pct(y.c.pct) + ' 的題目也選這部'), h('p', {}, '《' + o.t + '》')));
@@ -263,13 +296,13 @@
 
   /* ---------- 朋友猜題 ---------- */
   async function friendPage(id) {
-    var key = store.get('play', {})[id], v = await api('/quiz/' + id, null, key);
+    var key = store.get('play', {})[id], v = await api('/quiz/' + id, null, key); theme(v.kind);
     if (v.me) return v.me.guesses.length < v.questions.length ? guessPage(v, id, key, v.me.guesses.length) : friendResult(v, id);
     if (key) { var gone = store.get('play', {}); delete gone[id]; store.set('play', gone); } // 紀錄已刪除，重新開始
     var seen = store.get('opened', []); if (seen.indexOf(id) < 0) { store.set('opened', [id].concat(seen).slice(0, 50)); count(v.kind, 'open'); }
     var nick = h('input', { class: 'field', placeholder: '你的暱稱', 'aria-label': '你的暱稱', maxlength: 10, value: store.get('nick', ''), autocomplete: 'off' });
     show(h('div', { class: 'page' }, mast(kindName[v.kind] + '版'),
-      h('section', { class: 'hero' }, h('p', {}, v.nick + '頒了 ' + v.questions.length + ' 個年度之最'), h('h1', {}, '你是' + v.nick + '的', h('span', { class: 'nb' }, pal(v.kind) + '好夥伴嗎？')), h('p', {}, '你猜得中幾個？')),
+      h('section', { class: 'hero tall grain' }, art('buddies'), h('div', {}, h('p', {}, v.nick + '頒了 ' + v.questions.length + ' 個年度之最'), h('h1', {}, '你是' + v.nick + '的', h('span', { class: 'nb' }, pal(v.kind) + '好夥伴嗎？')), h('p', {}, '你猜得中幾個？'))),
       nick, h('button', { class: 'btn go', onclick: busy(async function () { var r = await api('/quiz/' + id + '/join', { nick: nick.value }); var p = store.get('play', {}); p[id] = r.player; store.set('play', p); await friendPage(id); }) }, '開始猜 →'),
       h('p', { class: 'sm dim' }, v.nick + '和其他猜完的朋友會看到你的暱稱與答案，最多保留 30 天')));
   }
@@ -295,12 +328,13 @@
     }
     var plain = x.opts.some(function (o) { return !o.p; }); // 混一張文字卡會洩漏答案，所以整題都用文字卡
     cells = x.opts.map(function (o) { return h('button', { class: 'cell', onclick: function (ev) { pick(o, ev); } }, poster(plain ? { t: o.t } : o, 'w342'), h('span', {}, o.t)); });
-    show(h('div', { class: 'page' }, h('div', { class: 'bar' }, dots(last + 1, i), (i + 1) + '／' + (last + 1)), h('h2', {}, phrase(x.q, v.nick)), h('div', { class: 'opts' }, cells), after));
+    show(h('div', { class: 'page' }, h('div', { class: 'band' }, h('div', { class: 'bar' }, dots(last + 1, i), (i + 1) + '／' + (last + 1)), h('h2', {}, phrase(x.q, v.nick))), h('div', { class: 'opts' }, cells), after));
   }
   function friendResult(v, id) {
     var score = v.me.guesses.filter(function (g, i) { return g.pick === v.questions[i].answer; }).length, all = v.questions.length, t = B.title(v.kind, score, all);
     show(h('div', { class: 'page' }, mast(kindName[v.kind] + '版'),
-      h('section', { class: 'result pop' }, h('p', {}, '你是' + v.nick + '的'), h('h1', {}, t), h('p', { class: 'score' }, '猜中 ' + score + '／' + all + (v.beat >= 50 ? '，贏過 ' + v.beat + '% 的朋友' : '')), h('p', {}, B.LINES[B.level(score, all)].replace('{w}', v.nick))),
+      h('section', { class: 'result pop' }, h('div', { class: 'up grain' }, art('buddies'), h('p', {}, '你是' + v.nick + '的'), h('h1', {}, t)),
+        h('div', { class: 'down' }, h('span', { class: 'score', role: 'img', 'aria-label': '猜中 ' + score + ' 題，共 ' + all + ' 題' }, score, h('small', {}, '／' + all)), h('div', {}, h('p', {}, B.LINES[B.level(score, all)].replace('{w}', v.nick)), v.beat >= 50 && h('p', {}, '贏過 ' + v.beat + '% 的朋友')))),
       h('button', { class: 'btn go', onclick: function () { go(''); } }, '換我出題，讓' + v.nick + '猜'),
       h('button', { class: 'btn', onclick: function () { shareText('我是' + v.nick + '的「' + t + '」，猜中 ' + score + ' 個！你呢？', id); } }, '分享結果'),
       results(v), h('button', { class: 'btn', onclick: busy(function () { return friendPage(id); }) }, '更新排名'), pkLink(v.kind, 'pkdone'),
@@ -312,12 +346,12 @@
   function results(v) {
     var s = v.stats, who = v.owner ? '你' : v.nick, opt = function (i, oid) { return v.questions[i].opts.find(function (o) { return o.id === oid; }); }, name = function (i) { return B.byId[v.questions[i].q].s; };
     function duo(head, i, wrong, l) { return h('section', { class: 'mis' }, h('h2', {}, head), h('div', { class: 'pair' }, [[wrong, l], [v.questions[i].answer, '其實是']].map(function (p) { var o = opt(i, p[0]); return h('div', { class: 'cell' }, h('span', {}, p[1]), poster(o), h('span', {}, o.t)); }))); }
-    var out = [h('section', {}, h('h2', {}, '誰是' + who + '的最佳' + pal(v.kind) + '夥伴？'), h('ol', { class: 'board' }, s.board.map(function (b) {
+    var out = [h('section', { class: 'panel' }, h('h2', {}, '誰是' + who + '的最佳' + pal(v.kind) + '夥伴？'), h('ol', { class: 'board' }, s.board.map(function (b) {
       return h('li', { class: v.me && v.me.nick === b.nick ? 'me' : '' }, h('span', { class: 'rk' }, b.rank), h('span', {}, b.nick, h('small', {}, B.title(v.kind, b.score, v.questions.length))), h('span', { class: 'pts' }, b.score + '／' + v.questions.length, h('span', { class: 'hits', role: 'img', 'aria-label': '各題：' + b.hits.map(function (x) { return x ? '對' : '錯'; }).join('') }, b.hits.map(function (x) { return h('i', { class: x ? 'ok' : '' }); }))));
     })))];
     // 求認同的題目：有幾個朋友站出題者這邊（沒看過的不算）
     var sides = v.questions.map(function (x, i) { return { x: x, i: i, s: s.per[i].side }; }).filter(function (y) { return y.s && y.s.yes.length + y.s.no.length; });
-    if (sides.length) out.push(h('section', { class: 'camp' }, h('h2', {}, '誰跟' + who + '同一國？'), sides.map(function (y) {
+    if (sides.length) out.push(h('section', { class: 'camp panel' }, h('h2', {}, '誰跟' + who + '同一國？'), sides.map(function (y) {
       var yes = y.s.yes, n = yes.length + y.s.no.length, o = opt(y.i, y.x.answer);
       return h('div', {}, poster(o, 'w185'), h('div', {}, h('p', { class: 'sm dim' }, name(y.i)), h('strong', {}, !yes.length && n === 1 ? y.s.no[0] + '不站' + who + '這邊' : !yes.length ? '這題全世界只有' + who + '這樣想' : yes.length === n ? (n > 1 ? n + ' 個朋友全部' : yes[0]) + '站' + who + '這邊' : n + ' 個朋友裡，' + yes.length + ' 個跟' + who + '同一國'),
         h('p', {}, '《' + o.t + '》'), yes.length > 0 && n > 1 && h('p', { class: 'sm dim' }, '同一國：' + yes.join('、'))));
@@ -329,28 +363,30 @@
       if (s.hard) { var r = s.per[s.hard.i].votes[v.questions[s.hard.i].answer]; f.push(h('p', { class: 'fact' }, h('span', {}, '最難猜'), name(s.hard.i) + '：' + (r.length ? '只有' + r.join('、') + '猜中' : '沒有人猜中'))); }
       if (s.easy) { var e = s.per[s.easy.i].right; f.push(h('p', { class: 'fact' }, h('span', {}, '最好猜'), name(s.easy.i) + '：' + (e === s.n ? '全部人都猜中' : e + ' 個人猜中'))); }
       if (s.huh) f.push(h('p', { class: 'fact' }, h('span', {}, '最多人「蛤？」'), name(s.huh.i) + '：《' + opt(s.huh.i, v.questions[s.huh.i].answer).t + '》'));
-      if (f.length) out.push(h('section', { class: 'facts' }, f));
+      if (f.length) out.push(h('section', { class: 'facts panel' }, f));
     }
-    out.push(h('section', {}, h('h2', {}, '大家猜了什麼'), v.questions.map(function (x, i) { return h('details', {}, h('summary', {}, name(i)), h('div', { class: 'dist' }, x.opts.map(function (o) { var p = s.per[i].votes[o.id]; return h('div', { class: o.id === x.answer ? 'ok' : '' }, poster(o, 'w185'), h('span', {}, o.t + (o.id === x.answer ? '（答案）' : ''), h('br'), h('span', { class: 'dim' }, p.length ? p.join('、') : '沒有人猜'))); }))); })));
+    out.push(h('section', { class: 'panel' }, h('h2', {}, '大家猜了什麼'), v.questions.map(function (x, i) { return h('details', {}, h('summary', {}, name(i)), h('div', { class: 'dist' }, x.opts.map(function (o) { var p = s.per[i].votes[o.id]; return h('div', { class: o.id === x.answer ? 'ok' : '' }, poster(o, 'w185'), h('span', {}, o.t + (o.id === x.answer ? '（答案）' : ''), h('br'), h('span', { class: 'dim' }, p.length ? p.join('、') : '沒有人猜'))); }))); })));
     return out;
   }
   /* ---------- 大家的年度之最 ---------- */
   var statKind = 'film';
   async function statsPage() {
     var all = await api('/stats'); if (!(all[statKind] && all[statKind].boards.length)) statKind = statKind === 'film' ? 'series' : 'film';
+    theme(statKind);
     var s = all[statKind] || { boards: [], clash: [], alone: [] }, label = function (q) { return B.byId[q].s.replace(/^覺得\s*/, ''); };
     function row(o, right, sub) { return h('li', {}, poster(o, 'w185'), h('span', {}, o.t, sub && h('small', {}, sub)), right && h('b', {}, right)); }
     show(h('div', { class: 'page' }, mast('玩家統計'), h('h1', {}, '大家的年度之最'),
       h('div', { class: 'chips' }, ['film', 'series'].map(function (k) { return h('button', { class: 'chip', 'aria-pressed': String(k === statKind), disabled: !(all[k] && all[k].boards.length), onclick: function () { statKind = k; statsPage().catch(fail); } }, kindName[k]); })),
       !s.boards.length && h('p', {}, '還在累積中，玩的人夠多就會公開。'),
       s.clash.length > 0 && h('section', { class: 'mis' }, h('h2', {}, '最喜歡也最過譽'), h('ul', { class: 'rank' }, s.clash.map(function (o) { return row(o, '', '最喜歡第 ' + o.love + ' 名・最過譽第 ' + o.over + ' 名'); }))),
-      s.alone.length > 0 && h('section', { class: 'camp' }, h('h2', {}, '朋友最不同意'), h('ul', { class: 'rank' }, s.alone.map(function (o) { return row(o, pct(o.pct), '被選為' + label(o.q) + '，朋友說「只有你」'); }))),
+      s.alone.length > 0 && h('section', { class: 'camp panel' }, h('h2', {}, '朋友最不同意'), h('ul', { class: 'rank' }, s.alone.map(function (o) { return row(o, pct(o.pct), '被選為' + label(o.q) + '，朋友說「只有你」'); }))),
       s.boards.map(function (b) { return h('section', { class: 'bd ' + B.byId[b.q].type }, h('h2', {}, label(b.q)), h('div', { class: 'first' }, poster(b.top[0]), h('div', {}, h('strong', {}, b.top[0].t), h('b', {}, pct(b.top[0].pct)), h('ol', {}, b.top.slice(1).map(function (o) { return h('li', {}, h('i', {}, o.rank), h('span', {}, o.t), h('b', {}, pct(o.pct))); })), h('p', { class: 'sm dim' }, '共 ' + b.total.toLocaleString() + ' 份')))); }),
       s.boards.length > 0 && h('p', { class: 'sm dim' }, '只代表玩家的選擇。有朋友猜完的題目才列入。'),
       h('button', { class: 'btn go', onclick: function () { go(''); } }, '我也要出題'), tools({ at: 'stats', again: function () { statsPage().catch(fail); } })));
   }
   /* ---------- 資料與隱私 ---------- */
   function privacyPage() {
+    theme();
     function part(t, l) { return h('section', { class: 'law' }, h('h2', {}, t), h('ul', {}, l.map(function (x) { return h('li', {}, x); }))); }
     show(h('div', { class: 'page' }, mast(), h('h1', {}, '資料與隱私'),
       part('不用登入', ['不收姓名、email、電話、LINE 帳號、年齡或性別。', '暱稱可以隨便取，不要填真名或聯絡方式。']),
