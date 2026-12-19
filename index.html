@@ -3705,13 +3705,15 @@ var PKPreferences = (function () {
   function trackNav(src) {
     try {
       var cfg = PKVote.config(D);
-      if (!cfg || !cfg.pageview || !cfg.origin || !src) return;
+      if (!cfg || !cfg.views || !cfg.origin || !src) return;
       window.fetch(cfg.origin + '/view', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        mode: 'cors',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
         body: JSON.stringify({ site: 'pk_nav', src: src }),
         credentials: 'omit',
-        referrerPolicy: 'origin',
+        cache: 'no-store',
+        referrerPolicy: 'no-referrer',
         keepalive: true
       }).catch(function () {});
     } catch (e) {}
