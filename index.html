@@ -4164,14 +4164,9 @@ var PKPreferences = (function () {
       meta.textContent = '';
       body.textContent = '';
       var ov = res && res.ok && res.overview && res.overview.status === 'ok' ? res.overview : null;
-      if (ov) {
-        $('asTabFilm').textContent = '電影 ' + ov.filmPct + '%';
-        $('asTabSeries').textContent = '影集 ' + ov.seriesPct + '%';
-        meta.appendChild(el('span', 'as-pill as-pill-soft', '🔥 全站 ' + Number(ov.band || 5).toLocaleString('zh-TW') + '+ 人次'));
-      } else {
-        $('asTabFilm').textContent = '電影';
-        $('asTabSeries').textContent = '影集';
-      }
+      $('asTabFilm').textContent = '電影';
+      $('asTabSeries').textContent = '影集';
+      if (ov) meta.appendChild(el('span', 'as-pill as-pill-soft', '🔥 全站累計 ' + Number(ov.band || 5).toLocaleString('zh-TW') + '+ 人次'));
       if (!res || !res.ok) {
         var err = el('div', 'as-state');
         err.appendChild(el('h2', '', '目前暫時無法取得即時戰報'));
