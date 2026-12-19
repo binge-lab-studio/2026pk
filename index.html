@@ -3957,7 +3957,7 @@ var PKPreferences = (function () {
         meta.appendChild(el('span', 'as-pill as-pill-soft', statsHubIsDemo ? '示範資料預覽' : '每 10 分鐘更新'));
         var grid = el('div', 'as-grid');
         // 1 & 2. 作品結果放最上面：單挑勝率與最終擂主榜
-        grid.appendChild(buildFilmRankCard('單挑勝率 Top 10', '一對一交手中最常勝出的作品（至少 5 場對戰）', data.wins || [], '勝率', true));
+        grid.appendChild(buildFilmRankCard('單挑勝率 Top 10', '一對一交手中最常勝出的作品（至少 50 場對戰）', data.wins || [], '勝率', true));
         grid.appendChild(buildFilmRankCard('最終擂主 Top 10', '最多人一路留到最後、成為該局冠軍的作品', data.champs || [], '擂主率', false));
         // 3. 觀影人格分布放下面
         var pCard = el('section', 'as-card as-card-wide');
@@ -3994,7 +3994,7 @@ var PKPreferences = (function () {
       if (activeTab === 'knockout') {
         var list = (res.knockout && res.knockout[activeCat]) || [];
         meta.appendChild(el('span', 'as-pill', (isSeries ? '影集 ' : '電影 ') + list.length + ' 大分類'));
-        meta.appendChild(el('span', 'as-pill as-pill-soft', statsHubIsDemo ? '示範資料預覽' : '種子＋隨機淘汰合併'));
+        meta.appendChild(el('span', 'as-pill as-pill-soft', statsHubIsDemo ? '示範資料預覽' : '每 10 分鐘更新'));
         var kGrid = el('div', 'as-grid');
         list.forEach(function (item) {
           var card = el('section', 'as-card');
@@ -4054,7 +4054,7 @@ var PKPreferences = (function () {
           return;
         }
         meta.appendChild(el('span', 'as-pill', '累計 ' + Number(td.band || 5).toLocaleString('zh-TW') + '+ 份分級'));
-        meta.appendChild(el('span', 'as-pill as-pill-soft', statsHubIsDemo ? '示範資料預覽' : '每片至少 5 份評分'));
+        meta.appendChild(el('span', 'as-pill as-pill-soft', statsHubIsDemo ? '示範資料預覽' : '每片至少 10 份評分'));
         var leg = el('div', 'as-tier-legend');
         leg.appendChild(el('span', '', '五級色條圖例：'));
         [['t-s', 'S 夯'], ['t-a', 'A 頂級'], ['t-b', 'B 人上人'], ['t-c', 'C NPC'], ['t-d', 'D 拉完了']].forEach(function (pair) {
@@ -4089,7 +4089,7 @@ var PKPreferences = (function () {
           return card;
         }
         var tGrid = el('div', 'as-grid');
-        tGrid.appendChild(buildTierCard('公認 S／夯級神作 Top 10', '獲得最高比例第 1 級（S／夯）的作品', td.topS || [], function (x) { return 'S 級 ' + x.sPct + '%'; }, false));
+        tGrid.appendChild(buildTierCard('公認 S／夯級神作 Top 10', '獲得最高比例第 1 級（S／夯）的作品（至少 10 份評分）', td.topS || [], function (x) { return 'S 級 ' + x.sPct + '%'; }, false));
         tGrid.appendChild(buildTierCard('最多人看過並評分 Top 10', '分級時沒看過不會排，評分比例越高代表最多人看過', td.mostRated || [], function (x) { return '看過 ' + x.seenPct + '%'; }, false));
         tGrid.appendChild(buildTierCard('評價最兩極爭議榜 Top 6', '同時有人給超高 S/A 級、也有人給 D 級的作品', td.polarizing || [], function (x) { return 'S ' + x.pct[0] + '% / D ' + x.pct[4] + '%'; }, true));
         body.appendChild(tGrid);
