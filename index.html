@@ -2645,7 +2645,7 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       },
       answers: function () { return Object.assign({}, answers); },
       current: function () { return done() ? null : { holder: holder, challenger: order[slotIndex()], match: records.length + 1, total: totalMatches(), streak: streak,
-        canSkip: adaptive && remaining().length > 0 }; },
+        canSkip: adaptive && remaining().length > 0 && (records.length > 0 || skipped.length < 15) }; },
       pick: function (entry) {
         if (done()) throw new Error('這場已經結束');
         var c = this.current();
@@ -4773,7 +4773,9 @@ var PKPreferences = (function () {
   $('aSkip').addEventListener('click', function () {
     if (busy || !game || game.mode !== 'arena' || !game.skip()) return;
     if (game.done()) return showChampion();
-    renderArena(); $('aNotice').textContent = '換一部上台；沒看過的片不計勝負。';
+    var c = game.current();
+    renderArena();
+    $('aNotice').textContent = (c && !c.canSkip) ? '這兩部先挑一部比較有印象或想看的，選完就看結果。' : '換一部上台；沒看過的片不計勝負。';
   });
   $('arenaA').addEventListener('click', function () { chooseArena($('arenaA')); });
   $('arenaB').addEventListener('click', function () { chooseArena($('arenaB')); });
