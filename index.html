@@ -3956,6 +3956,8 @@ var PKPreferences = (function () {
     }
     var fm = pickBig('film', 14), sm = pickBig('series', 14);
     var winPcts = [84, 79, 76, 72, 69, 66, 63, 60, 58, 55];
+    var winSharePcts = [8.6, 7.8, 7.1, 6.4, 5.9, 5.2, 4.8, 4.3, 3.9, 3.5];
+    var winRelPcts = [100, 91, 83, 74, 69, 60, 56, 50, 45, 41];
     var winBands = [100, 100, 30, 100, 30, 30, 30, 30, 5, 5];
     var champPcts = [19, 14, 11, 9, 8, 7, 6, 5, 4, 3];
     var skipPcts = [78, 74, 69, 65, 62, 58, 55, 51];
@@ -4006,7 +4008,7 @@ var PKPreferences = (function () {
       arena: {
         film: {
           status: 'ok', band: 500,
-          wins: fm.slice(0, 10).map(function (e, i) { return { film: e.film_id, title: e.title, pct: winPcts[i], band: winBands[i] }; }),
+          wins: fm.slice(0, 10).map(function (e, i) { return { film: e.film_id, title: e.title, pct: winPcts[i], winSharePct: winSharePcts[i], relPct: winRelPcts[i], band: winBands[i] }; }),
           champs: fm.slice(0, 10).reverse().map(function (e, i) { return { film: e.film_id, title: e.title, pct: champPcts[i] }; }),
           personas: {
             status: 'ok', version: 'v1', band: 500,
@@ -4021,7 +4023,7 @@ var PKPreferences = (function () {
         },
         series: {
           status: 'ok', band: 500,
-          wins: sm.slice(0, 10).map(function (e, i) { return { film: e.film_id, title: e.title, pct: winPcts[i], band: winBands[i] }; }),
+          wins: sm.slice(0, 10).map(function (e, i) { return { film: e.film_id, title: e.title, pct: winPcts[i], winSharePct: winSharePcts[i], relPct: winRelPcts[i], band: winBands[i] }; }),
           champs: sm.slice(0, 10).reverse().map(function (e, i) { return { film: e.film_id, title: e.title, pct: champPcts[i] }; }),
           personas: {
             status: 'ok', version: 'v1', band: 500,
@@ -4107,7 +4109,8 @@ var PKPreferences = (function () {
       return card;
     }
     var ol = el('ol', extraClass && extraClass.indexOf('as-card-wide') >= 0 ? 'as-skip-grid' : 'as-film-list');
-    var maxV = Math.max(1, items[0].pct || 1);
+    var hasShare = typeof items[0].winSharePct === 'number';
+    var maxV = Math.max(0.1, hasShare ? (items[0].winSharePct || 0.1) : (items[0].pct || 1));
     items.forEach(function (it, idx) {
       var li = el('li', 'as-f-row' + (idx === 0 ? ' is-top' : ''));
       li.appendChild(el('span', 'as-rank' + (idx < 3 ? ' r' + (idx + 1) : ''), String(idx + 1)));
@@ -4115,10 +4118,16 @@ var PKPreferences = (function () {
       var fb = el('div', 'as-f-body');
       var ft = el('div', 'as-f-top');
       ft.appendChild(el('span', 'as-f-title', it.title));
-      ft.appendChild(el('span', 'as-f-val', '勝率 ' + it.pct + '%'));
+      var valText = typeof it.winSharePct === 'number'
+        ? ('勝場佔比 ' + it.winSharePct.toFixed(1) + '%')
+        : ('勝率 ' + it.pct + '%');
+      ft.appendChild(el('span', 'as-f-val', valText));
       fb.appendChild(ft);
       var bar = el('div', 'as-bar'), fill = el('i');
-      fill.style.width = Math.max(5, Math.round((it.pct / maxV) * 100)) + '%';
+      var barPct = typeof it.relPct === 'number'
+        ? it.relPct
+        : Math.round(((hasShare ? (it.winSharePct || 0) : (it.pct || 0)) / maxV) * 100);
+      fill.style.width = Math.max(5, Math.min(100, Math.round(barPct))) + '%';
       bar.appendChild(fill);
       fb.appendChild(bar);
       var subText = typeof subFn === 'function' ? subFn(it) : '';
@@ -4163,7 +4172,7 @@ var PKPreferences = (function () {
     var heroMap = {
       arena: [
         isSeries ? '2026 影集擂台戰報' : '2026 電影擂台戰報',
-        '單挑最強作品排行（附奪冠比例），以及大家的觀影人格分布。',
+        '依累計勝場數排行（附勝率與奪冠比例），以及大家的觀影人格分布。',
         isSeries ? '換我打一場影集擂台 →' : '換我打一場電影擂台 →'
       ],
       knockout: [
@@ -4228,11 +4237,12 @@ var PKPreferences = (function () {
         (data.champs || []).forEach(function (c) { champLookup[c.film] = c.pct; });
         grid.appendChild(buildFilmRankCard(
           '擂台最強作品 Top 10',
-          '依單挑勝率排序（至少 50 場對戰才入榜），同步顯示留到最後奪冠的比例',
+          '依累計勝場數排序（相同比勝率，至少 50 場對戰入榜），右側為佔全體擂台勝場比例',
           data.wins || [],
           function (it) {
             var cp = typeof it.champPct === 'number' ? it.champPct : champLookup[it.film];
             var parts = [];
+            if (typeof it.winSharePct === 'number' && typeof it.pct === 'number') parts.push('勝率 ' + it.pct + '%');
             if (cp > 0) parts.push(cp + '% 觀眾留到最後當冠軍');
             if (it.band) parts.push('超過 ' + it.band + ' 場對決');
             return parts.join(' · ');
