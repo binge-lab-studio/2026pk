@@ -1562,11 +1562,10 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       </div>
     </div>
     <div class="as-tabs" role="tablist" aria-label="戰報中心分類">
-      <button type="button" class="as-tab" role="tab" id="asNavArena" data-tab="arena" aria-selected="true">🏆 擂台戰報</button>
       <button type="button" class="as-tab" role="tab" id="asNavKnockout" data-tab="knockout" aria-selected="false">⚔️ 各類冠軍</button>
+      <button type="button" class="as-tab" role="tab" id="asNavArena" data-tab="arena" aria-selected="true">🏆 擂台戰報</button>
       <button type="button" class="as-tab" role="tab" id="asNavTier" data-tab="tier" aria-selected="false">📊 分級排行</button>
     </div>
-    <div class="as-overview-strip" id="asOverviewStrip" hidden></div>
     <p class="as-demo-bar" id="asDemoBar" hidden>本機預覽模式：目前所有數字與比例（含電影／影集比）皆為示範假數據，並非正式站真實統計，僅供檢視版面與決定留存區塊。</p>
     <div class="as-hero" id="asHero" data-cat="film">
       <div class="as-hero-copy">
@@ -4148,7 +4147,7 @@ var PKPreferences = (function () {
     $('asPlayNow').textContent = heroMap[activeTab][2];
     if ($('asPlayBottom')) $('asPlayBottom').textContent = heroMap[activeTab][2];
     $('asDemoBar').hidden = !(isStatsHubDemoParam() || window.PK_ARENA_STATS_SNAPSHOT);
-    var meta = $('asMeta'), body = $('asBody'), strip = $('asOverviewStrip');
+    var meta = $('asMeta'), body = $('asBody');
     meta.textContent = '';
     body.textContent = '';
     var loading = el('div', 'as-state');
@@ -4162,20 +4161,14 @@ var PKPreferences = (function () {
       $('asDemoBar').hidden = !statsHubIsDemo;
       meta.textContent = '';
       body.textContent = '';
-      if (strip) {
-        strip.textContent = '';
-        var ov = res && res.ok && res.overview && res.overview.status === 'ok' ? res.overview : null;
-        if (ov) {
-          strip.hidden = false;
-          strip.appendChild(el('span', 'as-ov-label', '🔥 全站累計 ' + Number(ov.band || 5).toLocaleString('zh-TW') + '+ 人次'));
-          var bar = el('div', 'as-ov-mini');
-          var vf = el('div', 'as-vs-film', '🎬 電影派 ' + ov.filmPct + '%'); vf.style.width = Math.max(22, ov.filmPct) + '%';
-          var vs = el('div', 'as-vs-series', '📺 影集 ' + ov.seriesPct + '%'); vs.style.width = Math.max(22, ov.seriesPct) + '%';
-          bar.appendChild(vf); bar.appendChild(vs);
-          strip.appendChild(bar);
-        } else {
-          strip.hidden = true;
-        }
+      var ov = res && res.ok && res.overview && res.overview.status === 'ok' ? res.overview : null;
+      if (ov) {
+        $('asTabFilm').textContent = '電影 ' + ov.filmPct + '%';
+        $('asTabSeries').textContent = '影集 ' + ov.seriesPct + '%';
+        meta.appendChild(el('span', 'as-pill as-pill-soft', '🔥 全站 ' + Number(ov.band || 5).toLocaleString('zh-TW') + '+ 人次'));
+      } else {
+        $('asTabFilm').textContent = '電影';
+        $('asTabSeries').textContent = '影集';
       }
       if (!res || !res.ok) {
         var err = el('div', 'as-state');
