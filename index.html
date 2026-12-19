@@ -1091,6 +1091,8 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 .top-nav button,.top-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;border:0;border-radius:999px;font:800 15px/1.25 system-ui;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
 .top-nav button[aria-pressed="true"],.top-nav a[aria-current="page"]{background:var(--ink);color:#fff}
 .top-nav a:hover,.top-nav button:not([aria-pressed="true"]):hover{background:rgba(17,17,17,.07)}
+.top-nav a.nav-buddy{position:relative}
+.nav-new{position:absolute;top:-8px;right:2px;padding:1px 6px;border:1.5px solid var(--ink);border-radius:999px;background:#E8553A;color:#fff;font-size:9px;font-weight:900;line-height:1.25;letter-spacing:.03em;pointer-events:none;box-shadow:1px 1px 0 var(--ink)}
 @media (max-width:700px){
   .entry-extras{gap:12px;margin:0 0 16px}
   .entry-extra{min-height:148px;padding:12px;gap:10px;border-width:2px;border-radius:20px}
@@ -1259,9 +1261,9 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
         <span class="entry-extra-copy"><strong>即時戰報中心</strong><span>看擂台最強榜、各類冠軍與分級神作</span></span>
       </button>
       <a class="entry-extra entry-extra-buddy" href="buddy/">
-        <span class="entry-extra-tag">多人互動 · 好友必玩</span>
+        <span class="entry-extra-tag">NEW · 多人互動 · 好友必玩</span>
         <span class="entry-extra-arrow" aria-hidden="true">→</span>
-        <span class="entry-extra-copy"><strong>觀影好夥伴</strong><span>出題讓朋友猜年度之最，看誰最懂你的喜好！</span></span>
+        <span class="entry-extra-copy"><strong>好友影視測驗</strong><span>出題讓朋友猜年度之最，看誰最懂你的喜好！</span></span>
       </a>
     </div>
     <section class="champions-home" aria-labelledby="entryChampionsTitle">
@@ -1290,7 +1292,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <button type="button" id="switchMovie" aria-pressed="false">電影</button>
       <button type="button" id="switchSeries" aria-pressed="false">影集</button>
       <button type="button" id="homeArenaStatsBtn" aria-pressed="false">即時戰報</button>
-      <a href="buddy/">好夥伴</a>
+      <a class="nav-buddy" href="buddy/">好友測驗<span class="nav-new">NEW</span></a>
     </nav>
     <div class="hero"><div>
     <h1 id="evName">2026 影視 PK 賽</h1>
@@ -1538,7 +1540,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <p class="xs dim">圖片在你的裝置產生，不會上傳；也可以直接長按圖片儲存。</p>
     <div class="col-extra-links">
       <button type="button" class="btn" id="collectionToStats">📊 看大家選出的各類冠軍 →</button>
-      <a class="btn" href="buddy/">👯 出題考朋友（觀影好夥伴）→</a>
+      <a class="btn" href="buddy/">👯 出題考朋友（好友影視測驗）→</a>
     </div>
     <p class="xs dim">每個類別保留最新選出的冠軍。想換一部，就回到該類別再玩一次。</p>
     <button class="btn" id="collectionCopyLink" type="button">複製我的紀錄連結（換手機／瀏覽器用）</button>
@@ -1552,7 +1554,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <button type="button" id="asNavMovie" aria-pressed="false">電影</button>
       <button type="button" id="asNavSeries" aria-pressed="false">影集</button>
       <button type="button" id="asNavStats" aria-pressed="true">即時戰報</button>
-      <a href="buddy/">好夥伴</a>
+      <a class="nav-buddy" href="buddy/">好友測驗<span class="nav-new">NEW</span></a>
     </nav>
     <div class="as-top">
       <button type="button" class="x" id="asBack">← 回首頁</button>
@@ -3836,7 +3838,7 @@ var PKPreferences = (function () {
         onClick: function () { goCategoryMode(cat, 'pk'); }
       },
       {
-        title: '👯 觀影好夥伴',
+        title: '👯 好友影視測驗',
         desc: '把你的 2026 年度之最變成測驗，傳給朋友猜！',
         cta: '出題考朋友 →',
         href: 'buddy/'
@@ -3855,7 +3857,7 @@ var PKPreferences = (function () {
         onClick: function () { goCategoryMode(cat, 'tier'); }
       },
       {
-        title: '👯 觀影好夥伴',
+        title: '👯 好友影視測驗',
         desc: '選出你的年度之最出題，看身邊誰最懂你的喜好！',
         cta: '出題考朋友 →',
         href: 'buddy/'
@@ -3879,7 +3881,7 @@ var PKPreferences = (function () {
         onClick: function () { goCategoryMode(cat, 'pk'); }
       },
       {
-        title: '👯 觀影好夥伴',
+        title: '👯 好友影視測驗',
         desc: '出題讓朋友猜你的 2026 年度之最，分享互動最有趣',
         cta: '出題考朋友 →',
         href: 'buddy/'
