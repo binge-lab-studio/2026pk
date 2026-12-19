@@ -1076,17 +1076,32 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 .plays h2{font-size:18px;margin:0 0 6px}.plays ol{list-style:none;margin:0;padding:0}
 .plays li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--rule)}.plays li b{white-space:nowrap}
 /* ===== 擂台即時戰報入口與獨立統計分頁 ===== */
-.arena-stats-entry{margin:16px 0 18px;padding:14px 16px;border:2.5px solid var(--ink);border-radius:16px;background:linear-gradient(135deg,#fffcf2 0%,#fff6d6 100%);box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.arena-stats-entry-copy{min-width:0;flex:1 1 220px}
-.arena-stats-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border:2px solid var(--ink);border-radius:999px;background:#F7D548;color:#111;font-size:11px;font-weight:900;letter-spacing:.04em;margin-bottom:6px}
-.arena-stats-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#E8553A;border:1.5px solid #111}
-.arena-stats-entry h2{font-size:17px;line-height:1.3;margin:0 0 3px;color:var(--ink)}
-.arena-stats-entry p{margin:0;font-size:13px;line-height:1.45;color:var(--dim)}
-.arena-stats-entry .btn{min-height:44px;white-space:nowrap;flex:0 0 auto;background:#111;color:#fff;border:2px solid #111;box-shadow:2px 2px 0 #F7D548}
-.arena-stats-entry .btn:hover{background:#222}
-.arena-stats-home-link{margin:12px 0 4px;display:flex;justify-content:flex-end}
-.arena-stats-home-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:#fffcf2;color:var(--ink);font-size:13px;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .12s ease}
-.arena-stats-home-btn:hover{transform:translate(-1px,-1px);background:#fff6d6}
+/* ===== 首頁雙欄小方塊（戰報中心＋觀影好夥伴）與頂部四格主導覽 ===== */
+.entry-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:0 0 20px}
+.entry-extra{display:flex;flex-direction:column;justify-content:space-between;position:relative;min-width:0;min-height:176px;padding:16px;gap:12px;border:3px solid var(--ink);border-radius:24px;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer;transition:transform .16s}
+.entry-extra-stats{background:#F7D548}
+.entry-extra-buddy{background:#F4A6C8}
+@media(hover:hover){.entry-extra:hover{transform:translateY(-3px)}}
+.entry-extra-tag{align-self:flex-start;padding:4px 11px;font-size:12px;font-weight:800;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;max-width:calc(100% - 40px)}
+.entry-extra-arrow{position:absolute;right:16px;top:16px;display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-size:18px;font-weight:900;line-height:1}
+.entry-extra-copy{display:block;width:100%;padding:14px 15px;background:var(--paper);border:2px solid var(--ink);border-radius:16px}
+.entry-extra-copy strong{display:block;font-size:clamp(16px,3.8vw,20px);font-weight:900;line-height:1.25}
+.entry-extra-copy span{display:block;margin-top:6px;font-size:13px;font-weight:600;line-height:1.45;color:var(--dim)}
+.top-nav{display:inline-flex;align-items:center;gap:4px;padding:4px;border:2px solid var(--ink);border-radius:999px;background:#FBF7F2;margin:0 0 14px;max-width:100%;flex-wrap:nowrap}
+.top-nav button,.top-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;border:0;border-radius:999px;font:800 15px/1.25 system-ui;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.top-nav button[aria-pressed="true"],.top-nav a[aria-current="page"]{background:var(--ink);color:#fff}
+.top-nav a:hover,.top-nav button:not([aria-pressed="true"]):hover{background:rgba(17,17,17,.07)}
+@media (max-width:700px){
+  .entry-extras{gap:12px;margin:0 0 16px}
+  .entry-extra{min-height:148px;padding:12px;gap:10px;border-width:2px;border-radius:20px}
+  .entry-extra-tag{font-size:10.5px;padding:3px 8px;border-width:1.5px;max-width:calc(100% - 30px)}
+  .entry-extra-arrow{width:24px;height:24px;right:10px;top:11px;font-size:14px;border-width:1.5px}
+  .entry-extra-copy{padding:10px 11px;border-width:1.5px;border-radius:13px}
+  .entry-extra-copy strong{font-size:15px}
+  .entry-extra-copy span{font-size:12px;margin-top:4px;line-height:1.38}
+  .top-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:3px;padding:3px}
+  .top-nav button,.top-nav a{padding:8px 4px;font-size:13px;min-width:0}
+}
 #vArenaStats .as-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 #vArenaStats .as-top .entry-switch{margin:0}
 .as-demo-bar{margin:0 0 14px;padding:10px 14px;border:2px solid var(--ink);border-radius:12px;background:#FFF3B0;color:#111;font-size:13px;font-weight:700;line-height:1.45}
@@ -1237,22 +1252,18 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <button type="button" class="entry-choice" id="entrySeries"><span class="entry-kind">追劇時光</span><span class="entry-illustration entry-series" aria-hidden="true"><i class="object-screen"></i><i class="object-stand"></i></span><span class="entry-copy"><strong>你是影集派</strong><span id="seriesCount"></span></span><span class="entry-arrow" aria-hidden="true">→</span></button>
     </div>
     <p class="entry-note">進入後可以隨時切換另一邊。</p>
-    <section class="arena-stats-entry" id="entryArenaStatsBox" aria-labelledby="entryArenaStatsTitle">
-      <div class="arena-stats-entry-copy">
-        <span class="arena-stats-badge">LIVE 即時戰報中心</span>
-        <h2 id="entryArenaStatsTitle">2026 PK 即時戰報中心</h2>
-        <p>看擂台最強作品與觀影人格、各類淘汰賽冠軍與分級神作。</p>
-      </div>
-      <button type="button" class="btn" id="entryArenaStatsBtn">進入戰報中心 →</button>
-    </section>
-    <section class="buddy-entry" aria-labelledby="entryBuddyTitle">
-      <div class="buddy-entry-copy">
-        <span class="buddy-badge">雙人互動 · 分享必玩</span>
-        <h2 id="entryBuddyTitle">觀影好夥伴：出題考考朋友</h2>
-        <p>選出你的 2026 年度之最，產生專屬連結看誰最懂你的品味！</p>
-      </div>
-      <a class="btn" href="buddy/">出題考朋友 →</a>
-    </section>
+    <div class="entry-extras" aria-label="戰報與好友互動">
+      <button type="button" class="entry-extra entry-extra-stats" id="entryArenaStatsBox">
+        <span class="entry-extra-tag">LIVE 即時戰報</span>
+        <span class="entry-extra-arrow" aria-hidden="true">→</span>
+        <span class="entry-extra-copy"><strong>即時戰報中心</strong><span>看擂台最強榜、各類冠軍與分級神作</span></span>
+      </button>
+      <a class="entry-extra entry-extra-buddy" href="buddy/">
+        <span class="entry-extra-tag">多人互動 · 好友必玩</span>
+        <span class="entry-extra-arrow" aria-hidden="true">→</span>
+        <span class="entry-extra-copy"><strong>觀影好夥伴</strong><span>出題讓朋友猜年度之最，看誰最懂你的喜好！</span></span>
+      </a>
+    </div>
     <section class="champions-home" aria-labelledby="entryChampionsTitle">
       <div class="champions-top"><div><p class="xs dim">MY 2026 / 我的年度最愛</p><h2 id="entryChampionsTitle">我的各類冠軍</h2><p class="sm" id="entryChampionsProgress">玩完一場，留下你的第一個年度冠軍。</p><button class="btn" id="entryChampionsOpen" disabled>分享冠軍合輯</button></div><img class="champions-thumb" id="entryChampionsThumb" alt="我的各類冠軍清單預覽"></div>
       <p class="xs dim" id="entryChampionsStorage"></p>
@@ -1275,9 +1286,12 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     </section>
   </section>
   <section class="view" id="vHome">
-    <div class="entry-switch" role="group" aria-label="選擇電影或影集">
-      <button type="button" id="switchMovie" aria-pressed="false">電影</button><button type="button" id="switchSeries" aria-pressed="false">影集</button>
-    </div>
+    <nav class="top-nav" aria-label="主分頁導覽">
+      <button type="button" id="switchMovie" aria-pressed="false">電影</button>
+      <button type="button" id="switchSeries" aria-pressed="false">影集</button>
+      <button type="button" id="homeArenaStatsBtn" aria-pressed="false">即時戰報</button>
+      <a href="buddy/">好夥伴</a>
+    </nav>
     <div class="hero"><div>
     <h1 id="evName">2026 影視 PK 賽</h1>
     <p class="dim sm" id="homeSub">選出年度冠軍，順便測出你是哪一種影迷</p><p class="home-detail" id="homeDetail">兩部挑一部，一路打到冠軍。免登入，冠軍只保存在這個瀏覽器。</p>
@@ -1287,10 +1301,6 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <button type="button" class="mode-card" id="modePk" aria-pressed="false"><span class="mode-no">#01</span><span class="mode-art"><svg viewBox="0 0 160 76" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10h24v18H10M10 48h24v18H10M34 19h28v38H34M62 38h28"/></g><circle cx="118" cy="38" r="20" fill="#F7D548"/><path d="M108 45l4-14 6 6 6-6 4 14z" fill="#111"/></svg></span><b>淘汰賽</b><span class="mode-sub">兩兩對決，測出你的派別</span><span class="mode-go">選類型 →</span></button>
       <button type="button" class="mode-card" id="modeArena"><span class="mode-no">#02</span><span class="mode-art"><svg viewBox="0 0 160 76" aria-hidden="true"><rect x="52" y="30" width="56" height="46" rx="4" fill="#F7D548"/><rect x="10" y="50" width="42" height="26" rx="4" fill="#111"/><rect x="108" y="50" width="42" height="26" rx="4" fill="#111"/><path d="M62 24l8-16 10 12 10-12 8 16z" fill="#111"/></svg></span><b>擂台</b><span class="mode-sub" id="modeArenaSub"></span><span class="mode-go">開打 →</span></button>
       <button type="button" class="mode-card" id="modeTier"><span class="mode-no">#03</span><span class="mode-art"><svg viewBox="0 0 160 76" aria-hidden="true"><rect x="4" y="2" width="152" height="18" rx="5" fill="#F7D548"/><rect x="4" y="28" width="112" height="18" rx="5" fill="#F4A6C8"/><rect x="4" y="54" width="70" height="18" rx="5" fill="#111"/></svg></span><b>分級排行</b><span class="mode-sub" id="modeTierSub">從夯到拉 選出你的片單</span><span class="mode-go">開始排 →</span></button>
-    </div>
-    <div class="arena-stats-home-link" id="homeArenaStatsWrap">
-      <button type="button" class="arena-stats-home-btn" id="homeArenaStatsBtn">📊 進入 2026 PK 即時戰報中心 →</button>
-      <a class="arena-stats-home-btn buddy-home-btn" href="buddy/">👯 出題考朋友：觀影好夥伴 →</a>
     </div>
     <div id="pkPools" hidden>
       <h2 class="section-title" id="pkPoolsTitle" tabindex="-1">選一個類型開打</h2>
@@ -1538,6 +1548,12 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 
   <!-- ===== 7.5 2026 PK 即時戰報中心 ===== -->
   <section class="view" id="vArenaStats" aria-labelledby="asTitle" data-cat="film">
+    <nav class="top-nav" aria-label="主分頁導覽">
+      <button type="button" id="asNavMovie" aria-pressed="false">電影</button>
+      <button type="button" id="asNavSeries" aria-pressed="false">影集</button>
+      <button type="button" id="asNavStats" aria-pressed="true">即時戰報</button>
+      <a href="buddy/">好夥伴</a>
+    </nav>
     <div class="as-top">
       <button type="button" class="x" id="asBack">← 回首頁</button>
       <div class="entry-switch" id="asCatSwitch" role="group" aria-label="切換電影或影集統計">
@@ -3663,7 +3679,7 @@ var PKPreferences = (function () {
       $(movie ? 'switchMovie' : 'switchSeries').setAttribute('aria-pressed', String(currentCategory === category));
     });
     var statsBtn = $('homeArenaStatsBtn');
-    if (statsBtn) statsBtn.textContent = '📊 進入 2026 PK 即時戰報中心 →';
+    if (statsBtn) statsBtn.textContent = '即時戰報';
     renderHome();
     show(currentCategory ? 'vHome' : 'vEntry');
   }
@@ -3687,8 +3703,10 @@ var PKPreferences = (function () {
   $('entrySeries').addEventListener('click', function () { selectCategory('series'); });
   $('switchMovie').addEventListener('click', function () { selectCategory('film'); });
   $('switchSeries').addEventListener('click', function () { selectCategory('series'); });
-  $('entryArenaStatsBtn').addEventListener('click', function () { openStatsHub('arena', 'film'); });
-  $('homeArenaStatsBtn').addEventListener('click', function () { openStatsHub('arena', currentCategory || 'film'); });
+  if ($('entryArenaStatsBox')) $('entryArenaStatsBox').addEventListener('click', function () { openStatsHub('arena', 'film'); });
+  if ($('homeArenaStatsBtn')) $('homeArenaStatsBtn').addEventListener('click', function () { openStatsHub('arena', currentCategory || 'film'); });
+  if ($('asNavMovie')) $('asNavMovie').addEventListener('click', function () { selectCategory('film'); });
+  if ($('asNavSeries')) $('asNavSeries').addEventListener('click', function () { selectCategory('series'); });
   function goBackFromStatsHub() {
     var ret = statsHubReturnHash;
     statsHubReturnHash = '';
@@ -3839,7 +3857,7 @@ var PKPreferences = (function () {
       },
       {
         title: '👯 觀影好夥伴',
-        desc: '選出你的年度之最出題，看身邊誰最懂你的品味！',
+        desc: '選出你的年度之最出題，看身邊誰最懂你的喜好！',
         cta: '出題考朋友 →',
         href: 'buddy/'
       }
@@ -3996,7 +4014,7 @@ var PKPreferences = (function () {
     var cfg = PKVote.config(D);
     var showEntry = !!(isStatsHubDemoParam() || isLocalHostEnv() || window.PK_ARENA_STATS_SNAPSHOT || (cfg && cfg.stats));
     if ($('entryArenaStatsBox')) $('entryArenaStatsBox').hidden = !showEntry;
-    if ($('homeArenaStatsWrap')) $('homeArenaStatsWrap').hidden = !showEntry;
+    if ($('homeArenaStatsBtn')) $('homeArenaStatsBtn').hidden = !showEntry;
   }
   syncArenaStatsEntryVisibility();
   function fetchStatsHub() {
