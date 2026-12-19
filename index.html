@@ -1260,7 +1260,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
         <span class="entry-extra-arrow" aria-hidden="true">→</span>
         <span class="entry-extra-copy"><strong>即時戰報中心</strong><span>看擂台最強榜、各類冠軍與分級神作</span></span>
       </button>
-      <a class="entry-extra entry-extra-buddy" href="buddy/">
+      <a class="entry-extra entry-extra-buddy" href="buddy/" data-track="buddy_entry">
         <span class="entry-extra-tag">NEW · 多人互動 · 好友必玩</span>
         <span class="entry-extra-arrow" aria-hidden="true">→</span>
         <span class="entry-extra-copy"><strong>好友影視測驗</strong><span>出題讓朋友猜年度之最，看誰最懂你的喜好！</span></span>
@@ -1292,7 +1292,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <button type="button" id="switchMovie" aria-pressed="false">電影</button>
       <button type="button" id="switchSeries" aria-pressed="false">影集</button>
       <button type="button" class="nav-has-new" id="homeArenaStatsBtn" aria-pressed="false">即時戰報<span class="nav-new">NEW</span></button>
-      <a class="nav-buddy" href="buddy/">好友測驗<span class="nav-new">NEW</span></a>
+      <a class="nav-buddy" href="buddy/" data-track="buddy_nav">好友測驗<span class="nav-new">NEW</span></a>
     </nav>
     <div class="hero"><div>
     <h1 id="evName">2026 影視 PK 賽</h1>
@@ -1540,7 +1540,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <p class="xs dim">圖片在你的裝置產生，不會上傳；也可以直接長按圖片儲存。</p>
     <div class="col-extra-links">
       <button type="button" class="btn" id="collectionToStats">📊 看大家選出的各類冠軍 →</button>
-      <a class="btn" href="buddy/">👯 出題考朋友（好友影視測驗）→</a>
+      <a class="btn" href="buddy/" data-track="buddy_result">👯 出題考朋友（好友影視測驗）→</a>
     </div>
     <p class="xs dim">每個類別保留最新選出的冠軍。想換一部，就回到該類別再玩一次。</p>
     <button class="btn" id="collectionCopyLink" type="button">複製我的紀錄連結（換手機／瀏覽器用）</button>
@@ -1554,7 +1554,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <button type="button" id="asNavMovie" aria-pressed="false">電影</button>
       <button type="button" id="asNavSeries" aria-pressed="false">影集</button>
       <button type="button" class="nav-has-new" id="asNavStats" aria-pressed="true">即時戰報<span class="nav-new">NEW</span></button>
-      <a class="nav-buddy" href="buddy/">好友測驗<span class="nav-new">NEW</span></a>
+      <a class="nav-buddy" href="buddy/" data-track="buddy_nav">好友測驗<span class="nav-new">NEW</span></a>
     </nav>
     <div class="as-top">
       <button type="button" class="x" id="asBack">← 回首頁</button>
@@ -3702,8 +3702,26 @@ var PKPreferences = (function () {
   $('entrySeries').addEventListener('click', function () { selectCategory('series'); });
   $('switchMovie').addEventListener('click', function () { selectCategory('film'); });
   $('switchSeries').addEventListener('click', function () { selectCategory('series'); });
-  if ($('entryArenaStatsBox')) $('entryArenaStatsBox').addEventListener('click', function () { openStatsHub('arena', 'film'); });
-  if ($('homeArenaStatsBtn')) $('homeArenaStatsBtn').addEventListener('click', function () { openStatsHub('arena', currentCategory || 'film'); });
+  function trackNav(src) {
+    try {
+      var cfg = PKVote.config(D);
+      if (!cfg || !cfg.pageview || !cfg.origin || !src) return;
+      window.fetch(cfg.origin + '/view', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ site: 'pk_nav', src: src }),
+        credentials: 'omit',
+        referrerPolicy: 'origin',
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-track]') : null;
+    if (a && a.dataset.track) trackNav(a.dataset.track);
+  });
+  if ($('entryArenaStatsBox')) $('entryArenaStatsBox').addEventListener('click', function () { trackNav('hub_entry'); openStatsHub('arena', 'film'); });
+  if ($('homeArenaStatsBtn')) $('homeArenaStatsBtn').addEventListener('click', function () { trackNav('hub_nav'); openStatsHub('arena', currentCategory || 'film'); });
   if ($('asNavMovie')) $('asNavMovie').addEventListener('click', function () { selectCategory('film'); });
   if ($('asNavSeries')) $('asNavSeries').addEventListener('click', function () { selectCategory('series'); });
   function goBackFromStatsHub() {
@@ -3741,11 +3759,13 @@ var PKPreferences = (function () {
   ['asNavArena', 'asNavKnockout', 'asNavTier'].forEach(function (id) {
     $(id).addEventListener('click', function () {
       var tab = $(id).dataset.tab;
+      trackNav(tab === 'knockout' ? 'hub_tab_ko' : tab === 'tier' ? 'hub_tab_tier' : 'hub_tab_arena');
       var cur = statsHubRouteFromHash() || { tab: 'arena', cat: statsHubLastCat };
       openStatsHub(tab, cur.cat);
     });
   });
   $('asPlayNow').addEventListener('click', function () {
+    trackNav('hub_play');
     var cur = statsHubRouteFromHash() || { tab: 'arena', cat: statsHubLastCat };
     var cat = cur.cat || 'film';
     currentCategory = cat;
@@ -3755,6 +3775,7 @@ var PKPreferences = (function () {
     startArena(cat);
   });
   $('champHubBtn').addEventListener('click', function () {
+    trackNav('hub_result');
     var tab = game && game.mode === 'arena' ? 'arena' : 'knockout';
     var cat = (game && game.pool && game.pool.category === 'series') || currentCategory === 'series' ? 'series' : 'film';
     game = null;
@@ -3762,6 +3783,7 @@ var PKPreferences = (function () {
     openStatsHub(tab, cat);
   });
   $('tierHubBtn').addEventListener('click', function () {
+    trackNav('hub_result');
     var cat = (tierState && tierState.pool && tierState.pool.category === 'series') || currentCategory === 'series' ? 'series' : 'film';
     tierActive = null;
     statsHubReturnHash = cat === 'series' ? '#series' : '#movie';
@@ -3773,6 +3795,7 @@ var PKPreferences = (function () {
     routeEntry();
   });
   $('collectionToStats').addEventListener('click', function () {
+    trackNav('hub_col');
     statsHubReturnHash = window.location.hash || '';
     openStatsHub('knockout', currentCategory || 'film');
   });
@@ -3781,8 +3804,8 @@ var PKPreferences = (function () {
     container.textContent = '';
     items.forEach(function (it) {
       var node = el(it.href ? 'a' : 'button', 'next-card');
-      if (it.href) { node.href = it.href; }
-      else { node.type = 'button'; node.addEventListener('click', it.onClick); }
+      if (it.href) { node.href = it.href; node.dataset.track = it.track || 'buddy_result'; }
+      else { node.type = 'button'; node.addEventListener('click', function () { if (it.track) trackNav(it.track); it.onClick(); }); }
       node.appendChild(el('b', '', it.title));
       node.appendChild(el('span', '', it.desc));
       node.appendChild(el('em', '', it.cta));
@@ -3813,6 +3836,7 @@ var PKPreferences = (function () {
         var cb = el('button', 'as-mini-btn', '分享我的冠軍合輯 →');
         cb.type = 'button';
         cb.addEventListener('click', function () {
+          trackNav('next_col');
           game = null;
           if ($('homeChampionsOpen') && !$('homeChampionsOpen').disabled) $('homeChampionsOpen').click();
           else if ($('entryChampionsOpen') && !$('entryChampionsOpen').disabled) $('entryChampionsOpen').click();
@@ -3827,18 +3851,21 @@ var PKPreferences = (function () {
         title: isSer ? '🎬 換測電影擂台' : '📺 換測影集擂台',
         desc: isSer ? '看看你在電影大銀幕是什麼觀影人格' : '看看你在追劇世界是什麼追劇人格',
         cta: '馬上開打 →',
+        track: 'next_arena',
         onClick: function () { goCategoryMode(otherCat, 'arena'); }
       },
       {
         title: '⚔️ 打各類淘汰賽',
         desc: '幫你喜歡的類型留下年度冠軍與專屬分享圖',
         cta: '挑選分類 →',
+        track: 'next_pk',
         onClick: function () { goCategoryMode(cat, 'pk'); }
       },
       {
         title: '👯 好友影視測驗',
         desc: '把你的 2026 年度之最變成測驗，傳給朋友猜！',
         cta: '出題考朋友 →',
+        track: 'buddy_result',
         href: 'buddy/'
       }
     ] : [
@@ -3846,18 +3873,21 @@ var PKPreferences = (function () {
         title: isSer ? '🏆 打影集擂台測人格' : '🏆 打電影擂台測人格',
         desc: '會自動帶入你剛選出的冠軍，12 場測出你的專屬人格',
         cta: '開始測驗 →',
+        track: 'next_arena',
         onClick: function () { goCategoryMode(cat, 'arena'); }
       },
       {
         title: isSer ? '📊 排影集五級分級表' : '📊 排電影五級分級表',
         desc: '從夯到拉把今年看過的作品一次排好做成分享圖',
         cta: '開始分級 →',
+        track: 'next_tier',
         onClick: function () { goCategoryMode(cat, 'tier'); }
       },
       {
         title: '👯 好友影視測驗',
         desc: '選出你的年度之最出題，看身邊誰最懂你的喜好！',
         cta: '出題考朋友 →',
+        track: 'buddy_result',
         href: 'buddy/'
       }
     ];
@@ -3870,18 +3900,21 @@ var PKPreferences = (function () {
         title: isSer ? '🏆 打影集擂台測人格' : '🏆 打電影擂台測人格',
         desc: '12 場一對一對決，測出你是哪一種影迷人格',
         cta: '馬上開打 →',
+        track: 'next_arena',
         onClick: function () { goCategoryMode(cat, 'arena'); }
       },
       {
         title: '⚔️ 打各類淘汰賽',
         desc: '為喜歡的類型決選出唯一年度冠軍與四強海報',
         cta: '挑選分類 →',
+        track: 'next_pk',
         onClick: function () { goCategoryMode(cat, 'pk'); }
       },
       {
         title: '👯 好友影視測驗',
         desc: '出題讓朋友猜你的 2026 年度之最，分享互動最有趣',
         cta: '出題考朋友 →',
+        track: 'buddy_result',
         href: 'buddy/'
       }
     ]);
@@ -4255,7 +4288,7 @@ var PKPreferences = (function () {
           kh.appendChild(left);
           var go = el('button', 'as-mini-btn', '去打這場 →');
           go.type = 'button';
-          go.addEventListener('click', function () { launchPoolById(item.pool); });
+          go.addEventListener('click', function () { trackNav('hub_play'); launchPoolById(item.pool); });
           kh.appendChild(go);
           card.appendChild(kh);
           if (item.status !== 'ok' || !item.top || !item.top.length) {
