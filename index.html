@@ -1091,7 +1091,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 .top-nav button,.top-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;border:0;border-radius:999px;font:800 15px/1.25 system-ui;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
 .top-nav button[aria-pressed="true"],.top-nav a[aria-current="page"]{background:var(--ink);color:#fff}
 .top-nav a:hover,.top-nav button:not([aria-pressed="true"]):hover{background:rgba(17,17,17,.07)}
-.top-nav a.nav-buddy{position:relative}
+.top-nav button.nav-has-new,.top-nav a.nav-buddy{position:relative}
 .nav-new{position:absolute;top:-8px;right:2px;padding:1px 6px;border:1.5px solid var(--ink);border-radius:999px;background:#E8553A;color:#fff;font-size:9px;font-weight:900;line-height:1.25;letter-spacing:.03em;pointer-events:none;box-shadow:1px 1px 0 var(--ink)}
 @media (max-width:700px){
   .entry-extras{gap:12px;margin:0 0 16px}
@@ -1256,7 +1256,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <p class="entry-note">進入後可以隨時切換另一邊。</p>
     <div class="entry-extras" aria-label="戰報與好友互動">
       <button type="button" class="entry-extra entry-extra-stats" id="entryArenaStatsBox">
-        <span class="entry-extra-tag">LIVE 即時戰報</span>
+        <span class="entry-extra-tag">NEW · LIVE 即時戰報</span>
         <span class="entry-extra-arrow" aria-hidden="true">→</span>
         <span class="entry-extra-copy"><strong>即時戰報中心</strong><span>看擂台最強榜、各類冠軍與分級神作</span></span>
       </button>
@@ -1291,7 +1291,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <nav class="top-nav" aria-label="主分頁導覽">
       <button type="button" id="switchMovie" aria-pressed="false">電影</button>
       <button type="button" id="switchSeries" aria-pressed="false">影集</button>
-      <button type="button" id="homeArenaStatsBtn" aria-pressed="false">即時戰報</button>
+      <button type="button" class="nav-has-new" id="homeArenaStatsBtn" aria-pressed="false">即時戰報<span class="nav-new">NEW</span></button>
       <a class="nav-buddy" href="buddy/">好友測驗<span class="nav-new">NEW</span></a>
     </nav>
     <div class="hero"><div>
@@ -1553,7 +1553,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <nav class="top-nav" aria-label="主分頁導覽">
       <button type="button" id="asNavMovie" aria-pressed="false">電影</button>
       <button type="button" id="asNavSeries" aria-pressed="false">影集</button>
-      <button type="button" id="asNavStats" aria-pressed="true">即時戰報</button>
+      <button type="button" class="nav-has-new" id="asNavStats" aria-pressed="true">即時戰報<span class="nav-new">NEW</span></button>
       <a class="nav-buddy" href="buddy/">好友測驗<span class="nav-new">NEW</span></a>
     </nav>
     <div class="as-top">
@@ -3679,8 +3679,6 @@ var PKPreferences = (function () {
       $(movie ? 'movieCount' : 'seriesCount').textContent = '進入' + (movie ? '電影' : '影集') + ' PK 賽';
       $(movie ? 'switchMovie' : 'switchSeries').setAttribute('aria-pressed', String(currentCategory === category));
     });
-    var statsBtn = $('homeArenaStatsBtn');
-    if (statsBtn) statsBtn.textContent = '即時戰報';
     renderHome();
     show(currentCategory ? 'vHome' : 'vEntry');
   }
