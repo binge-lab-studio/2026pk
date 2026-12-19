@@ -2126,7 +2126,7 @@ if (typeof module !== 'undefined') module.exports = PKTags;
     //   在乎：只看對戰勝負；「沒看過」不當成不喜歡。輸給強擂主不會重扣同類片（另有單片項吸收）。
     // 兩者都從知名度／真實紀錄起步，再依同類、題材、地區、平台的反應修正，所以沒出過的片也能推估。
     // 節奏：先讓每類代表作上台 → 中段約八成打興趣、兩成試探 → 最後 4 場把保留的王牌由弱到強放出來。
-    var HEAT_OPEN = 0.9, HEAT_MID = 1, SEEN_W = 3, CARE_W = 1.6, ACE_J = 1.5, CARE_K = 0.5, EXP = 5, FINALE = 4, featCache = new Map();
+    var HEAT_OPEN = 0.55, HEAT_MID = 0.85, SEEN_W = 3.2, CARE_W = 1.6, ACE_J = 0.4, CARE_K = 0.5, EXP = 5, FINALE = 3, featCache = new Map();
     // 已上映的年度話題大片（復仇者聯盟、沙丘）維持熱門，不套用剛上映扣分。
     var HOT_NEW = { f7f96eae0be: 1, fe617d3327a: 1 };
     function feats(e) {
@@ -2215,6 +2215,12 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       var P = readPlayer(), ps = new Map(), cs = new Map();
       left.forEach(function (e) { ps.set(e, P.seen(e) * (category === 'series' && unsubscribed(e) ? .5 : 1)); cs.set(e, P.care(e)); });
       var run = 0; for (var i = playedActions.length - 1; i >= 0 && playedActions[i].type === 'skip'; i--) run++;
+      // 極端安全閥：一般玩家照常打滿 12 場；僅在熟片明顯見底或連按多次沒看過時提早收尾，避免卡在 20+ 次沒看過。
+      if (records.length >= 1) {
+        var topSeen = left.map(function (e) { return ps.get(e); }).sort(function (a, b) { return b - a; }).slice(0, 3);
+        var avgTop = topSeen.length ? topSeen.reduce(function (a, b) { return a + b; }, 0) / topSeen.length : 0;
+        if ((records.length >= 5 && (run >= 4 || (skipped.length >= 10 && avgTop < .38))) || skipped.length >= 15) return null;
+      }
       // 連按沒看過越多次，越只挑「看過」把握高的。
       var ls = function (e) { return Math.log(ps.get(e) + .02) * (SEEN_W + Math.min(run, 4) * .5); };
       var twin = function (e) { return (groupOf.get(e) || []).length > 1 ? .5 : 0; };   // 雙類型片有兩次機會，略扣回來
@@ -2225,10 +2231,11 @@ if (typeof module !== 'undefined') module.exports = PKTags;
         return lottery(left.filter(function (e) { return fresh[0].members.indexOf(e) >= 0; }), function (e) { return 2 * ls(e) - twin(e); }, key, HEAT_OPEN);
       }
       var power = function (e) { return ls(e) + CARE_W * cs.get(e); };
-      // 王牌：先以適中隨機挑出本局前 FINALE 張王牌（不同局有變化），進入壓軸時再純依 power 由弱到強出場。
-      var aces = left.slice().sort(function (a, b) { return (power(b) + ACE_J * rnd('ace' + b.film_id)) - (power(a) + ACE_J * rnd('ace' + a.film_id)); });
+      // 壓軸王牌：拉高看過把握度、降低隨機波動，確保最後 FINALE 場真的是玩家看過且在乎的強強對決，再由弱到強出場。
+      var acePower = function (e) { return 2 * ls(e) + CARE_W * cs.get(e); };
+      var aces = left.slice().sort(function (a, b) { return (acePower(b) + ACE_J * rnd('ace' + b.film_id)) - (acePower(a) + ACE_J * rnd('ace' + a.film_id)); });
       if (togo <= FINALE) {
-        var pack = aces.slice(0, Math.min(togo, aces.length)).sort(function (a, b) { return power(b) - power(a); });
+        var pack = aces.slice(0, Math.min(togo, aces.length)).sort(function (a, b) { return acePower(b) - acePower(a); });
         return pack[pack.length - 1];
       }
       var keep = new Set(run >= 3 ? [] : aces.slice(0, FINALE)), mid = left.filter(function (e) { return !keep.has(e); });
@@ -3816,9 +3823,10 @@ var PKPreferences = (function () {
     if (ans.when) return '照你的追劇節奏配好開場對決了，先選出第一位擂主。';
     return '第一場：兩部不同類型、大家都認得的片，先選出第一部擂主。';
   }
-  // 沒看過：不計勝負，換下一部上台（自適應擂台才有）。
+  // 沒看過：不計勝負，換下一部上台（自適應擂台才有）；觸發安全閥收尾時直接進結果頁。
   $('aSkip').addEventListener('click', function () {
     if (busy || !game || game.mode !== 'arena' || !game.skip()) return;
+    if (game.done()) return showChampion();
     renderArena(); $('aNotice').textContent = '換一部上台；沒看過的片不計勝負。';
   });
   $('arenaA').addEventListener('click', function () { chooseArena($('arenaA')); });
