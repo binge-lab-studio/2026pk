@@ -1148,6 +1148,34 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 .result-hub-btn{width:100%;min-height:46px;background:#fff6d6;color:#111;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:900}
 .result-hub-btn:hover{background:#F7D548}
 .brand{cursor:pointer}
+/* ===== 全站導流與下一步推薦 ===== */
+.buddy-entry{margin:0 0 18px;padding:13px 16px;border:2.5px solid var(--ink);border-radius:16px;background:linear-gradient(135deg,#fff8fb 0%,#f4f0ff 100%);box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.buddy-entry-copy{min-width:0;flex:1 1 220px}
+.buddy-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border:2px solid var(--ink);border-radius:999px;background:#F4A6C8;color:#111;font-size:11px;font-weight:900;letter-spacing:.04em;margin-bottom:5px}
+.buddy-entry h2{font-size:16.5px;line-height:1.3;margin:0 0 3px;color:var(--ink)}
+.buddy-entry p{margin:0;font-size:13px;line-height:1.45;color:var(--dim)}
+.buddy-entry a.btn{min-height:44px;white-space:nowrap;flex:0 0 auto;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;background:#111;color:#fff;border:2px solid #111;box-shadow:2px 2px 0 #F4A6C8}
+.arena-stats-home-link{margin:12px 0 4px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.arena-stats-home-btn{text-decoration:none}
+.buddy-home-btn{background:#fff8fb}
+.buddy-home-btn:hover{background:#fde6f1}
+.next-flow{margin:18px 0 10px;padding:16px;border:2.5px solid var(--ink);border-radius:18px;background:#fffcf6;box-shadow:4px 4px 0 var(--ink)}
+.next-flow-h{font-size:16px;font-weight:900;margin:0 0 10px;color:var(--ink)}
+.next-champ-bar{margin:0 0 12px;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#FFF6D6;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.next-champ-bar span{font-size:13px;font-weight:800;color:#111}
+.next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.next-card{display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:12px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .1s ease,background .1s ease}
+.next-card:hover{transform:translate(-1px,-1px);background:#fff9e0}
+.next-card b{font-size:14px;line-height:1.3}
+.next-card span{font-size:12px;color:var(--dim);line-height:1.4}
+.next-card em{font-style:normal;font-size:12px;font-weight:900;color:#2F5BEA;margin-top:2px}
+.next-home-row{margin-top:12px;display:flex;justify-content:center}
+.next-home-row .btn{min-height:44px}
+.col-extra-links{margin:14px 0 6px;display:flex;gap:10px;flex-wrap:wrap}
+.col-extra-links .btn{flex:1 1 180px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.as-persona-cta{margin-top:14px;display:flex;justify-content:center}
+.as-persona-cta .btn{min-height:44px}
+@media (max-width:740px){.next-grid{grid-template-columns:1fr}}
 .as-tab{min-height:44px;padding:8px 6px;border:2.5px solid var(--ink);border-radius:12px;background:#fffcf6;color:var(--ink);font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .1s ease,background .1s ease;text-align:center}
 .as-tab:hover{transform:translate(-1px,-1px);background:#fff6d6}
 .as-tab[aria-selected="true"]{background:#111;color:#fff;box-shadow:2px 2px 0 #F7D548}
@@ -1217,6 +1245,14 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       </div>
       <button type="button" class="btn" id="entryArenaStatsBtn">進入戰報中心 →</button>
     </section>
+    <section class="buddy-entry" aria-labelledby="entryBuddyTitle">
+      <div class="buddy-entry-copy">
+        <span class="buddy-badge">雙人互動 · 分享必玩</span>
+        <h2 id="entryBuddyTitle">觀影好夥伴：出題考考朋友</h2>
+        <p>選出你的 2026 年度之最，產生專屬連結看誰最懂你的品味！</p>
+      </div>
+      <a class="btn" href="buddy/">出題考朋友 →</a>
+    </section>
     <section class="champions-home" aria-labelledby="entryChampionsTitle">
       <div class="champions-top"><div><p class="xs dim">MY 2026 / 我的年度最愛</p><h2 id="entryChampionsTitle">我的各類冠軍</h2><p class="sm" id="entryChampionsProgress">玩完一場，留下你的第一個年度冠軍。</p><button class="btn" id="entryChampionsOpen" disabled>分享冠軍合輯</button></div><img class="champions-thumb" id="entryChampionsThumb" alt="我的各類冠軍清單預覽"></div>
       <p class="xs dim" id="entryChampionsStorage"></p>
@@ -1253,7 +1289,8 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <button type="button" class="mode-card" id="modeTier"><span class="mode-no">#03</span><span class="mode-art"><svg viewBox="0 0 160 76" aria-hidden="true"><rect x="4" y="2" width="152" height="18" rx="5" fill="#F7D548"/><rect x="4" y="28" width="112" height="18" rx="5" fill="#F4A6C8"/><rect x="4" y="54" width="70" height="18" rx="5" fill="#111"/></svg></span><b>分級排行</b><span class="mode-sub" id="modeTierSub">從夯到拉 選出你的片單</span><span class="mode-go">開始排 →</span></button>
     </div>
     <div class="arena-stats-home-link" id="homeArenaStatsWrap">
-      <button type="button" class="arena-stats-home-btn" id="homeArenaStatsBtn">📊 看擂台即時統計 →</button>
+      <button type="button" class="arena-stats-home-btn" id="homeArenaStatsBtn">📊 進入 2026 PK 即時戰報中心 →</button>
+      <a class="arena-stats-home-btn buddy-home-btn" href="buddy/">👯 出題考朋友：觀影好夥伴 →</a>
     </div>
     <div id="pkPools" hidden>
       <h2 class="section-title" id="pkPoolsTitle" tabindex="-1">選一個類型開打</h2>
@@ -1336,6 +1373,11 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <p class="sm" id="tierShareStatus" role="status"></p><div id="tierCommunity" role="status" hidden></div>
     <div class="result-hub-wrap" id="tierHubWrap" hidden><button type="button" class="btn result-hub-btn" id="tierHubBtn">📊 看大家的分級排行戰報 →</button></div>
     <img class="tier-share-img" id="tierShareImage" alt="我的五級分級排行分享圖" hidden>
+    <section class="next-flow" id="tierNextFlow" aria-labelledby="tierNextTitle">
+      <h3 class="next-flow-h" id="tierNextTitle">排完分級，接下來還可以玩…</h3>
+      <div class="next-grid" id="tierNextGrid"></div>
+      <div class="next-home-row"><button type="button" class="btn" id="tierShareHome">← 回首頁</button></div>
+    </section>
   </section>
 
   <section class="view" id="vArena" aria-labelledby="aPool">
@@ -1452,6 +1494,11 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     </div>
     </section>
     <div class="result-hub-wrap" id="champHubWrap" hidden><button type="button" class="btn result-hub-btn" id="champHubBtn">📊 看完整即時戰報中心 →</button></div>
+    <section class="next-flow" id="champNextFlow" aria-labelledby="champNextTitle">
+      <h3 class="next-flow-h" id="champNextTitle">接下來還可以玩…</h3>
+      <div class="next-champ-bar" id="champNextColBar" hidden></div>
+      <div class="next-grid" id="champNextGrid"></div>
+    </section>
     <details class="result-fold result-fb-wrap" id="feedbackR" hidden>
       <summary>有建議或想補充片單？意見回饋</summary>
       <section class="fbx" aria-labelledby="fbResH">
@@ -1479,6 +1526,10 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <button class="btn go" id="collectionShare" disabled>分享這張合輯</button>
     <button class="btn" id="collectionDownload" disabled>下載這張圖片</button>
     <p class="xs dim">圖片在你的裝置產生，不會上傳；也可以直接長按圖片儲存。</p>
+    <div class="col-extra-links">
+      <button type="button" class="btn" id="collectionToStats">📊 看大家選出的各類冠軍 →</button>
+      <a class="btn" href="buddy/">👯 出題考朋友（觀影好夥伴）→</a>
+    </div>
     <p class="xs dim">每個類別保留最新選出的冠軍。想換一部，就回到該類別再玩一次。</p>
     <button class="btn" id="collectionCopyLink" type="button">複製我的紀錄連結（換手機／瀏覽器用）</button>
     <p class="xs dim transfer-msg" id="collectionTransferMsg" role="status" aria-live="polite"></p>
@@ -3699,6 +3750,125 @@ var PKPreferences = (function () {
     statsHubReturnHash = cat === 'series' ? '#series' : '#movie';
     openStatsHub('tier', cat);
   });
+  $('tierShareHome').addEventListener('click', function () {
+    tierActive = null;
+    history.pushState(null, '', window.location.pathname + window.location.search);
+    routeEntry();
+  });
+  $('collectionToStats').addEventListener('click', function () {
+    statsHubReturnHash = window.location.hash || '';
+    openStatsHub('knockout', currentCategory || 'film');
+  });
+  function buildNextCards(container, items) {
+    if (!container) return;
+    container.textContent = '';
+    items.forEach(function (it) {
+      var node = el(it.href ? 'a' : 'button', 'next-card');
+      if (it.href) { node.href = it.href; }
+      else { node.type = 'button'; node.addEventListener('click', it.onClick); }
+      node.appendChild(el('b', '', it.title));
+      node.appendChild(el('span', '', it.desc));
+      node.appendChild(el('em', '', it.cta));
+      container.appendChild(node);
+    });
+  }
+  function goCategoryMode(cat, mode) {
+    game = null;
+    tierActive = null;
+    currentCategory = cat;
+    history.replaceState(history.state, '', window.location.pathname + window.location.search + (cat === 'series' ? '#series' : '#movie'));
+    if (mode === 'arena') { startArena(cat); return; }
+    if (mode === 'tier') { openTier(cat); return; }
+    routeEntry();
+    if (mode === 'pk') setHomeMode('pk');
+  }
+  function renderChampNextFlow(R) {
+    var cat = (R.pool && R.pool.category === 'series') ? 'series' : 'film';
+    var isSer = cat === 'series';
+    var otherCat = isSer ? 'film' : 'series';
+    var colBar = $('champNextColBar');
+    if (colBar && typeof myChampions !== 'undefined') {
+      var picked = myChampions.slots().filter(function (s) { return !!s.entry; }).length;
+      colBar.textContent = '';
+      if (picked >= 2) {
+        colBar.hidden = false;
+        colBar.appendChild(el('span', '', '🏆 你已留下 ' + picked + ' 座年度冠軍，可以打包做成合輯圖卡！'));
+        var cb = el('button', 'as-mini-btn', '分享我的冠軍合輯 →');
+        cb.type = 'button';
+        cb.addEventListener('click', function () {
+          game = null;
+          if ($('homeChampionsOpen') && !$('homeChampionsOpen').disabled) $('homeChampionsOpen').click();
+          else if ($('entryChampionsOpen') && !$('entryChampionsOpen').disabled) $('entryChampionsOpen').click();
+        });
+        colBar.appendChild(cb);
+      } else {
+        colBar.hidden = true;
+      }
+    }
+    var cards = R.mode === 'arena' ? [
+      {
+        title: isSer ? '🎬 換測電影擂台' : '📺 換測影集擂台',
+        desc: isSer ? '看看你在電影大銀幕是什麼觀影人格' : '看看你在追劇世界是什麼追劇人格',
+        cta: '馬上開打 →',
+        onClick: function () { goCategoryMode(otherCat, 'arena'); }
+      },
+      {
+        title: '⚔️ 打各類淘汰賽',
+        desc: '幫你喜歡的類型留下年度冠軍與專屬分享圖',
+        cta: '挑選分類 →',
+        onClick: function () { goCategoryMode(cat, 'pk'); }
+      },
+      {
+        title: '👯 觀影好夥伴',
+        desc: '把你的 2026 年度之最變成測驗，傳給朋友猜！',
+        cta: '出題考朋友 →',
+        href: 'buddy/'
+      }
+    ] : [
+      {
+        title: isSer ? '🏆 打影集擂台測人格' : '🏆 打電影擂台測人格',
+        desc: '會自動帶入你剛選出的冠軍，12 場測出你的專屬人格',
+        cta: '開始測驗 →',
+        onClick: function () { goCategoryMode(cat, 'arena'); }
+      },
+      {
+        title: isSer ? '📊 排影集五級分級表' : '📊 排電影五級分級表',
+        desc: '從夯到拉把今年看過的作品一次排好做成分享圖',
+        cta: '開始分級 →',
+        onClick: function () { goCategoryMode(cat, 'tier'); }
+      },
+      {
+        title: '👯 觀影好夥伴',
+        desc: '選出你的年度之最出題，看身邊誰最懂你的品味！',
+        cta: '出題考朋友 →',
+        href: 'buddy/'
+      }
+    ];
+    buildNextCards($('champNextGrid'), cards);
+  }
+  function renderTierNextFlow(cat) {
+    var isSer = cat === 'series';
+    buildNextCards($('tierNextGrid'), [
+      {
+        title: isSer ? '🏆 打影集擂台測人格' : '🏆 打電影擂台測人格',
+        desc: '12 場一對一對決，測出你是哪一種影迷人格',
+        cta: '馬上開打 →',
+        onClick: function () { goCategoryMode(cat, 'arena'); }
+      },
+      {
+        title: '⚔️ 打各類淘汰賽',
+        desc: '為喜歡的類型決選出唯一年度冠軍與四強海報',
+        cta: '挑選分類 →',
+        onClick: function () { goCategoryMode(cat, 'pk'); }
+      },
+      {
+        title: '👯 觀影好夥伴',
+        desc: '出題讓朋友猜你的 2026 年度之最，分享互動最有趣',
+        cta: '出題考朋友 →',
+        href: 'buddy/'
+      }
+    ]);
+  }
   window.addEventListener('hashchange', routeEntry);
 
   /* ---------- 2026 PK 即時戰報中心（唯讀 API /stats-hub，10 分鐘快取） ---------- */
@@ -4051,6 +4221,12 @@ var PKPreferences = (function () {
             pList.appendChild(row);
           });
           pCard.appendChild(pList);
+          var pCtaWrap = el('div', 'as-persona-cta');
+          var pCtaBtn = el('button', 'btn go', isSeries ? '測測我是哪種追劇人格 →' : '測測我是哪種影迷人格 →');
+          pCtaBtn.type = 'button';
+          pCtaBtn.addEventListener('click', function () { $('asPlayNow').click(); });
+          pCtaWrap.appendChild(pCtaBtn);
+          pCard.appendChild(pCtaWrap);
         } else {
           pCard.appendChild(el('p', 'sm dim', '人格分布資料累計中。'));
         }
@@ -5290,6 +5466,7 @@ var PKPreferences = (function () {
           : ('📊 看完整' + (isSer ? '影集' : '電影') + '各類冠軍戰報 →');
       }
     }
+    renderChampNextFlow(R);
     var achBefore = myAch.unlockedIds();
     var prevSlot = myChampions.slots().filter(function (s) { return s.pool.id === R.pool.id; })[0];
     var prevChamp = prevSlot ? prevSlot.entry : null;
@@ -7220,7 +7397,7 @@ var PKPreferences = (function () {
       $('tierShareStatus').textContent=photos.some(function(p){return !p;})?'圖片已完成；部分海報無法載入。可下載後分享。':'圖片已完成，可以下載或分享。';
     }catch(e){if(seq===tierRenderSeq)$('tierShareStatus').textContent='圖片製作失敗，請修改標題重試，或返回編排後再製作。';}
   }
-  $('tierMake').addEventListener('click',function(){$('tierTitle').value=tierState.pool.big?('我的 2026 '+(tierState.pool.category==='series'?'影集':'電影')+'分級排行'):('我的 2026 年度'+tierState.pool.display_name.replace(/^(?:今年的?|2026\s*全部)/, '')+'分級排行');$('tierCommunity').hidden=true;var sh=!!(PKVote.config(D).stats||isLocalHostEnv());if($('tierHubWrap')){$('tierHubWrap').hidden=!sh;if(sh)$('tierHubBtn').textContent='📊 看大家排的'+(tierState.pool.category==='series'?'影集':'電影')+'分級戰報 →';}show('vTierShare');tierRenderShare();preferenceTier('card');});
+  $('tierMake').addEventListener('click',function(){$('tierTitle').value=tierState.pool.big?('我的 2026 '+(tierState.pool.category==='series'?'影集':'電影')+'分級排行'):('我的 2026 年度'+tierState.pool.display_name.replace(/^(?:今年的?|2026\s*全部)/, '')+'分級排行');$('tierCommunity').hidden=true;var sh=!!(PKVote.config(D).stats||isLocalHostEnv());if($('tierHubWrap')){$('tierHubWrap').hidden=!sh;if(sh)$('tierHubBtn').textContent='📊 看大家排的'+(tierState.pool.category==='series'?'影集':'電影')+'分級戰報 →';}renderTierNextFlow(tierState.pool.category==='series'?'series':'film');show('vTierShare');tierRenderShare();preferenceTier('card');});
   $('tierTitle').addEventListener('input',tierRenderShare);
   $('tierShareBack').addEventListener('click',function(){tierRenderSeq++;tierRenderBoard();show('vTier');});
   $('tierDownload').addEventListener('click',function(){if(!tierBlob)return;preferenceTier('download');var a=el('a');a.href=tierImageUrl;a.download='2026-tier-'+tierState.pool.id+'.png';document.body.appendChild(a);a.click();a.remove();});
