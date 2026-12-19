@@ -6705,6 +6705,7 @@ var PKPreferences = (function () {
   }
   function openChampions() {
     if(!myChampions.count()) return;
+    trackNav('col_open');
     var seq=++collectionSeq,revision=myChampions.revision(),slots=myChampions.slots(),pages=championCollectionPages(slots);
     var film=slots.filter(function (s) { return s.entry && (s.pool.category || 'film')==='film'; }).length;
     function draw(photos) {
@@ -6737,6 +6738,7 @@ var PKPreferences = (function () {
   }
   function downloadCollection() {
     var cv=collectionCanvas,name=collectionFileName(collectionPage);if(!cv || !myChampions.count()) return;
+    trackNav('col_download');
     cv.toBlob(function (blob) {
       if(!blob) { collectionStatus('請長按上方圖片，選擇儲存影像。',true);return; }
       var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;
@@ -6747,6 +6749,7 @@ var PKPreferences = (function () {
   }
   function shareCollection() {
     var cv=collectionCanvas,text=collectionText(),name=collectionFileName(collectionPage);if(!cv || !myChampions.count()) return;
+    trackNav('col_share');
     cv.toBlob(function (blob) {
       var file;
       try { if(blob && typeof File==='function') file=new File([blob],name,{type:'image/png'}); } catch(e) { file=null; }
@@ -6896,16 +6899,16 @@ var PKPreferences = (function () {
   ['entry', 'home'].forEach(function (prefix) {
     var copyBtn = $(prefix + 'TransferCopy'), shareBtn = $(prefix + 'TransferShare');
     var input = $(prefix + 'TransferInput'), importBtn = $(prefix + 'TransferImport'), msg = $(prefix + 'TransferMsg');
-    if (copyBtn) copyBtn.addEventListener('click', function () { handleCopyTransfer(msg); });
-    if (shareBtn) shareBtn.addEventListener('click', function () { handleShareTransfer(msg); });
+    if (copyBtn) copyBtn.addEventListener('click', function () { trackNav('col_transfer'); handleCopyTransfer(msg); });
+    if (shareBtn) shareBtn.addEventListener('click', function () { trackNav('col_transfer'); handleShareTransfer(msg); });
     if (importBtn && input) {
       importBtn.addEventListener('click', function () {
         if (!input.value.trim()) { setTransferMsg(msg, '請先貼上之前複製的紀錄連結。', 'err'); return; }
-        if (openTransferImport(input.value, msg)) input.value = '';
+        if (openTransferImport(input.value, msg)) { trackNav('col_transfer'); input.value = ''; }
       });
     }
   });
-  if ($('collectionCopyLink')) $('collectionCopyLink').addEventListener('click', function () { handleCopyTransfer($('collectionTransferMsg')); });
+  if ($('collectionCopyLink')) $('collectionCopyLink').addEventListener('click', function () { trackNav('col_transfer'); handleCopyTransfer($('collectionTransferMsg')); });
   function checkTransferHash() {
     if (/^#save=/.test(window.location.hash || '')) openTransferImport(window.location.hash, null);
   }
