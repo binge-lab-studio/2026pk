@@ -1136,7 +1136,18 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 .as-state p{margin:0 0 14px;font-size:14px;color:var(--dim)}
 .as-foot-note{margin:16px 0 4px;font-size:12px;color:var(--dim);text-align:center;line-height:1.5}
 /* 戰報中心四頁籤與擴充卡片 */
-.as-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.as-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.as-overview-strip{margin:0 0 14px;padding:10px 14px;border:2px solid var(--ink);border-radius:14px;background:#fffcf6;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.as-ov-label{font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.as-ov-mini{flex:1 1 180px;display:flex;height:24px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;font-size:11.5px;font-weight:900;color:#fff}
+.as-ov-mini .as-vs-film{background:#2F5BEA;display:flex;align-items:center;justify-content:center;padding:0 8px;white-space:nowrap}
+.as-ov-mini .as-vs-series{background:#2C82C9;border-left:2px solid var(--ink);display:flex;align-items:center;justify-content:center;padding:0 8px;white-space:nowrap}
+.as-bottom-bar{margin:18px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.as-bottom-bar .btn{min-height:46px;flex:1 1 150px}
+.result-hub-wrap{margin:14px 0 4px}
+.result-hub-btn{width:100%;min-height:46px;background:#fff6d6;color:#111;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:900}
+.result-hub-btn:hover{background:#F7D548}
+.brand{cursor:pointer}
 .as-tab{min-height:44px;padding:8px 6px;border:2.5px solid var(--ink);border-radius:12px;background:#fffcf6;color:var(--ink);font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .1s ease,background .1s ease;text-align:center}
 .as-tab:hover{transform:translate(-1px,-1px);background:#fff6d6}
 .as-tab[aria-selected="true"]{background:#111;color:#fff;box-shadow:2px 2px 0 #F7D548}
@@ -1173,7 +1184,8 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 .as-hot-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1.5px solid rgba(17,17,17,.16);border-radius:12px;background:#fff;min-width:0}
 @media (max-width:740px){
   .as-grid,.as-persona-list,.as-fav-grid,.as-skip-grid,.as-hot-list{grid-template-columns:1fr}
-  .as-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .as-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .as-tab{font-size:12.5px;padding:8px 4px}
   .as-hero{padding:15px 16px}
   .as-card{padding:14px}
 }
@@ -1201,7 +1213,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <div class="arena-stats-entry-copy">
         <span class="arena-stats-badge">LIVE 即時戰報中心</span>
         <h2 id="entryArenaStatsTitle">2026 PK 即時戰報中心</h2>
-        <p>看大家的觀影人格分布、各類淘汰賽冠軍、分級神作與全站熱度。</p>
+        <p>看擂台最強作品與觀影人格、各類淘汰賽冠軍與分級神作。</p>
       </div>
       <button type="button" class="btn" id="entryArenaStatsBtn">進入戰報中心 →</button>
     </section>
@@ -1321,7 +1333,9 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <div class="bhead"><button class="x" id="tierShareBack">← 繼續編排</button></div><h2 id="tierShareTitle">分享我的分級排行</h2>
     <label for="tierTitle">分享圖標題</label><input class="tier-input" id="tierTitle" maxlength="44">
     <div class="tier-tools"><button class="btn go" id="tierNativeShare" disabled>分享圖片</button><button class="btn" id="tierDownload" disabled>下載圖片</button></div>
-    <p class="sm" id="tierShareStatus" role="status"></p><div id="tierCommunity" role="status" hidden></div><img class="tier-share-img" id="tierShareImage" alt="我的五級分級排行分享圖" hidden>
+    <p class="sm" id="tierShareStatus" role="status"></p><div id="tierCommunity" role="status" hidden></div>
+    <div class="result-hub-wrap" id="tierHubWrap" hidden><button type="button" class="btn result-hub-btn" id="tierHubBtn">📊 看大家的分級排行戰報 →</button></div>
+    <img class="tier-share-img" id="tierShareImage" alt="我的五級分級排行分享圖" hidden>
   </section>
 
   <section class="view" id="vArena" aria-labelledby="aPool">
@@ -1437,6 +1451,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <p>大家的投票統計即將開放</p>
     </div>
     </section>
+    <div class="result-hub-wrap" id="champHubWrap" hidden><button type="button" class="btn result-hub-btn" id="champHubBtn">📊 看完整即時戰報中心 →</button></div>
     <details class="result-fold result-fb-wrap" id="feedbackR" hidden>
       <summary>有建議或想補充片單？意見回饋</summary>
       <section class="fbx" aria-labelledby="fbResH">
@@ -1483,8 +1498,8 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <button type="button" class="as-tab" role="tab" id="asNavArena" data-tab="arena" aria-selected="true">🏆 擂台戰報</button>
       <button type="button" class="as-tab" role="tab" id="asNavKnockout" data-tab="knockout" aria-selected="false">⚔️ 各類冠軍</button>
       <button type="button" class="as-tab" role="tab" id="asNavTier" data-tab="tier" aria-selected="false">📊 分級排行</button>
-      <button type="button" class="as-tab" role="tab" id="asNavOverview" data-tab="overview" aria-selected="false">🔥 全站熱度</button>
     </div>
+    <div class="as-overview-strip" id="asOverviewStrip" hidden></div>
     <p class="as-demo-bar" id="asDemoBar" hidden>本機預覽模式：目前所有數字與比例（含電影／影集比）皆為示範假數據，並非正式站真實統計，僅供檢視版面與決定留存區塊。</p>
     <div class="as-hero" id="asHero" data-cat="film">
       <div class="as-hero-copy">
@@ -1495,6 +1510,10 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <button type="button" class="btn go" id="asPlayNow">換我打一場擂台 →</button>
     </div>
     <div id="asBody" aria-live="polite"></div>
+    <div class="as-bottom-bar">
+      <button type="button" class="btn" id="asBackBottom">← 回首頁</button>
+      <button type="button" class="btn go" id="asPlayBottom">換我開打 →</button>
+    </div>
     <p class="as-foot-note">統計僅計入正式完成局數，只顯示區間與整數百分比，不含個人紀錄；每 10 分鐘更新一次。</p>
   </section>
 
@@ -3548,7 +3567,7 @@ var PKPreferences = (function () {
     if (h === '#stats-hub' || h === '#stats-hub/') return { tab: 'arena', cat: statsHubLastCat };
     if (h.indexOf('#stats-hub/') === 0) {
       var parts = h.slice('#stats-hub/'.length).split('/');
-      var tab = ['arena', 'knockout', 'tier', 'overview'].indexOf(parts[0]) >= 0 ? parts[0] : 'arena';
+      var tab = ['arena', 'knockout', 'tier'].indexOf(parts[0]) >= 0 ? parts[0] : 'arena';
       var cat = parts[1] === 'series' ? 'series' : parts[1] === 'film' ? 'film' : statsHubLastCat;
       return { tab: tab, cat: cat };
     }
@@ -3565,10 +3584,10 @@ var PKPreferences = (function () {
   function openStatsHub(tab, category) {
     if (game) return;
     if (!statsHubRouteFromHash()) statsHubReturnHash = window.location.hash || '';
-    var t = ['arena', 'knockout', 'tier', 'overview'].indexOf(tab) >= 0 ? tab : 'arena';
+    var t = ['arena', 'knockout', 'tier'].indexOf(tab) >= 0 ? tab : 'arena';
     var c = category === 'series' ? 'series' : category === 'film' ? 'film' : statsHubLastCat;
     statsHubLastCat = c;
-    var nextHash = t === 'overview' ? '#stats-hub/overview' : '#stats-hub/' + t + '/' + c;
+    var nextHash = '#stats-hub/' + t + '/' + c;
     if (window.location.hash !== nextHash) window.location.hash = nextHash;
     else routeEntry();
   }
@@ -3619,7 +3638,7 @@ var PKPreferences = (function () {
   $('switchSeries').addEventListener('click', function () { selectCategory('series'); });
   $('entryArenaStatsBtn').addEventListener('click', function () { openStatsHub('arena', 'film'); });
   $('homeArenaStatsBtn').addEventListener('click', function () { openStatsHub('arena', currentCategory || 'film'); });
-  $('asBack').addEventListener('click', function () {
+  function goBackFromStatsHub() {
     var ret = statsHubReturnHash;
     statsHubReturnHash = '';
     if (ret === '#movie' || ret === '#series') {
@@ -3628,16 +3647,30 @@ var PKPreferences = (function () {
       history.pushState(null, '', window.location.pathname + window.location.search);
       routeEntry();
     }
-  });
+  }
+  $('asBack').addEventListener('click', goBackFromStatsHub);
+  $('asBackBottom').addEventListener('click', goBackFromStatsHub);
+  $('asPlayBottom').addEventListener('click', function () { $('asPlayNow').click(); });
+  $('brand').setAttribute('role', 'button');
+  $('brand').setAttribute('tabindex', '0');
+  $('brand').setAttribute('title', '回首頁');
+  function brandGoHome() {
+    if (game) return;
+    tierActive = null;
+    history.pushState(null, '', window.location.pathname + window.location.search);
+    routeEntry();
+  }
+  $('brand').addEventListener('click', brandGoHome);
+  $('brand').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); brandGoHome(); } });
   $('asTabFilm').addEventListener('click', function () {
     var cur = statsHubRouteFromHash() || { tab: 'arena', cat: 'film' };
-    openStatsHub(cur.tab === 'overview' ? 'arena' : cur.tab, 'film');
+    openStatsHub(cur.tab, 'film');
   });
   $('asTabSeries').addEventListener('click', function () {
     var cur = statsHubRouteFromHash() || { tab: 'arena', cat: 'series' };
-    openStatsHub(cur.tab === 'overview' ? 'arena' : cur.tab, 'series');
+    openStatsHub(cur.tab, 'series');
   });
-  ['asNavArena', 'asNavKnockout', 'asNavTier', 'asNavOverview'].forEach(function (id) {
+  ['asNavArena', 'asNavKnockout', 'asNavTier'].forEach(function (id) {
     $(id).addEventListener('click', function () {
       var tab = $(id).dataset.tab;
       var cur = statsHubRouteFromHash() || { tab: 'arena', cat: statsHubLastCat };
@@ -3651,8 +3684,20 @@ var PKPreferences = (function () {
     history.replaceState(history.state, '', window.location.pathname + window.location.search + (cat === 'series' ? '#series' : '#movie'));
     if (cur.tab === 'tier') { openTier(cat); return; }
     if (cur.tab === 'knockout') { routeEntry(); setHomeMode('pk'); return; }
-    if (cur.tab === 'overview') { routeEntry(); return; }
     startArena(cat);
+  });
+  $('champHubBtn').addEventListener('click', function () {
+    var tab = game && game.mode === 'arena' ? 'arena' : 'knockout';
+    var cat = (game && game.pool && game.pool.category === 'series') || currentCategory === 'series' ? 'series' : 'film';
+    game = null;
+    statsHubReturnHash = cat === 'series' ? '#series' : '#movie';
+    openStatsHub(tab, cat);
+  });
+  $('tierHubBtn').addEventListener('click', function () {
+    var cat = (tierState && tierState.pool && tierState.pool.category === 'series') || currentCategory === 'series' ? 'series' : 'film';
+    tierActive = null;
+    statsHubReturnHash = cat === 'series' ? '#series' : '#movie';
+    openStatsHub('tier', cat);
   });
   window.addEventListener('hashchange', routeEntry);
 
@@ -3829,7 +3874,7 @@ var PKPreferences = (function () {
     }
     return wrap;
   }
-  function buildFilmRankCard(title, subtitle, items, valueLabel, showBand, extraClass) {
+  function buildFilmRankCard(title, subtitle, items, subFn, extraClass) {
     var card = el('section', 'as-card' + (extraClass ? ' ' + extraClass : ''));
     var head = el('div', 'as-card-head');
     head.appendChild(el('h2', '', title));
@@ -3848,13 +3893,14 @@ var PKPreferences = (function () {
       var fb = el('div', 'as-f-body');
       var ft = el('div', 'as-f-top');
       ft.appendChild(el('span', 'as-f-title', it.title));
-      ft.appendChild(el('span', 'as-f-val', it.pct + '%'));
+      ft.appendChild(el('span', 'as-f-val', '勝率 ' + it.pct + '%'));
       fb.appendChild(ft);
       var bar = el('div', 'as-bar'), fill = el('i');
       fill.style.width = Math.max(5, Math.round((it.pct / maxV) * 100)) + '%';
       bar.appendChild(fill);
       fb.appendChild(bar);
-      if (showBand && it.band) fb.appendChild(el('div', 'as-f-sub', valueLabel + ' · ' + it.band + '+ 次樣本'));
+      var subText = typeof subFn === 'function' ? subFn(it) : '';
+      if (subText) fb.appendChild(el('div', 'as-f-sub', subText));
       li.appendChild(fb);
       ol.appendChild(li);
     });
@@ -3881,44 +3927,40 @@ var PKPreferences = (function () {
     if (PKPreferences.enabled(D)) PKPreferences.mark(D, {}, 'visit', pool, 'category');
   }
   function renderStatsHubView(tab, cat) {
-    var activeTab = ['arena', 'knockout', 'tier', 'overview'].indexOf(tab) >= 0 ? tab : 'arena';
+    var activeTab = ['arena', 'knockout', 'tier'].indexOf(tab) >= 0 ? tab : 'arena';
     var activeCat = cat === 'series' ? 'series' : 'film';
     var isSeries = activeCat === 'series';
     $('vArenaStats').dataset.cat = activeCat;
     $('asHero').dataset.cat = activeCat;
-    $('asCatSwitch').hidden = activeTab === 'overview';
+    $('asCatSwitch').hidden = false;
     $('asTabFilm').setAttribute('aria-pressed', String(!isSeries));
     $('asTabSeries').setAttribute('aria-pressed', String(isSeries));
-    ['asNavArena', 'asNavKnockout', 'asNavTier', 'asNavOverview'].forEach(function (id) {
+    ['asNavArena', 'asNavKnockout', 'asNavTier'].forEach(function (id) {
       $(id).setAttribute('aria-selected', String($(id).dataset.tab === activeTab));
     });
     var heroMap = {
       arena: [
         isSeries ? '2026 影集擂台戰報' : '2026 電影擂台戰報',
-        '作品單挑勝率、最終擂主排行，以及大家的觀影人格分布。',
+        '單挑最強作品排行（附奪冠比例），以及大家的觀影人格分布。',
         isSeries ? '換我打一場影集擂台 →' : '換我打一場電影擂台 →'
       ],
       knockout: [
         isSeries ? '2026 影集各類冠軍榜' : '2026 電影各類冠軍榜',
-        '各分類淘汰賽目前最多人選出的冠亞季軍、四強常客與最膠著的世紀對決。',
+        '各分類淘汰賽目前最多人選出的冠亞季軍，以及最膠著的世紀對決。',
         isSeries ? '去選影集分類開打 →' : '去選電影分類開打 →'
       ],
       tier: [
         isSeries ? '2026 影集分級排行戰報' : '2026 電影分級排行戰報',
-        '看看大家給最多 S／夯級的神作、最多人看過的熱門片，以及評價最兩極的作品。',
+        '大家給最多 S／夯級的神作、最多人看過的作品與爭議兩極榜。',
         isSeries ? '換我排影集分級 →' : '換我排電影分級 →'
-      ],
-      overview: [
-        '2026 PK 全站即時熱度',
-        '電影派與影集派的人氣對決、三大玩法佔比，以及 15 個分類場次的熱度排行。',
-        '馬上開始玩 PK 賽 →'
       ]
     };
     $('asTitle').textContent = heroMap[activeTab][0];
     $('asSub').textContent = heroMap[activeTab][1];
     $('asPlayNow').textContent = heroMap[activeTab][2];
+    if ($('asPlayBottom')) $('asPlayBottom').textContent = heroMap[activeTab][2];
     $('asDemoBar').hidden = !(isStatsHubDemoParam() || window.PK_ARENA_STATS_SNAPSHOT);
-    var meta = $('asMeta'), body = $('asBody');
+    var meta = $('asMeta'), body = $('asBody'), strip = $('asOverviewStrip');
     meta.textContent = '';
     body.textContent = '';
     var loading = el('div', 'as-state');
@@ -3928,10 +3970,25 @@ var PKPreferences = (function () {
 
     fetchStatsHub().then(function (res) {
       var cur = statsHubRouteFromHash();
-      if (!cur || cur.tab !== activeTab || (activeTab !== 'overview' && cur.cat !== activeCat)) return;
+      if (!cur || cur.tab !== activeTab || cur.cat !== activeCat) return;
       $('asDemoBar').hidden = !statsHubIsDemo;
       meta.textContent = '';
       body.textContent = '';
+      if (strip) {
+        strip.textContent = '';
+        var ov = res && res.ok && res.overview && res.overview.status === 'ok' ? res.overview : null;
+        if (ov) {
+          strip.hidden = false;
+          strip.appendChild(el('span', 'as-ov-label', '🔥 全站累計 ' + Number(ov.band || 5).toLocaleString('zh-TW') + '+ 人次'));
+          var bar = el('div', 'as-ov-mini');
+          var vf = el('div', 'as-vs-film', '🎬 電影派 ' + ov.filmPct + '%'); vf.style.width = Math.max(22, ov.filmPct) + '%';
+          var vs = el('div', 'as-vs-series', '📺 影集 ' + ov.seriesPct + '%'); vs.style.width = Math.max(22, ov.seriesPct) + '%';
+          bar.appendChild(vf); bar.appendChild(vs);
+          strip.appendChild(bar);
+        } else {
+          strip.hidden = true;
+        }
+      }
       if (!res || !res.ok) {
         var err = el('div', 'as-state');
         err.appendChild(el('h2', '', '目前暫時無法取得即時戰報'));
@@ -3956,10 +4013,21 @@ var PKPreferences = (function () {
         meta.appendChild(el('span', 'as-pill', '累計 ' + Number(data.band || 5).toLocaleString('zh-TW') + '+ 局完成'));
         meta.appendChild(el('span', 'as-pill as-pill-soft', statsHubIsDemo ? '示範資料預覽' : '每 10 分鐘更新'));
         var grid = el('div', 'as-grid');
-        // 1 & 2. 作品結果放最上面：單挑勝率與最終擂主榜
-        grid.appendChild(buildFilmRankCard('單挑勝率 Top 10', '一對一交手中最常勝出的作品（至少 50 場對戰）', data.wins || [], '勝率', true));
-        grid.appendChild(buildFilmRankCard('最終擂主 Top 10', '最多人一路留到最後、成為該局冠軍的作品', data.champs || [], '擂主率', false));
-        // 3. 觀影人格分布放下面
+        var champLookup = {};
+        (data.champs || []).forEach(function (c) { champLookup[c.film] = c.pct; });
+        grid.appendChild(buildFilmRankCard(
+          '擂台最強作品 Top 10',
+          '依單挑勝率排序（至少 50 場對戰才入榜），同步顯示留到最後奪冠的比例',
+          data.wins || [],
+          function (it) {
+            var cp = typeof it.champPct === 'number' ? it.champPct : champLookup[it.film];
+            var parts = [];
+            if (cp > 0) parts.push(cp + '% 觀眾留到最後當冠軍');
+            if (it.band) parts.push('超過 ' + it.band + ' 場對決');
+            return parts.join(' · ');
+          },
+          'as-card-wide'
+        ));
         var pCard = el('section', 'as-card as-card-wide');
         var pHead = el('div', 'as-card-head');
         pHead.appendChild(el('h2', '', '觀影人格分布'));
@@ -4001,7 +4069,7 @@ var PKPreferences = (function () {
           var kh = el('div', 'as-ko-head');
           var left = el('div');
           left.appendChild(el('h3', '', poolDisplayName(item.pool)));
-          if (item.status === 'ok' && item.band) left.appendChild(el('span', 'xs dim', '累計 ' + item.band + '+ 局'));
+          if (item.status === 'ok' && item.band) left.appendChild(el('span', 'xs dim', '超過 ' + item.band + ' 局'));
           kh.appendChild(left);
           var go = el('button', 'as-mini-btn', '去打這場 →');
           go.type = 'button';
@@ -4028,12 +4096,9 @@ var PKPreferences = (function () {
               ol.appendChild(li);
             });
             card.appendChild(ol);
-            if (item.top4 && item.top4.length) {
-              card.appendChild(el('div', 'as-ko-top4', '四強常客：' + item.top4.map(function (x) { return x.title + '（' + x.pct + '%）'; }).join(' · ')));
-            }
             if (item.closest) {
               var cl = el('div', 'as-ko-clash');
-              cl.appendChild(el('b', '', '⚡ 最膠著世紀對決（' + item.closest.band + '+ 場）'));
+              cl.appendChild(el('b', '', '⚡ 最膠著世紀對決（超過 ' + item.closest.band + ' 場）'));
               cl.appendChild(el('span', '', '《' + item.closest.aTitle + '》' + item.closest.aPct + '% vs ' + (100 - item.closest.aPct) + '%《' + item.closest.bTitle + '》'));
               card.appendChild(cl);
             }
@@ -4044,131 +4109,68 @@ var PKPreferences = (function () {
         return;
       }
 
-      if (activeTab === 'tier') {
-        var td = res.tier && res.tier[activeCat];
-        if (!td || td.status !== 'ok') {
-          var tfew = el('div', 'as-state');
-          tfew.appendChild(el('h2', '', '分級排行資料累計中'));
-          tfew.appendChild(el('p', '', '累積滿 5 份完整分級後就會開放統計，快來排你的五級表！'));
-          body.appendChild(tfew);
-          return;
-        }
-        meta.appendChild(el('span', 'as-pill', '累計 ' + Number(td.band || 5).toLocaleString('zh-TW') + '+ 份分級'));
-        meta.appendChild(el('span', 'as-pill as-pill-soft', statsHubIsDemo ? '示範資料預覽' : '每片至少 10 份評分'));
-        var leg = el('div', 'as-tier-legend');
-        leg.appendChild(el('span', '', '五級色條圖例：'));
-        [['t-s', 'S 夯'], ['t-a', 'A 頂級'], ['t-b', 'B 人上人'], ['t-c', 'C NPC'], ['t-d', 'D 拉完了']].forEach(function (pair) {
-          var sp = el('span', 'as-lg');
-          sp.appendChild(el('i', pair[0]));
-          sp.appendChild(document.createTextNode(pair[1]));
-          leg.appendChild(sp);
+      var td = res.tier && res.tier[activeCat];
+      if (!td || td.status !== 'ok') {
+        var tfew = el('div', 'as-state');
+        tfew.appendChild(el('h2', '', '分級排行資料累計中'));
+        tfew.appendChild(el('p', '', '累積滿 5 份完整分級後就會開放統計，快來排你的五級表！'));
+        body.appendChild(tfew);
+        return;
+      }
+      meta.appendChild(el('span', 'as-pill', '累計 ' + Number(td.band || 5).toLocaleString('zh-TW') + '+ 份分級'));
+      meta.appendChild(el('span', 'as-pill as-pill-soft', statsHubIsDemo ? '示範資料預覽' : '每片至少 10 份評分'));
+      var leg = el('div', 'as-tier-legend');
+      leg.appendChild(el('span', '', '五級色條圖例：'));
+      [['t-s', 'S 夯'], ['t-a', 'A 頂級'], ['t-b', 'B 人上人'], ['t-c', 'C NPC'], ['t-d', 'D 拉完了']].forEach(function (pair) {
+        var sp = el('span', 'as-lg');
+        sp.appendChild(el('i', pair[0]));
+        sp.appendChild(document.createTextNode(pair[1]));
+        leg.appendChild(sp);
+      });
+      body.appendChild(leg);
+      function tierSummaryText(it) {
+        var labels = ['S', 'A', 'B', 'C', 'D'], parts = [];
+        (it.pct || []).forEach(function (v, i) { if (v > 0) parts.push(labels[i] + ' ' + v + '%'); });
+        return parts.slice(0, 3).join(' · ') + (it.band ? '（超過 ' + it.band + ' 人評分）' : '');
+      }
+      function buildTierCard(title, subtitle, items, metricFn, wide) {
+        if (!items || !items.length) return null;
+        var card = el('section', 'as-card' + (wide ? ' as-card-wide' : ''));
+        var head = el('div', 'as-card-head');
+        head.appendChild(el('h2', '', title));
+        head.appendChild(el('p', '', subtitle));
+        card.appendChild(head);
+        var ol = el('ol', wide ? 'as-skip-grid' : 'as-film-list');
+        items.forEach(function (it, idx) {
+          var li = el('li', 'as-f-row' + (idx === 0 ? ' is-top' : ''));
+          li.appendChild(el('span', 'as-rank' + (idx < 3 ? ' r' + (idx + 1) : ''), String(idx + 1)));
+          li.appendChild(statPoster(it.film));
+          var fb = el('div', 'as-f-body'), ft = el('div', 'as-f-top');
+          ft.appendChild(el('span', 'as-f-title', it.title));
+          ft.appendChild(el('span', 'as-f-val', metricFn(it)));
+          fb.appendChild(ft);
+          fb.appendChild(buildTierStackEl(it.pct));
+          fb.appendChild(el('div', 'as-f-sub', tierSummaryText(it)));
+          li.appendChild(fb);
+          ol.appendChild(li);
         });
-        body.appendChild(leg);
-        function buildTierCard(title, subtitle, items, metricFn, wide) {
-          var card = el('section', 'as-card' + (wide ? ' as-card-wide' : ''));
-          var head = el('div', 'as-card-head');
-          head.appendChild(el('h2', '', title));
-          head.appendChild(el('p', '', subtitle));
-          card.appendChild(head);
-          if (!items || !items.length) { card.appendChild(el('p', 'sm dim', '資料累計中。')); return card; }
-          var ol = el('ol', wide ? 'as-skip-grid' : 'as-film-list');
-          items.forEach(function (it, idx) {
-            var li = el('li', 'as-f-row' + (idx === 0 ? ' is-top' : ''));
-            li.appendChild(el('span', 'as-rank' + (idx < 3 ? ' r' + (idx + 1) : ''), String(idx + 1)));
-            li.appendChild(statPoster(it.film));
-            var fb = el('div', 'as-f-body'), ft = el('div', 'as-f-top');
-            ft.appendChild(el('span', 'as-f-title', it.title));
-            ft.appendChild(el('span', 'as-f-val', metricFn(it)));
-            fb.appendChild(ft);
-            fb.appendChild(buildTierStackEl(it.pct));
-            fb.appendChild(el('div', 'as-f-sub', 'S ' + it.pct[0] + '% · A ' + it.pct[1] + '% · B ' + it.pct[2] + '% · C ' + it.pct[3] + '% · D ' + it.pct[4] + '%（' + it.band + '+ 份）'));
-            li.appendChild(fb);
-            ol.appendChild(li);
-          });
-          card.appendChild(ol);
-          return card;
-        }
-        var tGrid = el('div', 'as-grid');
-        tGrid.appendChild(buildTierCard('公認 S／夯級神作 Top 10', '獲得最高比例第 1 級（S／夯）的作品（至少 10 份評分）', td.topS || [], function (x) { return 'S 級 ' + x.sPct + '%'; }, false));
-        tGrid.appendChild(buildTierCard('最多人看過並評分 Top 10', '分級時沒看過不會排，評分比例越高代表最多人看過', td.mostRated || [], function (x) { return '看過 ' + x.seenPct + '%'; }, false));
-        tGrid.appendChild(buildTierCard('評價最兩極爭議榜 Top 6', '同時有人給超高 S/A 級、也有人給 D 級的作品', td.polarizing || [], function (x) { return 'S ' + x.pct[0] + '% / D ' + x.pct[4] + '%'; }, true));
+        card.appendChild(ol);
+        return card;
+      }
+      var tGrid = el('div', 'as-grid');
+      [
+        buildTierCard('公認 S／夯級神作 Top 10', '獲得最高比例第 1 級（S／夯）的作品（至少 10 份評分）', td.topS || [], function (x) { return 'S 級 ' + x.sPct + '%'; }, false),
+        buildTierCard('最多人看過並評分 Top 10', '分級時沒看過不會排，評分比例越高代表最多人看過', td.mostRated || [], function (x) { return '看過 ' + x.seenPct + '%'; }, false),
+        buildTierCard('評價最兩極爭議榜 Top 6', '同時有人給超高 S/A 級、也有人給 D 級的作品', td.polarizing || [], function (x) { return 'S ' + x.pct[0] + '% / D ' + x.pct[4] + '%'; }, true)
+      ].forEach(function (c) { if (c) tGrid.appendChild(c); });
+      if (!tGrid.children.length) {
+        var tEmpty = el('div', 'as-state');
+        tEmpty.appendChild(el('h2', '', '目前尚無達 10 份評分的作品'));
+        tEmpty.appendChild(el('p', '', '快來排你的五級表，讓愛片率先上榜！'));
+        body.appendChild(tEmpty);
+      } else {
         body.appendChild(tGrid);
-        return;
       }
-
-      // 4. 全站熱度總覽
-      var ov = res.overview;
-      if (!ov || ov.status !== 'ok') {
-        var ofew = el('div', 'as-state');
-        ofew.appendChild(el('h2', '', '全站熱度資料累計中'));
-        body.appendChild(ofew);
-        return;
-      }
-      meta.appendChild(el('span', 'as-pill', '全站累計 ' + Number(ov.band || 5).toLocaleString('zh-TW') + '+ 人次開玩'));
-      meta.appendChild(el('span', 'as-pill as-pill-soft', statsHubIsDemo ? '示範資料預覽' : '每 10 分鐘更新'));
-      var oGrid = el('div', 'as-grid');
-      // 電影派 vs 影集派
-      var vsCard = el('section', 'as-card');
-      var vsH = el('div', 'as-card-head');
-      vsH.appendChild(el('h2', '', '電影派 vs 影集派'));
-      vsH.appendChild(el('p', '', '全站所有玩法的開玩人次比例'));
-      vsCard.appendChild(vsH);
-      var vsBar = el('div', 'as-vs-bar');
-      var vf = el('div', 'as-vs-film', '🎬 電影派 ' + ov.filmPct + '%'); vf.style.width = Math.max(18, ov.filmPct) + '%';
-      var vs = el('div', 'as-vs-series', '📺 影集派 ' + ov.seriesPct + '%'); vs.style.width = Math.max(18, ov.seriesPct) + '%';
-      vsBar.appendChild(vf); vsBar.appendChild(vs);
-      vsCard.appendChild(vsBar);
-      oGrid.appendChild(vsCard);
-      // 三大玩法人氣
-      var mCard = el('section', 'as-card');
-      var mH = el('div', 'as-card-head');
-      mH.appendChild(el('h2', '', '三大玩法人氣佔比'));
-      mH.appendChild(el('p', '', '大家最常點開哪一種玩法？'));
-      mCard.appendChild(mH);
-      var mRows = el('div', 'as-mode-rows');
-      var mLabels = { knockout: '⚔️ 淘汰賽', arena: '🏆 擂台', tier: '📊 分級排行' };
-      (ov.modes || []).forEach(function (m) {
-        var r = el('div', 'as-mode-row'), t = el('div', 'as-mode-top');
-        t.appendChild(el('span', '', mLabels[m.id] || m.id));
-        t.appendChild(el('span', '', m.pct + '%'));
-        r.appendChild(t);
-        var b = el('div', 'as-bar'), fi = el('i');
-        fi.style.width = Math.max(6, m.pct) + '%';
-        b.appendChild(fi);
-        r.appendChild(b);
-        mRows.appendChild(r);
-      });
-      mCard.appendChild(mRows);
-      oGrid.appendChild(mCard);
-      // 15 類熱度排行
-      var hCard = el('section', 'as-card as-card-wide');
-      var hH = el('div', 'as-card-head');
-      hH.appendChild(el('h2', '', '大家最愛玩哪個分類？'));
-      hH.appendChild(el('p', '', '電影與影集 15 個分類淘汰賽裡，哪些最多人點開來打？'));
-      hCard.appendChild(hH);
-      var hOl = el('ol', 'as-hot-list');
-      (ov.hotPools || []).forEach(function (hp, idx) {
-        var li = el('li', 'as-hot-row');
-        li.appendChild(el('span', 'as-rank' + (idx < 3 ? ' r' + (idx + 1) : ''), String(idx + 1)));
-        var fb = el('div', 'as-f-body'), ft = el('div', 'as-f-top');
-        var catTag = hp.category === 'series' ? '影集・' : '電影・';
-        ft.appendChild(el('span', 'as-f-title', catTag + poolDisplayName(hp.pool)));
-        ft.appendChild(el('span', 'xs dim', hp.band + '+ 人次'));
-        fb.appendChild(ft);
-        var b = el('div', 'as-bar'), fi = el('i');
-        fi.style.width = Math.max(8, hp.relPct) + '%';
-        b.appendChild(fi);
-        fb.appendChild(b);
-        li.appendChild(fb);
-        var btn = el('button', 'as-mini-btn', '開打');
-        btn.type = 'button';
-        btn.addEventListener('click', function () { launchPoolById(hp.pool); });
-        li.appendChild(btn);
-        hOl.appendChild(li);
-      });
-      hCard.appendChild(hOl);
-      oGrid.appendChild(hCard);
-      body.appendChild(oGrid);
     });
   }
 
@@ -5278,6 +5280,16 @@ var PKPreferences = (function () {
   }
   function showChampion() {
     var R = resultInfo();
+    var showHub = !!(PKVote.config(D).stats || isLocalHostEnv());
+    if ($('champHubWrap')) {
+      $('champHubWrap').hidden = !showHub;
+      if (showHub) {
+        var isSer = R.pool && R.pool.category === 'series';
+        $('champHubBtn').textContent = R.mode === 'arena'
+          ? ('📊 看完整' + (isSer ? '影集' : '電影') + '擂台即時戰報 →')
+          : ('📊 看完整' + (isSer ? '影集' : '電影') + '各類冠軍戰報 →');
+      }
+    }
     var achBefore = myAch.unlockedIds();
     var prevSlot = myChampions.slots().filter(function (s) { return s.pool.id === R.pool.id; })[0];
     var prevChamp = prevSlot ? prevSlot.entry : null;
@@ -7208,7 +7220,7 @@ var PKPreferences = (function () {
       $('tierShareStatus').textContent=photos.some(function(p){return !p;})?'圖片已完成；部分海報無法載入。可下載後分享。':'圖片已完成，可以下載或分享。';
     }catch(e){if(seq===tierRenderSeq)$('tierShareStatus').textContent='圖片製作失敗，請修改標題重試，或返回編排後再製作。';}
   }
-  $('tierMake').addEventListener('click',function(){$('tierTitle').value=tierState.pool.big?('我的 2026 '+(tierState.pool.category==='series'?'影集':'電影')+'分級排行'):('我的 2026 年度'+tierState.pool.display_name.replace(/^(?:今年的?|2026\s*全部)/, '')+'分級排行');$('tierCommunity').hidden=true;show('vTierShare');tierRenderShare();preferenceTier('card');});
+  $('tierMake').addEventListener('click',function(){$('tierTitle').value=tierState.pool.big?('我的 2026 '+(tierState.pool.category==='series'?'影集':'電影')+'分級排行'):('我的 2026 年度'+tierState.pool.display_name.replace(/^(?:今年的?|2026\s*全部)/, '')+'分級排行');$('tierCommunity').hidden=true;var sh=!!(PKVote.config(D).stats||isLocalHostEnv());if($('tierHubWrap')){$('tierHubWrap').hidden=!sh;if(sh)$('tierHubBtn').textContent='📊 看大家排的'+(tierState.pool.category==='series'?'影集':'電影')+'分級戰報 →';}show('vTierShare');tierRenderShare();preferenceTier('card');});
   $('tierTitle').addEventListener('input',tierRenderShare);
   $('tierShareBack').addEventListener('click',function(){tierRenderSeq++;tierRenderBoard();show('vTier');});
   $('tierDownload').addEventListener('click',function(){if(!tierBlob)return;preferenceTier('download');var a=el('a');a.href=tierImageUrl;a.download='2026-tier-'+tierState.pool.id+'.png';document.body.appendChild(a);a.click();a.remove();});
