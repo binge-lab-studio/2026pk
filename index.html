@@ -3682,7 +3682,7 @@ var PKPreferences = (function () {
     renderHome();
     show(currentCategory ? 'vHome' : 'vEntry');
   }
-  /** 從朋友的分享連結進來（?go=場次）：直接開那一場的預覽；大池開該版首頁。看不懂的值就照常進首頁。 */
+  /** 從朋友的分享連結進來（?go=場次）：直接開打該場（跳過賽程預覽）；大池開該版首頁。看不懂的值就照常進首頁。 */
   function openSharedPool() {
     if (game || PK_LOCAL_PREVIEW || window.location.hash) return;
     var params = new URLSearchParams(window.location.search), id = params.get('go');
@@ -3697,6 +3697,7 @@ var PKPreferences = (function () {
     if (!pool) return;
     preview(pool, defaultMode(pool));
     if (PKPreferences.enabled(D)) PKPreferences.mark(D, {}, 'visit', pool, 'category');
+    if (preSel) start(preSel.pool, preSel.mode, preGame);
   }
   $('entryMovie').addEventListener('click', function () { selectCategory('film'); });
   $('entrySeries').addEventListener('click', function () { selectCategory('series'); });
