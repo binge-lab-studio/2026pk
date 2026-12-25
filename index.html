@@ -1099,6 +1099,8 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 .entry-extra{display:flex;flex-direction:column;justify-content:space-between;position:relative;min-width:0;min-height:176px;padding:16px;gap:12px;border:3px solid var(--ink);border-radius:24px;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer;transition:transform .16s}
 .entry-extra-stats{background:#F7D548}
 .entry-extra-buddy{background:#F4A6C8}
+.entry-extra.entry-extra-recap{grid-column:1/-1;min-height:0;background:#A50813}
+.entry-extra-recap .entry-extra-copy{padding-right:58px}.entry-extra.entry-extra-recap .entry-extra-arrow{top:50%;right:28px;margin-top:-15px}
 @media(hover:hover){.entry-extra:hover{transform:translateY(-3px)}}
 .entry-extra-tag{align-self:flex-start;padding:4px 11px;font-size:12px;font-weight:800;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;max-width:calc(100% - 40px)}
 .entry-extra-arrow{position:absolute;right:16px;top:16px;display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-size:18px;font-weight:900;line-height:1}
@@ -1113,6 +1115,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 .nav-new{position:absolute;top:-8px;right:2px;padding:1px 6px;border:1.5px solid var(--ink);border-radius:999px;background:#E8553A;color:#fff;font-size:9px;font-weight:900;line-height:1.25;letter-spacing:.03em;pointer-events:none;box-shadow:1px 1px 0 var(--ink)}
 @media (max-width:700px){
   .entry-extras{gap:12px;margin:0 0 16px}
+  .entry-extra.entry-extra-recap .entry-extra-arrow{right:22px;margin-top:-12px}
   .entry-extra{min-height:148px;padding:12px;gap:10px;border-width:2px;border-radius:20px}
   .entry-extra-tag{font-size:10.5px;padding:3px 8px;border-width:1.5px;max-width:calc(100% - 30px)}
   .entry-extra-arrow{width:24px;height:24px;right:10px;top:11px;font-size:14px;border-width:1.5px}
@@ -1203,6 +1206,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 .next-card:hover{transform:translate(-1px,-1px);background:#fff9e0}
 .next-card b{font-size:14px;line-height:1.3}
 .next-card span{font-size:12px;color:var(--dim);line-height:1.4}
+.next-card-recap{grid-column:1/-1}
 .next-card em{font-style:normal;font-size:12px;font-weight:900;color:#2F5BEA;margin-top:2px}
 .next-home-row{margin-top:12px;display:flex;justify-content:center}
 .next-home-row .btn{min-height:44px}
@@ -1282,6 +1286,10 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
         <span class="entry-extra-tag">NEW · 多人互動 · 好友必玩</span>
         <span class="entry-extra-arrow" aria-hidden="true">→</span>
         <span class="entry-extra-copy"><strong>好友影視測驗</strong><span>出題讓朋友猜年度之最，看誰最懂你的喜好！</span></span>
+      </a>
+      <a class="entry-extra entry-extra-recap" href="https://year-2026.binge-lab.workers.dev/?src=pk" target="_blank" rel="noopener">
+        <span class="entry-extra-arrow" aria-hidden="true">→</span>
+        <span class="entry-extra-copy"><strong>Netflix 年度回顧</strong><span>你今年看了幾分鐘？追最兇的是哪一部？</span></span>
       </a>
     </div>
     <section class="champions-home" aria-labelledby="entryChampionsTitle">
@@ -3830,12 +3838,21 @@ var PKPreferences = (function () {
     statsHubReturnHash = window.location.hash || '';
     openStatsHub('knockout', currentCategory || 'film');
   });
+  // Netflix 年度回顧：另開分頁，這邊的結果還留著。點擊不用另外記，對方後台用 ?src=pk 看得到幾次打開、幾次做完
+  var RECAP_CARD = {
+    title: '🍿 看你的 Netflix 年度回顧',
+    desc: '放進觀看紀錄，看你今年看了幾分鐘、追最兇的是哪一部',
+    cta: '看我的 2026 →',
+    href: 'https://year-2026.binge-lab.workers.dev/?src=pk',
+    outside: true
+  };
   function buildNextCards(container, items) {
     if (!container) return;
     container.textContent = '';
     items.forEach(function (it) {
       var node = el(it.href ? 'a' : 'button', 'next-card');
-      if (it.href) { node.href = it.href; node.dataset.track = it.track || 'buddy_result'; }
+      if (it.outside) { node.href = it.href; node.target = '_blank'; node.rel = 'noopener'; node.className += ' next-card-recap'; }
+      else if (it.href) { node.href = it.href; node.dataset.track = it.track || 'buddy_result'; }
       else { node.type = 'button'; node.addEventListener('click', function () { if (it.track) trackNav(it.track); it.onClick(); }); }
       node.appendChild(el('b', '', it.title));
       node.appendChild(el('span', '', it.desc));
@@ -3922,7 +3939,9 @@ var PKPreferences = (function () {
         href: 'buddy/'
       }
     ];
-    buildNextCards($('champNextGrid'), cards);
+    // Disney+、HBO Max 場的人不一定有 Netflix，不放
+    var otherPlatform = R.pool && /^series-(disney|hbo)-/.test(R.pool.id);
+    buildNextCards($('champNextGrid'), otherPlatform ? cards : cards.concat(RECAP_CARD));
   }
   function renderTierNextFlow(cat) {
     var isSer = cat === 'series';
@@ -3948,7 +3967,7 @@ var PKPreferences = (function () {
         track: 'buddy_result',
         href: 'buddy/'
       }
-    ]);
+    ].concat(RECAP_CARD));
   }
   window.addEventListener('hashchange', routeEntry);
 
