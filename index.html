@@ -1291,7 +1291,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       </a>
       <a class="entry-extra entry-extra-recap" href="https://year.binge-lab.com/?src=pk" target="_blank" rel="noopener">
         <span class="entry-extra-arrow" aria-hidden="true">→</span>
-        <span class="entry-extra-copy"><strong>Netflix 年度回顧</strong><span>你今年看了幾分鐘？追最兇的是哪一部？</span></span>
+        <span class="entry-extra-copy"><strong>追劇年報 2026</strong><span>放進 Netflix 觀看紀錄，看你今年看了幾分鐘、追最兇的是哪一部</span></span>
       </a>
     </div>
     <section class="champions-home" aria-labelledby="entryChampionsTitle">
@@ -3840,10 +3840,10 @@ var PKPreferences = (function () {
     statsHubReturnHash = window.location.hash || '';
     openStatsHub('knockout', currentCategory || 'film');
   });
-  // Netflix 年度回顧：另開分頁，這邊的結果還留著。點擊不用另外記，對方後台用 ?src=pk 看得到幾次打開、幾次做完
+  // 追劇年報（2026-12-26 前叫 Netflix 年度回顧）：另開分頁，這邊的結果還留著。點擊不用另外記，對方後台用 ?src=pk 看得到幾次打開、幾次做完
   var RECAP_CARD = {
-    title: '🍿 看你的 Netflix 年度回顧',
-    desc: '放進觀看紀錄，看你今年看了幾分鐘、追最兇的是哪一部',
+    title: '🍿 看你的追劇年報',
+    desc: '放進 Netflix 觀看紀錄，看你今年看了幾分鐘、追最兇的是哪一部',
     cta: '看我的 2026 →',
     href: 'https://year.binge-lab.com/?src=pk',
     outside: true
