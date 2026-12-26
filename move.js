@@ -71,7 +71,7 @@
   try { store = root.localStorage; } catch (e) { /* 不給用就沒有紀錄可搬 */ }
   var to = target(loc, store);
   if (to) {
-    document.write('<plaintext style="display:none">');  // 後面的頁面不要執行，免得瀏覽次數被算兩次
+    document.write('<plaintext hidden>');  // 後面的頁面不要執行，免得瀏覽次數被算兩次
     loc.replace(to);
     return;
   }
