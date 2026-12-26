@@ -61,7 +61,7 @@
     function pill(s, x, y, z, col, line) { font(z); var w = c.measureText(s).width + z * 1.1, ph = z * 1.6; rr(x, y, w, ph, ph / 2, col[0], line === 0 ? 0 : 4); c.fillStyle = col[1]; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(s, x + z * .55, y + ph / 2 + 1); return w; }
     function year(x, y, z, color) { font(z); c.save(); c.letterSpacing = -z * .06 + 'px'; c.fillStyle = color || INK; c.textBaseline = 'top'; c.fillText('2026', x, y); c.restore(); }
     function header(l1, l2) { rr(40, 40, 1000, 220, 36, PAPER, 6); year(68, 70, 152); [l1, l2].forEach(function (l, i) { var z = 64; for (font(z); c.measureText(l).width > 536 && z > 36; font(z)) z--; c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(l, 470, 112 + i * 80); }); }
-    function footer(tmdb) { rr(40, 1750, 1000, 130, 36, PAPER, 6); txt('影視追劇研究所 / @tw.binge.lab', 76, 1775, 620, 30); txt('binge-lab-studio.github.io/2026pk/buddy', 76, 1820, 700, 26, { weight: 600 }); if (tmdb) txt('海報來源：TMDB', 1004, 1822, 260, 22, { weight: 500, align: 'right', color: '#55504A' }); }
+    function footer(tmdb) { rr(40, 1750, 1000, 130, 36, PAPER, 6); txt('影視追劇研究所 / @tw.binge.lab', 76, 1775, 620, 30); txt('pk.binge-lab.com/buddy', 76, 1820, 700, 26, { weight: 600 }); if (tmdb) txt('海報來源：TMDB', 1004, 1822, 260, 22, { weight: 500, align: 'right', color: '#55504A' }); }
     c.fillStyle = T.pri; c.fillRect(0, 0, W, H);
     if (type === 'invite') {
       grain(0, 0, 460, 350, YEL, 'tl', 101); grain(620, 1280, 460, 640, YEL, 'br', 404);
@@ -117,7 +117,7 @@
         pill(name, tx, y, z, col); y = txt(o.t, tx, y + lh + 10, tw, 42, to); if (info) y = txt(info, tx, y + 2, tw, 26, { weight: 600, color: '#55504A', min: 20 }); if (note) txt(note, tx, y + 6, tw, 28, { weight: 700, min: 22 });
       });
       if (sum) pill(sum, 60, 1684, 30, [YEL, INK]);
-      c.fillStyle = INK; c.fillRect(60, 1762, 960, 4); txt('影視追劇研究所 / @tw.binge.lab', 60, 1786, 620, 30); txt('binge-lab-studio.github.io/2026pk/buddy', 60, 1832, 700, 26, { weight: 600 }); txt('海報來源：TMDB', 1020, 1834, 260, 22, { weight: 500, align: 'right', color: '#55504A' });
+      c.fillStyle = INK; c.fillRect(60, 1762, 960, 4); txt('影視追劇研究所 / @tw.binge.lab', 60, 1786, 620, 30); txt('pk.binge-lab.com/buddy', 60, 1832, 700, 26, { weight: 600 }); txt('海報來源：TMDB', 1020, 1834, 260, 22, { weight: 500, align: 'right', color: '#55504A' });
     } else if (type === 'one') {
       // 一題一張：底色跟著題目類型換，作品資料、理由、朋友怎麼猜都放上來
       var x = v.questions[at], def = B.byId[x.q], love = def.type === 'love', bg = love ? T.pri : COLOR[def.type][0], on = love ? T.on : COLOR[def.type][1], pop = bg === YEL ? T.sec : YEL;

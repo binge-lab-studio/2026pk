@@ -15,7 +15,7 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261215seedsf"></script>
+<script src="data/pools.js?v=20261226domain"></script>
 <script src="data/tmdb.js?v=20261212top4"></script>
 <!-- 擂台／分級大池用的地區與類型標籤；改標籤時 ?v= 也要改 -->
 <script src="data/tags.js?v=20261215seedsd"></script>
@@ -214,18 +214,18 @@ if (typeof module !== 'undefined') module.exports = PKVote;
 </script>
 <title>2026 影視 PK 賽｜影視追劇研究所</title>
 <meta name="description" content="2026 影視 PK 賽：電影、影集兩部挑一部，一路打到冠軍。免登入，不留個人資料。影視追劇研究所。">
-<link rel="canonical" href="https://binge-lab-studio.github.io/2026pk/">
+<link rel="canonical" href="https://pk.binge-lab.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2026 影視 PK 賽｜影視追劇研究所">
 <meta property="og:description" content="兩部挑一部，一路打到冠軍。你的 2026 年度影視冠軍是哪一部？">
-<meta property="og:url" content="https://binge-lab-studio.github.io/2026pk/">
-<meta property="og:image" content="https://binge-lab-studio.github.io/2026pk/og-image.png">
+<meta property="og:url" content="https://pk.binge-lab.com/">
+<meta property="og:image" content="https://pk.binge-lab.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2026 影視 PK 賽｜影視追劇研究所">
 <meta name="twitter:description" content="兩部挑一部，一路打到冠軍。你的 2026 年度影視冠軍是哪一部？">
-<meta name="twitter:image" content="https://binge-lab-studio.github.io/2026pk/og-image.png">
+<meta name="twitter:image" content="https://pk.binge-lab.com/og-image.png">
 <!--
   2026 影視 PK 賽 — 單檔手機版遊戲
   - 單檔：版面、程式都在這個檔；片單在 data/pools.js（換片單不用改這個檔）
@@ -7536,7 +7536,7 @@ var PKPreferences = (function () {
         y+=h+rowGap;
       });
       c.fillStyle=theme.text;c.textAlign='center';c.textBaseline='middle';c.font='800 22px '+FONT;
-      c.fillText('@tw.binge.lab · binge-lab-studio.github.io/2026pk/',cv.width/2,y-rowGap+footerH/2);
+      c.fillText('@tw.binge.lab · pk.binge-lab.com',cv.width/2,y-rowGap+footerH/2);
       var blob=await new Promise(function(resolve){cv.toBlob(resolve,'image/png');});if(seq!==tierRenderSeq)return;if(!blob)throw new Error('png');
       tierBlob=blob;if(tierImageUrl)URL.revokeObjectURL(tierImageUrl);tierImageUrl=URL.createObjectURL(blob);$('tierShareImage').src=tierImageUrl;$('tierShareImage').hidden=false;$('tierDownload').disabled=false;
       var file=new File([blob],'my-tier-list.png',{type:'image/png'});$('tierNativeShare').disabled=!(navigator.canShare&&navigator.canShare({files:[file]}));

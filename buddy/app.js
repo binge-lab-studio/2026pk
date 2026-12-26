@@ -56,7 +56,7 @@
       all.append(h('button', { class: 'btn', onclick: function () { go('stats'); } }, '看大家的年度之最', n > 0 && h('small', {}, '已經出了 ' + n.toLocaleString() + ' 份題目')));
     }).catch(function () {});
   }
-  function pkLink(kind, name) { return h('a', { class: 'pk', href: 'https://binge-lab-studio.github.io/2026pk/', onclick: function () { count(kind, name); } }, h('b', {}, '2026 影視 PK 賽'), h('span', {}, '兩部挑一部，選出你的年度冠軍'), h('i', { 'aria-hidden': 'true' }, '→')); }
+  function pkLink(kind, name) { return h('a', { class: 'pk', href: 'https://pk.binge-lab.com/', onclick: function () { count(kind, name); } }, h('b', {}, '2026 影視 PK 賽'), h('span', {}, '兩部挑一部，選出你的年度冠軍'), h('i', { 'aria-hidden': 'true' }, '→')); }
   function foot() { return h('p', { class: 'foot' }, h('button', { class: 'link', onclick: function () { go('privacy'); } }, '資料與隱私'), h('br'), 'This product uses the TMDB API but is not endorsed or certified by TMDB.'); }
 
   /* ---------- 出題 ---------- */
