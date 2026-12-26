@@ -5,7 +5,7 @@
 (function (root) {
   'use strict';
   var OLD = 'binge-lab-studio.github.io', BASE = '/2026pk', HOME = 'https://pk.binge-lab.com';
-  var DONE = 'pk2026.moved.v1', MAX = 400000;
+  var DONE = 'pk2026.moved.v1', STAY = 'pk2026.stay.v1', MAX = 400000;
   // 只搬這些；清單外的一律不收，免得有人用假連結塞別的東西
   var PK = ['pk2026.champions.v1', 'pk2026.tags.v1', 'pk2026.ach_events.v1'];
   var BUDDY = ['nick', 'draft', 'mine', 'play', 'opened', 'picked', 'plat', 'chip'].map(function (k) { return 'buddy:' + k; });
@@ -64,15 +64,24 @@
     return n;
   }
   function sum(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+  /** 10 分鐘內剛試過、連不到新網址。 */
+  function stay() { try { var t = Number(root.sessionStorage.getItem(STAY)); return t > 0 && Date.now() - t < 600000; } catch (e) { return false; } }
   var api = { target: target, receive: receive, merge: merge, collect: collect, KEYS: KEYS, DONE: DONE };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   var loc = root.location, store = null;
   try { store = root.localStorage; } catch (e) { /* 不給用就沒有紀錄可搬 */ }
   var to = target(loc, store);
-  if (to) {
-    document.write('<plaintext hidden>');  // 後面的頁面不要執行，免得瀏覽次數被算兩次
-    loc.replace(to);
+  if (to && !stay()) {
+    document.write('<plaintext hidden>');                // 後面的頁面不要執行，免得瀏覽次數被算兩次
+    // 先確認這個網路連得到新網址才轉；連不到（新網域還沒傳到、被學校或公司擋）就留在舊網址照常玩
+    var over = false, end = function (ok) {
+      if (over) return; over = true;
+      if (!ok) { try { root.sessionStorage.setItem(STAY, String(Date.now())); if (stay()) return loc.reload(); } catch (e) { /* 記不住就直接轉，不然會一直重新整理 */ } }
+      loc.replace(to);
+    };
+    setTimeout(function () { end(false); }, 4000);
+    try { fetch(HOME + '/sitemap.xml', { mode: 'no-cors', cache: 'no-store', credentials: 'omit' }).then(function () { end(true); }, function () { end(false); }); } catch (e) { end(true); }
     return;
   }
   var m = /^#mv=([A-Za-z0-9_-]+)&h=([^&]*)$/.exec(loc.hash || '');
