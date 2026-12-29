@@ -797,7 +797,7 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 .tier-row.dragover{outline:3px solid #2855db;outline-offset:-3px}
 .tier-tray{border:2px dashed #777;border-radius:10px;min-height:95px}.tier-tray .tier-film{width:86px}.tier-tray:empty::after{content:"可選片單目前沒有作品。"}
 #vChamp #posAdj{margin-top:10px}#vChamp .pos-adj-note{grid-column:1/-1;margin:0 0 2px;font-size:13px;font-weight:700;text-align:center;color:var(--ink)}
-#vChamp .ach-toast{bottom:calc(20px + env(safe-area-inset-bottom))}
+.ach-toast{bottom:calc(20px + env(safe-area-inset-bottom))}
 #vChamp #kShareImg{font-size:17px;margin:10px 0 0;min-height:48px}
 #vChamp .champ-mini{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 12px;padding:12px 16px;border:2px solid var(--ink);border-radius:18px;background:var(--paper);text-align:center}
 #vChamp .champ-mini .lb{margin:0;padding:4px 10px;border:1.5px solid var(--ink);border-radius:999px;background:#F7D548;color:var(--ink);font-size:12px;font-weight:800;transform:none}
@@ -1236,7 +1236,27 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 .next-card span{font-size:12px;color:var(--dim);line-height:1.4}
 .next-card-zone{background:#FFF6D6}
 .next-card-zone:hover{background:#ffefba}
+.next-card-annual{background:#EAF0FF}
+.next-card-annual:hover{background:#dce6ff}
 .next-card-recap{grid-column:1/-1}
+.zones-ach{margin:0 0 18px}
+.zones-annual{margin:0 0 28px;padding:16px 18px;background:#EAF0FF;border:2.5px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);display:flex;flex-direction:column;gap:10px}
+.zones-annual h2{margin:0;font-size:19px;line-height:1.3}
+.zones-annual p{margin:0;font-size:14px;color:var(--dim);line-height:1.5}
+.zones-annual-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.zones-annual-btns .btn{margin:0;min-height:46px;font-size:15px}
+.zone-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:12px 16px 16px;border-top:1px dashed rgba(255,255,255,.35)}
+.zone-more[hidden]{display:none}
+.zone-more-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:48px;padding:10px 12px;border:1.5px solid rgba(255,255,255,.45);border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.zone-more-btn strong{font-size:14px;line-height:1.3;color:var(--gold,#F7D548)}
+.zone-more-btn span{font-size:12px;line-height:1.35;color:rgba(255,255,255,.88)}
+.zone-more-btn.annual strong{color:#fff}
+[data-series=marvel] .zone-more{background:#110f17;border-top-color:rgba(255,255,255,.22)}
+[data-series=harry-potter-16] .zone-more{padding:12px 14px 14px;border-top:0;background:rgba(9,19,41,.55)}
+[data-series=harry-potter-16] .zone-more-btn{border-color:rgba(246,215,148,.55);background:rgba(16,36,69,.78)}
+.tier-ach{margin:14px 0 0}
+.tier-ach[hidden]{display:none}
+@media(max-width:520px){.zone-more,.zones-annual-btns{grid-template-columns:1fr}}
 /* 系列專區 */
 .entry-zones{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;position:relative;width:100%;margin:0 0 20px;padding:16px;background:#111;color:#fff;border:3px solid var(--ink);border-radius:24px;text-align:left;cursor:pointer;font-family:inherit}
 .entry-zones .entry-extra-arrow{position:static;background:#F7D548}
@@ -1585,6 +1605,19 @@ body[data-series]{background:linear-gradient(var(--sheet),var(--paper) 75vh)}
     <h1 class="zones-h" id="zonesTitle">系列專區</h1>
     <p class="zones-sub">選一個系列，PK 和分級都在裡面玩</p>
     <div id="zonesList"></div>
+    <section class="result-ach zones-ach" id="zonesAch" aria-labelledby="zonesAchTitle">
+      <div class="result-ach-head"><h2 class="result-ach-title" id="zonesAchTitle">🏆 系列專區成就</h2><span class="result-ach-count" id="zonesAchCount"></span></div>
+      <div class="ach-row" id="zonesAchRow" aria-label="已解鎖專區成就"></div>
+      <details class="result-ach-more" id="zonesAchMore"><summary id="zonesAchSummary">查看全部專區成就</summary><div class="ach-list" id="zonesAchList"></div></details>
+    </section>
+    <section class="zones-annual" id="zonesAnnual" aria-labelledby="zonesAnnualTitle">
+      <h2 id="zonesAnnualTitle">⚔️ 也來打 2026 年度電影・影集 PK！</h2>
+      <p>票房大片、台灣電影、台劇、韓劇、日劇、動漫 15 場年度淘汰賽與擂台測人格，留住你的 2026 年度冠軍。</p>
+      <div class="zones-annual-btns">
+        <button type="button" class="btn go" id="zonesToFilmPk">🎬 2026 年度電影 PK →</button>
+        <button type="button" class="btn" id="zonesToSeriesPk">📺 2026 年度影集 PK →</button>
+      </div>
+    </section>
   </section>
 
   <section class="view" id="vZone" aria-labelledby="zoneTitle">
@@ -1593,6 +1626,7 @@ body[data-series]{background:linear-gradient(var(--sheet),var(--paper) 75vh)}
       <div class="zone-play"><h2>PK 淘汰賽</h2><p>兩部選一部，選到剩下冠軍</p><div class="ticketRoute">9¾ 月台　→　霍格華茲</div><div class="zone-btns" id="zoneResumeRow" hidden><button type="button" class="btn go" id="zoneResume">繼續剛才的 PK →</button></div><div class="zone-btns" id="zoneStartRow"><button type="button" class="btn" id="zoneQuick">快速 16 強</button><button type="button" class="btn go" id="zoneFull">完整 32 強</button></div></div>
       <div class="zone-play zone-tier"><h2>分級排行</h2><p id="zoneTierSub"></p><div class="zone-btns"><button type="button" class="btn go" id="zoneTier">開始排 →</button></div></div>
     </div>
+    <div class="zone-more" id="zoneMore" aria-label="延伸玩法" hidden></div>
   </section>
 
   <section class="view" id="vPreview">
@@ -1628,7 +1662,7 @@ body[data-series]{background:linear-gradient(var(--sheet),var(--paper) 75vh)}
     <h2 id="tierBoardTitle">我的分級排行</h2><p class="tier-hint">只排看過的就好，點海報直接選級別，隨時可按下方出圖。</p><p class="sm dim" id="tierPreferenceStatus" role="status" hidden></p>
     <div class="tier-focus" id="tierFocus" hidden><p id="tierFocusName"></p><div class="tier-tools" id="tierDestinations"></div><div class="tier-tools tier-sub-tools"><button class="btn" id="tierEarlier">← 往前</button><button class="btn" id="tierLater">往後 →</button><button class="btn" id="tierUnrank">移回片單</button><button class="btn" id="tierDeselect">取消</button></div></div>
     <div id="tierBoard"></div>
-    <h3 class="tier-pick-h">可選片單 <span id="tierPendingCount"></span></h3><input class="tier-input" id="tierSearch" type="search" placeholder="搜尋可選片單" aria-label="搜尋可選片單"><details class="tier-filter"><summary>依地區・類型篩選</summary><p class="tier-chip-label" id="tierRegionLabel">地區</p><div class="tier-chips" id="tierKindChips" role="group" aria-labelledby="tierRegionLabel"></div><p class="tier-chip-label" id="tierGenreLabel">類型</p><div class="tier-chips" id="tierGenreChips" role="group" aria-labelledby="tierGenreLabel"></div></details><div class="tier-drop tier-tray" id="tierPending"></div><p id="tierNoMatch" hidden>可選片單裡找不到符合的作品，換個關鍵字或篩選試試。</p>
+    <h3 class="tier-pick-h">可選片單 <span id="tierPendingCount"></span></h3><input class="tier-input" id="tierSearch" type="search" placeholder="搜尋可選片單" aria-label="搜尋可選片單"><details class="tier-filter" id="tierFilter"><summary id="tierFilterSummary">依地區・類型篩選</summary><p class="tier-chip-label" id="tierRegionLabel">地區</p><div class="tier-chips" id="tierKindChips" role="group" aria-labelledby="tierRegionLabel"></div><p class="tier-chip-label" id="tierGenreLabel">類型</p><div class="tier-chips" id="tierGenreChips" role="group" aria-labelledby="tierGenreLabel"></div></details><div class="tier-drop tier-tray" id="tierPending"></div><p id="tierNoMatch" hidden>可選片單裡找不到符合的作品，換個關鍵字或篩選試試。</p>
     <p class="tier-chip-label">級別標籤</p><div class="tier-tools tier-styles" id="tierStyles" role="group" aria-label="排名標籤風格"></div>
     <p class="xs dim">編排暫存在這個頁面，重新整理後會清除。</p>
     <div class="tier-tools tier-bar" id="tierBar"><span class="sm" id="tierProgress" role="status"></span><button class="btn go" id="tierMake">製作分享圖 →</button></div>
@@ -1640,6 +1674,11 @@ body[data-series]{background:linear-gradient(var(--sheet),var(--paper) 75vh)}
     <p class="sm" id="tierShareStatus" role="status"></p><div id="tierCommunity" role="status" hidden></div>
     <div class="result-hub-wrap" id="tierHubWrap" hidden><button type="button" class="btn result-hub-btn" id="tierHubBtn">📊 看大家的分級排行戰報 →</button></div>
     <img class="tier-share-img" id="tierShareImage" alt="我的五級分級排行分享圖" hidden>
+    <section class="result-ach tier-ach" id="tierAch" aria-labelledby="tierAchTitle" hidden>
+      <div class="result-ach-head"><h2 class="result-ach-title" id="tierAchTitle">🏆 專區成就</h2><span class="result-ach-count" id="tierAchCount"></span></div>
+      <div class="result-ach-new" id="tierAchNew" hidden></div>
+      <details class="result-ach-more" id="tierAchMore"><summary id="tierAchSummary">查看專區成就</summary><div class="ach-list" id="tierAchList"></div></details>
+    </section>
     <section class="next-flow" id="tierNextFlow" aria-labelledby="tierNextTitle">
       <h3 class="next-flow-h" id="tierNextTitle">排完分級，接下來還可以玩…</h3>
       <div class="next-grid" id="tierNextGrid"></div>
@@ -1760,7 +1799,6 @@ body[data-series]{background:linear-gradient(var(--sheet),var(--paper) 75vh)}
       </div>
     </details>
     </div></div>
-    <div class="ach-toast" id="achToast" role="status" aria-live="polite" hidden><span id="achToastText"></span><button type="button" id="achToastClose" aria-label="關閉成就提示">×</button></div>
 
 
     <section class="result-stats" aria-labelledby="statsTitle">
@@ -1871,6 +1909,7 @@ body[data-series]{background:linear-gradient(var(--sheet),var(--paper) 75vh)}
   <div class="chips" id="advChips"></div>
   <div class="xs dim" style="margin-top:16px">點一下直接繼續</div>
 </div></div>
+<div class="ach-toast" id="achToast" role="status" aria-live="polite" hidden><span id="achToastText"></span><button type="button" id="achToastClose" aria-label="關閉成就提示">×</button></div>
 
 <!-- ===== 對陣引擎：純計算，不碰畫面，tools/test_engine.js 會直接拿這段來測 ===== -->
 <script id="pk-engine">
@@ -3238,6 +3277,128 @@ if (typeof module !== 'undefined') module.exports = PKTags;
       clear:function () { try { if (storage) { storage.removeItem(TAG_KEY); storage.removeItem(EVENT_KEY); } } catch (e) { return false; } got = Object.create(null); evState = { u: {}, modes: {}, wDay: '', wCnt: 0 }; return true; }
     };
   }
+  /* ---------- 系列專區成就（獨立於 2026 年度成就，絕不套入舊成就規則）---------- */
+  var ZONE_ACH_KEY = 'pk2026.zone_ach.v1';
+  var ZONE_ACH_DEFS = [
+    // 漫威專區
+    {id:'marvel-pk',scope:'marvel',tier:'common',name:'英雄集結',desc:'完成一場漫威電影 PK 淘汰賽'},
+    {id:'marvel-tier',scope:'marvel',tier:'common',name:'神盾局機密檔案',desc:'在漫威分級排行排入至少 8 部作品並出圖'},
+    {id:'marvel-32',scope:'marvel',tier:'rare',name:'終局之戰全打滿',desc:'打完完整漫威 32 強淘汰賽'},
+    {id:'marvel-multiverse',scope:'marvel',tier:'hidden',name:'多重宇宙旅人',desc:'漫威 PK 冠軍來自非 MCU 主線（蜘蛛人＆索尼／X 戰警＆死侍／早期漫威）'},
+    {id:'marvel-og',scope:'marvel',tier:'hidden',name:'初代復仇者派',desc:'漫威 PK 冠軍為 MCU 第一或第二階段作品'},
+    // 哈利波特專區
+    {id:'hp-pk',scope:'harry-potter-16',tier:'common',name:'入學通知書',desc:'完成一場哈利波特本傳 8 強 PK'},
+    {id:'hp-tier',scope:'harry-potter-16',tier:'common',name:'霍格華茲評鑑官',desc:'在哈利波特分級排行排入至少 6 部作品並出圖'},
+    {id:'hp-all-tier',scope:'harry-potter-16',tier:'rare',name:'全系列魔杖收藏',desc:'在哈利波特分級排行把全部 12 部排完並出圖'},
+    {id:'hp-early',scope:'harry-potter-16',tier:'hidden',name:'回到 9¾ 月台',desc:'哈利波特 PK 冠軍是故事起點（《神秘的魔法石》或《消失的密室》）'},
+    {id:'hp-finale',scope:'harry-potter-16',tier:'hidden',name:'霍格華茲大戰',desc:'哈利波特 PK 冠軍是最終章（《死神的聖物Ⅰ》或《死神的聖物Ⅱ》）'},
+    // 跨專區共通
+    {id:'zone-both-modes',scope:'all',tier:'common',name:'PK 與分級雙修',desc:'在任一系列專區同時完成 PK 淘汰賽與分級排行'},
+    {id:'zone-sharer',scope:'all',tier:'common',name:'專區曬圖官',desc:'在系列專區分享或下載專屬分享圖 1 次'},
+    {id:'zone-crossover',scope:'all',tier:'rare',name:'跨宇宙影迷',desc:'同時玩過 2 個以上不同的系列專區（PK 或分級皆算）'},
+    {id:'zone-faithful',scope:'all',tier:'rare',name:'本命不變',desc:'在同一個系列專區重打 PK，依然選出同一部冠軍'}
+  ];
+  var ZONE_ACH_VALID = Object.create(null);
+  ZONE_ACH_DEFS.forEach(function (d) { ZONE_ACH_VALID[d.id] = true; });
+  function zoneAchievements(storage) {
+    var available = !!storage;
+    var st = { u: {}, pk: {}, tier: {}, zones: {} };
+    try {
+      var raw = storage ? storage.getItem(ZONE_ACH_KEY) : null;
+      if (raw && raw.length <= 4000) {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') {
+          if (o.u && typeof o.u === 'object') Object.keys(o.u).forEach(function (k) { if (ZONE_ACH_VALID[k] && o.u[k]) st.u[k] = true; });
+          if (o.pk && typeof o.pk === 'object') st.pk = o.pk;
+          if (o.tier && typeof o.tier === 'object') st.tier = o.tier;
+          if (o.zones && typeof o.zones === 'object') st.zones = o.zones;
+        }
+      }
+    } catch (e) { if (storage) available = !!storage; }
+    function save() { try { if (available) storage.setItem(ZONE_ACH_KEY, JSON.stringify(st)); } catch (e) { available = false; } }
+    function unlock(id) { if (ZONE_ACH_VALID[id] && !st.u[id]) { st.u[id] = true; return true; } return false; }
+    function checkShared(pid) {
+      var ch = false;
+      if (pid && !st.zones[pid]) { st.zones[pid] = true; ch = true; }
+      if (pid && st.pk[pid] && st.tier[pid]) ch = unlock('zone-both-modes') || ch;
+      if (Object.keys(st.zones).length >= 2) ch = unlock('zone-crossover') || ch;
+      return ch;
+    }
+    function list(poolId) {
+      return ZONE_ACH_DEFS.filter(function (d) { return !poolId || d.scope === poolId || d.scope === 'all'; }).map(function (d) {
+        return { id: 'zone:' + d.id, rawId: d.id, kind: 'zone', scope: d.scope, tier: d.tier, name: d.name, desc: d.desc, unlocked: !!st.u[d.id] };
+      });
+    }
+    function unlockedIds(poolId) { return list(poolId).filter(function (a) { return a.unlocked; }).map(function (a) { return a.id; }); }
+    return {
+      list: list,
+      unlockedIds: unlockedIds,
+      hasUnlocked: function (rawId) { return !!st.u[rawId]; },
+      playedZone: function (pid) { return !!st.zones[pid]; },
+      recordPk: function (R) {
+        if (!R || !R.pool || !(R.pool.zone || R.pool.special) || !R.champion) return false;
+        var pid = R.pool.id, champ = R.champion, fid = champ.film_id || champ.title, ch = false;
+        var prev = st.pk[pid];
+        if (prev && prev === fid) ch = unlock('zone-faithful') || ch;
+        if (st.pk[pid] !== fid) { st.pk[pid] = fid; ch = true; }
+        if (pid === 'marvel') {
+          ch = unlock('marvel-pk') || ch;
+          if (R.size >= 32) ch = unlock('marvel-32') || ch;
+          var g = champ.group || '';
+          if (g === '蜘蛛人＆索尼' || g === 'X 戰警＆死侍' || g === '早期漫威') ch = unlock('marvel-multiverse') || ch;
+          if (g === '第一階段' || g === '第二階段') ch = unlock('marvel-og') || ch;
+        } else if (pid === 'harry-potter-16') {
+          ch = unlock('hp-pk') || ch;
+          if (fid === 'f1cbd4fac24' || fid === 'f96a64a7e3b') ch = unlock('hp-early') || ch;
+          if (fid === 'f49c5afc363' || fid === 'fafba3d50a9') ch = unlock('hp-finale') || ch;
+        }
+        ch = checkShared(pid) || ch;
+        if (ch) save();
+        return ch;
+      },
+      recordTier: function (pool, rankedCount, totalCount) {
+        if (!pool || !(pool.zone || pool.special) || !rankedCount) return false;
+        var pid = pool.id, ch = false;
+        if ((st.tier[pid] || 0) < rankedCount) { st.tier[pid] = rankedCount; ch = true; }
+        if (pid === 'marvel') {
+          if (rankedCount >= 8) ch = unlock('marvel-tier') || ch;
+        } else if (pid === 'harry-potter-16') {
+          if (rankedCount >= 6) ch = unlock('hp-tier') || ch;
+          if (totalCount > 0 && rankedCount >= totalCount) ch = unlock('hp-all-tier') || ch;
+        }
+        ch = checkShared(pid) || ch;
+        if (ch) save();
+        return ch;
+      },
+      recordShare: function (pool) {
+        if (!pool || !(pool.zone || pool.special)) return false;
+        if (unlock('zone-sharer')) { save(); return true; }
+        return false;
+      },
+      newSince: function (before, poolId) {
+        var b = {}; (before || []).forEach(function (id) { b[id] = true; });
+        return list(poolId).filter(function (a) { return a.unlocked && !b[a.id]; });
+      },
+      exportData: function () {
+        return Object.keys(st.u).filter(function (id) { return !!st.u[id] && !!ZONE_ACH_VALID[id]; });
+      },
+      inspectImport: function (arr) {
+        var valid = Array.isArray(arr) ? arr.filter(function (id) { return typeof id === 'string' && !!ZONE_ACH_VALID[id]; }) : [];
+        return { total: valid.length, added: valid.filter(function (id) { return !st.u[id]; }).length };
+      },
+      merge: function (arr) {
+        var added = 0;
+        if (Array.isArray(arr)) arr.forEach(function (id) { if (typeof id === 'string' && ZONE_ACH_VALID[id] && !st.u[id]) { st.u[id] = true; added++; } });
+        if (added) save();
+        return { added: added };
+      },
+      clear: function () {
+        try { if (storage) storage.removeItem(ZONE_ACH_KEY); } catch (e) { return false; }
+        st = { u: {}, pk: {}, tier: {}, zones: {} };
+        return true;
+      }
+    };
+  }
   function toBase64Url(str) {
     var bin = unescape(encodeURIComponent(str));
     return (typeof btoa === 'function' ? btoa(bin) : Buffer.from(bin, 'binary').toString('base64')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -3248,8 +3409,10 @@ if (typeof module !== 'undefined') module.exports = PKTags;
     var bin = typeof atob === 'function' ? atob(b64) : Buffer.from(b64, 'base64').toString('binary');
     return decodeURIComponent(escape(bin));
   }
-  function encodeTransfer(champions, ach) {
+  function encodeTransfer(champions, ach, zoneAch) {
     var payload = { v: 1, c: champions ? champions.exportData() : [], a: ach ? ach.exportData() : { t: [], e: [], m: [] } };
+    var z = zoneAch ? zoneAch.exportData() : [];
+    if (z.length) payload.z = z;
     return toBase64Url(JSON.stringify(payload));
   }
   function decodeTransfer(input) {
@@ -3261,10 +3424,10 @@ if (typeof module !== 'undefined') module.exports = PKTags;
     try {
       var obj = JSON.parse(fromBase64Url(token));
       if (!obj || obj.v !== 1 || !Array.isArray(obj.c)) return null;
-      return { v: 1, c: obj.c, a: obj.a && typeof obj.a === 'object' ? obj.a : { t: [], e: [], m: [] } };
+      return { v: 1, c: obj.c, a: obj.a && typeof obj.a === 'object' ? obj.a : { t: [], e: [], m: [] }, z: Array.isArray(obj.z) ? obj.z : [] };
     } catch (e) { return null; }
   }
-  root.PKChampions = {create:create,browserStore:browserStore,achievements:achievements,encodeTransfer:encodeTransfer,decodeTransfer:decodeTransfer};
+  root.PKChampions = {create:create,browserStore:browserStore,achievements:achievements,zoneAchievements:zoneAchievements,encodeTransfer:encodeTransfer,decodeTransfer:decodeTransfer};
   if (typeof module !== 'undefined') module.exports = root.PKChampions;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
@@ -3528,6 +3691,8 @@ var PKPreferences = (function () {
   var game = null, busy = false, lastView = 'vHome', advTimer = null;
   var myChampions = PKChampions.create(D, PK_LOCAL_PREVIEW ? null : PKChampions.browserStore());
   var myAch = PKChampions.achievements(D, PK_LOCAL_PREVIEW ? null : PKChampions.browserStore(), myChampions, typeof PKTags !== 'undefined' ? PKTags.TAGS : {});
+  var myZoneAch = PKChampions.zoneAchievements(PK_LOCAL_PREVIEW ? null : PKChampions.browserStore());
+  var lastTierAch = [];
   var achTimer = null;
   var matchClock = { game: null, shownAt: 0, times: [], maxMs: 0, finalMs: 0 };
   function markMatchShown(g) {
@@ -3567,30 +3732,85 @@ var PKPreferences = (function () {
     });
     if (hiddenLocked) alist.appendChild(el('div', 'ach-item locked', '✦ 還有 ' + hiddenLocked + ' 個隱藏成就——達成後才會公布名稱與條件'));
   }
-  function renderResultAch(newlyUnlocked) {
-    var box = $('cAch'); if (!box) return;
-    var achs = myAch.list();
+  function renderAchBox(prefix, achs, newlyUnlocked, heading) {
+    var box = $(prefix); if (!box) return;
     var unlockedCount = achs.filter(function (a) { return a.unlocked; }).length;
     var list = (newlyUnlocked || []).slice();
     var rank = { hidden: 0, rare: 1, common: 2 };
     list.sort(function (a, b) { return (rank[a.tier] || 2) - (rank[b.tier] || 2); });
-    $('cAchTitle').textContent = list.length ? '🏆 本局解鎖 ' + list.length + ' 個成就' : '🏆 我的成就';
-    $('cAchCount').textContent = unlockedCount + '／' + achs.length;
-    var wrap = $('cAchNew'); wrap.textContent = '';
-    list.forEach(function (a) {
-      var tierCls = a.tier === 'rare' ? ' rare' : a.tier === 'hidden' ? ' hidden-ach' : '';
-      var prefix = a.tier === 'rare' ? '★ ' : a.tier === 'hidden' ? '✦ ' : '';
-      var badge = el('span', 'ach-badge' + tierCls, prefix + a.name);
-      badge.title = a.desc;
-      wrap.appendChild(badge);
-    });
-    wrap.hidden = !list.length;
-    $('cAchMore').open = false;
-    $('cAchSummary').textContent = '查看全部成就（' + unlockedCount + '／' + achs.length + '）';
-    fillAchList($('cAchList'), achs);
+    $(prefix + 'Title').textContent = list.length ? '🏆 本局解鎖 ' + list.length + ' 個' + (heading.indexOf('專區') >= 0 ? '專區成就' : '成就') : heading;
+    $(prefix + 'Count').textContent = unlockedCount + '／' + achs.length;
+    var wrap = $(prefix + 'New');
+    if (wrap) {
+      wrap.textContent = '';
+      list.forEach(function (a) {
+        var tierCls = a.tier === 'rare' ? ' rare' : a.tier === 'hidden' ? ' hidden-ach' : '';
+        var prefixIcon = a.tier === 'rare' ? '★ ' : a.tier === 'hidden' ? '✦ ' : '';
+        var badge = el('span', 'ach-badge' + tierCls, prefixIcon + a.name);
+        badge.title = a.desc;
+        wrap.appendChild(badge);
+      });
+      wrap.hidden = !list.length;
+    }
+    $(prefix + 'More').open = false;
+    $(prefix + 'Summary').textContent = '查看全部' + (heading.indexOf('專區') >= 0 ? '專區成就' : '成就') + '（' + unlockedCount + '／' + achs.length + '）';
+    fillAchList($(prefix + 'List'), achs);
   }
-  function trackShareAch() {
+  function renderResultAch(newlyUnlocked, pool) {
+    var isZone = !!(pool && (pool.zone || pool.special));
+    var achs = isZone ? myZoneAch.list(pool.id) : myAch.list();
+    var heading = isZone ? ('🏆 ' + (pool.zone ? pool.zone.short : pool.display_name) + '專區成就') : '🏆 我的成就';
+    renderAchBox('cAch', achs, newlyUnlocked, heading);
+  }
+  function renderTierAch(newlyUnlocked, pool) {
+    var box = $('tierAch'); if (!box) return;
+    var isZone = !!(pool && (pool.zone || pool.special));
+    box.hidden = !isZone;
+    if (!isZone) return;
+    var achs = myZoneAch.list(pool.id);
+    var heading = '🏆 ' + (pool.zone ? pool.zone.short : pool.display_name) + '專區成就';
+    renderAchBox('tierAch', achs, newlyUnlocked, heading);
+  }
+  function renderZonesAch() {
+    var box = $('zonesAch'); if (!box) return;
+    var achs = myZoneAch.list();
+    var unlocked = achs.filter(function (a) { return a.unlocked; });
+    $('zonesAchCount').textContent = unlocked.length + '／' + achs.length;
+    var row = $('zonesAchRow'); row.textContent = '';
+    unlocked.forEach(function (a) {
+      var tierCls = a.tier === 'rare' ? ' rare' : a.tier === 'hidden' ? ' hidden-ach' : '';
+      var prefixIcon = a.tier === 'rare' ? '★ ' : a.tier === 'hidden' ? '✦ ' : '';
+      var b = el('span', 'ach-badge' + tierCls, prefixIcon + a.name);
+      b.title = a.desc;
+      row.appendChild(b);
+    });
+    $('zonesAchSummary').textContent = '查看全部專區成就（' + unlocked.length + '／' + achs.length + '）';
+    fillAchList($('zonesAchList'), achs);
+  }
+  function trackShareAch(poolOverride) {
     try {
+      var pool = poolOverride || (game && game.pool) || null;
+      var isZone = !!(pool && (pool.zone || pool.special));
+      if (isZone) {
+        var zBefore = myZoneAch.unlockedIds(pool.id);
+        if (myZoneAch.recordShare(pool)) {
+          var zAdded = myZoneAch.newSince(zBefore, pool.id);
+          if (zAdded.length) {
+            if (viewOn('vTierShare')) {
+              var zSeenT = {}; lastTierAch.forEach(function (x) { zSeenT[x.id] = 1; });
+              zAdded.forEach(function (x) { if (!zSeenT[x.id]) lastTierAch.push(x); });
+              renderTierAch(lastTierAch, pool);
+            } else {
+              var zSeen = {}; lastGameAch.forEach(function (x) { zSeen[x.id] = 1; });
+              zAdded.forEach(function (x) { if (!zSeen[x.id]) lastGameAch.push(x); });
+              renderResultAch(lastGameAch, pool);
+            }
+            showAchToast(zAdded);
+          }
+          renderZonesAch();
+        }
+        return;
+      }
       var before = myAch.unlockedIds();
       if (myAch.recordShare()) {
         var added = myAch.newSince(before);
@@ -3598,7 +3818,7 @@ var PKPreferences = (function () {
           var seen = {}; lastGameAch.forEach(function (x) { seen[x.id] = 1; });
           added.forEach(function (x) { if (!seen[x.id]) lastGameAch.push(x); });
           showAchToast(added);
-          renderResultAch(lastGameAch);
+          renderResultAch(lastGameAch, pool);
         }
         renderChampionsHome();
       }
@@ -4094,24 +4314,54 @@ var PKPreferences = (function () {
         c.restore();
       });
     }else if(kind==='snitch'){
+      const cy=12,r=25;
+      // 柔和暖金背光，在深藍星空與淺米白底都自然立體
+      disc(0,cy,42,shades(c.createRadialGradient(0,cy,14,0,cy,42),'#ffe69658','#ffd45e22','#ffd45e00'));
+      // 左右修長分層羽翼：細長上揚、珍珠銀金光澤與纖細金軸
       for(const dir of [-1,1]){
         c.save();c.scale(dir,1);
-        const silver=shades(c.createLinearGradient(25,-16,115,12),'#7897bb','#fff6d4','#b4d9ef','#f7ffff');
-        path('M23 6 Q49 -30 93 -31 Q127 -32 146 -48 Q139 -22 109 -12 L126 -14 Q113 2 83 3 L95 6 Q78 17 46 14 L24 20Z',silver,'#152541',4);
-        path('M25 10 Q60 -18 95 -20 Q130 -25 144 -45 M35 8 Q79 -9 108 -12 M42 11 L82 3 M53 4 L72 -15 M80 -5 L96 -18',null,'#536589',2.5);
-        path('M25 3 Q48 -27 95 -30 Q126 -31 144 -46',null,'#fff9cf',3.5);
+        const wingBack=shades(c.createLinearGradient(20,6,118,-18),'#d6c496','#f6efd8','#b9c7da');
+        path('M22 10 C48 4,76 -6,116 -18 C108 -3,92 6,74 10 C82 14,66 21,44 19 L22 17Z',wingBack,'#4f463c88',1.2);
+        const wingMain=shades(c.createLinearGradient(18,4,144,-44),'#fffef3','#f4f7fc','#fff3c9','#c6d4e4');
+        const mainD='M20 5 C48 -14,96 -28,144 -44 C135 -29,122 -22,107 -19 C117 -17,124 -18,128 -21 C118 -9,103 -4,88 -3 C96 -1,102 -2,106 -4 C95 6,79 10,64 10 C71 12,76 12,80 10 C67 18,48 18,22 15Z';
+        path(mainD,wingMain,'#3e3846cc',1.7);
+        // 羽翼內側半透明高光羽片
+        path('M24 6 C54 -11,96 -24,137 -39 C114 -24,84 -12,48 -2 C38 1,30 4,24 6Z','#ffffffb8');
+        // 細膩羽脈絲線
+        path('M36 3 C64 -10,96 -20,136 -38 M42 6 C68 -4,94 -12,120 -18 M44 10 C66 4,86 -1,101 -3 M42 13 C58 11,70 10,77 10',null,'#6f655666',1.1);
+        path('M37 2 C65 -11,97 -21,136 -39 M43 5 C69 -5,95 -13,120 -19',null,'#ffffffa8',0.9);
+        // 黃金前緣主羽骨
+        path('M19 5 C48 -14,96 -28,142 -43',null,'#8d5717',3.0);
+        path('M19 4.5 C48 -14.5,96 -28.5,142 -43.5',null,'#fff6c8',1.5);
+        // 翼根金色關節扣
+        path('M19 2 C25 2,28 5,28 9 C28 13,25 16,19 16Z',brass,'#5c330d',1.4);
         c.restore();
       }
-      disc(0,10,35,shades(c.createRadialGradient(-12,-6,2,0,10,39),'#ffffca','#ffd45b','#e08c21','#743816','#f8c646'),'#241731',4);
-      disc(0,10,32,null,'#fff3a5',2);
+      // 精巧金屬金球：鏡面高光＋純淨奢華金＋古銅暗部＋環境邊緣反光
+      const orb=shades(c.createRadialGradient(-9,cy-10,1.5,0,cy,r+2),'#fffef5','#ffe894','#ebb036','#b36d16','#7c430d','#dfa53c');
+      disc(0,cy,r,orb,'#4c290a',1.8);
+      // 球面古典雕花蝕刻紋（嚴格裁切在球體內，壓印浮雕雙線）
+      c.save();c.beginPath();c.arc(0,cy,r-1.2,0,Math.PI*2);c.clip();
       for(const dir of [-1,1]){
         c.save();c.scale(dir,1);
-        path('M5 -21 Q-1 -1 22 4 Q34 10 29 24 M4 41 Q6 25 20 18 L32 15',null,'#8e4811',5);
-        path('M6 -22 Q1 -2 23 2 Q35 10 30 21 M6 40 Q9 26 22 19 L31 17',null,'#ffe990',2.6);
+        const etch='M3 -14 C2 -3,11 4,24 6 M2 38 C3 26,11 20,24 18 M12 -11 C9 4,9 20,12 35';
+        path(etch,null,'#6a340888',1.7);
+        c.translate(0.9,-0.8);
+        path(etch,null,'#fff4be9e',1.0);
         c.restore();
       }
-      disc(0,11,9,brass,'#8d4b15',2);sparkle(-15,-9,13,'white');
-      sparkle(99,24,9);sparkle(-78,-41,7);sparkle(54,30,4);
+      // 中央極細菱形星印
+      path('M0 5 L4.5 12 L0 19 L-4.5 12Z','#ffe48a90','#6d380a99',1.1);
+      // 左上鏡面橢圓高光
+      c.save();c.translate(-8.5,cy-9);c.rotate(-0.55);
+      c.fillStyle='#ffffffcc';c.beginPath();c.ellipse(0,0,6.5,3.2,0,0,Math.PI*2);c.fill();
+      c.restore();
+      c.restore();
+      // 外緣柔金高光環＋纖巧星芒
+      disc(0,cy,r-1.4,null,'#fff5c488',1.0);
+      sparkle(-11,cy-11,8.5,'#ffffff');
+      sparkle(106,-34,6.5,'#fff7d0');
+      sparkle(-84,-28,5,'#ffe9a6');
     }else if(kind==='wand'){
       path('M-79 38 L-26 17 -22 18 52 -18 54 -14 -16 26 -19 32 -70 51Z','#4a2130','#241831',5);
       path('M-76 40L-26 21 -21 22 52 -17',null,'#da9964',3);
@@ -4204,6 +4454,33 @@ var PKPreferences = (function () {
       b.addEventListener('click', function () { openZone(pool); });
       box.appendChild(b);
     });
+    renderZonesAch();
+  }
+  function renderZoneMore(pool) {
+    var box = $('zoneMore'); if (!box) return;
+    box.textContent = '';
+    var others = zonePools().filter(function (p) { return p.id !== pool.id; });
+    if (others.length === 1) {
+      var o = others[0], n = zoneFilms(o).length;
+      var ob = el('button', 'zone-more-btn'); ob.type = 'button';
+      var icon = o.id === 'marvel' ? '⚡ ' : o.id === 'harry-potter-16' ? '🪄 ' : '✨ ';
+      ob.appendChild(el('strong', '', icon + '逛' + o.zone.title + ' →'));
+      ob.appendChild(el('span', '', n + ' 部作品・' + (!myZoneAch.hasUnlocked('zone-crossover') ? '解鎖「跨宇宙影迷」成就' : 'PK 與分級一次玩')));
+      ob.addEventListener('click', function () { trackNav('zone_more_other'); openZone(o); });
+      box.appendChild(ob);
+    } else if (others.length > 1) {
+      var allBtn = el('button', 'zone-more-btn'); allBtn.type = 'button';
+      allBtn.appendChild(el('strong', '', '✨ 逛其他系列專區 →'));
+      allBtn.appendChild(el('span', '', others.map(function (p) { return p.zone.short; }).join('、') + '一次玩'));
+      allBtn.addEventListener('click', function () { trackNav('zone_more_all'); goZonesFromResult(null); });
+      box.appendChild(allBtn);
+    }
+    var ab = el('button', 'zone-more-btn annual'); ab.type = 'button';
+    ab.appendChild(el('strong', '', '⚔️ 2026 年度電影・影集 PK →'));
+    ab.appendChild(el('span', '', '15 場年度淘汰賽與觀影人格擂台'));
+    ab.addEventListener('click', function () { trackNav('zone_more_annual'); goCategoryMode('film', 'pk'); });
+    box.appendChild(ab);
+    box.hidden = !box.children.length;
   }
   function viewOn(id) { return $(id).classList.contains('on'); }
   function zoneSave() {
@@ -4316,6 +4593,7 @@ var PKPreferences = (function () {
       $('zoneQuick').textContent=comic?'快速 16 強':'經典 8 強';
       $('zoneFull').textContent=comic?'32 強開打 →':(pool.size===8?'本傳 8 強開打 →':pool.size+' 強開打 →');
     }
+    renderZoneMore(pool);
     if (!(history.state && history.state.pk)) history.pushState({ pk: 'zone' }, '');
     show('vZone');
     PKVisual.apply(document.documentElement, pool.id);
@@ -4341,6 +4619,8 @@ var PKPreferences = (function () {
     routeEntry();
   }
   $('zoneBack').addEventListener('click', function () { if (history.state && history.state.pk) history.back(); else goZones(); });
+  if ($('zonesToFilmPk')) $('zonesToFilmPk').addEventListener('click', function () { trackNav('zones_to_film_pk'); goCategoryMode('film', 'pk'); });
+  if ($('zonesToSeriesPk')) $('zonesToSeriesPk').addEventListener('click', function () { trackNav('zones_to_series_pk'); goCategoryMode('series', 'pk'); });
   document.querySelectorAll('[data-nav]').forEach(function (b) {
     b.addEventListener('click', function () {
       var to = b.dataset.nav;
@@ -4465,7 +4745,8 @@ var PKPreferences = (function () {
     if (!container) return;
     container.textContent = '';
     items.forEach(function (it) {
-      var node = el(it.href ? 'a' : 'button', 'next-card' + (it.zoneCard ? ' next-card-zone' : ''));
+      var cls = 'next-card' + (it.zoneCard ? ' next-card-zone' : '') + (it.annualCard ? ' next-card-annual' : '');
+      var node = el(it.href ? 'a' : 'button', cls);
       if (it.outside) { node.href = it.href; node.target = '_blank'; node.rel = 'noopener'; node.className += ' next-card-recap'; }
       else if (it.href) { node.href = it.href; node.dataset.track = it.track || 'buddy_result'; }
       else { node.type = 'button'; node.addEventListener('click', function () { if (it.track) trackNav(it.track); it.onClick(); }); }
@@ -4486,49 +4767,63 @@ var PKPreferences = (function () {
     if (window.location.hash !== '#zones') window.location.hash = '#zones';
     routeEntry();
   }
-  function zoneNextCard(currentPool) {
+  function zoneNextCards(currentPool) {
     var list = zonePools();
-    if (!list.length) return null;
+    if (!list.length) return [];
     if (currentPool && currentPool.zone) {
-      var other = list.find(function (p) { return p.id !== currentPool.id; });
-      if (!other) return null;
-      var n = zoneFilms(other).length;
-      if (other.id === 'marvel') {
+      var others = list.filter(function (p) { return p.id !== currentPool.id; });
+      if (!others.length) return [];
+      var needCross = !myZoneAch.hasUnlocked('zone-crossover');
+      return others.map(function (other) {
+        var n = zoneFilms(other).length;
+        var achHint = needCross ? '・再玩一場解鎖「跨宇宙影迷」成就' : '';
+        if (other.id === 'marvel') {
+          return {
+            title: '⚡ 換玩漫威電影專區',
+            desc: n + ' 部漫威電影 PK 與分級' + achHint,
+            cta: '進漫威專區 →',
+            track: 'next_zone_switch',
+            zoneCard: true,
+            onClick: function () { goZonesFromResult(other); }
+          };
+        }
+        if (other.id === 'harry-potter-16') {
+          return {
+            title: '🪄 換玩哈利波特專區',
+            desc: '本傳 8 強 PK 與全系列 ' + n + ' 部排行' + achHint,
+            cta: '進哈利波特專區 →',
+            track: 'next_zone_switch',
+            zoneCard: true,
+            onClick: function () { goZonesFromResult(other); }
+          };
+        }
         return {
-          title: '⚡ 換玩漫威電影專區',
-          desc: n + ' 部漫威電影對決，選出你的第一名',
-          cta: '進漫威專區 →',
+          title: '✨ 換玩' + other.zone.title,
+          desc: n + ' 部經典作品，PK 淘汰賽與分級一次玩' + achHint,
+          cta: '進專區開打 →',
           track: 'next_zone_switch',
           zoneCard: true,
           onClick: function () { goZonesFromResult(other); }
         };
-      }
-      if (other.id === 'harry-potter-16') {
-        return {
-          title: '🪄 換玩哈利波特專區',
-          desc: n + ' 部魔法世界對決，選出你的第一名',
-          cta: '進哈利波特專區 →',
-          track: 'next_zone_switch',
-          zoneCard: true,
-          onClick: function () { goZonesFromResult(other); }
-        };
-      }
-      return {
-        title: '✨ 換玩' + other.zone.title,
-        desc: n + ' 部經典作品，PK 淘汰賽與分級一次玩',
-        cta: '進專區開打 →',
-        track: 'next_zone_switch',
-        zoneCard: true,
-        onClick: function () { goZonesFromResult(other); }
-      };
+      });
     }
-    return {
+    return [{
       title: '⚡ 經典系列專區',
       desc: list.map(function (p) { return p.zone.short + ' ' + zoneFilms(p).length + ' 部'; }).join('・') + '，PK 與分級一次玩',
       cta: '進專區開打 →',
       track: 'next_zones',
       zoneCard: true,
       onClick: function () { goZonesFromResult(null); }
+    }];
+  }
+  function annualPkNextCard() {
+    return {
+      title: '⚔️ 打 2026 年度電影・影集 PK',
+      desc: '票房大片、台灣電影、台劇、韓劇、日劇、動漫 15 場年度淘汰賽',
+      cta: '挑 2026 年度場次 →',
+      track: 'next_annual_pk',
+      annualCard: true,
+      onClick: function () { goCategoryMode('film', 'pk'); }
     };
   }
   function goCategoryMode(cat, mode) {
@@ -4565,6 +4860,7 @@ var PKPreferences = (function () {
         colBar.hidden = true;
       }
     }
+    var zCount = R.pool && R.pool.zone ? zoneFilms(R.pool).length : 0;
     var cards = R.mode === 'arena' ? [
       {
         title: isSer ? '🎬 換測電影擂台' : '📺 換測影集擂台',
@@ -4590,15 +4886,16 @@ var PKPreferences = (function () {
     ] : R.pool.zone ? [
       {
         title: '📊 排' + R.pool.zone.short + '分級表',
-        desc: '同一批電影，從「夯」排到「拉完了」',
+        desc: '同一批 ' + zCount + ' 部作品，從 S 排到 D 做成分級圖' + (!myZoneAch.hasUnlocked('zone-both-modes') ? '（解鎖雙修成就）' : ''),
         cta: '開始分級 →',
         track: 'next_tier',
         onClick: function () { zoneGo('tier'); }
       },
+      annualPkNextCard(),
       {
-        title: isSer ? '🏆 打影集擂台測人格' : '🏆 打電影擂台測人格',
-        desc: '2026 年的電影一對一，12 場測出你的專屬人格',
-        cta: '開始測驗 →',
+        title: '🏆 2026 年度電影擂台測人格',
+        desc: '2026 年電影一對一，12 場測出你的專屬觀影人格',
+        cta: '測年度人格 →',
         track: 'next_arena',
         onClick: function () { goCategoryMode(cat, 'arena'); }
       },
@@ -4632,8 +4929,8 @@ var PKPreferences = (function () {
         href: 'buddy/'
       }
     ];
-    var zCard = zoneNextCard(R.pool);
-    if (zCard) cards.splice(R.pool && R.pool.zone ? 1 : 2, 0, zCard);
+    var zCards = zoneNextCards(R.pool);
+    if (zCards.length) cards.splice.apply(cards, [R.pool && R.pool.zone ? 1 : 2, 0].concat(zCards));
     // Disney+、HBO Max 場的人不一定有 Netflix，不放
     var otherPlatform = R.pool && /^series-(disney|hbo)-/.test(R.pool.id);
     buildNextCards($('champNextGrid'), otherPlatform ? cards : cards.concat(RECAP_CARD));
@@ -4644,16 +4941,17 @@ var PKPreferences = (function () {
     var isZone = !!(tierState && tierState.pool && tierState.pool.zone);
     var cards = isZone ? [
       {
-        title: '⚔️ 打' + tierState.pool.zone.short + ' PK 淘汰賽',
-        desc: '兩部選一部，選到剩下你的冠軍',
+        title: '⚔️ 打' + tierState.pool.zone.short + (tierState.pool.size === 8 ? '本傳 8 強 PK' : ' PK 淘汰賽'),
+        desc: '兩部選一部，選到剩下你的唯一第一名' + (!myZoneAch.hasUnlocked('zone-both-modes') ? '（解鎖雙修成就）' : ''),
         cta: '去 PK →',
         track: 'next_pk',
         onClick: function () { zoneGo('pk'); }
       },
+      annualPkNextCard(),
       {
-        title: isSer ? '🏆 打影集擂台測人格' : '🏆 打電影擂台測人格',
+        title: '🏆 2026 年度電影擂台測人格',
         desc: '12 場一對一對決，測出你是哪一種影迷人格',
-        cta: '馬上開打 →',
+        cta: '測年度人格 →',
         track: 'next_arena',
         onClick: function () { goCategoryMode(cat, 'arena'); }
       },
@@ -4687,8 +4985,8 @@ var PKPreferences = (function () {
         href: 'buddy/'
       }
     ];
-    var zCard = zoneNextCard(tierState && tierState.pool);
-    if (zCard) cards.splice(isZone ? 1 : 2, 0, zCard);
+    var zCards = zoneNextCards(tierState && tierState.pool);
+    if (zCards.length) cards.splice.apply(cards, [isZone ? 1 : 2, 0].concat(zCards));
     buildNextCards($('tierNextGrid'), cards.concat(RECAP_CARD));
   }
   window.addEventListener('hashchange', routeEntry);
@@ -5713,8 +6011,9 @@ var PKPreferences = (function () {
     var cue = $('cScrollCue'), cueChips = $('cScrollCueChips');
     var achList = newlyUnlocked || [];
     var isArena = R && R.mode === 'arena';
+    var isZone = !!(R && R.pool && (R.pool.zone || R.pool.special));
     var personaLabel = isArena && R.persona ? arenaPersonaLabel(R.persona) : '';
-    var koLabel = !isArena && R && R.tags && R.tags[0] ? R.tags[0].label : '';
+    var koLabel = !isArena && !isZone && R && R.tags && R.tags[0] ? R.tags[0].label : '';
     if (teaser && tPills && tTitle) {
       tPills.textContent = '';
       var jumpTarget = null;
@@ -5741,7 +6040,7 @@ var PKPreferences = (function () {
       var items = [];
       if (personaLabel && $('cPersona') && !$('cPersona').hidden) items.push(['🎭 完整人格與數據', $('cPersona')]);
       else if (koLabel && $('cPersonaLine') && !$('cPersonaLine').hidden) items.push(['🎭 選片風格', $('cPersonaLine')]);
-      if ($('cAch')) items.push([achList.length ? ('🏆 解鎖 ' + achList.length + ' 成就') : '🏆 我的成就', $('cAch')]);
+      if ($('cAch')) items.push([achList.length ? ('🏆 解鎖 ' + achList.length + (isZone ? ' 專區成就' : ' 成就')) : (isZone ? '🏆 專區成就' : '🏆 我的成就'), $('cAch')]);
       var statsSec = $('statsTitle') && !$('statsTitle').hidden ? $('statsTitle').closest('.result-stats') : null;
       if (statsSec) items.push(['📊 大家怎麼選', statsSec]);
       if ($('champHubWrap') && !$('champHubWrap').hidden) items.push(['🔥 即時戰報中心', $('champHubWrap')]);
@@ -6374,19 +6673,27 @@ var PKPreferences = (function () {
       $('gallery' + g[0]).alt = zoneOne ? R.pool.zone.short + ' PK 賽，我的第一名：' + R.champion.title + '（' + SHARE_PAGES[i].label + '）' : g[1];
     });
     $('cOther').textContent = R.pool.zone ? R.pool.zone.back : '再玩別場';
-    renderChampNextFlow(R);
-    var achBefore = myAch.unlockedIds();
-    var prevSlot = myChampions.slots().filter(function (s) { return s.pool.id === R.pool.id; })[0];
-    var prevChamp = prevSlot ? prevSlot.entry : null;
-    myChampions.record(R.pool, R.champion);
-    try {
-      myAch.recordTags(R.mode === 'arena' ? arenaTags(R) : R.tags);
-      myAch.recordGame({ result: R, prevChampion: prevChamp, timing: matchClock.game === game ? matchClock : null, now: new Date() });
-    } catch (e) { /* 成就失敗不影響結果 */ }
-    var newlyUnlocked = myAch.newSince(achBefore);
+    var isZone = !!(R.pool && (R.pool.zone || R.pool.special));
+    var newlyUnlocked = [];
+    if (isZone) {
+      var zBefore = myZoneAch.unlockedIds(R.pool.id);
+      try { myZoneAch.recordPk(R); } catch (e) { /* 成就失敗不影響結果 */ }
+      newlyUnlocked = myZoneAch.newSince(zBefore, R.pool.id);
+    } else {
+      var achBefore = myAch.unlockedIds();
+      var prevSlot = myChampions.slots().filter(function (s) { return s.pool.id === R.pool.id; })[0];
+      var prevChamp = prevSlot ? prevSlot.entry : null;
+      myChampions.record(R.pool, R.champion);
+      try {
+        myAch.recordTags(R.mode === 'arena' ? arenaTags(R) : R.tags);
+        myAch.recordGame({ result: R, prevChampion: prevChamp, timing: matchClock.game === game ? matchClock : null, now: new Date() });
+      } catch (e) { /* 成就失敗不影響結果 */ }
+      newlyUnlocked = myAch.newSince(achBefore);
+    }
     lastGameAch = newlyUnlocked.slice();
+    renderChampNextFlow(R);
     if (!zoneOne) showAchToast(newlyUnlocked);   // 專區結果頁上方已有「+N 成就」，不再跳通知蓋住畫面
-    renderResultAch(lastGameAch);
+    renderResultAch(lastGameAch, R.pool);
     preferenceGame('completed');
     $('cPersona').hidden = true;
     if ($('cPersonaFit')) $('cPersonaFit').hidden = true;
@@ -6409,7 +6716,8 @@ var PKPreferences = (function () {
     if (R.thirdPlace) { addRow('季軍', q(R.thirdPlace.title)); addRow('殿軍', q(R.fourthPlace.title)); }
     else addRow('四強', R.semis.map(function (e) { return q(e.title); }).join('、'));
     rows.appendChild(pathRow(R.path));
-    renderKoTags(R.tags);
+    if (isZone) { setPersonaLine(''); $('cTags').textContent = ''; $('cTags').hidden = true; }
+    else renderKoTags(R.tags);
     renderResultGuide(R, lastGameAch);
     $('cStat').textContent = R.stat;
     fbResultPool();
@@ -7698,7 +8006,7 @@ var PKPreferences = (function () {
   $('collectionShare').addEventListener('click',shareCollection);
   $('collectionClear').addEventListener('click',function () {
     if(!window.confirm('清除這個瀏覽器保存的所有類別冠軍？清除後需要重新玩，已下載的圖片不受影響。')) return;
-    if(!myChampions.clear() || !myAch.clear()) { collectionStatus('目前無法清除保存資料，請稍後重試。',true);return; }
+    if(!myChampions.clear() || !myAch.clear() || !myZoneAch.clear()) { collectionStatus('目前無法清除保存資料，請稍後重試。',true);return; }
     ++collectionSeq;collectionCanvas=null;collectionPages=[];collectionPage=0;renderHome();show(currentCategory?'vHome':'vEntry');
   });
 
@@ -7710,7 +8018,7 @@ var PKPreferences = (function () {
     node.classList.toggle('err', kind === 'err');
   }
   function buildTransferUrl() {
-    var token = PKChampions.encodeTransfer(myChampions, myAch);
+    var token = PKChampions.encodeTransfer(myChampions, myAch, myZoneAch);
     var base = /^https?:$/i.test(window.location.protocol)
       ? (window.location.origin + window.location.pathname)
       : siteUrl('');
@@ -7736,7 +8044,7 @@ var PKPreferences = (function () {
     } catch (e) { return false; }
   }
   function handleCopyTransfer(msgNode) {
-    var hasSave = myChampions.count() > 0 || myAch.unlockedIds().length > 0;
+    var hasSave = myChampions.count() > 0 || myAch.unlockedIds().length > 0 || myZoneAch.unlockedIds().length > 0;
     if (!hasSave) { setTransferMsg(msgNode, '目前還沒有紀錄喔，先玩完一場再來複製！', 'err'); return; }
     var url = buildTransferUrl();
     copyTextFallback(url).then(function (ok) {
@@ -7745,7 +8053,7 @@ var PKPreferences = (function () {
     });
   }
   function handleShareTransfer(msgNode) {
-    var hasSave = myChampions.count() > 0 || myAch.unlockedIds().length > 0;
+    var hasSave = myChampions.count() > 0 || myAch.unlockedIds().length > 0 || myZoneAch.unlockedIds().length > 0;
     if (!hasSave || typeof navigator.share !== 'function') return;
     var url = buildTransferUrl();
     navigator.share({ title: '我的 2026 影視 PK 紀錄', text: '打開這個連結就能把我的冠軍和成就帶到新瀏覽器繼續累積：', url: url })
@@ -7765,7 +8073,8 @@ var PKPreferences = (function () {
     }
     var cInfo = myChampions.inspectImport(payload.c);
     var aInfo = myAch.inspectImport(payload.a);
-    var totalInLink = cInfo.valid.length + aInfo.total;
+    var zInfo = myZoneAch.inspectImport(payload.z);
+    var totalInLink = cInfo.valid.length + aInfo.total + zInfo.total;
     if (totalInLink === 0) {
       if (sourceMsgNode) setTransferMsg(sourceMsgNode, '這份連結裡沒有可匯入的冠軍或成就紀錄。', 'err');
       clearTransferHash();
@@ -7773,11 +8082,12 @@ var PKPreferences = (function () {
     }
     var summaryParts = [];
     if (cInfo.valid.length) summaryParts.push(cInfo.valid.length + ' 類冠軍');
-    if (aInfo.total) summaryParts.push(aInfo.total + ' 項成就標籤');
+    if (aInfo.total) summaryParts.push(aInfo.total + ' 項年度成就');
+    if (zInfo.total) summaryParts.push(zInfo.total + ' 項專區成就');
     var detail = '這份連結裡有 ' + summaryParts.join('、') + '。';
     if (cInfo.conflicts > 0) {
       detail += '這個瀏覽器裡有 ' + cInfo.conflicts + ' 個類別已經選過不同的冠軍，請選擇要保留哪一邊（兩邊已解鎖的成就都會全部保留）。';
-    } else if (cInfo.added === 0 && aInfo.newTags === 0 && aInfo.newEvents === 0) {
+    } else if (cInfo.added === 0 && aInfo.newTags === 0 && aInfo.newEvents === 0 && zInfo.added === 0) {
       detail += '這些紀錄在這個瀏覽器都已經有了，不需要重複匯入。';
     } else {
       detail += '按下「帶入這份紀錄」就會合併到這個瀏覽器，可以繼續累積。';
@@ -7788,12 +8098,14 @@ var PKPreferences = (function () {
     function doMerge(overwrite) {
       var cm = myChampions.merge(payload.c, overwrite);
       var am = myAch.merge(payload.a);
+      var zm = myZoneAch.merge(payload.z);
       renderChampionsHome();
+      renderZonesAch();
       clearTransferHash();
       var doneParts = [];
       if (cm.added) doneParts.push('新增 ' + cm.added + ' 類冠軍');
       if (cm.updated) doneParts.push('更新 ' + cm.updated + ' 類冠軍');
-      var newAchCnt = am.addedTags + am.addedEvents;
+      var newAchCnt = am.addedTags + am.addedEvents + zm.added;
       if (newAchCnt) doneParts.push('新增 ' + newAchCnt + ' 項成就紀錄');
       $('transferBannerTitle').textContent = '紀錄已帶入完成！';
       $('transferBannerDesc').textContent = doneParts.length
@@ -8257,6 +8569,16 @@ var PKPreferences = (function () {
     tierChips($('tierKindChips'),[['all','全部']].concat(rs.map(function(r){return [r,r];})),'region');
     tierChips($('tierGenreChips'),[['all','全部']].concat(gs.map(function(g){return [g,g];})),'genre');
     $('tierRegionLabel').hidden=$('tierKindChips').hidden;$('tierGenreLabel').hidden=$('tierGenreChips').hidden;
+    var tf=$('tierFilter'),tfs=$('tierFilterSummary');
+    if(tf){
+      var hasAnyFilter=!$('tierKindChips').hidden||!$('tierGenreChips').hidden;
+      tf.hidden=!hasAnyFilter;
+      if(!hasAnyFilter)tf.open=false;
+      if(tfs){
+        var zLabel=tierState.pool.zone&&tierState.pool.zone.group_label;
+        tfs.textContent=zLabel?('依'+zLabel+'篩選'):(!$('tierGenreChips').hidden?'依地區・類型篩選':'依地區篩選');
+      }
+    }
     $('tierPending').textContent='';
     pending.forEach(function(id){if(PKTier.matches(tierState,id,tierFilter,term))$('tierPending').appendChild(tierFilm(id));});
     var shown=$('tierPending').children.length,filtered=!!term||tierFilter.region!=='all'||tierFilter.genre!=='all';
@@ -8415,10 +8737,25 @@ var PKPreferences = (function () {
       });
     }catch(e){if(seq===tierRenderSeq)$('tierShareStatus').textContent='圖片製作失敗，請修改標題重試，或返回編排後再製作。';}
   }
-  $('tierMake').addEventListener('click',function(){$('tierTitle').value=editions[tierState.pool.id]?.tier||(tierState.pool.special?('我的'+tierState.pool.display_name+'分級'):tierState.pool.big?('我的 2026 '+(tierState.pool.category==='series'?'影集':'電影')+'分級排行'):('我的 2026 年度'+tierState.pool.display_name.replace(/^(?:今年的?|2026\s*全部)/, '')+'分級排行'));$('tierCommunity').hidden=true;var sh=!tierState.pool.special&&!!(PKVote.config(D).stats||isLocalHostEnv());if($('tierHubWrap')){$('tierHubWrap').hidden=!sh;if(sh)$('tierHubBtn').textContent='📊 看大家排的'+(tierState.pool.category==='series'?'影集':'電影')+'分級戰報 →';}renderTierNextFlow(tierState.pool.category==='series'?'series':'film');show('vTierShare');tierRenderShare();preferenceTier('card');});
+  $('tierMake').addEventListener('click',function(){
+    $('tierTitle').value=editions[tierState.pool.id]?.tier||(tierState.pool.special?('我的'+tierState.pool.display_name+'分級'):tierState.pool.big?('我的 2026 '+(tierState.pool.category==='series'?'影集':'電影')+'分級排行'):('我的 2026 年度'+tierState.pool.display_name.replace(/^(?:今年的?|2026\s*全部)/, '')+'分級排行'));
+    $('tierCommunity').hidden=true;
+    var sh=!tierState.pool.special&&!!(PKVote.config(D).stats||isLocalHostEnv());
+    if($('tierHubWrap')){$('tierHubWrap').hidden=!sh;if(sh)$('tierHubBtn').textContent='📊 看大家排的'+(tierState.pool.category==='series'?'影集':'電影')+'分級戰報 →';}
+    if(tierState.pool.zone||tierState.pool.special){
+      var zBefore=myZoneAch.unlockedIds(tierState.pool.id);
+      var rankedCnt=tierState.rows.reduce(function(sum,r){return sum+r.length;},0);
+      try{myZoneAch.recordTier(tierState.pool,rankedCnt,tierState.entries.length);}catch(e){}
+      lastTierAch=myZoneAch.newSince(zBefore,tierState.pool.id);
+      renderTierAch(lastTierAch,tierState.pool);
+      if(lastTierAch.length)showAchToast(lastTierAch);
+      renderZonesAch();
+    }else{lastTierAch=[];renderTierAch([],null);}
+    renderTierNextFlow(tierState.pool.category==='series'?'series':'film');show('vTierShare');tierRenderShare();preferenceTier('card');
+  });
   $('tierTitle').addEventListener('input',tierRenderShare);
   $('tierShareBack').addEventListener('click',function(){tierRenderSeq++;tierRenderBoard();show('vTier');});
-  $('tierDownload').addEventListener('click',function(){if(!tierBlob)return;preferenceTier('download');var a=el('a');a.href=tierImageUrl;a.download='2026-tier-'+tierState.pool.id+'.png';document.body.appendChild(a);a.click();a.remove();});
+  $('tierDownload').addEventListener('click',function(){if(!tierBlob)return;preferenceTier('download');trackShareAch(tierState.pool);var a=el('a');a.href=tierImageUrl;a.download='2026-tier-'+tierState.pool.id+'.png';document.body.appendChild(a);a.click();a.remove();});
   $('tierCopy').addEventListener('click',async function(){
     const text=tierShareText();
     try{
@@ -8432,7 +8769,7 @@ var PKPreferences = (function () {
     const ask='你會怎麼排？';
     return ($('tierTitle').value.trim()||ed?.tier||'我的年度分級排行')+top+'\n'+ask+' '+shareUrl(pool)+(pool.zone?'&play=tier':'');
   }
-  $('tierNativeShare').addEventListener('click',async function(){if(!tierBlob)return;preferenceTier('share');try{await navigator.share({files:[new File([tierBlob],'my-tier-list.png',{type:'image/png'})],title:$('tierTitle').value,text:tierShareText()});}catch(e){if(e.name!=='AbortError')$('tierShareStatus').textContent='分享未完成，請改用下載圖片。';}});
+  $('tierNativeShare').addEventListener('click',async function(){if(!tierBlob)return;preferenceTier('share');try{await navigator.share({files:[new File([tierBlob],'my-tier-list.png',{type:'image/png'})],title:$('tierTitle').value,text:tierShareText()});trackShareAch(tierState.pool);}catch(e){if(e.name!=='AbortError')$('tierShareStatus').textContent='分享未完成，請改用下載圖片。';}});
 
   $('pPreferenceNotice').hidden=true;
   renderFooter();
