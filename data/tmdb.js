@@ -8547,6 +8547,55 @@ window.PK_TMDB = {
         "Netflix"
       ]
     },
+    "f9d94d683de": {
+      "tmdb": 579974,
+      "t": "雙雄起義",
+      "g": [
+        "动作",
+        "历史",
+        "剧情"
+      ],
+      "c": [
+        "IN"
+      ],
+      "pop": 14.0,
+      "vote": 7.7,
+      "votes": 1801,
+      "budget": 69000000,
+      "coll": "",
+      "co": [
+        "DVV Entertainment"
+      ],
+      "net": [],
+      "cast": [
+        "N.T. Rama Rao Jr.",
+        "Ram Charan",
+        "Olivia Morris",
+        "Ray Stevenson",
+        "Alison Doody"
+      ],
+      "dir": [
+        "S·S·拉傑摩利"
+      ],
+      "kw": [
+        "rescue",
+        "revolution",
+        "liberation",
+        "slavery",
+        "male friendship",
+        "freedom fighter",
+        "british empire",
+        "interracial romance",
+        "historical fiction",
+        "india",
+        "period drama",
+        "historical"
+      ],
+      "wp": [
+        "Netflix",
+        "Zee5"
+      ]
+    },
     "fbbe2f451e7": {
       "tmdb": 1255718,
       "t": "臥底情劫",

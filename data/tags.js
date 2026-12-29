@@ -2972,6 +2972,12 @@ window.PK_TAGS = {
     "劇情"
    ]
   },
+  "f9d94d683de": {
+   "region": "其他",
+   "genres": [
+    "動作冒險"
+   ]
+  },
   "fbbe2f451e7": {
    "region": "歐美",
    "genres": [

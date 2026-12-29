@@ -5436,6 +5436,22 @@ window.PK_DATA = {
           "poster_for": "深夜的戀人們",
           "seed": null,
           "seed_label": "候補"
+        },
+        {
+          "film_id": "f9d94d683de",
+          "title": "雙雄起義",
+          "country": "印度",
+          "release": "2026-10-30",
+          "total_tickets": 1973,
+          "tickets_text": "1,973",
+          "wildcard": false,
+          "note": "",
+          "source": "tfai_opendata",
+          "poster": "/56QEPfBDhezM7QMfEO65frGAnq4.jpg",
+          "poster_for": "雙雄起義",
+          "seed": null,
+          "seed_label": "候補",
+          "total_amounts": 580462
         }
       ]
     },
