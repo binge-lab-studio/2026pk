@@ -17,7 +17,7 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261226domain"></script>
+<script src="data/pools.js?v=20261229hp"></script>
 <script src="data/tmdb.js?v=20261212top4"></script>
 <!-- 擂台／分級大池用的地區與類型標籤；改標籤時 ?v= 也要改 -->
 <script src="data/tags.js?v=20261215seedsd"></script>
@@ -1478,7 +1478,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <p class="sm dim share-sub" id="cShareSub">左右滑動挑選分享圖，點下方就能直接分享或下載</p>
     <div class="share-stage"><button type="button" class="share-arrow prev" id="sharePrev" aria-label="上一種樣式">‹</button><button type="button" class="share-arrow next" id="shareNext" aria-label="下一種樣式">›</button>
     <div class="share-carousel" id="shareCarousel" role="region" aria-roledescription="輪播" aria-label="年度回顧分享卡，使用左右方向鍵切換" tabindex="0">
-      <figure class="share-slide" data-share="a"><img id="galleryA" alt="我的年度冠軍" draggable="false"><figcaption>年度冠軍</figcaption></figure>
+      <figure class="share-slide" data-share="a"><img id="galleryA" alt="我的年度冠軍" draggable="false"><figcaption id="galleryACap">年度冠軍</figcaption></figure>
       <figure class="share-slide" data-share="b"><img id="galleryB" alt="年度冠軍海報版" draggable="false"><figcaption>海報珍藏</figcaption></figure>
       <figure class="share-slide" data-share="c"><img id="galleryC" alt="年度四強海報" draggable="false"><figcaption>四強海報</figcaption></figure>
       <figure class="share-slide" data-share="d"><img id="galleryD" alt="年度冠軍與決選作品" draggable="false"><figcaption>決選名單</figcaption></figure>
@@ -3059,7 +3059,8 @@ if (typeof module !== 'undefined') module.exports = PKTags;
     'series-cn-16': ['#C8261F','#F2B632','#181412','#FFFFFF'],
     'series-anime-16': ['#F7D548','#2F5BEA','#F4A6C8','#111111'],
     'series-disney-16': ['#14224F','#5CB8E6','#F7D548','#FFFFFF'],
-    'series-hbo-8': ['#181412','#F7D548','#5CB8E6','#FFFFFF']
+    'series-hbo-8': ['#181412','#F7D548','#5CB8E6','#FFFFFF'],
+    'harry-potter-8': ['#14224F','#F7D548','#8E1F2F','#FFFFFF']
   };
   const themes = Object.fromEntries(Object.entries(colors).map(([id,c]) => [id, {primary:c[0],accent:c[1],secondary:c[2],text:c[3]}]));
   function luminance(hex) {
@@ -3728,13 +3729,15 @@ var PKPreferences = (function () {
     var params = new URLSearchParams(window.location.search), id = params.get('go');
     if (!id) return;
     var big = { 'film-all': 'film', 'series-all': 'series' }[id];
-    var pool = D.pools.find(function (p) { return p.id === id && p.visible !== false; });
+    var pool = D.pools.find(function (p) { return p.id === id && (p.visible !== false || p.special); });   // special＝只從連結進來的特別場
+    var play = params.get('play');
     if (!big && !pool) return;
-    params.delete('go');   // 用過就拿掉，回首頁或重新整理不會一直跳回這一場
+    params.delete('go'); params.delete('play');   // 用過就拿掉，回首頁或重新整理不會一直跳回這一場
     var rest = params.toString();
     history.replaceState(history.state, '', window.location.pathname + (rest ? '?' + rest : '') + ((big || pool.category) === 'series' ? '#series' : '#movie'));
     routeEntry();
     if (!pool) return;
+    if (pool.special && play === 'tier') { openTier(pool.category, pool); return; }
     preview(pool, defaultMode(pool));
     if (PKPreferences.enabled(D)) PKPreferences.mark(D, {}, 'visit', pool, 'category');
     if (preSel) start(preSel.pool, preSel.mode, preGame);
@@ -3923,7 +3926,7 @@ var PKPreferences = (function () {
     ] : [
       {
         title: isSer ? '🏆 打影集擂台測人格' : '🏆 打電影擂台測人格',
-        desc: '會自動帶入你剛選出的冠軍，12 場測出你的專屬人格',
+        desc: R.pool.special ? '2026 年的電影一對一，12 場測出你的專屬人格' : '會自動帶入你剛選出的冠軍，12 場測出你的專屬人格',
         cta: '開始測驗 →',
         track: 'next_arena',
         onClick: function () { goCategoryMode(cat, 'arena'); }
@@ -5442,7 +5445,7 @@ var PKPreferences = (function () {
     var c = game.current();
     var adv = $('adv');
     $('advBig').textContent = c.bronze ? '季軍賽！' : c.roundSize === 2 ? '冠軍戰！' : '晉級 ' + c.roundName + '！';
-    $('advSub').textContent = c.bronze ? '先選出第三名，接著冠軍戰壓軸' : c.roundSize === 2 ? '最後一場，選出你的年度冠軍' : '還剩 ' + (game.totalMatches - game.picksCount()) + ' 次選擇';
+    $('advSub').textContent = c.bronze ? '先選出第三名，接著冠軍戰壓軸' : c.roundSize === 2 ? (game.pool.special ? '最後一場，選出你的冠軍' : '最後一場，選出你的年度冠軍') : '還剩 ' + (game.totalMatches - game.picksCount()) + ' 次選擇';
     var chips = $('advChips');
     chips.textContent = '';
     if (c.roundSize <= 8) game.survivors().forEach(function (e) { chips.appendChild(el('span', '', e.title)); });
@@ -5621,6 +5624,7 @@ var PKPreferences = (function () {
           : ('📊 看完整' + (isSer ? '影集' : '電影') + '各類冠軍戰報 →');
       }
     }
+    if ($('galleryACap')) $('galleryACap').textContent = SHARE_PAGES[0].label = R.pool.special ? '我的冠軍' : '年度冠軍';
     renderChampNextFlow(R);
     var achBefore = myAch.unlockedIds();
     var prevSlot = myChampions.slots().filter(function (s) { return s.pool.id === R.pool.id; })[0];
@@ -5689,7 +5693,7 @@ var PKPreferences = (function () {
 
   /* ---------- 6. 結果卡（在手機上用畫布畫，不載入外部字型） ---------- */
   var CHAMP_LABEL = {"boxoffice-32": "我的年度電影冠軍", "taiwan-8": "我的年度台灣電影冠軍", "hollywood-16": "我的年度好萊塢電影冠軍", "horror-16": "我的年度恐怖片冠軍", "anime-16": "我的年度日本動畫電影冠軍", "cinephile-32": "我的年度電影冠軍", "tw-drama-16": "我的年度台劇冠軍", "series-all-32": "我的年度Netflix影集冠軍", "series-west-16": "我的年度歐美影集冠軍", "series-kr-16": "我的年度韓劇冠軍", "series-jp-16": "我的年度日劇冠軍", "series-cn-16": "我的年度陸劇冠軍", "series-anime-16": "我的年度動漫冠軍", "series-disney-16": "我的年度Disney+影集冠軍", "series-hbo-8": "我的年度HBO Max影集冠軍"};
-  function champLabel(pool) { return CHAMP_LABEL[pool.id] || (pool.category === 'series' ? '我的年度影集冠軍' : '我的年度電影冠軍'); }
+  function champLabel(pool) { return pool.champ_label || CHAMP_LABEL[pool.id] || (pool.category === 'series' ? '我的年度影集冠軍' : '我的年度電影冠軍'); }
   var NO_LINE_START = '，。、：；！？）」』》〉…%,.:;!?)';   // 這些標點不放在行首（避頭點）
   function wrapLines(ctx, text, maxW) {
     var lines = [], line = '';
@@ -6002,7 +6006,7 @@ var PKPreferences = (function () {
       y = txt(fit(tagLine, x1-x0, 1, 36, 24, 800), x0, y) + 10;
       y = txt(fit(D.brand + ' / ' + D.site_url, x1-x0, 1, 25, 18, 600), x0, y) + 10;
       if (hasPoster) y = txt(one('海報來源：TMDB', 22, 500), x0, y) + 8;
-      y = txt(one('資料截至 ' + D.data_cutoff, 20, 500), x0, y) + 8;
+      if (!R.pool.special) y = txt(one('資料截至 ' + D.data_cutoff, 20, 500), x0, y) + 8;
       if (D.is_draft) {
         rect(x0-8, y-2, x1-x0+16, 30, INK);
         txt(fit(D.draft_notice, x1-x0, 1, 20, 18, 700), x0, y, {color:PAPER});
@@ -6063,7 +6067,7 @@ var PKPreferences = (function () {
       const T = c.theme;
       rect(0, 0, W, H, PAPER);
       // 頂端大字 2026 使用墨黑實心字，確保對比
-      bigNum(['2026'], M - 6, 44, W - 2 * M + 12, isArena ? 250 : 202, INK);
+      bigNum(R.pool.card_big || ['2026'], M - 6, 44, W - 2 * M + 12, isArena ? 250 : 202, INK);
       let y = isArena ? 330 : 280;
       y = txt(one(heading, hasArenaPersona ? 60 : 40, 800), M, y, { lh: 1.25 }) + 6;
       const pool = fit(c.pool, W - 2 * M, 2, 32, 24, 700);
@@ -6158,7 +6162,7 @@ var PKPreferences = (function () {
       if (img) cover(img, 0, 0, W, bT + 2);
       else {
         rect(0, 0, W, bT + 2, T.primary);
-        bigNum(['20', '26'], 60, 70, W - 120, bT - 120, T.text);
+        bigNum(R.pool.card_big || ['20', '26'], 60, 70, W - 120, bT - 120, T.text);
         circ(W - 170, 170, 90, T.accent, INK, 6);
       }
       grain(0, bT - 130, W, 130, T.primary, 303, { direction: 'down', width: 540, height: 130 });
@@ -6243,7 +6247,7 @@ var PKPreferences = (function () {
       }
       const rx = O + pw + G, rw = IW - pw - G, h1 = (zH - G) * 0.58, h2 = zH - G - h1;
       rr(rx, y, rw, h1, R, PAPER, INK, LW);
-      bigNum(h1 < rw * 1.15 ? ['2026'] : ['20', '26'], rx + 22, y + 22, rw - 44, h1 - 44, INK);
+      bigNum(R.pool.card_big || (h1 < rw * 1.15 ? ['2026'] : ['20', '26']), rx + 22, y + 22, rw - 44, h1 - 44, INK);
       rr(rx, y + h1 + G, rw, h2, R, T.secondary, INK, LW);
       circ(rx + rw * 0.36, y + h1 + G + h2 * 0.5, Math.min(rw, h2) * 0.28, T.accent, INK, 5);
       star(rx + rw * 0.7, y + h1 + G + h2 * 0.42, Math.min(rw, h2) * 0.2, PAPER, INK, 5);
@@ -6322,7 +6326,7 @@ var PKPreferences = (function () {
         rr(-pw / 2, -ph / 2, pw, ph, 16, safeBg(T.accent, T));
         }
       ctx.restore();
-      if (!img) bigNum(['20', '26'], cx - pw/2 + 30, cy - ph/2 + 30, pw-60, ph-60, INK);
+      if (!img) bigNum(R.pool.card_big || ['20', '26'], cx - pw/2 + 30, cy - ph/2 + 30, pw-60, ph-60, INK);
       star(cx + pw / 2 + 20, cy - ph / 2 + 60, 80, T.accent, INK, 6, 0.15);
       // 冠軍膠帶條
       rect(0, champTop, W, champH, PAPER);
@@ -7431,11 +7435,12 @@ var PKPreferences = (function () {
     $('tierNoMatch').hidden=!filtered || !!shown;
   }
   /** 分級：直接用這一版的大池（不經過選類型）。同一版回來時保留已排好的結果。 */
-  function openTier(category){
+  function openTier(category,special){
     if(game)return;
-    if(typeof PKPreferences!=='undefined'&&PKPreferences.enabled(D))PKPreferences.mark(D,{},'visit',PKBig.pool(D,category),'category');
-    var big=PKBig.pool(D,category,{includeAlternates:true});
+    if(typeof PKPreferences!=='undefined'&&PKPreferences.enabled(D))PKPreferences.mark(D,{},'visit',special||PKBig.pool(D,category),'category');
+    var big=special||PKBig.pool(D,category,{includeAlternates:true});
     if(!tierState || tierState.pool.id!==big.id)tierState=PKTier.create(big);
+    if(special)tierState.style='zh';
     tierActive=null;$('tierSearch').value='';tierFilter={region:'all',genre:'all'};
     if (!(history.state && history.state.pk)) history.pushState({ pk: 'tier' }, '');
     tierRenderBoard();show('vTier');preferenceTier('started');
@@ -7547,7 +7552,7 @@ var PKPreferences = (function () {
       $('tierShareStatus').textContent=photos.some(function(p){return !p;})?'圖片已完成；部分海報無法載入。可下載後分享。':'圖片已完成，可以下載或分享。';
     }catch(e){if(seq===tierRenderSeq)$('tierShareStatus').textContent='圖片製作失敗，請修改標題重試，或返回編排後再製作。';}
   }
-  $('tierMake').addEventListener('click',function(){$('tierTitle').value=tierState.pool.big?('我的 2026 '+(tierState.pool.category==='series'?'影集':'電影')+'分級排行'):('我的 2026 年度'+tierState.pool.display_name.replace(/^(?:今年的?|2026\s*全部)/, '')+'分級排行');$('tierCommunity').hidden=true;var sh=!!(PKVote.config(D).stats||isLocalHostEnv());if($('tierHubWrap')){$('tierHubWrap').hidden=!sh;if(sh)$('tierHubBtn').textContent='📊 看大家排的'+(tierState.pool.category==='series'?'影集':'電影')+'分級戰報 →';}renderTierNextFlow(tierState.pool.category==='series'?'series':'film');show('vTierShare');tierRenderShare();preferenceTier('card');});
+  $('tierMake').addEventListener('click',function(){$('tierTitle').value=tierState.pool.special?('我的'+tierState.pool.display_name+'分級'):tierState.pool.big?('我的 2026 '+(tierState.pool.category==='series'?'影集':'電影')+'分級排行'):('我的 2026 年度'+tierState.pool.display_name.replace(/^(?:今年的?|2026\s*全部)/, '')+'分級排行');$('tierCommunity').hidden=true;var sh=!!(PKVote.config(D).stats||isLocalHostEnv());if($('tierHubWrap')){$('tierHubWrap').hidden=!sh;if(sh)$('tierHubBtn').textContent='📊 看大家排的'+(tierState.pool.category==='series'?'影集':'電影')+'分級戰報 →';}renderTierNextFlow(tierState.pool.category==='series'?'series':'film');show('vTierShare');tierRenderShare();preferenceTier('card');});
   $('tierTitle').addEventListener('input',tierRenderShare);
   $('tierShareBack').addEventListener('click',function(){tierRenderSeq++;tierRenderBoard();show('vTier');});
   $('tierDownload').addEventListener('click',function(){if(!tierBlob)return;preferenceTier('download');var a=el('a');a.href=tierImageUrl;a.download='2026-tier-'+tierState.pool.id+'.png';document.body.appendChild(a);a.click();a.remove();});
