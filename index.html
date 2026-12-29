@@ -851,9 +851,9 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 .result-jump-flash{outline:3px solid #F7D548;outline-offset:3px;transition:outline-color .4s ease}
 @media(min-width:701px){.result-teaser,.result-cue{display:none}}
 @media(max-width:700px){#vChamp .share-stage{min-width:0;max-width:100%}#vChamp .share-sub{margin:0 0 5px;font-size:12px}#vChamp .share-carousel{border-radius:20px;padding-block:8px;--card-width:clamp(146px,42vw,172px)}#vChamp .share-slide figcaption{margin-top:6px;padding:3px 10px;font-size:12px}#vChamp .share-dots{margin:4px 0 6px}#vChamp #kShareImg{margin:6px 0 0;min-height:44px;font-size:16px}#vChamp .share-tools{margin-top:6px}#vChamp .share-tools .btn{font-size:13px;min-height:40px;padding:7px 6px}#vChamp .share-tip{margin:5px 0 0}}
-.tier-filter{margin:0 0 10px}.tier-filter>summary{min-height:40px;display:flex;align-items:center;font-size:14px;font-weight:800;cursor:pointer;list-style:none}.tier-filter>summary::-webkit-details-marker{display:none}.tier-filter[open]>summary{margin-bottom:6px}.tier-pick-h{margin:14px 0 2px}
+.tier-filter{margin:6px 0 10px}.tier-filter>summary{min-height:40px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;cursor:pointer;list-style:none}.tier-filter>summary::-webkit-details-marker{display:none}.tier-filter>summary::after{content:'＋';margin-left:auto}.tier-filter[open]>summary{margin-bottom:6px}.tier-filter[open]>summary::after{content:'−'}.tier-pick-h{margin:14px 0 6px}
 .tier-bar{position:sticky;bottom:0;z-index:7;margin:16px -4px 0;padding:8px 0 calc(10px + env(safe-area-inset-bottom));background:transparent;border:0;border-radius:0;box-shadow:none;justify-content:space-between;flex-wrap:nowrap}.tier-bar #tierProgress:empty{display:none}.tier-bar #tierProgress{flex:1;min-width:0;font-weight:700}.tier-bar .btn{flex:1;margin:0;box-shadow:0 4px 14px rgba(17,17,17,.28)}.tier-bar[hidden]{display:none}
-.tier-focus{position:sticky;top:0;z-index:6;background:#fff8e8;border:2px solid #111;padding:10px;border-radius:10px;box-shadow:2px 2px 0 #111}.tier-focus p{margin:0}.tier-focus .tier-tools{margin:8px 0 0}
+.tier-focus{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,960px);z-index:25;background:#fff8e8;border:2px solid #111;border-bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(17,17,17,.22)}.tier-focus[hidden]{display:none}.tier-focus p{margin:0;font-weight:900;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tier-focus .tier-tools{margin:8px 0 0}.tier-focus #tierDestinations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.tier-focus #tierDestinations .btn{padding:10px 4px;font-size:14px;text-align:center;justify-content:center}.tier-focus .tier-sub-tools{gap:6px}.tier-focus .tier-sub-tools .btn{flex:1;min-height:38px;padding:7px 8px;font-size:13px}.tier-focus .tier-sub-tools .btn[hidden]{display:none}
 .tier-hint{margin:0 0 10px;padding:8px 12px;background:#fff8e8;border:2px solid #111;border-radius:10px;font-weight:700;font-size:14px}
 .tier-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tier-chips[hidden]{display:none}.tier-chip{min-height:44px;padding:8px 12px;border:2px solid #111;border-radius:999px;background:#fff;color:#111;font:inherit;font-size:14px;cursor:pointer;max-width:100%}.tier-chip[aria-pressed=true]{background:#111;color:#fff}
 .tier-share-img{display:block;max-width:100%;height:auto;border:2px solid #111;border-radius:8px}.tier-styles{display:flex;gap:6px;flex-wrap:wrap}.tier-styles button[aria-pressed=true]{background:#111;color:#fff}
@@ -1018,6 +1018,7 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 #vCollection #collectionPreview{border:3px solid var(--ink);border-radius:16px;max-width:100%}
 .collection-pager{padding:12px;border:2px solid var(--ink);border-radius:20px;width:fit-content;max-width:100%;gap:10px}
 #vTier,#vTierShare{padding:22px;border:2px solid var(--ink);border-radius:24px;background:var(--paper)}
+#vTier{padding-bottom:136px}
 #vTier>.bhead,#vTierShare>.bhead{margin-top:0}
 #vTier h2,#vTierShare h2{font-size:32px;letter-spacing:-.035em;margin:16px 0 12px;line-height:1.2}
 #vTier .visual-kicker{display:table;padding:4px 10px;border:1.5px solid var(--ink);border-radius:999px;background:#F7D548;font-size:12px}
@@ -1030,7 +1031,7 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 #vTier .tier-input,#vTierShare .tier-input{border:2px solid var(--ink);border-radius:999px;padding:12px 16px;background:var(--paper)}
 #vTier .tier-hint{border-radius:16px;background:#F7D548;font-size:14px}
 #vTier .tier-tray{border:2px dashed var(--ink);border-radius:20px;background:var(--paper);padding:14px;gap:12px}
-#vTier .tier-focus{border-radius:20px;border-width:2px;background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
+#vTier .tier-focus{border-radius:20px 20px 0 0;border-width:2px;border-bottom:0;background:var(--paper);box-shadow:0 -6px 24px rgba(17,17,17,.22)}
 #vTierShare .tier-share-img{border:2px solid var(--ink);border-radius:16px;margin-top:20px}
 .fbx{max-width:none;border:2px solid var(--ink);border-radius:20px;background:var(--paper);padding:20px}
 .about{max-width:800px;padding:24px;border:2px solid var(--ink);border-radius:24px;background:var(--paper)}
@@ -1399,10 +1400,10 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 
   <section class="view" id="vTier" aria-labelledby="tierBoardTitle">
     <div class="bhead"><button class="x" id="tierBack">← 換玩法</button><span class="pn" id="tierPool"></span></div>
-    <h2 id="tierBoardTitle">我的分級排行</h2><p class="sm dim" id="tierPreferenceStatus" role="status" hidden></p>
-    <div class="tier-focus" id="tierFocus" hidden><p id="tierFocusName"></p><div class="tier-tools" id="tierDestinations"></div><div class="tier-tools"><button class="btn" id="tierEarlier">← 往前</button><button class="btn" id="tierLater">往後 →</button><button class="btn" id="tierUnrank">移回可選片單</button><button class="btn" id="tierDeselect">取消選取</button></div></div>
+    <h2 id="tierBoardTitle">我的分級排行</h2><p class="tier-hint">只排看過的就好，點海報直接選級別，隨時可按下方出圖。</p><p class="sm dim" id="tierPreferenceStatus" role="status" hidden></p>
+    <div class="tier-focus" id="tierFocus" hidden><p id="tierFocusName"></p><div class="tier-tools" id="tierDestinations"></div><div class="tier-tools tier-sub-tools"><button class="btn" id="tierEarlier">← 往前</button><button class="btn" id="tierLater">往後 →</button><button class="btn" id="tierUnrank">移回片單</button><button class="btn" id="tierDeselect">取消</button></div></div>
     <div id="tierBoard"></div>
-    <h3 class="tier-pick-h">可選片單 <span id="tierPendingCount"></span></h3><details class="tier-filter" open><summary>搜尋・篩選 ▾</summary><input class="tier-input" id="tierSearch" type="search" placeholder="搜尋可選片單" aria-label="搜尋可選片單"><p class="tier-chip-label" id="tierRegionLabel">地區</p><div class="tier-chips" id="tierKindChips" role="group" aria-labelledby="tierRegionLabel"></div><p class="tier-chip-label" id="tierGenreLabel">類型</p><div class="tier-chips" id="tierGenreChips" role="group" aria-labelledby="tierGenreLabel"></div></details><div class="tier-drop tier-tray" id="tierPending"></div><p id="tierNoMatch" hidden>可選片單裡找不到符合的作品，換個關鍵字或篩選試試。</p>
+    <h3 class="tier-pick-h">可選片單 <span id="tierPendingCount"></span></h3><input class="tier-input" id="tierSearch" type="search" placeholder="搜尋可選片單" aria-label="搜尋可選片單"><details class="tier-filter"><summary>依地區・類型篩選</summary><p class="tier-chip-label" id="tierRegionLabel">地區</p><div class="tier-chips" id="tierKindChips" role="group" aria-labelledby="tierRegionLabel"></div><p class="tier-chip-label" id="tierGenreLabel">類型</p><div class="tier-chips" id="tierGenreChips" role="group" aria-labelledby="tierGenreLabel"></div></details><div class="tier-drop tier-tray" id="tierPending"></div><p id="tierNoMatch" hidden>可選片單裡找不到符合的作品，換個關鍵字或篩選試試。</p>
     <p class="tier-chip-label">級別標籤</p><div class="tier-tools tier-styles" id="tierStyles" role="group" aria-label="排名標籤風格"></div>
     <p class="xs dim">編排暫存在這個頁面，重新整理後會清除。</p>
     <div class="tier-tools tier-bar" id="tierBar"><span class="sm" id="tierProgress" role="status"></span><button class="btn go" id="tierMake">製作分享圖 →</button></div>
@@ -7473,13 +7474,16 @@ var PKPreferences = (function () {
     var pending=PKTier.pending(tierState);tierRenderPending();$('tierFocus').hidden=tierActive===null;
     $('tierDestinations').textContent='';
     if(tierActive!==null){
-      $('tierFocusName').textContent='已選：'+tierState.entries[tierActive].title;
-      labels.forEach(function(label,i){var b=el('button','btn',label);b.style.background=tierColors[i];b.addEventListener('click',function(){tierPlace(tierActive,i);});$('tierDestinations').appendChild(b);});
       var row=tierState.rows.find(function(r){return r.includes(tierActive);}),at=row?row.indexOf(tierActive):-1;
+      $('tierFocusName').textContent=(row?'調整級別：':'放入級別：')+tierState.entries[tierActive].title;
+      labels.forEach(function(label,i){var b=el('button','btn',label);b.style.background=tierColors[i];b.addEventListener('click',function(){tierPlace(tierActive,i);});$('tierDestinations').appendChild(b);});
+      $('tierEarlier').hidden=!row;$('tierLater').hidden=!row;$('tierUnrank').hidden=!row;
       $('tierEarlier').disabled=!row || at===0;$('tierLater').disabled=!row || at===row.length-1;$('tierUnrank').disabled=!row;
     }
     var ranked=tierState.selected.size-pending.length;
-    $('tierMake').disabled=!ranked;$('tierBar').hidden=!ranked;$('tierProgress').textContent='';
+    $('tierMake').disabled=!ranked;
+    $('tierMake').textContent=ranked?'完成並製作分享圖（已排 '+ranked+' 部）→':'製作分享圖 →';
+    $('tierBar').hidden=!ranked || tierActive!==null;$('tierProgress').textContent='';
   }
   $('tierDeselect').addEventListener('click',function(){tierActive=null;tierRenderBoard();});
   $('tierUnrank').addEventListener('click',function(){if(tierActive!==null)tierPlace(tierActive,-1);});
