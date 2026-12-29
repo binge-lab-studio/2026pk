@@ -9249,15 +9249,15 @@ window.PK_DATA = {
     {
       "id": "harry-potter-16",
       "category": "film",
-      "display_name": "哈利波特全系列 16 部",
+      "display_name": "哈利波特",
       "name_candidates": [],
-      "size": 16,
+      "size": 8,
       "visible": false,
       "special": true,
       "zone": {
         "title": "哈利波特專區",
         "short": "哈利波特",
-        "lead": "哈利波特全系列 16 部，你的第一名是哪部？",
+        "lead": "哈利波特系列 12 部，你的第一名是哪部？",
         "back": "回哈利波特專區",
         "cover": [
           "f1cbd4fac24",
@@ -9277,15 +9277,15 @@ window.PK_DATA = {
         "HP"
       ],
       "status": "ready",
-      "status_note": "系列專區的一場（?go=harry-potter-16 開打全系列 16 強；&play=8 或舊連結 harry-potter-8 打經典電影 8 強；&play=tier 排分級；&play=zone 開專區頁）。不進 2026 年度統計、擂台與冠軍合輯。",
-      "tagline": "16 部只能留一部",
-      "description": "哈利波特電影 8 部、《怪獸》電影 3 部，加上影集版、20 週年特輯、益智大賽、烘焙節目與紀錄片。",
+      "status_note": "系列專區的一場（?go=harry-potter-16 或舊連結 harry-potter-8 開打本傳電影 8 強；&play=tier 排全系列 12 部《含怪獸電影與 HBO 影集版》分級；&play=zone 開專區頁）。不進 2026 年度統計、擂台與冠軍合輯。",
+      "tagline": "本傳 8 部經典對決",
+      "description": "哈利波特本傳電影 8 部打 PK，加上《怪獸》電影 3 部與 HBO 影集版，全系列 12 部可排分級。",
       "seed_basis": "random",
-      "seed_basis_text": "隨機抽籤對陣，每次開打都不一樣；種子序號依 TMDB 評分人數，只用來判定黑馬（影集版剛上線、評分還少，排在 8 部電影之後）。",
-      "lineup_version": "special-2026-12-29b",
+      "seed_basis_text": "隨機抽籤對陣，每次開打都不一樣；種子序號依 TMDB 評分人數，只用來判定黑馬。",
+      "lineup_version": "special-2026-12-29c",
       "lineup_version_date": "2026-12-29",
       "data_cutoff": "2026-12-29",
-      "draft_key": "哈利波特 16",
+      "draft_key": "哈利波特",
       "entries": [
         {
           "seed": 1,
@@ -9414,10 +9414,10 @@ window.PK_DATA = {
           "wildcard": false,
           "note": "",
           "source": "tmdb"
-        },
+        }
+      ],
+      "alternates": [
         {
-          "seed": 10,
-          "seed_label": "10",
           "film_id": "f4c9512fd26",
           "poster": "/hQfdUCpLyndNgszhtEkXMgrvt8F.jpg",
           "poster_for": "怪獸與牠們的產地",
@@ -9432,8 +9432,6 @@ window.PK_DATA = {
           "source": "tmdb"
         },
         {
-          "seed": 11,
-          "seed_label": "11",
           "film_id": "f527336e65e",
           "poster": "/t2NGJxZomLdNBOUydtjtHsV1uAC.jpg",
           "poster_for": "怪獸與葛林戴華德的罪行",
@@ -9448,8 +9446,6 @@ window.PK_DATA = {
           "source": "tmdb"
         },
         {
-          "seed": 12,
-          "seed_label": "12",
           "film_id": "f48716e9763",
           "poster": "/sACoPjNGk3b5523Y7OXyhaAeypv.jpg",
           "poster_for": "怪獸與鄧不利多的秘密",
@@ -9464,8 +9460,6 @@ window.PK_DATA = {
           "source": "tmdb"
         },
         {
-          "seed": 9,
-          "seed_label": "9",
           "film_id": "fdd13db293e",
           "poster": "/z2HLtaFHWkRuEBOnK2Sbyd1AGt1.jpg",
           "poster_for": "HBO 影集版",
@@ -9478,73 +9472,8 @@ window.PK_DATA = {
           "wildcard": false,
           "note": "",
           "source": "tmdb"
-        },
-        {
-          "seed": 13,
-          "seed_label": "13",
-          "film_id": "f2ef183e79f",
-          "poster": "/8dGI9SO8oQcnqjQ1ypynBF26qvN.jpg",
-          "poster_for": "20週年：重返霍格華茲",
-          "title": "20週年：重返霍格華茲",
-          "country": "",
-          "release": "2022-01-01",
-          "meta_text": "2022 年・特輯",
-          "total_tickets": 0,
-          "tickets_text": "0",
-          "wildcard": false,
-          "note": "",
-          "source": "tmdb"
-        },
-        {
-          "seed": 14,
-          "seed_label": "14",
-          "film_id": "ffddbf04443",
-          "poster": "/tEHHfzqHnfNJUp4L30wQeYl2xRo.jpg",
-          "poster_for": "霍格華茲盃益智大賽",
-          "title": "霍格華茲盃益智大賽",
-          "country": "",
-          "release": "2021-11-28",
-          "meta_text": "2021 年・益智節目",
-          "total_tickets": 0,
-          "tickets_text": "0",
-          "wildcard": false,
-          "note": "",
-          "source": "tmdb"
-        },
-        {
-          "seed": 16,
-          "seed_label": "16",
-          "film_id": "fdf3b5e0db1",
-          "poster": "/40AhrdV1uQYOpdMnpFOhZHnUbu0.jpg",
-          "poster_for": "烘焙巫師",
-          "title": "烘焙巫師",
-          "country": "",
-          "release": "2024-11-14",
-          "meta_text": "2024 年・烘焙節目",
-          "total_tickets": 0,
-          "tickets_text": "0",
-          "wildcard": false,
-          "note": "",
-          "source": "tmdb"
-        },
-        {
-          "seed": 15,
-          "seed_label": "15",
-          "film_id": "ff52beb4408",
-          "poster": "/wcdlsiw5fIVteprvq8a6VyRsFHN.jpg",
-          "poster_for": "怪獸與牠們的自然史",
-          "title": "怪獸與牠們的自然史",
-          "country": "",
-          "release": "2022-02-27",
-          "meta_text": "2022 年・紀錄片",
-          "total_tickets": 0,
-          "tickets_text": "0",
-          "wildcard": false,
-          "note": "",
-          "source": "tmdb"
         }
-      ],
-      "alternates": []
+      ]
     },
     {
       "id": "marvel",
