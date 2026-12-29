@@ -21,8 +21,8 @@
 <script src="data/tmdb.js?v=20261212top4"></script>
 <!-- 漫威專區的分享圖（無字海報清單＋畫法）；改了 ?v= 也要改 -->
 <script src="data/hp-glyphs.js?v=20261229a"></script>
-<script src="data/zone-art.js?v=20261229a"></script>
-<script src="zone-share.js?v=20261229b"></script>
+<script src="data/zone-art.js?v=20261229b"></script>
+<script src="zone-share.js?v=20261229c"></script>
 <!-- 擂台／分級大池用的地區與類型標籤；改標籤時 ?v= 也要改 -->
 <script src="data/tags.js?v=20261215seedsd"></script>
 <!-- 擂台出題參考（真實勝負強度與看過率）；更新時 ?v= 也要改 -->
@@ -1439,7 +1439,6 @@ body[data-series]{background:linear-gradient(var(--sheet),var(--paper) 75vh)}
 [data-series] :is(#tierBoardTitle,#tierShareTitle){padding-right:clamp(80px,25vw,140px)}
 [data-series] #tierFocusName{padding-right:54px;min-height:30px}
 [data-series] #tierFocusName::after{height:32px;width:48px}
-[data-series] #vTier .tier-focus{top:74px}
 [data-series] #vTier .tier-film[aria-pressed=true]{outline-color:var(--night);background:var(--sheet)}
 [data-series] #vTier .tier-film[aria-pressed=true]::after{
   content:"";width:33px;height:33px;top:4px;right:4px;box-shadow:0 1px 4px #0008;
@@ -4307,7 +4306,7 @@ var PKPreferences = (function () {
     if(ed){
       const comic=pool.id==='marvel';
       $('zoneTitle').textContent=comic?'漫威，只能留一部。':'重返魔法世界';
-      $('zoneLead').textContent=comic?'橫跨歷代 64 部漫威電影，選出你的第一名。':'哈利波特全系列 16 部，選出你的第一名。';
+      $('zoneLead').textContent=comic?pool.size+' 部漫威電影，選出你的第一名。':'哈利波特本傳 '+pool.size+' 部，選出你的第一名。';
       $('zoneWall').replaceChildren();
       const films=zoneFilms(pool);
       const heroList=pool.zone.hero?pool.zone.hero.map(id=>films.find(e=>e.film_id===id)).filter(Boolean):(comic?[8,3]:[3,4,1]).map(seed=>pool.entries.find(e=>e.seed===seed)).filter(Boolean);
