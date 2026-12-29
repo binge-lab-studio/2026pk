@@ -20,8 +20,9 @@
 <script src="data/pools.js?v=20261229zones2"></script>
 <script src="data/tmdb.js?v=20261212top4"></script>
 <!-- 漫威專區的分享圖（無字海報清單＋畫法）；改了 ?v= 也要改 -->
-<script src="data/marvel-art.js?v=20261229a"></script>
-<script src="marvel-share.js?v=20261229a"></script>
+<script src="data/hp-glyphs.js?v=20261229a"></script>
+<script src="data/zone-art.js?v=20261229a"></script>
+<script src="zone-share.js?v=20261229b"></script>
 <!-- 擂台／分級大池用的地區與類型標籤；改標籤時 ?v= 也要改 -->
 <script src="data/tags.js?v=20261215seedsd"></script>
 <!-- 擂台出題參考（真實勝負強度與看過率）；更新時 ?v= 也要改 -->
@@ -1353,8 +1354,11 @@ body[data-series]{background:linear-gradient(var(--sheet),var(--paper) 75vh)}
 [data-series] .result-teaser{border-color:var(--night)}
 .zone-missing{aspect-ratio:2/3;display:grid;place-items:center;font-size:11px;overflow:hidden;background:#101222;color:white;border-radius:5px;text-align:center}
 @media(max-width:360px){[data-series] #zoneBack::after{font-size:10px;letter-spacing:.05em}.zone-home{padding:0 5px}.zone-tabs button{font-size:13px}}
-#fanEditor:not([hidden]){display:grid;gap:5px;margin:10px auto;max-width:460px;text-align:left;font-weight:800}
-#fanChoice{min-width:0;width:100%;font:600 16px var(--font);background:white;color:#111;border:2px solid;padding:10px;border-radius:10px}
+#vChamp.zone-one .share-carousel{--card-width:min(70vw,clamp(200px,calc((100svh - 372px)*.5625),310px));background:none;border:0;padding-block:4px 10px}
+#vChamp.zone-one .share-slide figcaption{display:none}
+#vChamp.zone-one .share-slide img{border:0;border-radius:14px;box-shadow:0 10px 28px #0005}
+#vChamp.zone-one .share-sub{text-align:center}
+[data-series] #vTierShare .tier-share-img{border:0;margin-inline:auto;width:min(100%,420px)}
 [data-series] #vZone{max-width:660px;margin:14px auto 40px;isolation:isolate;border:3px solid #111;border-radius:22px;overflow:hidden;background:var(--night);padding:0;box-shadow:0 5px #111}
 [data-series] #vZone .zone-hero{border:0;border-radius:0;box-shadow:none;margin:0;padding:16px 16px 0}
 [data-series] #vZone .zone-plays{display:block}
@@ -1586,7 +1590,7 @@ body[data-series]{background:linear-gradient(var(--sheet),var(--paper) 75vh)}
   <section class="view" id="vZone" aria-labelledby="zoneTitle">
     <div class="zone-hero"><button type="button" class="x" id="zoneBack">← 系列專區</button><h1 id="zoneTitle"></h1><p id="zoneLead"></p><div class="zone-wall" id="zoneWall" aria-hidden="true"></div></div>
     <div class="zone-plays">
-      <div class="zone-play"><h2>PK 淘汰賽</h2><p>兩部選一部，選到剩下冠軍</p><div class="ticketRoute">9¾ 月台　→　霍格華茲<span>雙人票</span></div><div class="zone-btns" id="zoneResumeRow" hidden><button type="button" class="btn go" id="zoneResume">繼續剛才的 PK →</button></div><div class="zone-btns" id="zoneStartRow"><button type="button" class="btn" id="zoneQuick">快速 16 強</button><button type="button" class="btn go" id="zoneFull">完整 32 強</button></div></div>
+      <div class="zone-play"><h2>PK 淘汰賽</h2><p>兩部選一部，選到剩下冠軍</p><div class="ticketRoute">9¾ 月台　→　霍格華茲</div><div class="zone-btns" id="zoneResumeRow" hidden><button type="button" class="btn go" id="zoneResume">繼續剛才的 PK →</button></div><div class="zone-btns" id="zoneStartRow"><button type="button" class="btn" id="zoneQuick">快速 16 強</button><button type="button" class="btn go" id="zoneFull">完整 32 強</button></div></div>
       <div class="zone-play zone-tier"><h2>分級排行</h2><p id="zoneTierSub"></p><div class="zone-btns"><button type="button" class="btn go" id="zoneTier">開始排 →</button></div></div>
     </div>
   </section>
@@ -1709,7 +1713,7 @@ body[data-series]{background:linear-gradient(var(--sheet),var(--paper) 75vh)}
       <figure class="share-slide" data-share="e" hidden><img id="galleryE" alt="有多少人的冠軍和你一樣" draggable="false"><figcaption>同冠軍比例</figcaption></figure>
     </div></div>
     <div class="share-dots" id="shareDots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
-    <div id="fanEditor" hidden></div><p id="styleHint" class="sm dim visually-hidden" aria-live="polite">1 / 4 · 年度冠軍</p>
+    <p id="styleHint" class="sm dim visually-hidden" aria-live="polite">1 / 4 · 年度冠軍</p>
     <!-- 樣式 B 專用：海報上下微調（每按一次移海報高度 5%，到底就停；不是動畫，沒有動態效果） -->
     <div class="row2" id="posAdj" hidden>
       <p class="pos-adj-note">這張的海報位置可以上下微調</p>
@@ -4009,8 +4013,8 @@ var PKPreferences = (function () {
      zonePool＝目前在哪個專區；zoneRun＝切去另一種玩法時，暫存這邊玩到哪（只在這一頁的記憶體裡）。 */
   // 同一幅原創底紋供專區與匯出的 PNG 共用
   const editions = {
-    marvel: {mark:'HEROES / 01',pk:'英雄對決',tier:'我的漫威電影分級',ask:'換你選，哪部漫威電影能一路打到最後？'},
-    'harry-potter-16': {mark:'MAGIC / 02',pk:'魔法對決',tier:'我的哈利波特分級',ask:'如果只能重返魔法世界一次，你會選哪一部？'}
+    marvel: {mark:'HEROES / 01',pk:'英雄對決',tier:'漫威 分級排行',ask:'換你選，哪部漫威電影能一路打到最後？'},
+    'harry-potter-16': {mark:'MAGIC / 02',pk:'魔法對決',tier:'哈利波特 分級排行',ask:'如果只能重返魔法世界一次，你會選哪一部？'}
   };
   function seriesArt(pool) {
     const ed=editions[pool.id];
@@ -4302,12 +4306,12 @@ var PKPreferences = (function () {
     if(ed){
       const comic=pool.id==='marvel';
       $('zoneTitle').textContent=comic?'漫威，只能留一部。':'重返魔法世界';
-      $('zoneLead').textContent=comic?'橫跨歷代 64 部漫威電影，選出冠軍再讓朋友翻盤。':'從哈利波特系列選一部，送朋友一張重看邀請。';
+      $('zoneLead').textContent=comic?'橫跨歷代 64 部漫威電影，選出你的第一名。':'哈利波特全系列 16 部，選出你的第一名。';
       $('zoneWall').replaceChildren();
       const films=zoneFilms(pool);
       const heroList=pool.zone.hero?pool.zone.hero.map(id=>films.find(e=>e.film_id===id)).filter(Boolean):(comic?[8,3]:[3,4,1]).map(seed=>pool.entries.find(e=>e.seed===seed)).filter(Boolean);
       fillWall($('zoneWall'),heroList);
-      $('zoneTierSub').replaceChildren(el('b','','分級排行'),document.createTextNode(films.length+' 部・從夯到拉完了'));
+      $('zoneTierSub').replaceChildren(el('b','','分級排行'),document.createTextNode(films.length+' 部・從 S 排到 D'));
       if(!run?.tierView)$('zoneTier').textContent='排分級 →';
       $('zoneQuick').textContent=comic?'快速 16 強':'經典 8 強';
       $('zoneFull').textContent=comic?'32 強開打 →':'16 強開打 →';
@@ -4492,7 +4496,7 @@ var PKPreferences = (function () {
       if (other.id === 'marvel') {
         return {
           title: '⚡ 換玩漫威電影專區',
-          desc: n + ' 部漫威電影對決，再挑一場丟給朋友翻盤',
+          desc: n + ' 部漫威電影對決，選出你的第一名',
           cta: '進漫威專區 →',
           track: 'next_zone_switch',
           zoneCard: true,
@@ -4502,7 +4506,7 @@ var PKPreferences = (function () {
       if (other.id === 'harry-potter-16') {
         return {
           title: '🪄 換玩哈利波特專區',
-          desc: n + ' 部魔法世界對決，領一張 9¾ 月台重看雙人票',
+          desc: n + ' 部魔法世界對決，選出你的第一名',
           cta: '進哈利波特專區 →',
           track: 'next_zone_switch',
           zoneCard: true,
@@ -6024,15 +6028,21 @@ var PKPreferences = (function () {
     $('bAsk').textContent = game.picksCount() === 0
       ? '兩部選一部：你比較喜歡哪一部？一路選到冠軍。'
       : '兩部選一部：你比較喜歡哪一部？';
-    // 8 強起先在背後抓分享圖要用的海報，打完就能馬上出圖
-    if (game.pool.id === 'marvel' && c.roundSize <= 8) [c.top, c.bottom].forEach(function (e) { if (e) loadMarvelPoster(e); });
+    // 剩四部起先在背後抓分享圖要用的海報與字圖，打完就能馬上出圖
+    if (editions[game.pool.id]) {
+      ZoneShare.ready(game.pool.id);
+      if (c.roundSize <= 4) [c.top, c.bottom].forEach(function (e) { loadCardPoster(e); loadCardPoster(e, 'small'); });
+      if (c.roundSize === 2 && !c.bronze) [c.top, c.bottom].forEach(function (e) {
+        ['b', 'c'].forEach(function (s) { var x = ZoneShare.sources(game.pool.id, s, [e])[0]; loadCardPoster(x, x.size); });
+      });
+    }
     const special=editions[game.pool.id];
     $('bAsk').hidden=!special;
     if(special){
       drawSeriesProgress(game);
       $('bAsk').textContent=c.bronze?'最後一席，誰拿季軍？':game.pool.id==='marvel'?
         (c.roundSize===2?'最後一票，誰是你的漫威冠軍？':'兩部只能留一部，你選誰？'):
-        (c.roundSize===2?'選一部，印上你的雙人票。':'如果能回到那一年，你想重看哪部？');
+        (c.roundSize===2?'最後一票，誰是你的哈利波特第一名？':'如果能回到那一年，你想重看哪部？');
       $('cardA').querySelector('.t').dataset.year=c.top.release.slice(0,4);
       $('cardB').querySelector('.t').dataset.year=c.bottom.release.slice(0,4);
     }
@@ -6211,7 +6221,7 @@ var PKPreferences = (function () {
     // 2026-12-09：淘汰賽只給「這一局怎麼選」的小標籤（PKTags 與擂台共用），不給人格。
     var tags = [];
     try { tags = PKTags.compute(PKTags.fromBracket(game), game.pool, { mode: 'ko' }); } catch (e) { tags = []; }
-    return { pool: game.pool, fan:fanChoices.get(game), size: game.size, mode: game.mode, champion: ch, runnerUp: ru, thirdPlace: game.thirdPlace(), fourthPlace: game.fourthPlace(), semis: sf, path: game.path(), upsets: up, stat: stat, tags: tags };
+    return { pool: game.pool, size: game.size, mode: game.mode, champion: ch, runnerUp: ru, thirdPlace: game.thirdPlace(), fourthPlace: game.fourthPlace(), semis: sf, path: game.path(), upsets: up, stat: stat, tags: tags };
   }
   /* ---------- 參加者投票結果（冠軍畫面；結果卡另由 cardStats() 決定畫不畫，分享文字不放） ---------- */
   var voteSeq = 0, votedGame = null;
@@ -6353,9 +6363,16 @@ var PKPreferences = (function () {
           : ('📊 看完整' + (isSer ? '影集' : '電影') + '各類冠軍戰報 →');
       }
     }
-    fanEditor(R);
-    if ($('galleryACap')) $('galleryACap').textContent = SHARE_PAGES[0].label = editions[R.pool.id] ? (R.pool.id==='marvel'?'換你選':'雙人車票') : R.pool.special ? '我的冠軍' : '年度冠軍';
-    $('galleryDCap').textContent = SHARE_PAGES[3].label = marvelCard(R) ? '一路打敗' : '決選名單';
+    var zoneOne = zoneCard(R);
+    SHARE_PAGES = zoneOne ? ALL_SHARE_PAGES.filter(function (p) { return p.key !== 'd'; }).map(function (p) {
+      var i = 'abc'.indexOf(p.key); return i < 0 ? p : { key: p.key, image: p.image, label: ZoneShare.styles(R.pool.id)[i] };
+    }) : ALL_SHARE_PAGES;
+    if (zoneOne) cardStyle = 'a';
+    $('vChamp').classList.toggle('zone-one', zoneOne);
+    $('galleryACap').textContent = ALL_SHARE_PAGES[0].label = R.pool.special ? '我的冠軍' : '年度冠軍';
+    [['A', '我的年度冠軍'], ['B', '年度冠軍海報版'], ['C', '年度四強海報']].forEach(function (g, i) {
+      $('gallery' + g[0]).alt = zoneOne ? R.pool.zone.short + ' PK 賽，我的第一名：' + R.champion.title + '（' + SHARE_PAGES[i].label + '）' : g[1];
+    });
     $('cOther').textContent = R.pool.zone ? R.pool.zone.back : '再玩別場';
     renderChampNextFlow(R);
     var achBefore = myAch.unlockedIds();
@@ -6368,7 +6385,7 @@ var PKPreferences = (function () {
     } catch (e) { /* 成就失敗不影響結果 */ }
     var newlyUnlocked = myAch.newSince(achBefore);
     lastGameAch = newlyUnlocked.slice();
-    showAchToast(newlyUnlocked);
+    if (!zoneOne) showAchToast(newlyUnlocked);   // 專區結果頁上方已有「+N 成就」，不再跳通知蓋住畫面
     renderResultAch(lastGameAch);
     preferenceGame('completed');
     $('cPersona').hidden = true;
@@ -6468,13 +6485,13 @@ var PKPreferences = (function () {
   // 活動年份只取活動名稱，不從作品上映日期推測。
   var cardYear = (String(D.event_name || '').match(/\b(20\d{2})\b/) || ['2026'])[0];
   var cardStyle = 'a', previewCardStats = null, previewNoPoster = false;
-  var SHARE_PAGES = [
+  var ALL_SHARE_PAGES = [
     { key:'a', image:'galleryA', label:'年度冠軍' },
     { key:'b', image:'galleryB', label:'海報珍藏' },
     { key:'c', image:'galleryC', label:'四強海報' },
     { key:'d', image:'galleryD', label:'決選名單' },
     { key:'e', image:'galleryE', label:'同冠軍比例' }
-  ];
+  ], SHARE_PAGES = ALL_SHARE_PAGES;
   // 樣式 B 海報位置：0 ＝ 靠上對齊（海報頂端不裁，海報上方常印片名）；單位是「海報高度的比例」，每次 ±0.05。
   // 換一局就回到 0；上限由海報實際可移動的範圍決定（cardPosMax），不會移出空白。
   var cardPosY = 0, cardPosMax = 0, cardPosGame = null, POS_STEP = 0.05;
@@ -6536,11 +6553,12 @@ var PKPreferences = (function () {
       });
     }
     // 樣式 B 海報要鋪滿 1080 寬：先試原圖（通常 ≥1280 寬，縮小才不糊），失敗再退 w780 → w342。
-    var key = path + (big ? '|big' : '');
+    // big='small'：分享圖上的小海報，先試 w342，省流量也快。
+    var key = path + (big ? '|' + big : '');
     if (!cardPosters.has(key)) {
-      var p = (big ? tryLoad('original') : Promise.resolve(null))
+      var p = (big ? tryLoad({ small: 'w342', wide: 'w1280' }[big] || 'original') : Promise.resolve(null))
         .then(function (img) { return img || tryLoad('w780'); })
-        .then(function (img) { return img || tryLoad('w342'); });
+        .then(function (img) { return img || (big === 'small' ? null : tryLoad('w342')); });
       p.then(function (img) { if (!img) cardPosters.delete(key); });   // 失敗不記住，下次重畫時再試
       cardPosters.set(key, p);
     }
@@ -6551,27 +6569,45 @@ var PKPreferences = (function () {
   function cardFinalists(R) {
     return [R.champion, R.runnerUp].concat(R.thirdPlace ? [R.thirdPlace, R.fourthPlace] : R.semis || []);
   }
-  function marvelCard(R) { return R.pool.id === 'marvel' && R.mode !== 'arena'; }
-  /** 漫威分享圖用沒有片名的海報；抓不到就退回遊戲裡的中文海報。
-      一律 w780：更大的尺寸 TMDB 常要等 2–6 秒，會卡在「結果卡產生中」。 */
-  function loadMarvelPoster(e) {
-    const art = MarvelShare.art(e);
-    return (art ? loadCardPoster({ poster: art[0] }, false) : Promise.resolve(null))
-      .then(function (img) { return img || loadCardPoster(e, false); });
+  function zoneCard(R) { return !!editions[R.pool.id] && R.mode !== 'arena'; }
+  // 圖庫偶爾會卡住：備用的圖一起抓，主要的先等 2 秒，之後誰先到用誰；都失敗才是 null
+  function firstImage(list) {
+    return new Promise(function (resolve) {
+      var left = list.length;
+      list.forEach(function (p) { p.then(function (img) { if (img || !--left) resolve(img || null); }); });
+    });
   }
-  /** A、B 只等用得到的一兩張，先出圖；C、D（以及其他款的預覽）才等全部。 */
-  function loadMarvelPhotos(R, style) {
-    const all = new Map(), rival = R.fan && R.fan.rival || R.runnerUp;
-    (style === 'a' ? [R.champion, rival] : style === 'b' ? [R.champion] : cardFinalists(R).concat(R.path))
-      .forEach(function (e) { if (e) all.set(e.film_id, e); });
-    return Promise.all(Array.from(all.values()).map(loadMarvelPoster)).then(function (imgs) {
-      const photos = [imgs[0]];
-      photos.byId = new Map(Array.from(all.keys()).map(function (id, i) { return [id, imgs[i]]; }));
-      return photos;
+  // 四張最多等到第 5 秒就先出圖；晚到的補進來再重畫一次
+  function zonePhotos(R, style) {
+    var g = game, late = [];
+    function wait(p, ms) {
+      return Promise.race([p, new Promise(function (r) { setTimeout(r, ms, 'late'); })]).then(function (img) {
+        if (img !== 'late') return img;
+        late.push(p); return null;
+      });
+    }
+    var films = cardFinalists(R).slice(0, 4);
+    return Promise.all(ZoneShare.sources(R.pool.id, style, films).map(function (s, i) {
+      var main = loadCardPoster(s, s.size), all = firstImage([main, loadCardPoster(films[i], 'small'), loadCardPoster(films[i])]);
+      return wait(main, 2000).then(function (img) { return img || wait(all, 3000); });
+    }).concat(ZoneShare.ready(R.pool.id))).then(function (a) {
+      if (late.length) Promise.all(late).then(function (b) {
+        if (!b.some(Boolean) || game !== g || !$('vChamp').classList.contains('on')) return;
+        if (cardStyle === style) renderCard(); else zonePreview(R, style, g);
+      });
+      return a.slice(0, -1);
+    });
+  }
+  // 沒選到的風格：各自抓圖、各自畫，不互相等
+  function zonePreview(R, style, g) {
+    zonePhotos(R, style).then(function (photos) {
+      if (game !== g) return;
+      var cv = document.createElement('canvas');
+      try { drawCard(cv, style, R, cardStats(R), null, { photos: photos }); $('gallery' + style.toUpperCase()).src = cv.toDataURL('image/png'); } catch (e) { /* 預覽畫不出來，選到時會再畫 */ }
     });
   }
   function loadCardPhotos(R, style) {
-    if (marvelCard(R)) return loadMarvelPhotos(R, style);
+    if (zoneCard(R)) return zonePhotos(R, style === 'e' ? 'a' : style);
     const entries = R.mode === 'arena' ? [R.champion] : cardFinalists(R);
     return Promise.all(entries.map(function (entry, i) {
       return loadCardPoster(entry, style === 'b' && i === 0);
@@ -6593,9 +6629,10 @@ var PKPreferences = (function () {
   function sameSlideSync(){
     var on=!!sameData(),fig=document.querySelector&&document.querySelector('.share-slide[data-share="e"]');
     if(fig)fig.hidden=!on;
-    var dots=$('shareDots');if(dots&&dots.children&&dots.children.length===SHARE_PAGES.length-1&&on)dots.appendChild(document.createElement('span'));
-    if(dots&&dots.children&&dots.children.length===SHARE_PAGES.length&&!on)dots.removeChild(dots.lastChild);
-    var sub=$('cShareSub');if(sub)sub.textContent='左右滑動挑選 '+shareCount()+' 款分享圖，點下方就能分享或下載';
+    if(document.querySelectorAll)document.querySelectorAll('.share-slide').forEach(function(s){if(s.dataset.share!=='e')s.hidden=!SHARE_PAGES.some(function(p){return p.key===s.dataset.share;});});
+    var dots=$('shareDots');
+    if(dots&&dots.children){while(dots.children.length<shareCount())dots.appendChild(document.createElement('span'));while(dots.children.length>shareCount())dots.removeChild(dots.lastChild);}
+    var sub=$('cShareSub');if(sub){sub.textContent='左右滑動挑選 '+shareCount()+' 款分享圖，點下方就能分享或下載';}
     if(!on&&cardStyle==='e')cardStyle='a';
   }
   function sameMood(p){return p>=50?'你和多數人站同一邊':p>=20?'你的冠軍很有人氣':p>=5?'你的眼光有點獨特':'你是少數派';}
@@ -6642,106 +6679,11 @@ var PKPreferences = (function () {
     F(28,600);x.fillText(String(D.site_url||'').replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,H-110);
     x.textAlign='left';x.textBaseline='top';x.fillStyle='#888';F(22,500);x.fillText('以局數計算，不是不重複人數；同玩法、同片單 '+S.band+' 局以上',64,H-56);
   }
-  // 只存於本局，離開後不把署名或邀請傳到後台。
-  const fanChoices=new WeakMap();
-  function fanEditor(R){
-    const box=$('fanEditor'),ed=editions[R.pool.id];
-    box.hidden=!ed;box.replaceChildren();
-    if(!ed){$('galleryA').alt='我的年度冠軍';return;}
-    cardStyle='a';
-    const marvel=R.pool.id==='marvel';
-    const choices={rival:R.runnerUp,note:''};
-    fanChoices.set(game,choices);
-    const label=el('label','',marvel?'挑一場，問朋友會選誰':'想邀誰一起重看？');
-    const field=el(marvel?'select':'input');
-    field.id='fanChoice';label.htmlFor=field.id;
-    $('galleryA').alt=marvel?'我的漫威對決':'我的魔法世界雙人車票';
-    if(marvel){
-      R.path.forEach((e,i)=>{
-        const round=R.size>>i;
-        const option=el('option','',(round===2?'決賽':round+' 強')+'  vs  '+e.title);
-        option.value=i;field.appendChild(option);
-      });
-      field.value=R.path.length-1;
-    }else{
-      field.maxLength=14;field.placeholder='寫名字或一句邀請（選填）';field.autocomplete='off';
-    }
-    box.append(label,field);
-    field.addEventListener(marvel?'change':'input',()=>{
-      if(marvel)choices.rival=R.path[+field.value];
-      else choices.note=field.value.trim();
-      renderCard();
-    });
-  }
-  function fanArt(cv){
-    const c=cv.getContext('2d'),ink='#11101a',gold='#f6d794',cream='#fff4da';
-    function box(x,y,w,h,b,r=0,stroke,lw=5){
-      c.beginPath();c.roundRect(x,y,w,h,r);
-      if(b){c.fillStyle=b;c.fill()}
-      if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
-    }
-    function text(t,x,y,size,color,width=970,align='center',weight=800){
-      c.font=weight+' '+size+'px '+FONT;c.textBaseline='middle';c.textAlign=align;
-      c.fillStyle=color;c.fillText(t,x,y,width);
-    }
-    function title(t,x,y,w,size,color,lines=2){
-      const f=fit(c,t,w,lines,size,28,900);
-      f.lines.forEach((l,i)=>text(l,x,y+(i-(f.lines.length-1)/2)*f.size*1.12,f.size,color,w,'center',900));
-    }
-    function image(img,x,y,w,h,focus=.32){
-      if(!img){box(x,y,w,h,'#272235');return}
-      const s=Math.max(w/img.width,h/img.height),sw=w/s,sh=h/s;
-      c.drawImage(img,(img.width-sw)/2,(img.height-sh)*focus,sw,sh,x,y,w,h);
-    }
-    function poly(points,b,stroke,lw=10){
-      c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();
-      if(b){c.fillStyle=b;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
-    }
-    function star(x,y,r,color){
-      const pts=Array.from({length:8},(_,i)=>[x+Math.cos(i*Math.PI/4)*r*(i%2?.21:1),y+Math.sin(i*Math.PI/4)*r*(i%2?.21:1)]);
-      poly(pts,color);
-    }
-    return {c,ink,gold,cream,box,text,title,image,poly,star};
-  }
-  function fanCard(cv,R,photos){
-    cv.width=1080;cv.height=1920;
-    const {c,ink,gold,cream,box,text,title,image,poly,star}=fanArt(cv);
-    const winner=R.champion;
-    const brand='影視追劇研究所    /    pk.binge-lab.com    ·    海報來源 TMDB';
-    const navy='#0c1933',red='#852938',year=(winner.release||'').slice(0,4);
-    box(0,0,1080,1920,navy);
-    c.drawImage(seriesArt(R.pool),0,0,1080,1100);
-    box(55,62,970,1768,navy,52,gold,4);
-    box(72,79,936,1734,null,39,gold,2);
-    text('哈 利 波 特',280,159,43,gold);
-    drawRelic(c,'snitch',540,146,264);
-    text('雙 人 車 票',800,159,43,gold);
-    text(year >= '2026' ? '和我一起開啟 '+year+' 新魔法' : '和我一起回到 '+year+' 年',540,272,73,cream);
-    for(const dx of [-1,1]){
-      for(let i=0;i<9;i++)star(540+dx*(400-i%2*36),430+88*i,i%3?10:25,gold);
-    }
-    c.save();c.beginPath();c.arc(540,658,302,Math.PI,2*Math.PI);c.lineTo(842,1186);c.lineTo(238,1186);c.closePath();c.clip();
-    image(photos[0],238,356,604,830);c.restore();
-    for(const r of [304,318]){
-      c.beginPath();c.arc(540,658,r,Math.PI,2*Math.PI);c.lineTo(540+r,1186);c.lineTo(540-r,1186);c.closePath();c.strokeStyle=gold;c.lineWidth=4;c.stroke();
-    }
-    box(71,1145,938,668,cream,[0,0,40,40]);
-    text('我 的 魔 法 世 界 冠 軍   /   '+R.size+' 強',540,1219,34,red);
-    title(winner.title,540,1347,855,82,navy);
-    c.save();c.setLineDash([12,14]);box(71,1482,938,1,null,0,'#ac8854',3);c.restore();
-    for(const x of [62,1018]){c.beginPath();c.arc(x,1482,35,0,7);c.fillStyle=navy;c.fill()}
-    text('同行邀請',133,1559,32,red,570,'left');
-    drawRelic(c,'wand',348,1550,126);
-    text(R.fan?.note||'另一張票，留給你。',133,1648,57,navy,617,'left');
-    text('月台  9¾      /      座位  01 ＋ 02',133,1745,34,navy,612,'left');
-    c.save();c.translate(862,1651);c.rotate(-.21);
-    for(const r of [104,91]){c.beginPath();c.arc(0,0,r,0,7);c.lineWidth=5;c.strokeStyle=red;c.stroke()}
-    star(0,-54,18,red);text('已出票',0,0,41,red);text(year,0,46,28,red);c.restore();
-    text(brand,540,1873,26,gold);
-  }
   function drawCard(cv,style,R,S,img,opt){
-    if(marvelCard(R)&&style!=='e')return MarvelShare.draw(cv,style,R,opt?.photos?.byId||new Map());
-    if(style==='a'&&editions[R.pool.id])return fanCard(cv,R,opt?.photos||[]);
+    if(zoneCard(R)&&style!=='e'){
+      const films=cardFinalists(R).slice(0,4),photos=opt?.photos||[];
+      return ZoneShare.card(cv,R.pool.id,{style,size:R.size,films,img:e=>photos[films.indexOf(e)]});
+    }
     drawCardBody(cv,style,R,S,img,opt);
     if(!editions[R.pool.id])return;
     const ctx=cv.getContext('2d'),T=PKVisual.themes[R.pool.id];
@@ -7905,7 +7847,6 @@ var PKPreferences = (function () {
   }
   function updateShareSelection() {
     sameSlideSync();
-    $('fanEditor').hidden=cardStyle!=='a'||!fanChoices.has(game);
     var index=currentShareIndex(), count=shareCount();
     var result = resultInfo();
     var names = typeof PK_TAGS !== 'undefined' && PK_TAGS.share_persona && PK_TAGS.share_persona.versions;
@@ -7918,7 +7859,7 @@ var PKPreferences = (function () {
   function alignShareCarousel() {
     var rail=$('shareCarousel');
     if (!rail.querySelectorAll || !rail.clientWidth) return;
-    var slide=rail.querySelectorAll('.share-slide')[currentShareIndex()];
+    var slide=rail.querySelector('.share-slide[data-share="'+SHARE_PAGES[currentShareIndex()].key+'"]');
     rail.scrollLeft=slide.offsetLeft-rail.offsetLeft-(rail.clientWidth-slide.clientWidth)/2;
   }
   var galleryBuild=0, galleryCachedGame=null, galleryCachedState='';
@@ -7927,10 +7868,16 @@ var PKPreferences = (function () {
     if (!rail.querySelectorAll) return; // 畫布測試環境沒有瀏覽器版面。
     var state=JSON.stringify(cardStats(R))+'|'+cardPosY+'|'+previewNoPoster;
     if (galleryCachedGame===g && galleryCachedState===state) return;
-    Promise.all([loadCardPhotos(R, 'c'), R.persona ? loadPersonaArt(R.persona) : null, loadTopPhotos()]).then(function (images) {
+    var zone = zoneCard(R);
+    if (zone) {
+      SHARE_PAGES.forEach(function (p) { if (p.key !== 'e' && p.key !== cardStyle) zonePreview(R, p.key, g); });
+      galleryCachedGame = g; galleryCachedState = state;
+      if (!sameData()) return;
+    }
+    Promise.all([loadCardPhotos(R, zone ? 'a' : 'c'), R.persona ? loadPersonaArt(R.persona) : null, loadTopPhotos()]).then(function (images) {
       if (galleryBuild!==seq || game!==g) return;
       SHARE_PAGES.forEach(function (p) {
-        if (p.key===SHARE_PAGES[currentShareIndex()].key) return;
+        if (p.key===SHARE_PAGES[currentShareIndex()].key || (zone && p.key!=='e')) return;
         var cv=document.createElement('canvas'), url;
         try {
           drawCard(cv,p.key,R,cardStats(R),images[0][0],{posY:cardPosY,personaImg:images[1],photos:images[0],tops:images[2]});
@@ -7967,7 +7914,7 @@ var PKPreferences = (function () {
     cardBlob = null;
     updateShareSelection();
     if (cardPosGame !== g) { cardPosGame = g; cardPosY = 0; }   // 換一局：海報回到靠上
-    $('posAdj').hidden = cardStyle !== 'b' || marvelCard(R);   // 漫威版海報整張入鏡，沒有可移的空間
+    $('posAdj').hidden = cardStyle !== 'b' || zoneCard(R);
     $('kImgBox').classList.remove('on');
     $('kTextBox').classList.remove('on');
     setCardBusy(true);
@@ -8003,7 +7950,7 @@ var PKPreferences = (function () {
     clearTimeout(shareScrollTimer);
     shareScrollTimer=setTimeout(function () {
       if (!$('vChamp').classList.contains('on') || !game || !game.done()) return;
-      var slides=rail.querySelectorAll('.share-slide'),center=rail.scrollLeft+rail.clientWidth/2;
+      var slides=Array.from(rail.querySelectorAll('.share-slide')).filter(function(s){return !s.hidden;}),center=rail.scrollLeft+rail.clientWidth/2;
       var nearest=0,distance=Infinity;
       Array.from(slides).forEach(function (s,i) {
         if(s.hidden)return;
@@ -8040,12 +7987,6 @@ var PKPreferences = (function () {
       const ed=editions[R.pool.id];
       const lenParam=R.pool.id==='marvel'?(R.size===32?'&play=32':''):(R.size===8?'&play=8':'');
       const url=shareUrl(R.pool)+lenParam;
-      if(cardStyle==='a'&&R.fan){
-        if(R.pool.id==='marvel')return '漫威電影二選一：'+q(R.champion.title)+' vs '+q(R.fan.rival.title)+'\n我選'+q(R.champion.title)+'，換你選會翻盤嗎？\n'+url+'&duel='+R.champion.film_id+'.'+R.fan.rival.film_id;
-        const yr=(R.champion.release||'').slice(0,4);
-        const line=yr>='2026'?'一起開啟 '+yr+' 新魔法，看'+q(R.champion.title)+'。':'一起回到 '+yr+' 年，重看'+q(R.champion.title)+'。';
-        return (R.fan.note||'另一張票，留給你。')+'\n'+line+'\n'+ed.ask+'\n'+url;
-      }
       return R.pool.zone.short+'・'+ed.pk+' '+R.size+' 強\n我的冠軍是'+q(R.champion.title)+
         '\n決賽擊敗了'+q(R.runnerUp.title)+(R.thirdPlace?'\n季軍 '+q(R.thirdPlace.title)+' ・ 殿軍 '+q(R.fourthPlace.title):'')+
         '\n'+ed.ask+'\n'+url;
@@ -8331,7 +8272,7 @@ var PKPreferences = (function () {
     var big=special||PKBig.pool(D,category,{includeAlternates:true});
     if(!tierState || tierState.pool.id!==big.id){
       tierState=PKTier.create(big);
-      if(special)tierState.style='zh';
+      if(special&&!editions[special.id])tierState.style='zh';   // 系列專區預設英文 S–D
     }
     tierActive=null;$('tierSearch').value='';tierFilter={region:'all',genre:'all'};
     if (!(history.state && history.state.pk)) history.pushState({ pk: 'tier' }, '');
@@ -8350,6 +8291,8 @@ var PKPreferences = (function () {
     if(tierActive!==null && !tierState.selected.has(tierActive))tierActive=null;
     $('tierPreferenceStatus').hidden=!PKPreferences.enabled(D)||!$('tierPreferenceStatus').textContent;
     var labels=tierLabels(),box=$('tierBoard');box.textContent='';$('tierPool').textContent=tierState.pool.display_name;
+    // 排進級別的作品先在背後抓海報，按「製作分享圖」就能馬上出圖
+    if(editions[tierState.pool.id]){ZoneShare.ready(tierState.pool.id);tierState.rows.forEach(function(r){r.forEach(function(id){loadCardPoster(tierState.entries[id],'small');});});}
     $('tierStyles').textContent='';
     [['en','英文'],['zh','中文'],['bpmf','注音']].forEach(function(pair){var b=el('button','btn',pair[1]);b.setAttribute('aria-pressed',String(tierState.style===pair[0]));b.addEventListener('click',function(){tierState.style=pair[0];tierRenderBoard();});$('tierStyles').appendChild(b);});
     tierState.rows.forEach(function(ids,i){
@@ -8379,27 +8322,29 @@ var PKPreferences = (function () {
     if(lines.length>maxLines){var t=out[maxLines-1];while(t&&ctx.measureText(t+'…').width>width)t=t.slice(0,-1);out[maxLines-1]=t+'…';}
     return out;
   }
-  // 專區沿用全站同一張五級表，只替換底圖與頁首。
-  function tierBackdrop(cv,pool,heading,headerH,count){
-    const {c,gold,cream,box,text,title}=fanArt(cv);
-    box(0,0,1080,cv.height,'#10203b');
-    c.drawImage(seriesArt(pool),0,0,1080,headerH);
-    box(15,15,1050,cv.height-30,null,24,gold,3);
-    drawRelic(c,'snitch',163,75,200);drawRelic(c,'wand',915,72,161);
-    text('哈利波特  /  分級排行  ·  '+count+' 部',540,72,35,gold,505);
-    title(heading,540,180,940,74,cream);
-  }
   async function tierRenderShare(){
     var seq=++tierRenderSeq;tierBlob=null;$('tierDownload').disabled=true;$('tierNativeShare').disabled=true;$('tierShareImage').hidden=true;$('tierShareStatus').textContent='正在製作分享圖…';
     var edition=editions[tierState.pool.id];
     $('tierCopy').hidden=!edition;
     var rows=tierState.rows.map(function(r){return r.slice();}),labels=tierLabels().slice(),entries=tierState.entries,title=$('tierTitle').value.trim()||(edition?edition.tier:'我的年度分級排行');
     try{
-      var ids=[].concat.apply([],rows),photos=await Promise.all(ids.map(function(id){return loadCardPoster(entries[id],false);}));
+      var late=[],ids=[].concat.apply([],rows),photos=await Promise.all(ids.map(function(id){
+        if(!edition)return loadCardPoster(entries[id],false);
+        // 專區：最多等 3 秒就先出圖，晚到的海報補進來重畫一次
+        var load=loadCardPoster(entries[id],'small');
+        return Promise.race([load,new Promise(function(r){setTimeout(r,3000,'late');})]).then(function(img){
+          if(img!=='late')return img;
+          late.push(load);return null;
+        });
+      }).concat(edition?ZoneShare.ready(tierState.pool.id):[]));
+      if(edition)photos.pop();
       if(seq!==tierRenderSeq)return;
       var images=new Map();ids.forEach(function(id,i){images.set(id,photos[i]);});
       var cv=document.createElement('canvas');
-      if(tierState.pool.id==='marvel')MarvelShare.tier(cv,title,rows.map(function(r,i){return {label:labels[i],films:r};}),images,function(id){return entries[id].title;});
+      if(edition){
+        var byEntry=new Map(ids.map(function(id){return [entries[id],images.get(id)];}));
+        ZoneShare.tier(cv,tierState.pool.id,{title:title,labels:labels,rows:rows.map(function(r){return r.map(function(id){return entries[id];});}),img:function(e){return byEntry.get(e);}});
+      }
       else{
       var paper='#FBF7F2',ink='#111111',cardTierColors=['#F27A6E','#F6B05B','#F7D548','#8FD19E','#82BDE8'];
       var theme=(typeof PKVisual!=='undefined'&&PKVisual.themes&&(PKVisual.themes[tierState.pool.id]||PKVisual.themes['boxoffice-32']))||{primary:'#2F5BEA',accent:'#F7D548',secondary:'#F4A6C8',text:'#FFFFFF'};
@@ -8409,12 +8354,11 @@ var PKPreferences = (function () {
       cv.width=1080;
       var c=cv.getContext('2d');c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
       c.font='900 44px '+FONT;
-      var tLines=tierTitleLines(c,title,840,2),tLineH=54,headerH=edition?240:(tLines.length>1?164:112),footerH=82;
+      var tLines=tierTitleLines(c,title,840,2),tLineH=54,headerH=tLines.length>1?164:112,footerH=82;
       var bodyH=rowHeights.reduce(function(a,b){return a+b;},0)+rowGap*(rows.length-1);
       cv.height=pad+headerH+20+bodyH+footerH;
       function rr(x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);}
-      if(edition)tierBackdrop(cv,tierState.pool,title,pad+headerH,ids.length);
-      else{
+      {
         c.fillStyle=theme.primary;c.fillRect(0,0,cv.width,cv.height);
         if(typeof Grain!=='undefined'){
           Grain.draw(c,0,0,300,420,theme.accent,101);
@@ -8449,19 +8393,23 @@ var PKPreferences = (function () {
           c.save();rr(x,top,cw,ph,10);c.clip();
           c.fillStyle='#E6DFD3';c.fillRect(x,top,cw,ph);
           if(img){var scale=Math.max(cw/img.naturalWidth,ph/img.naturalHeight),sw=cw/scale,sh=ph/scale;c.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,x,top,cw,ph);}
-          else if(edition)fanArt(cv).title(entries[id].title,x+cw/2,top+ph/2,cw-16,28,ink,5);
           c.restore();
           rr(x,top,cw,ph,10);c.strokeStyle=ink;c.lineWidth=2.5;c.stroke();
         });
         y+=h+rowGap;
       });
       c.fillStyle=theme.text;c.textAlign='center';c.textBaseline='middle';c.font='800 22px '+FONT;
-      c.fillText('@tw.binge.lab · pk.binge-lab.com'+(edition&&photos.some(Boolean)?' · 海報來源 TMDB':''),cv.width/2,y-rowGap+footerH/2);
+      c.fillText('@tw.binge.lab · pk.binge-lab.com',cv.width/2,y-rowGap+footerH/2);
       }
       var blob=await new Promise(function(resolve){cv.toBlob(resolve,'image/png');});if(seq!==tierRenderSeq)return;if(!blob)throw new Error('png');
       tierBlob=blob;if(tierImageUrl)URL.revokeObjectURL(tierImageUrl);tierImageUrl=URL.createObjectURL(blob);$('tierShareImage').src=tierImageUrl;$('tierShareImage').hidden=false;$('tierDownload').disabled=false;
       var file=new File([blob],'my-tier-list.png',{type:'image/png'});$('tierNativeShare').disabled=!(navigator.canShare&&navigator.canShare({files:[file]}));
-      $('tierShareStatus').textContent=photos.some(function(p){return !p;})?'圖片已完成；部分海報無法載入。可下載後分享。':'圖片已完成，可以下載或分享。';
+      $('tierShareStatus').textContent=late.length?'圖片已完成；還有 '+late.length+' 張海報在載入，到了會自動補上。':photos.some(function(p){return !p;})?'圖片已完成；部分海報無法載入。可下載後分享。':'圖片已完成，可以下載或分享。';
+      if(late.length)Promise.all(late).then(function(a){
+        if(seq!==tierRenderSeq)return;
+        if(a.some(Boolean))tierRenderShare();
+        else $('tierShareStatus').textContent='圖片已完成；部分海報無法載入。可下載後分享。';
+      });
     }catch(e){if(seq===tierRenderSeq)$('tierShareStatus').textContent='圖片製作失敗，請修改標題重試，或返回編排後再製作。';}
   }
   $('tierMake').addEventListener('click',function(){$('tierTitle').value=editions[tierState.pool.id]?.tier||(tierState.pool.special?('我的'+tierState.pool.display_name+'分級'):tierState.pool.big?('我的 2026 '+(tierState.pool.category==='series'?'影集':'電影')+'分級排行'):('我的 2026 年度'+tierState.pool.display_name.replace(/^(?:今年的?|2026\s*全部)/, '')+'分級排行'));$('tierCommunity').hidden=true;var sh=!tierState.pool.special&&!!(PKVote.config(D).stats||isLocalHostEnv());if($('tierHubWrap')){$('tierHubWrap').hidden=!sh;if(sh)$('tierHubBtn').textContent='📊 看大家排的'+(tierState.pool.category==='series'?'影集':'電影')+'分級戰報 →';}renderTierNextFlow(tierState.pool.category==='series'?'series':'film');show('vTierShare');tierRenderShare();preferenceTier('card');});
