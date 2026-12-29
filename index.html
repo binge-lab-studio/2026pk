@@ -5831,12 +5831,14 @@ var PKPreferences = (function () {
   /* ---------- 第 5 張：同冠軍比例（只在公開回饋有 yours 時出現） ---------- */
   var sameChamp=null;
   function sameData(){return sameChamp&&sameChamp.game===game?sameChamp.stats:null;}
+  /** 現在滑得到幾張：沒有統計時，第 5 張是藏起來的，不能算進去。 */
+  function shareCount(){return sameData()?SHARE_PAGES.length:SHARE_PAGES.length-1;}
   function sameSlideSync(){
     var on=!!sameData(),fig=document.querySelector&&document.querySelector('.share-slide[data-share="e"]');
     if(fig)fig.hidden=!on;
     var dots=$('shareDots');if(dots&&dots.children&&dots.children.length===SHARE_PAGES.length-1&&on)dots.appendChild(document.createElement('span'));
     if(dots&&dots.children&&dots.children.length===SHARE_PAGES.length&&!on)dots.removeChild(dots.lastChild);
-    var sub=$('cShareSub');if(sub)sub.textContent='左右滑動挑選 '+(on?SHARE_PAGES.length:SHARE_PAGES.length-1)+' 款分享圖，點下方就能分享或下載';
+    var sub=$('cShareSub');if(sub)sub.textContent='左右滑動挑選 '+shareCount()+' 款分享圖，點下方就能分享或下載';
     if(!on&&cardStyle==='e')cardStyle='a';
   }
   function sameMood(p){return p>=50?'你和多數人站同一邊':p>=20?'你的冠軍很有人氣':p>=5?'你的眼光有點獨特':'你是少數派';}
@@ -7036,14 +7038,15 @@ var PKPreferences = (function () {
     return Math.max(0,SHARE_PAGES.findIndex(function (p) { return p.key===key; }));
   }
   function updateShareSelection() {
-    var index=currentShareIndex();
+    sameSlideSync();
+    var index=currentShareIndex(), count=shareCount();
     var result = resultInfo();
     var names = typeof PK_TAGS !== 'undefined' && PK_TAGS.share_persona && PK_TAGS.share_persona.versions;
     var label=result && result.mode==='arena' && result.persona && names ? names[SHARE_PAGES[index].key] : SHARE_PAGES[index].label;
-    $('styleHint').textContent=(index+1)+' / '+SHARE_PAGES.length+' · '+label;
+    $('styleHint').textContent=(index+1)+' / '+count+' · '+label;
     var dots=$('shareDots');
     if (dots.children) Array.from(dots.children).forEach(function (dot,i) { dot.classList.toggle('on',i===index); });
-    $('sharePrev').disabled=index===0;$('shareNext').disabled=index===SHARE_PAGES.length-1;
+    $('sharePrev').disabled=index===0;$('shareNext').disabled=index===count-1;
   }
   function alignShareCarousel() {
     var rail=$('shareCarousel');
@@ -7122,7 +7125,7 @@ var PKPreferences = (function () {
   }
   var shareScrollTimer=null;
   function selectSharePage(index) {
-    var p=SHARE_PAGES[Math.max(0,Math.min(SHARE_PAGES.length-1,index))];
+    var p=SHARE_PAGES[Math.max(0,Math.min(shareCount()-1,index))];
     cardStyle=p.key;
     renderCard();
   }
@@ -7145,10 +7148,10 @@ var PKPreferences = (function () {
   $('shareCarousel').addEventListener('keydown',function (e) {
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
     e.preventDefault();
-    var index=e.key==='Home'?0:e.key==='End'?SHARE_PAGES.length-1:currentShareIndex()+(e.key==='ArrowRight'?1:-1);
+    var index=e.key==='Home'?0:e.key==='End'?shareCount()-1:currentShareIndex()+(e.key==='ArrowRight'?1:-1);
     selectSharePage(index); alignShareCarousel();
   });
-  function stepShare(d){var i=Math.max(0,Math.min(SHARE_PAGES.length-1,currentShareIndex()+d));if(i!==currentShareIndex()){selectSharePage(i);alignShareCarousel();}}
+  function stepShare(d){var i=Math.max(0,Math.min(shareCount()-1,currentShareIndex()+d));if(i!==currentShareIndex()){selectSharePage(i);alignShareCarousel();}}
   $('sharePrev').addEventListener('click',function(){stepShare(-1);});
   $('shareNext').addEventListener('click',function(){stepShare(1);});
   $('shareCarousel').addEventListener('click',function (e) {
@@ -7362,7 +7365,7 @@ var PKPreferences = (function () {
       var box=$('statsLive');$('statsPreview').hidden=true;
       preferenceFeedback(box,r);
       sameChamp=(r&&r.ok&&r.stats&&r.stats.status==='ok'&&r.stats.yours)?{game:subject,stats:r.stats}:null;
-      sameSlideSync();
+      updateShareSelection();
     });
   }
   // 停在第幾題：畫面上正在等玩家選的那一題（1 起算）。
