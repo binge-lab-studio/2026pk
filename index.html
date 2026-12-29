@@ -17,7 +17,7 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261229zones2"></script>
+<script src="data/pools.js?v=20261229zones3"></script>
 <script src="data/tmdb.js?v=20261212top4"></script>
 <!-- 漫威專區的分享圖（無字海報清單＋畫法）；改了 ?v= 也要改 -->
 <script src="data/marvel-art.js?v=20261229a"></script>
@@ -4310,7 +4310,7 @@ var PKPreferences = (function () {
       $('zoneTierSub').replaceChildren(el('b','','分級排行'),document.createTextNode(films.length+' 部・從夯到拉完了'));
       if(!run?.tierView)$('zoneTier').textContent='排分級 →';
       $('zoneQuick').textContent=comic?'快速 16 強':'經典 8 強';
-      $('zoneFull').textContent=comic?'32 強開打 →':'16 強開打 →';
+      $('zoneFull').textContent=comic?'32 強開打 →':(pool.size===8?'本傳 8 強開打 →':pool.size+' 強開打 →');
     }
     if (!(history.state && history.state.pk)) history.pushState({ pk: 'zone' }, '');
     show('vZone');
@@ -6506,7 +6506,7 @@ var PKPreferences = (function () {
      先試 w780、再試 w342（都和對陣畫面用的 w185 不同網址，避免拿到快取裡沒有 CORS 標頭的那份）。
      載入失敗、逾時、或試畫後發現畫布會被汙染 → 回 null，結果卡改畫無海報版，下載不會壞。 */
   var cardPosters = new Map();
-  function loadCardPoster(entry, big) {
+  function loadCardPoster(entry, big, wait) {
     if (PK_LOCAL_PREVIEW && previewNoPoster) return Promise.resolve(null);
     var path = entry && entry.poster;
     if (typeof path !== 'string' || !/^\/[A-Za-z0-9_-]+\.jpg$/.test(path)) return Promise.resolve(null);
@@ -6527,7 +6527,7 @@ var PKPreferences = (function () {
           }
           resolve(ok ? img : null);
         }
-        timer = setTimeout(function () { finish(false); }, 6000);
+        timer = setTimeout(function () { finish(false); }, wait || 6000);
         img.crossOrigin = 'anonymous';           // 要在設定 src 之前
         img.referrerPolicy = 'no-referrer';
         img.onload = function () { finish(!!img.naturalWidth); };
@@ -6553,10 +6553,10 @@ var PKPreferences = (function () {
   }
   function marvelCard(R) { return R.pool.id === 'marvel' && R.mode !== 'arena'; }
   /** 漫威分享圖用沒有片名的海報；抓不到就退回遊戲裡的中文海報。
-      一律 w780：更大的尺寸 TMDB 常要等 2–6 秒，會卡在「結果卡產生中」。 */
+      一律 w780：更大的尺寸 TMDB 常要等 2–6 秒。多等到 15 秒：網路塞車時 6 秒就放棄，冠軍那格會空白。 */
   function loadMarvelPoster(e) {
     const art = MarvelShare.art(e);
-    return (art ? loadCardPoster({ poster: art[0] }, false) : Promise.resolve(null))
+    return (art ? loadCardPoster({ poster: art[0] }, false, 15000) : Promise.resolve(null))
       .then(function (img) { return img || loadCardPoster(e, false); });
   }
   /** A、B 只等用得到的一兩張，先出圖；C、D（以及其他款的預覽）才等全部。 */
@@ -8038,7 +8038,7 @@ var PKPreferences = (function () {
     var R = resultInfo();
     if(editions[R.pool.id]){
       const ed=editions[R.pool.id];
-      const lenParam=R.pool.id==='marvel'?(R.size===32?'&play=32':''):(R.size===8?'&play=8':'');
+      const lenParam=R.pool.id==='marvel'?(R.size===32?'&play=32':''):(R.size===8&&R.pool.size!==8?'&play=8':'');
       const url=shareUrl(R.pool)+lenParam;
       if(cardStyle==='a'&&R.fan){
         if(R.pool.id==='marvel')return '漫威電影二選一：'+q(R.champion.title)+' vs '+q(R.fan.rival.title)+'\n我選'+q(R.champion.title)+'，換你選會翻盤嗎？\n'+url+'&duel='+R.champion.film_id+'.'+R.fan.rival.film_id;

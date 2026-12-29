@@ -95,8 +95,8 @@
   }
   // E 分級：每級依片數分配高度，海報自動放到最大
   function tier(cv,title,rows,m,names){
-    const k=kit(cv),T=190,B=1850,LW=170,gap=10,shades=['#ffd92e','#e3c74a','#b9a95f','#8b8570','#62606a'];
-    k.title(title,44,128,992,88,40);
+    const k=kit(cv),two=k.lines(title,992,88,40).l.length>1,T=two?250:190,B=1850,LW=170,gap=10,shades=['#ffd92e','#e3c74a','#b9a95f','#8b8570','#62606a'];
+    k.title(title,44,two?208:128,992,88,40);
     const areaW=W-LW-gap*2;let pw=250,rowsN;
     const layout=q=>rows.map(r=>Math.max(1,Math.ceil(r.films.length/Math.floor((areaW+gap)/(q+gap)))));
     const total=q=>layout(q).reduce((a,l)=>a+l*(q*1.5+gap)+gap,0)+(rows.length-1)*G;
