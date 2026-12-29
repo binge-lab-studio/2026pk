@@ -17,8 +17,11 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261229hp16"></script>
+<script src="data/pools.js?v=20261229zones2"></script>
 <script src="data/tmdb.js?v=20261212top4"></script>
+<!-- 漫威專區的分享圖（無字海報清單＋畫法）；改了 ?v= 也要改 -->
+<script src="data/marvel-art.js?v=20261229a"></script>
+<script src="marvel-share.js?v=20261229a"></script>
 <!-- 擂台／分級大池用的地區與類型標籤；改標籤時 ?v= 也要改 -->
 <script src="data/tags.js?v=20261215seedsd"></script>
 <!-- 擂台出題參考（真實勝負強度與看過率）；更新時 ?v= 也要改 -->
@@ -872,15 +875,23 @@ html[data-fx-stage="3"] #fxBg .c1{opacity:var(--fx-a1,.3)}html[data-fx-stage="3"
 #vEntry .hero p{font-size:16px;font-weight:700}
 #vEntry .clash{height:230px;width:100%;min-width:0;overflow:visible}
 #vEntry .clash:before{content:'';position:absolute;width:170px;height:170px;left:calc(50% - 85px);top:20px;border:3px solid var(--ink);border-radius:50%;background:#F4A6C8}
-.entry-choices{gap:20px;margin:20px 0 16px}
+.entry-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0 16px}
 .entry-choice{display:flex;flex-direction:column;position:relative;min-width:0;min-height:330px;padding:18px;gap:12px;white-space:normal;background:#2F5BEA;border:3px solid var(--ink);border-radius:24px;transition:transform .16s}
 #entrySeries{background:#F4A6C8}
+#entryZones{background:#F7D548}
+#entryZones .entry-arrow{background:var(--paper)}
+.entry-kind-new{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#E8553A;color:#fff;font-style:normal;font-size:10px;font-weight:900;letter-spacing:.03em;vertical-align:1px}
 .entry-choice .entry-kind{margin:0;align-self:flex-start;padding:4px 12px;font-size:12px;font-weight:800;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px}
-.entry-choice .entry-copy{display:block;margin:0;width:100%;padding:16px;background:var(--paper);border:2px solid var(--ink);border-radius:16px;white-space:normal}
-.entry-copy strong{display:block;font-size:30px;line-height:1.2;letter-spacing:-.04em}
-.entry-choice .entry-copy>span{font-size:14px;font-weight:600;white-space:normal;margin-top:9px;line-height:1.5}
+.entry-choice .entry-copy{display:block;margin:0;width:100%;padding:15px 14px;background:var(--paper);border:2px solid var(--ink);border-radius:16px;white-space:normal}
+.entry-copy strong{display:block;font-size:clamp(22px,2.5vw,28px);line-height:1.2;letter-spacing:-.04em}
+.entry-choice .entry-copy>span{font-size:13.5px;font-weight:600;white-space:normal;margin-top:8px;line-height:1.45}
 .entry-choice .entry-arrow{position:absolute;right:16px;top:18px;display:grid;place-items:center;width:32px;height:32px;margin:0;border:2px solid var(--ink);border-radius:50%;background:#F7D548;color:var(--ink);font-size:20px;line-height:1}
 .entry-choice .entry-illustration{position:relative;display:block;align-self:center;flex:1;min-height:120px;width:180px;max-width:100%;margin:0;white-space:normal;pointer-events:none}
+.entry-zones-fan{display:flex!important;align-items:center;justify-content:center}
+.entry-zones-fan img,.entry-zones-fan .zone-missing{position:absolute;width:66px;aspect-ratio:2/3;object-fit:cover;border:2.5px solid var(--ink);border-radius:8px;background:#111;box-shadow:3px 3px 0 var(--ink)}
+.entry-zones-fan>:nth-child(1){transform:translate(-44px,6px) rotate(-11deg);z-index:1}
+.entry-zones-fan>:nth-child(2){transform:translate(0,-4px) rotate(0deg);z-index:3;width:72px}
+.entry-zones-fan>:nth-child(3){transform:translate(44px,6px) rotate(11deg);z-index:2}
 .entry-illustration i{display:block;position:absolute}
 .entry-film .object-disc{width:104px;height:104px;top:6px;right:12px;background:#F7D548;border:3px solid var(--ink);border-radius:50%}
 .entry-film .object-disc:before,.entry-film .object-disc:after{content:'';position:absolute;background:var(--paper);border:3px solid var(--ink);border-radius:50%;width:18px;height:18px;top:16px;left:20px}
@@ -1048,13 +1059,22 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
   #vEntry .clash:before{width:90px;height:90px;left:calc(50% - 45px);top:30px}
   #vEntry .clash-card{height:96px;top:44px;width:48%;border-width:2px;border-radius:10px;box-shadow:3px 4px 0 var(--ink)}
   #vEntry .clash-left{left:10%}#vEntry .clash-right{right:10%}#vEntry .clash-vs{font-size:16px;padding:6px}
-  .entry-choices{gap:12px;margin:16px 0}.entry-choice{min-height:260px;padding:12px;gap:12px;border-width:2px;border-radius:20px}
+  .entry-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.entry-choice{min-height:260px;padding:12px;gap:12px;border-width:2px;border-radius:20px}
   .entry-choice .entry-kind{font-size:11px;padding:3px 8px;border-width:1.5px}
   .entry-choice .entry-copy{padding:12px;border-width:1.5px;border-radius:14px}
   .entry-copy strong{font-size:22px;line-height:1.2}
   .entry-choice .entry-copy>span{font-size:13px;margin-top:8px;line-height:1.4}
   .entry-choice .entry-arrow{width:26px;height:26px;right:10px;top:11px;font-size:16px;border-width:1.5px}
   .entry-choice .entry-illustration{width:180px;max-width:none;min-height:106px;transform:scale(.7);transform-origin:center center}
+  #entryZones{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 114px;grid-template-rows:auto 1fr;align-items:end;gap:10px 10px;padding:12px}
+  #entryZones .entry-kind{grid-column:1;grid-row:1;justify-self:start}
+  #entryZones .entry-copy{grid-column:1;grid-row:2;padding:11px 12px}
+  #entryZones .entry-copy>span{margin-top:5px}
+  #entryZones .entry-zones-fan{grid-column:2;grid-row:1/3;width:114px;min-height:92px;align-self:end;transform:none;margin:24px 2px 2px 0}
+  #entryZones .entry-zones-fan img,#entryZones .entry-zones-fan .zone-missing{width:46px;border-width:2px;border-radius:6px;box-shadow:2px 2px 0 var(--ink)}
+  #entryZones .entry-zones-fan>:nth-child(1){transform:translate(-26px,3px) rotate(-10deg)}
+  #entryZones .entry-zones-fan>:nth-child(2){transform:translate(0,-4px) rotate(0deg);width:50px}
+  #entryZones .entry-zones-fan>:nth-child(3){transform:translate(26px,3px) rotate(10deg)}
   .entry-note{font-size:13px;margin-bottom:22px}
   #vHome .hero{padding:18px;border-left-width:9px;margin:16px 0 24px}
   #vHome .hero h1{font-size:30px}#vHome .hero p{font-size:15px}#vHome .hero .home-detail{font-size:13px}
@@ -1113,7 +1133,10 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 .top-nav button,.top-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;border:0;border-radius:999px;font:800 15px/1.25 system-ui;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
 .top-nav button[aria-pressed="true"],.top-nav a[aria-current="page"]{background:var(--ink);color:#fff}
 .top-nav a:hover,.top-nav button:not([aria-pressed="true"]):hover{background:rgba(17,17,17,.07)}
-.top-nav button.nav-has-new,.top-nav a.nav-buddy,.top-nav a.nav-recap{position:relative}
+.top-nav button.nav-has-new{position:relative}
+.sub-nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin:-6px 0 10px;padding:0 8px}
+.sub-nav button,.sub-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:700 14px/1.3 system-ui;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;cursor:pointer;white-space:nowrap}
+.sub-nav [aria-current="page"]{font-weight:900;text-decoration-thickness:3px}.sub-nav [hidden]{display:none}
 .nav-new{position:absolute;top:-8px;right:2px;padding:1px 6px;border:1.5px solid var(--ink);border-radius:999px;background:#E8553A;color:#fff;font-size:9px;font-weight:900;line-height:1.25;letter-spacing:.03em;pointer-events:none;box-shadow:1px 1px 0 var(--ink)}
 @media (max-width:700px){
   .entry-extras{gap:12px;margin:0 0 16px}
@@ -1124,8 +1147,9 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
   .entry-extra-copy{padding:10px 11px;border-width:1.5px;border-radius:13px}
   .entry-extra-copy strong{font-size:15px}
   .entry-extra-copy span{font-size:12px;margin-top:4px;line-height:1.38}
-  .top-nav{display:grid;grid-template-columns:repeat(2,minmax(0,.72fr)) repeat(3,minmax(0,1fr));width:100%;gap:3px;padding:3px}
-  .top-nav button,.top-nav a{padding:8px 2px;font-size:13px;min-width:0}
+  .top-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:3px;padding:3px}
+  .top-nav button,.top-nav a{padding:8px 2px;font-size:15px;min-width:0}
+  .sub-nav{justify-content:space-between}
 }
 #vArenaStats .as-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 #vArenaStats .as-top .entry-switch{margin:0}
@@ -1203,12 +1227,50 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 .next-flow-h{font-size:16px;font-weight:900;margin:0 0 10px;color:var(--ink)}
 .next-champ-bar{margin:0 0 12px;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#FFF6D6;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .next-champ-bar span{font-size:13px;font-weight:800;color:#111}
-.next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.next-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .next-card{display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:12px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .1s ease,background .1s ease}
 .next-card:hover{transform:translate(-1px,-1px);background:#fff9e0}
 .next-card b{font-size:14px;line-height:1.3}
 .next-card span{font-size:12px;color:var(--dim);line-height:1.4}
+.next-card-zone{background:#FFF6D6}
+.next-card-zone:hover{background:#ffefba}
 .next-card-recap{grid-column:1/-1}
+/* 系列專區 */
+.entry-zones{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;position:relative;width:100%;margin:0 0 20px;padding:16px;background:#111;color:#fff;border:3px solid var(--ink);border-radius:24px;text-align:left;cursor:pointer;font-family:inherit}
+.entry-zones .entry-extra-arrow{position:static;background:#F7D548}
+.entry-zones strong{display:block;font-size:24px;line-height:1.25;color:#F7D548}.entry-zones-t>span{display:block;margin-top:4px;font-size:14px;font-weight:600;line-height:1.45}
+.entry-zones .zone-wall{grid-column:1/-1}
+.zones-h{margin:12px 0 4px;font-size:32px;line-height:1.2}.zones-sub{margin:0 0 16px;font-size:16px;line-height:1.5}
+#zonesList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:28px}
+.zone-card{display:block;width:100%;padding:16px;background:#111;color:#fff;border:3px solid var(--ink);border-radius:24px;text-align:left;cursor:pointer;font-family:inherit}
+.zone-card strong{display:flex;justify-content:space-between;align-items:center;font-size:24px;line-height:1.3;color:#F7D548}.zone-card>span:not(.zone-wall){display:block;margin:4px 0 14px;font-size:15px;font-weight:600}
+#vZones .zone-wall{grid-template-columns:repeat(5,minmax(0,1fr))}
+.zone-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;max-width:860px;margin:10px auto;padding:6px;background:#111;border-radius:999px}
+.zone-bar[hidden]{display:none}
+.zone-bar button{min-height:44px;border:0;border-radius:999px;font:800 15px/1.2 system-ui;cursor:pointer;white-space:nowrap}
+.zone-home{padding:0 10px 0 12px;background:transparent;color:#fff}
+.zone-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex:1}
+.zone-tabs button{padding:0 6px;background:transparent;color:#fff}.zone-tabs button[aria-pressed="true"]{background:#F7D548;color:#111}
+.in-zone #bQuit,.in-zone #bPool,.in-zone #vTier>.bhead{display:none}
+#zoneLen{margin:0 0 10px}#zoneLen[hidden],#zoneResumeRow[hidden]{display:none}#zoneResumeRow{margin:0 0 10px}
+@media(max-width:700px){#zonesList{grid-template-columns:1fr;gap:12px}.zone-card,.entry-zones{border-width:2px;border-radius:20px;padding:14px}.entry-zones{margin-bottom:16px}}
+#vZone{max-width:860px;margin:auto;padding-bottom:28px}
+.zone-hero{background:#111;color:#fff;border:3px solid var(--ink);border-radius:24px;padding:18px;margin:16px 0}
+.zone-hero .x{color:#fff;background:transparent;border:2px solid #fff;border-radius:999px;min-height:44px;padding:6px 16px;font-size:14px;font-weight:800;cursor:pointer}
+.zone-hero h1{margin:16px 0 6px;font-size:clamp(30px,8vw,52px);line-height:1.15;color:#F7D548;word-break:keep-all}
+.zone-hero p{margin:0 0 16px;font-size:clamp(15px,4vw,19px);line-height:1.5;color:#fff}
+.zone-wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.zone-wall img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;background:#333}
+.zone-plays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.zone-play{display:flex;flex-direction:column;background:#F7D548;color:#111;border:3px solid var(--ink);border-radius:24px;padding:18px}
+.zone-tier{background:#A9CBE8}
+.zone-play h2{margin:0;font-size:26px;line-height:1.25}
+.zone-play p{margin:6px 0 16px;font-size:16px;line-height:1.5}
+.zone-btns{display:flex;gap:10px;margin-top:auto}
+.zone-btns .btn{flex:1;margin:0;min-height:52px;border:2px solid var(--ink);font-size:16px;font-weight:800}
+.zone-btns .btn:not(.go){background:#fff;color:#111}.zone-btns .btn.go{background:#111;color:#fff}
+@media(min-width:701px){.zone-wall{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(max-width:700px){.zone-plays{grid-template-columns:1fr;gap:12px}.zone-hero,.zone-play{border-width:2px;border-radius:20px;padding:14px}.zone-wall{gap:6px}}
 .next-card em{font-style:normal;font-size:12px;font-weight:900;color:#2F5BEA;margin-top:2px}
 .next-home-row{margin-top:12px;display:flex;justify-content:center}
 .next-home-row .btn{min-height:44px}
@@ -1258,11 +1320,143 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
   .as-hero{padding:15px 16px}
   .as-card{padding:14px}
 }
+/* 系列專區，保留主站的按鈕與操作尺寸 */
+[data-series="marvel"]{--night:#aa1027;--gold:#ffda45;--edge:#181524;--sheet:#fff5eb;--flare:#db1836}
+[data-series="harry-potter-16"]{--night:#112447;--gold:#ffdd92;--edge:#956729;--sheet:#fff5dc;--flare:#732338}
+body[data-series]{background:linear-gradient(var(--sheet),var(--paper) 75vh)}
+.zone-card[data-series],[data-series] .zone-hero,[data-series] .zone-bar{
+ background-color:var(--night);background-image:var(--art);background-position:center;background-size:cover;box-shadow:0 4px 0 var(--ink)}
+.zone-card[data-series],[data-series] .zone-hero{position:relative;isolation:isolate;padding:clamp(16px,3vw,26px)}
+.zone-card[data-series] strong,[data-series] .zone-hero h1{color:var(--gold);text-shadow:1px 2px 0 #101222}
+
+[data-series="marvel"] :is(.zone-hero h1,.zone-card strong),.zone-card[data-series="marvel"] strong{color:#fff;text-shadow:2px 3px #101222}
+.zone-card[data-series] strong span{border-radius:50%;font:900 22px/36px system-ui;text-align:center;width:36px;color:#111;background:var(--gold);text-shadow:none}
+.zone-card[data-series]::before{content:var(--edition);font:800 12px/1.5 var(--font);letter-spacing:.15em;color:var(--gold)}
+.zone-card[data-series]::before{display:block;margin-bottom:8px}
+[data-series] #zoneBack{background:#101222a6;border-width:1px;position:static}
+[data-series] .zone-wall img{box-shadow:0 0 0 1px #ffffff70,0 3px 6px #0006;border-radius:5px}
+[data-series] .zone-wall{margin-top:18px}
+[data-series] .zone-play{background:var(--sheet);box-shadow:0 4px var(--ink)}
+[data-series] .zone-tier{background:#fff}
+[data-series] .zone-play h2,[data-series] #tierBoardTitle,[data-series] #tierShareTitle{color:var(--night)}
+[data-series] .zone-play h2:before{content:"01";color:var(--gold);background:var(--night);display:inline-block;font:800 18px/34px var(--font);text-align:center;width:42px;margin-right:10px;border-radius:8px}
+[data-series] .zone-tier h2:before{content:"02"}
+[data-series] .zone-btns .btn.go,[data-series] #tierMake{background:#f7d548;color:#111}
+[data-series] .zone-bar{border:2px solid #111;margin-bottom:16px}
+[data-series] .zone-bar button:not([aria-pressed=true]){text-shadow:0 1px 3px #000}
+[data-series] #vBattle .vs{background:var(--flare);color:#fff;border-color:var(--edge);box-shadow:0 0 0 3px var(--gold)}
+[data-series="marvel"] #vBattle .vs{border-radius:10px;transform:skew(-8deg)}
+[data-series] #vBattle :is(#cardA,#cardB):not(.pick){background:var(--sheet);border-color:var(--edge);box-shadow:0 4px var(--night)}
+[data-series] #bRound{color:var(--night);font-weight:900}
+[data-series] #vTier .tier-row{background:var(--sheet);border-color:var(--night)}
+[data-series] .tier-label{padding-inline:2px}
+[data-series] .result-teaser{border-color:var(--night)}
+.zone-missing{aspect-ratio:2/3;display:grid;place-items:center;font-size:11px;overflow:hidden;background:#101222;color:white;border-radius:5px;text-align:center}
+@media(max-width:360px){[data-series] #zoneBack::after{font-size:10px;letter-spacing:.05em}.zone-home{padding:0 5px}.zone-tabs button{font-size:13px}}
+#fanEditor:not([hidden]){display:grid;gap:5px;margin:10px auto;max-width:460px;text-align:left;font-weight:800}
+#fanChoice{min-width:0;width:100%;font:600 16px var(--font);background:white;color:#111;border:2px solid;padding:10px;border-radius:10px}
+[data-series] #vZone{max-width:660px;margin:14px auto 40px;isolation:isolate;border:3px solid #111;border-radius:22px;overflow:hidden;background:var(--night);padding:0;box-shadow:0 5px #111}
+[data-series] #vZone .zone-hero{border:0;border-radius:0;box-shadow:none;margin:0;padding:16px 16px 0}
+[data-series] #vZone .zone-plays{display:block}
+[data-series] #vZone .zone-play{border:0;border-radius:0;box-shadow:none;background:transparent;color:white;padding:14px 16px 18px}
+[data-series] #vZone .zone-play h2,[data-series] #vZone .zone-play:not(.zone-tier)>p{display:none}
+[data-series] #vZone .zone-tier{display:flex;flex-direction:row;align-items:center;gap:12px;border-top:1px dashed #fff9}
+[data-series] #vZone #zoneTierSub{flex:1;margin:0;font-size:14px}
+[data-series] #vZone #zoneTierSub b{display:flex;align-items:center;gap:9px;font-size:18px}
+[data-series] #vZone #zoneTier{color:inherit;background:transparent;border:2px solid;padding:0 14px;min-height:44px;white-space:nowrap}
+[data-series] #zoneWall{display:flex;height:clamp(226px,64vw,350px);margin:10px 0 0;position:relative;justify-content:center}
+[data-series] #zoneWall img{width:100%;height:100%;object-fit:cover}
+[data-series] #zoneTitle{font-size:clamp(29px,7.8vw,44px);letter-spacing:0;line-height:1.2;margin:17px 0 6px}
+[data-series] #zoneLead{font-size:15px;margin:0 0 14px;text-wrap:balance}
+[data-series=marvel] #zoneWall{gap:0;background:#111;border:4px solid #111;overflow:hidden;transform:rotate(-2deg);margin:18px 0 12px;box-shadow:4px 5px #111}
+[data-series=marvel] #zoneWall img{position:absolute;border-radius:0;box-shadow:none;width:62%;left:-3%;clip-path:polygon(0 0,100% 0,72% 100%,0 100%)}
+[data-series=marvel] #zoneWall img+img{left:43%;clip-path:polygon(28% 0,100% 0,100% 100%,0 100%)}
+[data-series=marvel] #zoneWall:after{content:"VS";position:absolute;top:40%;padding:8px 15px;background:#ffde32;color:#111;font-weight:900;font-size:24px;transform:rotate(-10deg);border:3px solid;box-shadow:3px 3px}
+[data-series=marvel] #vZone .zone-plays{background:#17141c}
+[data-series=marvel] #vZone .zone-play:first-child{padding-top:19px}
+[data-series=marvel] #zoneStartRow button{border-radius:7px;box-shadow:2px 3px #ff3b34}
+[data-series=harry-potter-16] #vZone{border-color:#102245;background:var(--art) center/cover}
+[data-series=harry-potter-16] #vZone .zone-hero{background:none}
+[data-series=harry-potter-16] :is(#zoneTitle,#zoneLead){text-align:center}
+[data-series=harry-potter-16] #zoneWall img{border-radius:150px 150px 0 0;position:absolute;width:auto;aspect-ratio:2/3;border:3px solid #f6d794;box-shadow:0 0 0 4px #122347,0 0 0 5px #f6d794}
+[data-series=harry-potter-16] #zoneWall img:first-child,[data-series=harry-potter-16] #zoneWall img:nth-child(2){height:75%;bottom:4%;transform:translateX(-58%) rotate(-12deg)}
+[data-series=harry-potter-16] #zoneWall img:nth-child(2){transform:translateX(58%) rotate(12deg)}
+[data-series=harry-potter-16] #vZone .zone-plays{margin:0 10px 12px;position:relative;background:#fff1cd;border-radius:10px;color:#222;outline:1px solid #b48953;outline-offset:-6px}
+[data-series=harry-potter-16] #vZone .zone-play{color:#152547}
+[data-series=harry-potter-16] #vZone .zone-tier{border-top:2px dashed #b48953}
+[data-series=harry-potter-16] #zoneQuick{background:#fff;color:#152547;border-color:#956729}
+[data-series=harry-potter-16] #zoneFull{background:#812a37;color:white;border-color:#5c1925}
+.ticketRoute{display:none}
+[data-series=harry-potter-16] .ticketRoute{display:flex;justify-content:space-between;align-items:center;margin:3px 0 12px;font-weight:800;font-size:16px}
+.ticketRoute span{font-size:13px;border:1px solid;padding:4px 8px;border-radius:20px}
+@media(max-width:365px){[data-series] #vZone .zone-tier{gap:4px;padding-inline:12px}[data-series] #vZone #zoneTierSub b{font-size:15px}[data-series] #vZone #zoneTier{padding:0 8px;font-size:14px}[data-series] #zoneStartRow button{padding:6px;font-size:15px}}
+[data-series=marvel] #zoneWall.friend-duel{height:auto;transform:none;gap:6px}
+#zoneWall.friend-duel button{display:flex;flex-direction:column;flex:1;min-width:0;gap:6px;padding:5px;border:none;background:#fff;color:#111;font:800 15px/1.3 var(--font);cursor:pointer}
+[data-series=marvel] #zoneWall.friend-duel button img{position:static;clip-path:none;width:100%;height:auto}
+#zoneWall.friend-duel b{align-self:center;padding:3px;text-align:center}
+#zoneWall.friend-duel b:before{display:block;content:attr(data-year);font-size:12px;color:#aa1027;font-weight:800;margin-bottom:2px}
+#zoneWall.friend-duel button[aria-pressed=true]{background:#ffdc32}
+[data-series=marvel] #zoneWall.friend-duel:after{pointer-events:none;font-size:16px;padding:4px}
+[data-series] #vBattle .duel{max-width:510px;margin:auto;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;gap:10px}
+[data-series] #vBattle .duel .vs{position:absolute;z-index:3;top:42%;left:50%;translate:-50% -50%;pointer-events:none;width:41px;height:41px}
+[data-series=marvel] #vBattle .duel{background:var(--art) center/cover;padding:12px 9px;border:3px solid #111;border-radius:10px}
+[data-series=marvel] #vBattle :is(#cardA,#cardB){border-radius:3px;padding:4px 4px 10px}
+[data-series=marvel] #vBattle .poster.ready-slot{border-radius:0}
+[data-series=marvel] #vBattle .t:before{display:block;content:attr(data-year);font-size:13px;font-weight:800;color:#aa1027;margin-bottom:4px}
+[data-series=marvel] #vBattle .pick .t:before{color:inherit}
+[data-series=marvel] #vBattle .duel .vs{background:#ffdc32;color:#111;box-shadow:3px 3px #111;transform:rotate(-12deg)}
+[data-series=harry-potter-16] #vBattle :is(#cardA,#cardB){border-radius:140px 140px 12px 12px;padding:6px 6px 14px}
+[data-series=harry-potter-16] #vBattle .poster.ready-slot{border-radius:140px 140px 0 0}
+[data-series=harry-potter-16] #vBattle .t:before{display:block;content:attr(data-year);font-size:14px;color:#842b36;margin-bottom:5px}
+[data-series=harry-potter-16] #vBattle .pick .t:before{color:inherit}
+[data-series] #vBattle .ask{text-wrap:balance;margin:12px auto;font-size:18px}
+[data-series] #vBattle .undo{margin-top:18px}
+/* 裝飾不攔截點擊，只有專區會設定圖樣。 */
+.zone-card[data-series]::after,[data-series] #zoneBack::after,
+[data-series] :is(#tierBoardTitle,#tierFocusName,#tierShareTitle)::after,
+[data-series] .zone-tier b::after{
+  content:"";pointer-events:none;background:var(--relic) center/contain no-repeat;
+}
+.zone-card[data-series]::after,[data-series] #zoneBack::after{
+  position:absolute;right:16px;top:8px;width:min(42%,168px);height:58px;
+  filter:drop-shadow(0 2px 2px #07031e70);
+}
+.zone-card[data-series]::after{top:5px;height:40px;right:18px;width:min(39%,135px)}
+.zone-card[data-series]::before{margin-bottom:16px}
+[data-series] #zoneBack::after{top:8px;height:60px;right:14px}
+[data-series] .zone-tier b::after{width:44px;height:27px;background-image:var(--pointer-art)}
+[data-series=marvel] .zone-tier b::after{width:25px}
+[data-series] :is(#tierBoardTitle,#tierFocusName,#tierShareTitle){position:relative;padding-right:75px}
+[data-series] :is(#tierBoardTitle,#tierFocusName,#tierShareTitle)::after{
+  position:absolute;right:0;top:50%;transform:translateY(-50%);height:43px;width:72px;background-image:var(--pointer-art)
+}
+[data-series] :is(#tierBoardTitle,#tierShareTitle)::after{width:clamp(78px,24vw,134px);background-image:var(--relic)}
+[data-series] :is(#tierBoardTitle,#tierShareTitle){padding-right:clamp(80px,25vw,140px)}
+[data-series] #tierFocusName{padding-right:54px;min-height:30px}
+[data-series] #tierFocusName::after{height:32px;width:48px}
+[data-series] #vTier .tier-focus{top:74px}
+[data-series] #vTier .tier-film[aria-pressed=true]{outline-color:var(--night);background:var(--sheet)}
+[data-series] #vTier .tier-film[aria-pressed=true]::after{
+  content:"";width:33px;height:33px;top:4px;right:4px;box-shadow:0 1px 4px #0008;
+  background:var(--sheet) var(--pointer-art) center/95% auto no-repeat;border:2px solid var(--night)
+}
+#seriesProgress{display:none}
+[data-series] #vBattle .bhead{padding:6px 10px 6px 16px;margin:12px auto;max-width:510px;justify-content:space-between;gap:6px;flex-wrap:nowrap;background:#151223;border:2px solid #111}
+[data-series=harry-potter-16] #vBattle .bhead{background:#102445;border-color:#a78549}
+[data-series] #vBattle #bRound{color:#fff;white-space:nowrap;font-size:15px}
+[data-series] #seriesProgress{display:block;min-width:0;width:62%;height:auto;max-width:238px}
+@media(max-width:365px){
+  [data-series] #vBattle #bRound{font-size:13px}
+  [data-series] #vTier #tierBoardTitle,[data-series] #vTierShare #tierShareTitle{padding-right:62px}
+  [data-series] #vTier #tierBoardTitle::after,[data-series] #vTierShare #tierShareTitle::after{width:60px}
+  [data-series] #vZone #zoneTierSub b{gap:4px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="mast"><div class="brand" id="brand">影視追劇研究所</div></header>
+  <nav class="zone-bar" id="zoneBar" aria-label="專區內切換玩法" hidden><button type="button" class="zone-home" id="zoneBarHome"></button><div class="zone-tabs"><button type="button" id="zoneTabPk" aria-pressed="false">PK 淘汰賽</button><button type="button" id="zoneTabTier" aria-pressed="false">分級排行</button></div></nav>
   <section class="transfer-banner" id="transferBanner" aria-live="polite" hidden>
     <span class="tb-tag">紀錄搬家</span>
     <h3 id="transferBannerTitle">偵測到你帶過來的紀錄</h3>
@@ -1276,16 +1470,16 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     <div class="entry-choices">
       <button type="button" class="entry-choice" id="entryMovie"><span class="entry-kind">大銀幕</span><span class="entry-illustration entry-film" aria-hidden="true"><i class="object-disc"></i><i class="object-body"></i></span><span class="entry-copy"><strong>你是電影派</strong><span id="movieCount"></span></span><span class="entry-arrow" aria-hidden="true">→</span></button>
       <button type="button" class="entry-choice" id="entrySeries"><span class="entry-kind">追劇時光</span><span class="entry-illustration entry-series" aria-hidden="true"><i class="object-screen"></i><i class="object-stand"></i></span><span class="entry-copy"><strong>你是影集派</strong><span id="seriesCount"></span></span><span class="entry-arrow" aria-hidden="true">→</span></button>
+      <button type="button" class="entry-choice" id="entryZones" data-nav="zones" data-track="zones_entry"><span class="entry-kind">經典系列<em class="entry-kind-new">NEW</em></span><span class="entry-illustration entry-zones-fan" id="entryZonesWall" aria-hidden="true"></span><span class="entry-copy"><strong>系列專區</strong><span id="entryZonesSub"></span></span><span class="entry-arrow" aria-hidden="true">→</span></button>
     </div>
-    <p class="entry-note">進入後可以隨時切換另一邊。</p>
     <div class="entry-extras" aria-label="戰報與好友互動">
       <button type="button" class="entry-extra entry-extra-stats" id="entryArenaStatsBox">
-        <span class="entry-extra-tag">NEW · LIVE 即時戰報</span>
+        <span class="entry-extra-tag">LIVE 即時戰報</span>
         <span class="entry-extra-arrow" aria-hidden="true">→</span>
         <span class="entry-extra-copy"><strong>即時戰報中心</strong><span>看擂台最強榜、各類冠軍與分級神作</span></span>
       </button>
       <a class="entry-extra entry-extra-buddy" href="buddy/" data-track="buddy_entry">
-        <span class="entry-extra-tag">NEW · 多人互動 · 好友必玩</span>
+        <span class="entry-extra-tag">多人互動 · 好友必玩</span>
         <span class="entry-extra-arrow" aria-hidden="true">→</span>
         <span class="entry-extra-copy"><strong>好友影視測驗</strong><span>出題讓朋友猜年度之最，看誰最懂你的喜好！</span></span>
       </a>
@@ -1316,12 +1510,15 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
     </section>
   </section>
   <section class="view" id="vHome">
-    <nav class="top-nav" aria-label="主分頁導覽">
+    <nav class="top-nav" aria-label="選擇要玩的內容">
       <button type="button" id="switchMovie" aria-pressed="false">電影</button>
       <button type="button" id="switchSeries" aria-pressed="false">影集</button>
-      <button type="button" class="nav-has-new" id="homeArenaStatsBtn" aria-pressed="false">即時戰報<span class="nav-new">NEW</span></button>
-      <a class="nav-buddy" href="buddy/" data-track="buddy_nav">好友測驗<span class="nav-new">NEW</span></a>
-      <a class="nav-recap" href="https://year.binge-lab.com/?src=pk" target="_blank" rel="noopener">追劇年報<span class="nav-new">NEW</span></a>
+      <button type="button" class="nav-has-new" data-nav="zones" aria-pressed="false">系列專區<span class="nav-new">NEW</span></button>
+    </nav>
+    <nav class="sub-nav" aria-label="戰報與其他玩法">
+      <button type="button" id="homeArenaStatsBtn">即時戰報</button>
+      <a href="buddy/" data-track="buddy_nav">好友測驗</a>
+      <a href="https://year.binge-lab.com/?src=pk" target="_blank" rel="noopener">追劇年報 ↗</a>
     </nav>
     <div class="hero"><div>
     <h1 id="evName">2026 影視 PK 賽</h1>
@@ -1369,6 +1566,31 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 
   <!-- ===== 3. 對戰（2. 開打前說明＝畫面上的一行字） ===== -->
   <!-- ===== 2.5 開打前：先看這一場的完整賽程 ===== -->
+  <!-- 特別場專區（?go=場次，片單資料有 zone 才會開）：同一批電影，先選 PK 或分級 -->
+  <section class="view" id="vZones" aria-labelledby="zonesTitle">
+    <nav class="top-nav" aria-label="選擇要玩的內容">
+      <button type="button" data-nav="film" aria-pressed="false">電影</button>
+      <button type="button" data-nav="series" aria-pressed="false">影集</button>
+      <button type="button" data-nav="zones" aria-pressed="true">系列專區</button>
+    </nav>
+    <nav class="sub-nav" aria-label="戰報與其他玩法">
+      <button type="button" data-nav="stats">即時戰報</button>
+      <a href="buddy/" data-track="buddy_nav">好友測驗</a>
+      <a href="https://year.binge-lab.com/?src=pk" target="_blank" rel="noopener">追劇年報 ↗</a>
+    </nav>
+    <h1 class="zones-h" id="zonesTitle">系列專區</h1>
+    <p class="zones-sub">選一個系列，PK 和分級都在裡面玩</p>
+    <div id="zonesList"></div>
+  </section>
+
+  <section class="view" id="vZone" aria-labelledby="zoneTitle">
+    <div class="zone-hero"><button type="button" class="x" id="zoneBack">← 系列專區</button><h1 id="zoneTitle"></h1><p id="zoneLead"></p><div class="zone-wall" id="zoneWall" aria-hidden="true"></div></div>
+    <div class="zone-plays">
+      <div class="zone-play"><h2>PK 淘汰賽</h2><p>兩部選一部，選到剩下冠軍</p><div class="ticketRoute">9¾ 月台　→　霍格華茲<span>雙人票</span></div><div class="zone-btns" id="zoneResumeRow" hidden><button type="button" class="btn go" id="zoneResume">繼續剛才的 PK →</button></div><div class="zone-btns" id="zoneStartRow"><button type="button" class="btn" id="zoneQuick">快速 16 強</button><button type="button" class="btn go" id="zoneFull">完整 32 強</button></div></div>
+      <div class="zone-play zone-tier"><h2>分級排行</h2><p id="zoneTierSub"></p><div class="zone-btns"><button type="button" class="btn go" id="zoneTier">開始排 →</button></div></div>
+    </div>
+  </section>
+
   <section class="view" id="vPreview">
     <div class="bhead"><button class="x" id="pBack">← 換一場</button><span class="pn" id="pPool"></span></div>
     <h2 class="section-title">這一場的賽程</h2>
@@ -1410,7 +1632,7 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
   <section class="view" id="vTierShare" aria-labelledby="tierShareTitle">
     <div class="bhead"><button class="x" id="tierShareBack">← 繼續編排</button></div><h2 id="tierShareTitle">分享我的分級排行</h2>
     <label for="tierTitle">分享圖標題</label><input class="tier-input" id="tierTitle" maxlength="44">
-    <div class="tier-tools"><button class="btn go" id="tierNativeShare" disabled>分享圖片</button><button class="btn" id="tierDownload" disabled>下載圖片</button></div>
+    <div class="tier-tools"><button class="btn go" id="tierNativeShare" disabled>分享圖片</button><button class="btn" id="tierDownload" disabled>下載圖片</button><button class="btn" id="tierCopy" hidden>複製文字</button></div>
     <p class="sm" id="tierShareStatus" role="status"></p><div id="tierCommunity" role="status" hidden></div>
     <div class="result-hub-wrap" id="tierHubWrap" hidden><button type="button" class="btn result-hub-btn" id="tierHubBtn">📊 看大家的分級排行戰報 →</button></div>
     <img class="tier-share-img" id="tierShareImage" alt="我的五級分級排行分享圖" hidden>
@@ -1439,7 +1661,9 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <button class="x" id="bQuit" aria-label="離開這場">✕ 離開</button>
       <span class="pn" id="bPool"></span>
       <span class="rd" id="bRound"></span>
+      <canvas id="seriesProgress" width="600" height="120" role="img"></canvas>
     </div>
+    <div class="seg row2" id="zoneLen" role="group" aria-label="賽制長度" hidden><button type="button" id="zoneLen16">快速 16 強</button><button type="button" id="zoneLen32">完整 32 強</button></div>
     <div class="mini" id="bMini" aria-hidden="true" hidden></div>
     <p class="ask" id="bAsk" hidden>兩部選一部：你比較喜歡哪一部？</p>
     <div class="duel">
@@ -1481,11 +1705,11 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
       <figure class="share-slide" data-share="a"><img id="galleryA" alt="我的年度冠軍" draggable="false"><figcaption id="galleryACap">年度冠軍</figcaption></figure>
       <figure class="share-slide" data-share="b"><img id="galleryB" alt="年度冠軍海報版" draggable="false"><figcaption>海報珍藏</figcaption></figure>
       <figure class="share-slide" data-share="c"><img id="galleryC" alt="年度四強海報" draggable="false"><figcaption>四強海報</figcaption></figure>
-      <figure class="share-slide" data-share="d"><img id="galleryD" alt="年度冠軍與決選作品" draggable="false"><figcaption>決選名單</figcaption></figure>
+      <figure class="share-slide" data-share="d"><img id="galleryD" alt="年度冠軍與決選作品" draggable="false"><figcaption id="galleryDCap">決選名單</figcaption></figure>
       <figure class="share-slide" data-share="e" hidden><img id="galleryE" alt="有多少人的冠軍和你一樣" draggable="false"><figcaption>同冠軍比例</figcaption></figure>
     </div></div>
     <div class="share-dots" id="shareDots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
-    <p id="styleHint" class="sm dim visually-hidden" aria-live="polite">1 / 4 · 年度冠軍</p>
+    <div id="fanEditor" hidden></div><p id="styleHint" class="sm dim visually-hidden" aria-live="polite">1 / 4 · 年度冠軍</p>
     <!-- 樣式 B 專用：海報上下微調（每按一次移海報高度 5%，到底就停；不是動畫，沒有動態效果） -->
     <div class="row2" id="posAdj" hidden>
       <p class="pos-adj-note">這張的海報位置可以上下微調</p>
@@ -1589,12 +1813,15 @@ footer{margin-top:32px;border-top:2px solid var(--ink);font-size:12px;line-heigh
 
   <!-- ===== 7.5 2026 PK 即時戰報中心 ===== -->
   <section class="view" id="vArenaStats" aria-labelledby="asTitle" data-cat="film">
-    <nav class="top-nav" aria-label="主分頁導覽">
+    <nav class="top-nav" aria-label="選擇要玩的內容">
       <button type="button" id="asNavMovie" aria-pressed="false">電影</button>
       <button type="button" id="asNavSeries" aria-pressed="false">影集</button>
-      <button type="button" class="nav-has-new" id="asNavStats" aria-pressed="true">即時戰報<span class="nav-new">NEW</span></button>
-      <a class="nav-buddy" href="buddy/" data-track="buddy_nav">好友測驗<span class="nav-new">NEW</span></a>
-      <a class="nav-recap" href="https://year.binge-lab.com/?src=pk" target="_blank" rel="noopener">追劇年報<span class="nav-new">NEW</span></a>
+      <button type="button" class="nav-has-new" data-nav="zones" aria-pressed="false">系列專區<span class="nav-new">NEW</span></button>
+    </nav>
+    <nav class="sub-nav" aria-label="戰報與其他玩法">
+      <button type="button" id="asNavStats" aria-current="page">即時戰報</button>
+      <a href="buddy/" data-track="buddy_nav">好友測驗</a>
+      <a href="https://year.binge-lab.com/?src=pk" target="_blank" rel="noopener">追劇年報 ↗</a>
     </nav>
     <div class="as-top">
       <button type="button" class="x" id="asBack">← 回首頁</button>
@@ -3060,7 +3287,8 @@ if (typeof module !== 'undefined') module.exports = PKTags;
     'series-anime-16': ['#F7D548','#2F5BEA','#F4A6C8','#111111'],
     'series-disney-16': ['#14224F','#5CB8E6','#F7D548','#FFFFFF'],
     'series-hbo-8': ['#181412','#F7D548','#5CB8E6','#FFFFFF'],
-    'harry-potter-16': ['#14224F','#F7D548','#8E1F2F','#FFFFFF']
+    'harry-potter-16': ['#112447','#FFDD92','#EBC48D','#FFFFFF'],
+    'marvel': ['#AC1129','#FFDA45','#FFAD95','#FFFFFF']
   };
   const themes = Object.fromEntries(Object.entries(colors).map(([id,c]) => [id, {primary:c[0],accent:c[1],secondary:c[2],text:c[3]}]));
   function luminance(hex) {
@@ -3157,7 +3385,9 @@ var PKTier = (function () {
   function matches(state,id,filter,term) {
     var e=state.entries[id], f=filter||{};
     if(f.quarter&&quarter(e)!==f.quarter)return false;
-    if(state.pool.big&&window.PKBig){
+    if(state.pool.zone&&state.pool.zone.groups){
+      if(f.region&&f.region!=='all'&&e.group!==f.region)return false;
+    } else if(state.pool.big&&window.PKBig){
       // 大池：地區、類型都看 data/tags.js 的標籤
       var t=PKBig.tags(e);
       if(f.region&&f.region!=='all'&&t.region!==f.region)return false;
@@ -3400,6 +3630,7 @@ var PKPreferences = (function () {
     if (activePool && id !== 'vHome') PKVisual.apply(document.documentElement, activePool.id);
     document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('on', v.id === id); });
     if (id !== 'vAbout') lastView = id;
+    zoneBar(id);
     window.scrollTo(0, 0);
     if (id === 'vChamp') requestAnimationFrame(alignShareCarousel);
   }
@@ -3560,12 +3791,21 @@ var PKPreferences = (function () {
   }
 
   /* ---------- 頁尾（每個畫面都有） ---------- */
-  function renderFooter() {
+  var footerZoneId = null;
+  function renderFooter(activeZone) {
+    var nextId = activeZone ? activeZone.id : '';
     var f = $('foot');
+    if (f.childNodes.length && footerZoneId === nextId) return;
+    footerZoneId = nextId;
     f.textContent = '';
     f.appendChild(el('p', '', '海報來源：TMDB、作品官方。本產品使用 TMDB API，但未經 TMDB 背書或認證。'));
-    f.appendChild(el('p', '', '資料截止日 ' + D.data_cutoff));
-    f.appendChild(el('p', '', D.scope_text + ' 結果只代表你自己的選擇，不是任何排名。'));
+    if (activeZone) {
+      f.appendChild(el('p', '', '片單整理日 ' + (activeZone.data_cutoff || D.data_cutoff)));
+      f.appendChild(el('p', '', (activeZone.description ? activeZone.description + ' ' : '') + '結果只代表你自己的選擇，不是任何排名。'));
+    } else {
+      f.appendChild(el('p', '', '資料截止日 ' + D.data_cutoff));
+      f.appendChild(el('p', '', D.scope_text + ' 結果只代表你自己的選擇，不是任何排名。'));
+    }
     var p = el('p', '');
     var b = el('button', 'link', '資料來源、授權與隱私說明');
     b.addEventListener('click', function () { renderAbout(); show('vAbout'); });
@@ -3692,6 +3932,7 @@ var PKPreferences = (function () {
   }
   function openStatsHub(tab, category) {
     if (game) return;
+    zonePool = null;
     if (!statsHubRouteFromHash()) statsHubReturnHash = window.location.hash || '';
     var t = ['arena', 'knockout', 'tier'].indexOf(tab) >= 0 ? tab : 'arena';
     var c = category === 'series' ? 'series' : category === 'film' ? 'film' : statsHubLastCat;
@@ -3715,12 +3956,23 @@ var PKPreferences = (function () {
       return;
     }
     currentCategory = categoryFromHash();
+    if (window.location.hash === '#zones') { renderZones(); show('vZones'); return; }
     ['film', 'series'].forEach(function (category) {
       var movie = category === 'film';
       $(movie ? 'movieCount' : 'seriesCount').textContent = '進入' + (movie ? '電影' : '影集') + ' PK 賽';
       $(movie ? 'switchMovie' : 'switchSeries').setAttribute('aria-pressed', String(currentCategory === category));
     });
     renderHome();
+    var zList = zonePools();
+    var zFan = [];
+    if (zList.length === 2) {
+      var c0 = zoneCovers(zList[0]), c1 = zoneCovers(zList[1]);
+      zFan = [c0[0], c1[0], c0[1] || c1[1]].filter(Boolean);
+    } else {
+      zFan = zList.slice(0, 3).map(function (p) { return zoneCovers(p)[0]; }).filter(Boolean);
+    }
+    fillWall($('entryZonesWall'), zFan);
+    $('entryZonesSub').textContent = zList.map(function (p) { return p.zone.short + ' ' + zoneFilms(p).length + ' 部'; }).join('・');
     show(currentCategory ? 'vHome' : 'vEntry');
   }
   /** 從朋友的分享連結進來（?go=場次）：直接開打該場（跳過賽程預覽）；大池開該版首頁。看不懂的值就照常進首頁。 */
@@ -3728,21 +3980,371 @@ var PKPreferences = (function () {
     if (game || PK_LOCAL_PREVIEW || window.location.hash) return;
     var params = new URLSearchParams(window.location.search), id = params.get('go');
     if (!id) return;
-    if (id === 'harry-potter-8') id = 'harry-potter-16';   // 8 部版的舊連結
+    var forceQuick8 = (id === 'harry-potter-8');
+    if (forceQuick8) id = 'harry-potter-16';   // 8 部版的舊連結直接進經典 8 強
     var big = { 'film-all': 'film', 'series-all': 'series' }[id];
     var pool = D.pools.find(function (p) { return p.id === id && (p.visible !== false || p.special); });   // special＝只從連結進來的特別場
-    var play = params.get('play');
+    var play = params.get('play'),duel=params.get('duel');
     if (!big && !pool) return;
-    params.delete('go'); params.delete('play');   // 用過就拿掉，回首頁或重新整理不會一直跳回這一場
+    params.delete('go'); params.delete('play');params.delete('duel');   // 用過就拿掉，回首頁或重新整理不會一直跳回這一場
     var rest = params.toString();
-    history.replaceState(history.state, '', window.location.pathname + (rest ? '?' + rest : '') + ((big || pool.category) === 'series' ? '#series' : '#movie'));
+    history.replaceState(history.state, '', window.location.pathname + (rest ? '?' + rest : '') + (pool && pool.zone ? '#zones' : (big || pool.category) === 'series' ? '#series' : '#movie'));
     routeEntry();
     if (!pool) return;
+    if (pool.zone) {   // 宣傳連結直接進遊戲；上面的切換列讓人不用退出就能換玩法
+      zoneVisit(pool);
+      if(pool.id==='marvel'&&duel&&openFriendDuel(pool,duel,play))return;
+      if (play === 'zone') { openZone(pool); return; }
+      zonePool = pool; PKVisual.apply(document.documentElement, pool.id);
+      if (play === 'tier') openTier(pool.category, pool);
+      else zoneStart(pool.size === 32 ? play !== '32' : (forceQuick8 || play === '8'));
+      return;
+    }
     if (pool.special && play === 'tier') { openTier(pool.category, pool); return; }
     preview(pool, defaultMode(pool));
     if (PKPreferences.enabled(D)) PKPreferences.mark(D, {}, 'visit', pool, 'category');
     if (preSel) start(preSel.pool, preSel.mode, preGame);
   }
+  /* ---------- 系列專區：同一批作品的 PK 與分級放在一起 ----------
+     zonePool＝目前在哪個專區；zoneRun＝切去另一種玩法時，暫存這邊玩到哪（只在這一頁的記憶體裡）。 */
+  // 同一幅原創底紋供專區與匯出的 PNG 共用
+  const editions = {
+    marvel: {mark:'HEROES / 01',pk:'英雄對決',tier:'我的漫威電影分級',ask:'換你選，哪部漫威電影能一路打到最後？'},
+    'harry-potter-16': {mark:'MAGIC / 02',pk:'魔法對決',tier:'我的哈利波特分級',ask:'如果只能重返魔法世界一次，你會選哪一部？'}
+  };
+  function seriesArt(pool) {
+    const ed=editions[pool.id];
+    if(ed.art)return ed.art;
+    const cv=document.createElement('canvas');cv.width=1500;cv.height=900;
+    const c=cv.getContext('2d'),comic=pool.id==='marvel';
+    c.fillStyle=comic?'#c9142d':'#102445';c.fillRect(0,0,1500,900);
+    c.translate(1190,360);
+    if(comic){
+      for(let i=0;i<42;i++){
+        c.rotate(Math.PI/21);c.fillStyle=i%3?'#ff5039':'#501128';
+        c.beginPath();c.moveTo(36+i%5*30,0);c.lineTo(1500,-60);c.lineTo(1500,75);c.fill();
+      }
+      c.fillStyle='#22081466';
+      for(let x=-1200;x<320;x+=14)for(let y=-360;y<550;y+=14){
+        c.beginPath();c.arc(x,y,2+Math.abs(x)/390,0,7);c.fill();
+      }
+    }else{
+      c.strokeStyle='#efc579aa';c.lineWidth=2;
+      for(const r of [98,190,202,295,309,410]){c.beginPath();c.arc(0,0,r,0,7);c.stroke()}
+      for(let i=0;i<72;i++){
+        c.rotate(Math.PI/36);c.beginPath();c.moveTo(0,295);c.lineTo(0,i%6?281:245);c.stroke();
+        if(i%9===0){c.beginPath();c.moveTo(-24,24);c.lineTo(0,i%18?170:270);c.lineTo(24,24);c.stroke()}
+      }
+      c.fillStyle='#ffde9c';
+      for(let i=0;i<245;i++){
+        const x=(i*773%1500)-1200,y=(i*i*53%901)-360,r=i%13?2:10;
+        c.beginPath();c.moveTo(x-r,y);c.quadraticCurveTo(x,y,x,y-r*1.6);c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r*1.6);c.quadraticCurveTo(x,y,x-r,y);c.fill();
+      }
+    }
+    c.resetTransform();const fade=c.createLinearGradient(0,0,1500,0);
+    fade.addColorStop(0,comic?'#240c19f5':'#071329ee');fade.addColorStop(.65,comic?'#670b21af':'#11244777');fade.addColorStop(1,'#0001');
+    c.fillStyle=fade;c.fillRect(0,0,1500,900);
+    ed.art=cv; ed.url='url('+cv.toDataURL('image/jpeg',0.86)+')';return cv;
+  }
+  // 專區圖飾以同一組向量路徑畫在按鈕、賽程與分享圖，匯出不另抓外部素材。
+  function drawRelic(c,kind,x,y,width,lit=6){
+    c.save();
+    const unit=kind==='stones'?360:kind==='wand'?180:kind==='snitch'?300:100;
+    c.translate(x,y);c.scale(width/unit,width/unit);
+    c.lineJoin='round';c.lineCap='round';
+    function path(d,fill,stroke,w=1){
+      const p=new Path2D(d);
+      if(fill){c.fillStyle=fill;c.fill(p)}
+      if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke(p)}
+    }
+    function disc(x,y,r,fill,stroke,w=1){
+      c.beginPath();c.arc(x,y,r,0,Math.PI*2);
+      if(fill){c.fillStyle=fill;c.fill()}
+      if(stroke){c.lineWidth=w;c.strokeStyle=stroke;c.stroke()}
+    }
+    function shades(g,...stops){stops.forEach((v,i)=>g.addColorStop(i/(stops.length-1),v));return g}
+    function sparkle(x,y,r,color='#fff8d4'){
+      c.save();c.translate(x,y);c.scale(r,r);
+      path('M0 -1 Q.08 -.09 .75 0 Q.09 .1 0 1 Q-.09 .09 -.75 0 Q-.08 -.09 0 -1',color);
+      c.restore();
+    }
+    const brass=shades(c.createLinearGradient(0,-30,0,32),'#fff8bf','#f8b847','#88431a','#ffe190');
+    if(kind==='stones'){
+      const stones=['#b862ff','#269bff','#ff334d','#ff8d21','#32ef94','#ffe02a'];
+      path('M-154 0H154',null,'#190e21',14);
+      path('M-154 0H154',null,brass,6);
+      stones.forEach((color,i)=>{
+        c.save();c.translate(58*(i-2.5),0);
+        const active=i<lit;
+        if(active)disc(0,0,39,shades(c.createRadialGradient(0,0,8,0,0,39),color,color+'75',color+'00'));
+        const cut='M-11 -26L11 -26 21 -12 21 10 10 26 -10 26 -21 10 -21 -12Z';
+        path(cut,'#140e21','#160c1a',12);path(cut,'#140e21',active?brass:'#9b8492',7);
+        c.scale(.87,.88);
+        path(cut,active?color:'#4a4656','#160c1a',3);
+        path('M-11 -26L11 -26 8 -14 -9 -12 -21 -12Z','#fff9');
+        path('M-21 -12L-9 -12 -12 7 -21 10Z','#fff4');
+        path('M-21 10L-12 7 -10 26 0 14 10 26 21 10 10 7 8 -14 11 -26 21 -12 21 10 10 26 -10 26Z','#14033380');
+        path('M-9 -12L8 -14 11 7 0 14 -12 7Z',active?'#fff2':'#2e2b39',active?'#fff7':'#858093',1.4);
+        path('M-10 26L0 14 10 26Z','#ffe9c471');
+        if(active){sparkle(-8,-12,10,'white');disc(6,8,2.8,'#fff9')}
+        c.restore();
+      });
+    }else if(kind==='snitch'){
+      for(const dir of [-1,1]){
+        c.save();c.scale(dir,1);
+        const silver=shades(c.createLinearGradient(25,-16,115,12),'#7897bb','#fff6d4','#b4d9ef','#f7ffff');
+        path('M23 6 Q49 -30 93 -31 Q127 -32 146 -48 Q139 -22 109 -12 L126 -14 Q113 2 83 3 L95 6 Q78 17 46 14 L24 20Z',silver,'#152541',4);
+        path('M25 10 Q60 -18 95 -20 Q130 -25 144 -45 M35 8 Q79 -9 108 -12 M42 11 L82 3 M53 4 L72 -15 M80 -5 L96 -18',null,'#536589',2.5);
+        path('M25 3 Q48 -27 95 -30 Q126 -31 144 -46',null,'#fff9cf',3.5);
+        c.restore();
+      }
+      disc(0,10,35,shades(c.createRadialGradient(-12,-6,2,0,10,39),'#ffffca','#ffd45b','#e08c21','#743816','#f8c646'),'#241731',4);
+      disc(0,10,32,null,'#fff3a5',2);
+      for(const dir of [-1,1]){
+        c.save();c.scale(dir,1);
+        path('M5 -21 Q-1 -1 22 4 Q34 10 29 24 M4 41 Q6 25 20 18 L32 15',null,'#8e4811',5);
+        path('M6 -22 Q1 -2 23 2 Q35 10 30 21 M6 40 Q9 26 22 19 L31 17',null,'#ffe990',2.6);
+        c.restore();
+      }
+      disc(0,11,9,brass,'#8d4b15',2);sparkle(-15,-9,13,'white');
+      sparkle(99,24,9);sparkle(-78,-41,7);sparkle(54,30,4);
+    }else if(kind==='wand'){
+      path('M-79 38 L-26 17 -22 18 52 -18 54 -14 -16 26 -19 32 -70 51Z','#4a2130','#241831',5);
+      path('M-76 40L-26 21 -21 22 52 -17',null,'#da9964',3);
+      for(let i=0;i<5;i++){c.save();c.translate(-76+i*13,40-i*5);path('M0 -3L6 10',null,brass,6);c.restore()}
+      disc(54,-16,33,shades(c.createRadialGradient(54,-16,2,54,-16,33),'#fff','#ffd34ca6','#ffcc4e00'));
+      sparkle(54,-16,29,'#d78a19');sparkle(54,-16,19,'#fffad2');
+      for(const p of [[17,-31,10],[80,9,9],[32,14,6],[-12,-12,5]])sparkle(...p,'#c08110');
+    }else if(kind==='core'){
+      disc(0,0,47,'#182137','#100e20',4);disc(0,0,41,'#3266a6','#d1faff',3);
+      for(let i=0;i<12;i++){
+        c.rotate(Math.PI/6);path('M-6 -37L6 -37 4 -26 -4 -26Z','#9ffcff');
+      }
+      disc(0,0,23,shades(c.createRadialGradient(0,0,5,0,0,22),'white','#6ff0ff','#327ace'),'#09152f',3);
+    }
+    c.restore();
+  }
+  const relicImages=new Map();
+  function relicImage(kind){
+    if(!relicImages.has(kind)){
+      const cv=document.createElement('canvas');
+      cv.width=({stones:360,snitch:300,wand:180,core:100})[kind]*3;cv.height=336;
+      drawRelic(cv.getContext('2d'),kind,cv.width/2,cv.height/2,cv.width);
+      relicImages.set(kind,'url('+cv.toDataURL()+')');
+    }
+    return relicImages.get(kind);
+  }
+
+  function drawSeriesProgress(g){
+    const cv=$('seriesProgress'),c=cv.getContext('2d');
+    const done=g.picksCount(),total=g.totalMatches,ratio=done/total;
+    cv.setAttribute('aria-label','已完成 '+done+'／'+total+' 場');
+    c.clearRect(0,0,cv.width,cv.height);
+    if(g.pool.id==='marvel'){
+      // 第一場點亮第一顆，之後按已完成場數累進。最後一顆在冠軍圖亮起。
+      const lit=done?1+Math.floor(ratio*5):0;
+      drawRelic(c,'stones',300,60,504,lit);
+    }else{
+      const x=110+380*ratio;
+      c.save();c.lineWidth=5;c.strokeStyle='#f7d080';c.setLineDash([10,11]);
+      c.beginPath();c.moveTo(30,64);c.lineTo(566,64);c.stroke();
+      c.setLineDash([]);c.beginPath();c.moveTo(30,64);c.lineTo(x,64);c.stroke();
+      c.fillStyle='#ffe397';c.beginPath();c.moveTo(566,37);c.lineTo(578,64);c.lineTo(566,91);c.lineTo(554,64);c.fill();
+      c.restore();drawRelic(c,'snitch',x,57,218);
+    }
+  }
+
+  function seriesSkin(node,pool){
+    const ed=pool&&editions[pool.id];
+    if(!ed){delete node.dataset.series;node.style.removeProperty('--art');node.style.removeProperty('--edition');node.style.removeProperty('--relic');node.style.removeProperty('--pointer-art');return;}
+    seriesArt(pool);node.dataset.series=pool.id;
+    const comic=pool.id==='marvel';
+    node.style.setProperty('--relic',relicImage(comic?'stones':'snitch'));
+    node.style.setProperty('--pointer-art',relicImage(comic?'core':'wand'));
+    node.style.setProperty('--art',ed.url);node.style.setProperty('--edition',JSON.stringify(ed.mark));
+  }
+  var zonePool = null, zoneRun = null;
+  var zoneSeen = {};
+  /** 進站紀錄：同一個專區每次開網頁只記一次，切換 PK／分級不重複算。 */
+  function zoneVisit(pool) {
+    if (zoneSeen[pool.id] || !PKPreferences.enabled(D)) return;
+    zoneSeen[pool.id] = true; PKPreferences.mark(D, {}, 'visit', pool, 'category');
+  }
+  function zonePools() { return D.pools.filter(function (p) { return p.zone; }).reverse(); }   // 新做的排前面
+  function zoneFilms(pool) {
+    return pool.entries.concat(pool.alternates || []).sort(function (a, b) { return a.release < b.release ? -1 : a.release > b.release ? 1 : 0; });
+  }
+  function zoneCovers(pool) {
+    var films = zoneFilms(pool);
+    return pool.zone.cover.map(function (id) { return films.find(function (x) { return x.film_id === id; }); }).filter(Boolean);
+  }
+  function fillWall(wall, films) {
+    if (wall.childNodes.length) return;
+    films.forEach(function (e) {
+      var img = el('img');
+      img.alt = ''; img.referrerPolicy = 'no-referrer';
+      img.addEventListener('error', function () { img.replaceWith(el('span','zone-missing',e.title)); });
+      img.src = PKVisual.poster(e, 'w185');
+      wall.appendChild(img);
+    });
+  }
+  function renderZones() {
+    zonePool = null; game = null;
+    var box = $('zonesList');
+    box.textContent = '';
+    zonePools().forEach(function (pool) {
+      var b = el('button', 'zone-card'), t = el('strong', '', pool.zone.title), wall = el('span', 'zone-wall');
+      seriesSkin(b,pool); b.type = 'button'; t.appendChild(el('span', '', '→'));
+      b.appendChild(t); b.appendChild(el('span', '', zoneFilms(pool).length + ' 部・PK 淘汰賽、分級排行'));
+      wall.setAttribute('aria-hidden', 'true'); fillWall(wall, zoneCovers(pool)); b.appendChild(wall);
+      b.addEventListener('click', function () { openZone(pool); });
+      box.appendChild(b);
+    });
+  }
+  function viewOn(id) { return $(id).classList.contains('on'); }
+  function zoneSave() {
+    if (!zonePool) return;
+    if (!zoneRun || zoneRun.id !== zonePool.id) zoneRun = { id: zonePool.id };
+    if (game && (viewOn('vBattle') || viewOn('vChamp'))) { zoneRun.game = game; zoneRun.pkView = viewOn('vChamp') ? 'vChamp' : 'vBattle'; }
+    if (viewOn('vTier') || viewOn('vTierShare')) zoneRun.tierView = viewOn('vTier') ? 'vTier' : 'vTierShare';
+  }
+  /** 專區內切換：回到那一邊剛才的畫面；沒玩過才開新的。 */
+  function zoneGo(side) {
+    if (busy) { setTimeout(function () { zoneGo(side); }, 120); return; }   // 正在播晉級動畫，等它結束
+    if (!zonePool) return;
+    zoneSave();
+    if (side === 'pk') {
+      if (viewOn('vBattle') || viewOn('vChamp')) return;
+      if (!zoneRun.game) { zoneStart(true); return; }
+      game = zoneRun.game;
+      if (!(history.state && history.state.pk)) history.pushState({ pk: 'game' }, '');
+      if (zoneRun.pkView === 'vChamp') { show('vChamp'); renderCard(); }
+      else { renderBattle(); show('vBattle'); }
+      return;
+    }
+    if (viewOn('vTier') || viewOn('vTierShare')) return;
+    game = null;
+    if (zoneRun.tierView && tierState && tierState.pool.id === zonePool.id) {
+      if (!(history.state && history.state.pk)) history.pushState({ pk: 'tier' }, '');
+      show(zoneRun.tierView);
+    } else openTier(zonePool.category, zonePool);
+  }
+  /** 每次換畫面都更新切換列；不在專區的遊戲畫面就藏起來。 */
+  function zoneBar(id) {
+    var pk = id === 'vBattle' || id === 'vChamp', tier = id === 'vTier' || id === 'vTierShare', on = !!(zonePool && (pk || tier));
+    var inZoneView = (on || id === 'vZone') ? zonePool : null;
+    seriesSkin(document.body, inZoneView);
+    renderFooter(inZoneView);
+    $('zoneBar').hidden = !on;
+    document.body.classList.toggle('in-zone', on);
+    if (!on) return;
+    $('zoneBarHome').textContent = '← ' + zonePool.zone.short;
+    $('zoneTabPk').setAttribute('aria-pressed', String(pk));
+    $('zoneTabTier').setAttribute('aria-pressed', String(tier));
+    $('tierShareHome').textContent = '← ' + zonePool.zone.back;
+  }
+  function zoneLength() {
+    var can = !!(zonePool && (zonePool.size === 32 || zonePool.size === 16) && game && !game.canUndo());
+    $('zoneLen').hidden = !can;
+    $('bRound').parentNode.style.display = can && !editions[zonePool.id] ? 'none' : '';
+    if (!can) return;
+    var qSize = zonePool.size / 2, fSize = zonePool.size;
+    $('zoneLen16').textContent = fSize === 16 ? '經典 8 強' : '快速 16 強';
+    $('zoneLen32').textContent = fSize === 16 ? '全系列 16 強' : '完整 32 強';
+    [['zoneLen16', qSize], ['zoneLen32', fSize]].forEach(function (x) {
+      $(x[0]).classList.toggle('on', game.size === x[1]); $(x[0]).setAttribute('aria-pressed', String(game.size === x[1]));
+    });
+  }
+  // 好友只回答一題，不送票、不改動自己的淘汰賽。
+  function openFriendDuel(pool,duel,play){
+    const ids=duel.split('.');
+    if(ids.length!==2||ids[0]===ids[1])return false;
+    const pair=ids.map(id=>zoneFilms(pool).find(e=>e.film_id===id));
+    if(!pair.every(Boolean))return false;
+    openZone(pool);
+    $('zoneTitle').textContent='這兩部，你選誰？';
+    $('zoneLead').textContent='朋友的漫威對決，點一張海報看你們有沒有選一樣。';
+    const wall=$('zoneWall');
+    wall.replaceChildren();wall.classList.add('friend-duel');wall.removeAttribute('aria-hidden');
+    if(Math.random()<.5)pair.reverse();
+    pair.forEach(e=>{
+      const btn=el('button','');btn.type='button';fillWall(btn,[e]);
+      const name=el('b','',e.title);name.dataset.year=(e.release||'').slice(0,4);btn.append(name);
+      btn.onclick=()=>{
+        const same=e.film_id===ids[0],other=pair.find(f=>f!==e);
+        $('zoneTitle').textContent=same?'這一票，你們同隊！':'翻盤了！你們各投一票';
+        $('zoneLead').textContent=same?'你和朋友都選了'+q(e.title)+'。':'你選了'+q(e.title)+'，朋友投給'+q(other.title)+'。';
+        for(const b of wall.children)b.setAttribute('aria-pressed',String(b===btn));
+      };
+      wall.append(btn);
+    });
+    $('zoneLead').setAttribute('aria-live','polite');
+    if(play!=='32')$('zoneQuick').textContent='玩 16 強 →';
+    return true;
+  }
+  function openZone(pool) {
+    $('zoneLead').removeAttribute('aria-live');
+    $('zoneWall').classList.remove('friend-duel');$('zoneWall').setAttribute('aria-hidden','true');
+    if (zonePool === pool) zoneSave();
+    game = null; tierActive = null; preSel = preGame = null; zonePool = pool; zoneVisit(pool);
+    var run = zoneRun && zoneRun.id === pool.id ? zoneRun : null, going = !!(run && run.game && !run.game.done() && run.game.canUndo());
+    $('zoneTitle').textContent = pool.zone.title;
+    const ed=editions[pool.id];
+    $('zoneLead').textContent = pool.zone.lead;
+    document.querySelector('#vZone h2').textContent=ed?ed.pk+' PK':'PK 淘汰賽';
+    $('zoneTierSub').textContent = zoneFilms(pool).length + ' 部，從「夯」排到「拉完了」';
+    $('zoneWall').textContent = ''; if(!ed)fillWall($('zoneWall'), zoneCovers(pool));
+    $('zoneResumeRow').hidden = !going;
+    $('zoneQuick').hidden = !(pool.size === 32 || pool.size === 16);
+    $('zoneQuick').textContent = pool.size === 16 ? '經典 8 強' : '快速 16 強';
+    $('zoneFull').textContent = pool.size === 32 ? '完整 32 強' : pool.size + ' 強開打 →';
+    $('zoneTier').textContent = run && run.tierView && tierState && tierState.pool.id === pool.id ? '繼續排 →' : '開始排 →';
+    if(ed){
+      const comic=pool.id==='marvel';
+      $('zoneTitle').textContent=comic?'漫威，只能留一部。':'重返魔法世界';
+      $('zoneLead').textContent=comic?'橫跨歷代 64 部漫威電影，選出冠軍再讓朋友翻盤。':'從哈利波特系列選一部，送朋友一張重看邀請。';
+      $('zoneWall').replaceChildren();
+      const films=zoneFilms(pool);
+      const heroList=pool.zone.hero?pool.zone.hero.map(id=>films.find(e=>e.film_id===id)).filter(Boolean):(comic?[8,3]:[3,4,1]).map(seed=>pool.entries.find(e=>e.seed===seed)).filter(Boolean);
+      fillWall($('zoneWall'),heroList);
+      $('zoneTierSub').replaceChildren(el('b','','分級排行'),document.createTextNode(films.length+' 部・從夯到拉完了'));
+      if(!run?.tierView)$('zoneTier').textContent='排分級 →';
+      $('zoneQuick').textContent=comic?'快速 16 強':'經典 8 強';
+      $('zoneFull').textContent=comic?'32 強開打 →':'16 強開打 →';
+    }
+    if (!(history.state && history.state.pk)) history.pushState({ pk: 'zone' }, '');
+    show('vZone');
+    PKVisual.apply(document.documentElement, pool.id);
+  }
+  function zoneStart(quick) {
+    quick = quick && (zonePool.size === 32 || zonePool.size === 16);
+    preview(zonePool, defaultMode(zonePool));
+    if (quick) { preQuick = true; preview(zonePool, defaultMode(zonePool), true); }
+    if (preSel) start(preSel.pool, preSel.mode, preGame);
+  }
+  $('zoneQuick').addEventListener('click', function () { zoneStart(true); });
+  $('zoneFull').addEventListener('click', function () { zoneStart(false); });
+  $('zoneLen16').addEventListener('click', function () { if (!busy && zonePool && game.size !== zonePool.size / 2) zoneStart(true); });
+  $('zoneLen32').addEventListener('click', function () { if (!busy && zonePool && game.size !== zonePool.size) zoneStart(false); });
+  $('zoneResume').addEventListener('click', function () { zoneGo('pk'); });
+  $('zoneTier').addEventListener('click', function () { zoneGo('tier'); });
+  $('zoneTabPk').addEventListener('click', function () { zoneGo('pk'); });
+  $('zoneTabTier').addEventListener('click', function () { zoneGo('tier'); });
+  $('zoneBarHome').addEventListener('click', function goZoneHome() { if (busy) { setTimeout(goZoneHome, 120); return; } if (zonePool) openZone(zonePool); });
+  function goZones() {
+    if (game) return;
+    if (window.location.hash !== '#zones') window.location.hash = '#zones';
+    routeEntry();
+  }
+  $('zoneBack').addEventListener('click', function () { if (history.state && history.state.pk) history.back(); else goZones(); });
+  document.querySelectorAll('[data-nav]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var to = b.dataset.nav;
+      if (to === 'zones') goZones();
+      else if (to === 'stats') { trackNav('hub_nav'); openStatsHub('arena', 'film'); }
+      else selectCategory(to);
+    });
+  });
   $('entryMovie').addEventListener('click', function () { selectCategory('film'); });
   $('entrySeries').addEventListener('click', function () { selectCategory('series'); });
   $('switchMovie').addEventListener('click', function () { selectCategory('film'); });
@@ -3837,6 +4439,7 @@ var PKPreferences = (function () {
     openStatsHub('tier', cat);
   });
   $('tierShareHome').addEventListener('click', function () {
+    if (zonePool) { openZone(zonePool); return; }
     tierActive = null;
     history.pushState(null, '', window.location.pathname + window.location.search);
     routeEntry();
@@ -3858,7 +4461,7 @@ var PKPreferences = (function () {
     if (!container) return;
     container.textContent = '';
     items.forEach(function (it) {
-      var node = el(it.href ? 'a' : 'button', 'next-card');
+      var node = el(it.href ? 'a' : 'button', 'next-card' + (it.zoneCard ? ' next-card-zone' : ''));
       if (it.outside) { node.href = it.href; node.target = '_blank'; node.rel = 'noopener'; node.className += ' next-card-recap'; }
       else if (it.href) { node.href = it.href; node.dataset.track = it.track || 'buddy_result'; }
       else { node.type = 'button'; node.addEventListener('click', function () { if (it.track) trackNav(it.track); it.onClick(); }); }
@@ -3868,8 +4471,64 @@ var PKPreferences = (function () {
       container.appendChild(node);
     });
   }
+  function goZonesFromResult(targetPool) {
+    game = null; tierActive = null; preSel = preGame = null;
+    if (targetPool) {
+      if (!(history.state && history.state.pk)) history.pushState({ pk: 'zone' }, '');
+      openZone(targetPool);
+      return;
+    }
+    zonePool = null;
+    if (window.location.hash !== '#zones') window.location.hash = '#zones';
+    routeEntry();
+  }
+  function zoneNextCard(currentPool) {
+    var list = zonePools();
+    if (!list.length) return null;
+    if (currentPool && currentPool.zone) {
+      var other = list.find(function (p) { return p.id !== currentPool.id; });
+      if (!other) return null;
+      var n = zoneFilms(other).length;
+      if (other.id === 'marvel') {
+        return {
+          title: '⚡ 換玩漫威電影專區',
+          desc: n + ' 部漫威電影對決，再挑一場丟給朋友翻盤',
+          cta: '進漫威專區 →',
+          track: 'next_zone_switch',
+          zoneCard: true,
+          onClick: function () { goZonesFromResult(other); }
+        };
+      }
+      if (other.id === 'harry-potter-16') {
+        return {
+          title: '🪄 換玩哈利波特專區',
+          desc: n + ' 部魔法世界對決，領一張 9¾ 月台重看雙人票',
+          cta: '進哈利波特專區 →',
+          track: 'next_zone_switch',
+          zoneCard: true,
+          onClick: function () { goZonesFromResult(other); }
+        };
+      }
+      return {
+        title: '✨ 換玩' + other.zone.title,
+        desc: n + ' 部經典作品，PK 淘汰賽與分級一次玩',
+        cta: '進專區開打 →',
+        track: 'next_zone_switch',
+        zoneCard: true,
+        onClick: function () { goZonesFromResult(other); }
+      };
+    }
+    return {
+      title: '⚡ 經典系列專區',
+      desc: list.map(function (p) { return p.zone.short + ' ' + zoneFilms(p).length + ' 部'; }).join('・') + '，PK 與分級一次玩',
+      cta: '進專區開打 →',
+      track: 'next_zones',
+      zoneCard: true,
+      onClick: function () { goZonesFromResult(null); }
+    };
+  }
   function goCategoryMode(cat, mode) {
-    game = null;
+    game = null; zonePool = null;
     tierActive = null;
     currentCategory = cat;
     history.replaceState(history.state, '', window.location.pathname + window.location.search + (cat === 'series' ? '#series' : '#movie'));
@@ -3924,6 +4583,28 @@ var PKPreferences = (function () {
         track: 'buddy_result',
         href: 'buddy/'
       }
+    ] : R.pool.zone ? [
+      {
+        title: '📊 排' + R.pool.zone.short + '分級表',
+        desc: '同一批電影，從「夯」排到「拉完了」',
+        cta: '開始分級 →',
+        track: 'next_tier',
+        onClick: function () { zoneGo('tier'); }
+      },
+      {
+        title: isSer ? '🏆 打影集擂台測人格' : '🏆 打電影擂台測人格',
+        desc: '2026 年的電影一對一，12 場測出你的專屬人格',
+        cta: '開始測驗 →',
+        track: 'next_arena',
+        onClick: function () { goCategoryMode(cat, 'arena'); }
+      },
+      {
+        title: '👯 好友影視測驗',
+        desc: '選出你的年度之最出題，看身邊誰最懂你的喜好！',
+        cta: '出題考朋友 →',
+        track: 'buddy_result',
+        href: 'buddy/'
+      }
     ] : [
       {
         title: isSer ? '🏆 打影集擂台測人格' : '🏆 打電影擂台測人格',
@@ -3947,13 +4628,39 @@ var PKPreferences = (function () {
         href: 'buddy/'
       }
     ];
+    var zCard = zoneNextCard(R.pool);
+    if (zCard) cards.splice(R.pool && R.pool.zone ? 1 : 2, 0, zCard);
     // Disney+、HBO Max 場的人不一定有 Netflix，不放
     var otherPlatform = R.pool && /^series-(disney|hbo)-/.test(R.pool.id);
     buildNextCards($('champNextGrid'), otherPlatform ? cards : cards.concat(RECAP_CARD));
   }
   function renderTierNextFlow(cat) {
+    if (!zonePool) $('tierShareHome').textContent = '← 回首頁';
     var isSer = cat === 'series';
-    buildNextCards($('tierNextGrid'), [
+    var isZone = !!(tierState && tierState.pool && tierState.pool.zone);
+    var cards = isZone ? [
+      {
+        title: '⚔️ 打' + tierState.pool.zone.short + ' PK 淘汰賽',
+        desc: '兩部選一部，選到剩下你的冠軍',
+        cta: '去 PK →',
+        track: 'next_pk',
+        onClick: function () { zoneGo('pk'); }
+      },
+      {
+        title: isSer ? '🏆 打影集擂台測人格' : '🏆 打電影擂台測人格',
+        desc: '12 場一對一對決，測出你是哪一種影迷人格',
+        cta: '馬上開打 →',
+        track: 'next_arena',
+        onClick: function () { goCategoryMode(cat, 'arena'); }
+      },
+      {
+        title: '👯 好友影視測驗',
+        desc: '出題讓朋友猜你的 2026 年度之最，分享互動最有趣',
+        cta: '出題考朋友 →',
+        track: 'buddy_result',
+        href: 'buddy/'
+      }
+    ] : [
       {
         title: isSer ? '🏆 打影集擂台測人格' : '🏆 打電影擂台測人格',
         desc: '12 場一對一對決，測出你是哪一種影迷人格',
@@ -3975,7 +4682,10 @@ var PKPreferences = (function () {
         track: 'buddy_result',
         href: 'buddy/'
       }
-    ].concat(RECAP_CARD));
+    ];
+    var zCard = zoneNextCard(tierState && tierState.pool);
+    if (zCard) cards.splice(isZone ? 1 : 2, 0, zCard);
+    buildNextCards($('tierNextGrid'), cards.concat(RECAP_CARD));
   }
   window.addEventListener('hashchange', routeEntry);
 
@@ -4473,6 +5183,7 @@ var PKPreferences = (function () {
 
   /** 首頁只渲染網址選定的類別。 */
   function renderHome() {
+    zonePool = null;   // 到了首頁就算離開專區，之後玩別場不會被帶回來
     renderChampionsHome();
     $('brand').textContent = D.brand;
     $('evName').textContent = '2026 影視 PK 賽';
@@ -4586,12 +5297,13 @@ var PKPreferences = (function () {
       // 票房場預設快速 16 強（完成率偏低）；從完整 32 強的結果頁再打時，維持 32 強。
       preQuick = quickReplay || (pool.id === 'boxoffice-32' && !(game && game.pool.id === pool.id));
     }
-    var canQuick = pool.size === 32 && !pool.big;
+    var canQuick = (pool.size === 32 || (pool.size === 16 && pool.zone)) && !pool.big;
     if (!canQuick) preQuick = false;
     var working = workingPool(pool);
     if (preQuick) {
-      working.entries = preEntries.slice().sort(function (a, b) { return a.seed - b.seed; }).slice(0, 16);
-      working.size = 16; working.quick = true; working._base = pool;
+      var quickSize = pool.size / 2;
+      working.entries = preEntries.slice().sort(function (a, b) { return a.seed - b.seed; }).slice(0, quickSize);
+      working.size = quickSize; working.quick = true; working._base = pool;
     }
     // 重畫時沿用抽籤亂數，換一部只更新原本那一格。
     var drawState = preDrawSeed;
@@ -4850,7 +5562,7 @@ var PKPreferences = (function () {
     if (game.undo()) { $('aNotice').textContent = '已退回上一場。'; renderArena(); }
   });
   $('aQuit').addEventListener('click', function () {
-    if (quitBattle() && history.state && history.state.pk) history.back();
+    if (quitBattle() && !zonePool && history.state && history.state.pk) history.back();
   });
   /* 擂台人格（只有自適應擂台給；淘汰賽只給小標籤）。 */
   // 溫馨共鳴路線（方向 B：社群＋題材性格＋極端專一產地死忠），每組 [稱號, 短評]。
@@ -5312,12 +6024,25 @@ var PKPreferences = (function () {
     $('bAsk').textContent = game.picksCount() === 0
       ? '兩部選一部：你比較喜歡哪一部？一路選到冠軍。'
       : '兩部選一部：你比較喜歡哪一部？';
+    // 8 強起先在背後抓分享圖要用的海報，打完就能馬上出圖
+    if (game.pool.id === 'marvel' && c.roundSize <= 8) [c.top, c.bottom].forEach(function (e) { if (e) loadMarvelPoster(e); });
+    const special=editions[game.pool.id];
+    $('bAsk').hidden=!special;
+    if(special){
+      drawSeriesProgress(game);
+      $('bAsk').textContent=c.bronze?'最後一席，誰拿季軍？':game.pool.id==='marvel'?
+        (c.roundSize===2?'最後一票，誰是你的漫威冠軍？':'兩部只能留一部，你選誰？'):
+        (c.roundSize===2?'選一部，印上你的雙人票。':'如果能回到那一年，你想重看哪部？');
+      $('cardA').querySelector('.t').dataset.year=c.top.release.slice(0,4);
+      $('cardB').querySelector('.t').dataset.year=c.bottom.release.slice(0,4);
+    }
     fillCard($('cardA'), c.top);
     fillCard($('cardB'), c.bottom);
     if (c.match < c.matchCount) {
       game.survivors().slice(c.match * 2, c.match * 2 + 2).forEach(loadPoster);
     }
     $('bUndo').disabled = !game.canUndo();
+    zoneLength();
     renderLadder();
   }
 
@@ -5414,6 +6139,7 @@ var PKPreferences = (function () {
     if (game.undo()) renderBattle();
   });
   function quitBattle() {
+    if (zonePool && game) { openZone(zonePool); return true; }   // 專區裡進度留著，不用問
     if (game && !game.done() && (game.mode === 'arena' || game.picksCount() > 0) &&
         !window.confirm('離開這場？你的選擇不會被保存，下次要從頭開始。')) return false;
     preferenceLeave();
@@ -5424,11 +6150,12 @@ var PKPreferences = (function () {
   }
   /** 回首頁；若之前為了「上一頁」多推了一筆瀏覽紀錄，順手退掉（popstate 看到已在首頁就不做事）。 */
   function leaveToHome() {
+    if (zonePool) { openZone(zonePool); return; }
     game = null; renderHome(); show('vHome');
     if (history.state && history.state.pk) history.back();
   }
   $('bQuit').addEventListener('click', function () {
-    if (quitBattle() && history.state && history.state.pk) history.back();
+    if (quitBattle() && !zonePool && history.state && history.state.pk) history.back();
   });
 
   /* 手機的「上一頁」：對戰中先問一次，避免誤觸就整場不見（不存任何資料，只是記憶體裡的狀態） */
@@ -5437,7 +6164,8 @@ var PKPreferences = (function () {
     if ($('vBattle').classList.contains('on') || $('vArena').classList.contains('on')) {
       if (!quitBattle()) history.pushState({ pk: 'game' }, '');
     } else if (!$('vHome').classList.contains('on') && !$('vEntry').classList.contains('on')) {
-      game = null; routeEntry();
+      if (zonePool && !$('vZone').classList.contains('on')) { openZone(zonePool); return; }
+      zonePool = null; game = null; routeEntry();
     }
   });
 
@@ -5483,7 +6211,7 @@ var PKPreferences = (function () {
     // 2026-12-09：淘汰賽只給「這一局怎麼選」的小標籤（PKTags 與擂台共用），不給人格。
     var tags = [];
     try { tags = PKTags.compute(PKTags.fromBracket(game), game.pool, { mode: 'ko' }); } catch (e) { tags = []; }
-    return { pool: game.pool, mode: game.mode, champion: ch, runnerUp: ru, thirdPlace: game.thirdPlace(), fourthPlace: game.fourthPlace(), semis: sf, path: game.path(), upsets: up, stat: stat, tags: tags };
+    return { pool: game.pool, fan:fanChoices.get(game), size: game.size, mode: game.mode, champion: ch, runnerUp: ru, thirdPlace: game.thirdPlace(), fourthPlace: game.fourthPlace(), semis: sf, path: game.path(), upsets: up, stat: stat, tags: tags };
   }
   /* ---------- 參加者投票結果（冠軍畫面；結果卡另由 cardStats() 決定畫不畫，分享文字不放） ---------- */
   var voteSeq = 0, votedGame = null;
@@ -5625,7 +6353,10 @@ var PKPreferences = (function () {
           : ('📊 看完整' + (isSer ? '影集' : '電影') + '各類冠軍戰報 →');
       }
     }
-    if ($('galleryACap')) $('galleryACap').textContent = SHARE_PAGES[0].label = R.pool.special ? '我的冠軍' : '年度冠軍';
+    fanEditor(R);
+    if ($('galleryACap')) $('galleryACap').textContent = SHARE_PAGES[0].label = editions[R.pool.id] ? (R.pool.id==='marvel'?'換你選':'雙人車票') : R.pool.special ? '我的冠軍' : '年度冠軍';
+    $('galleryDCap').textContent = SHARE_PAGES[3].label = marvelCard(R) ? '一路打敗' : '決選名單';
+    $('cOther').textContent = R.pool.zone ? R.pool.zone.back : '再玩別場';
     renderChampNextFlow(R);
     var achBefore = myAch.unlockedIds();
     var prevSlot = myChampions.slots().filter(function (s) { return s.pool.id === R.pool.id; })[0];
@@ -5685,6 +6416,7 @@ var PKPreferences = (function () {
   }
   $('cOther').addEventListener('click', leaveToHome);
   function replayChampion() {
+    if (zonePool && game.mode !== 'arena') return zoneStart(game.size === zonePool.size / 2);
     if (game.mode !== 'arena') return preview(game.pool, 'shuffle');
     game = PKArena.create(game.pool, game.pool.big ? arenaOpts(game.pool.category) : { meta: typeof PK_TMDB !== 'undefined' ? PK_TMDB : null }); busy = false;preferenceGame('started');
     $('aNotice').textContent = arenaFirstNotice();
@@ -5819,7 +6551,27 @@ var PKPreferences = (function () {
   function cardFinalists(R) {
     return [R.champion, R.runnerUp].concat(R.thirdPlace ? [R.thirdPlace, R.fourthPlace] : R.semis || []);
   }
+  function marvelCard(R) { return R.pool.id === 'marvel' && R.mode !== 'arena'; }
+  /** 漫威分享圖用沒有片名的海報；抓不到就退回遊戲裡的中文海報。
+      一律 w780：更大的尺寸 TMDB 常要等 2–6 秒，會卡在「結果卡產生中」。 */
+  function loadMarvelPoster(e) {
+    const art = MarvelShare.art(e);
+    return (art ? loadCardPoster({ poster: art[0] }, false) : Promise.resolve(null))
+      .then(function (img) { return img || loadCardPoster(e, false); });
+  }
+  /** A、B 只等用得到的一兩張，先出圖；C、D（以及其他款的預覽）才等全部。 */
+  function loadMarvelPhotos(R, style) {
+    const all = new Map(), rival = R.fan && R.fan.rival || R.runnerUp;
+    (style === 'a' ? [R.champion, rival] : style === 'b' ? [R.champion] : cardFinalists(R).concat(R.path))
+      .forEach(function (e) { if (e) all.set(e.film_id, e); });
+    return Promise.all(Array.from(all.values()).map(loadMarvelPoster)).then(function (imgs) {
+      const photos = [imgs[0]];
+      photos.byId = new Map(Array.from(all.keys()).map(function (id, i) { return [id, imgs[i]]; }));
+      return photos;
+    });
+  }
   function loadCardPhotos(R, style) {
+    if (marvelCard(R)) return loadMarvelPhotos(R, style);
     const entries = R.mode === 'arena' ? [R.champion] : cardFinalists(R);
     return Promise.all(entries.map(function (entry, i) {
       return loadCardPoster(entry, style === 'b' && i === 0);
@@ -5836,12 +6588,14 @@ var PKPreferences = (function () {
   /* ---------- 第 5 張：同冠軍比例（只在公開回饋有 yours 時出現） ---------- */
   var sameChamp=null;
   function sameData(){return sameChamp&&sameChamp.game===game?sameChamp.stats:null;}
+  /** 現在滑得到幾張：沒有統計時，第 5 張是藏起來的，不能算進去。 */
+  function shareCount(){return sameData()?SHARE_PAGES.length:SHARE_PAGES.length-1;}
   function sameSlideSync(){
     var on=!!sameData(),fig=document.querySelector&&document.querySelector('.share-slide[data-share="e"]');
     if(fig)fig.hidden=!on;
     var dots=$('shareDots');if(dots&&dots.children&&dots.children.length===SHARE_PAGES.length-1&&on)dots.appendChild(document.createElement('span'));
     if(dots&&dots.children&&dots.children.length===SHARE_PAGES.length&&!on)dots.removeChild(dots.lastChild);
-    var sub=$('cShareSub');if(sub)sub.textContent='左右滑動挑選 '+(on?SHARE_PAGES.length:SHARE_PAGES.length-1)+' 款分享圖，點下方就能分享或下載';
+    var sub=$('cShareSub');if(sub)sub.textContent='左右滑動挑選 '+shareCount()+' 款分享圖，點下方就能分享或下載';
     if(!on&&cardStyle==='e')cardStyle='a';
   }
   function sameMood(p){return p>=50?'你和多數人站同一邊':p>=20?'你的冠軍很有人氣':p>=5?'你的眼光有點獨特':'你是少數派';}
@@ -5888,7 +6642,115 @@ var PKPreferences = (function () {
     F(28,600);x.fillText(String(D.site_url||'').replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,H-110);
     x.textAlign='left';x.textBaseline='top';x.fillStyle='#888';F(22,500);x.fillText('以局數計算，不是不重複人數；同玩法、同片單 '+S.band+' 局以上',64,H-56);
   }
-  function drawCard(cv, style, R, S, img, opt) {
+  // 只存於本局，離開後不把署名或邀請傳到後台。
+  const fanChoices=new WeakMap();
+  function fanEditor(R){
+    const box=$('fanEditor'),ed=editions[R.pool.id];
+    box.hidden=!ed;box.replaceChildren();
+    if(!ed){$('galleryA').alt='我的年度冠軍';return;}
+    cardStyle='a';
+    const marvel=R.pool.id==='marvel';
+    const choices={rival:R.runnerUp,note:''};
+    fanChoices.set(game,choices);
+    const label=el('label','',marvel?'挑一場，問朋友會選誰':'想邀誰一起重看？');
+    const field=el(marvel?'select':'input');
+    field.id='fanChoice';label.htmlFor=field.id;
+    $('galleryA').alt=marvel?'我的漫威對決':'我的魔法世界雙人車票';
+    if(marvel){
+      R.path.forEach((e,i)=>{
+        const round=R.size>>i;
+        const option=el('option','',(round===2?'決賽':round+' 強')+'  vs  '+e.title);
+        option.value=i;field.appendChild(option);
+      });
+      field.value=R.path.length-1;
+    }else{
+      field.maxLength=14;field.placeholder='寫名字或一句邀請（選填）';field.autocomplete='off';
+    }
+    box.append(label,field);
+    field.addEventListener(marvel?'change':'input',()=>{
+      if(marvel)choices.rival=R.path[+field.value];
+      else choices.note=field.value.trim();
+      renderCard();
+    });
+  }
+  function fanArt(cv){
+    const c=cv.getContext('2d'),ink='#11101a',gold='#f6d794',cream='#fff4da';
+    function box(x,y,w,h,b,r=0,stroke,lw=5){
+      c.beginPath();c.roundRect(x,y,w,h,r);
+      if(b){c.fillStyle=b;c.fill()}
+      if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
+    }
+    function text(t,x,y,size,color,width=970,align='center',weight=800){
+      c.font=weight+' '+size+'px '+FONT;c.textBaseline='middle';c.textAlign=align;
+      c.fillStyle=color;c.fillText(t,x,y,width);
+    }
+    function title(t,x,y,w,size,color,lines=2){
+      const f=fit(c,t,w,lines,size,28,900);
+      f.lines.forEach((l,i)=>text(l,x,y+(i-(f.lines.length-1)/2)*f.size*1.12,f.size,color,w,'center',900));
+    }
+    function image(img,x,y,w,h,focus=.32){
+      if(!img){box(x,y,w,h,'#272235');return}
+      const s=Math.max(w/img.width,h/img.height),sw=w/s,sh=h/s;
+      c.drawImage(img,(img.width-sw)/2,(img.height-sh)*focus,sw,sh,x,y,w,h);
+    }
+    function poly(points,b,stroke,lw=10){
+      c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();
+      if(b){c.fillStyle=b;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
+    }
+    function star(x,y,r,color){
+      const pts=Array.from({length:8},(_,i)=>[x+Math.cos(i*Math.PI/4)*r*(i%2?.21:1),y+Math.sin(i*Math.PI/4)*r*(i%2?.21:1)]);
+      poly(pts,color);
+    }
+    return {c,ink,gold,cream,box,text,title,image,poly,star};
+  }
+  function fanCard(cv,R,photos){
+    cv.width=1080;cv.height=1920;
+    const {c,ink,gold,cream,box,text,title,image,poly,star}=fanArt(cv);
+    const winner=R.champion;
+    const brand='影視追劇研究所    /    pk.binge-lab.com    ·    海報來源 TMDB';
+    const navy='#0c1933',red='#852938',year=(winner.release||'').slice(0,4);
+    box(0,0,1080,1920,navy);
+    c.drawImage(seriesArt(R.pool),0,0,1080,1100);
+    box(55,62,970,1768,navy,52,gold,4);
+    box(72,79,936,1734,null,39,gold,2);
+    text('哈 利 波 特',280,159,43,gold);
+    drawRelic(c,'snitch',540,146,264);
+    text('雙 人 車 票',800,159,43,gold);
+    text(year >= '2026' ? '和我一起開啟 '+year+' 新魔法' : '和我一起回到 '+year+' 年',540,272,73,cream);
+    for(const dx of [-1,1]){
+      for(let i=0;i<9;i++)star(540+dx*(400-i%2*36),430+88*i,i%3?10:25,gold);
+    }
+    c.save();c.beginPath();c.arc(540,658,302,Math.PI,2*Math.PI);c.lineTo(842,1186);c.lineTo(238,1186);c.closePath();c.clip();
+    image(photos[0],238,356,604,830);c.restore();
+    for(const r of [304,318]){
+      c.beginPath();c.arc(540,658,r,Math.PI,2*Math.PI);c.lineTo(540+r,1186);c.lineTo(540-r,1186);c.closePath();c.strokeStyle=gold;c.lineWidth=4;c.stroke();
+    }
+    box(71,1145,938,668,cream,[0,0,40,40]);
+    text('我 的 魔 法 世 界 冠 軍   /   '+R.size+' 強',540,1219,34,red);
+    title(winner.title,540,1347,855,82,navy);
+    c.save();c.setLineDash([12,14]);box(71,1482,938,1,null,0,'#ac8854',3);c.restore();
+    for(const x of [62,1018]){c.beginPath();c.arc(x,1482,35,0,7);c.fillStyle=navy;c.fill()}
+    text('同行邀請',133,1559,32,red,570,'left');
+    drawRelic(c,'wand',348,1550,126);
+    text(R.fan?.note||'另一張票，留給你。',133,1648,57,navy,617,'left');
+    text('月台  9¾      /      座位  01 ＋ 02',133,1745,34,navy,612,'left');
+    c.save();c.translate(862,1651);c.rotate(-.21);
+    for(const r of [104,91]){c.beginPath();c.arc(0,0,r,0,7);c.lineWidth=5;c.strokeStyle=red;c.stroke()}
+    star(0,-54,18,red);text('已出票',0,0,41,red);text(year,0,46,28,red);c.restore();
+    text(brand,540,1873,26,gold);
+  }
+  function drawCard(cv,style,R,S,img,opt){
+    if(marvelCard(R)&&style!=='e')return MarvelShare.draw(cv,style,R,opt?.photos?.byId||new Map());
+    if(style==='a'&&editions[R.pool.id])return fanCard(cv,R,opt?.photos||[]);
+    drawCardBody(cv,style,R,S,img,opt);
+    if(!editions[R.pool.id])return;
+    const ctx=cv.getContext('2d'),T=PKVisual.themes[R.pool.id];
+    ctx.save();
+    ctx.strokeStyle=T.primary;ctx.lineWidth=18;ctx.strokeRect(9,9,cv.width-18,cv.height-18);
+    ctx.strokeStyle=T.accent;ctx.lineWidth=4;ctx.strokeRect(19,19,cv.width-38,cv.height-38);
+    ctx.restore();
+  }
+  function drawCardBody(cv, style, R, S, img, opt) {
     if (style==='e') { const st=sameData(); if (st) return drawSame(cv,R,st,img,opt&&opt.tops); style='a'; }
     const W = 1080, H = 1920, M=64, PAPER='#FBF7F2', INK='#111111';
     cv.width=W; cv.height=H;
@@ -5897,7 +6759,8 @@ var PKPreferences = (function () {
     if (opt) opt.out={posMax:0};
     const isArena=R.mode==='arena';
     const hasArenaPersona=isArena && !!R.persona;
-    const heading=champLabel(R.pool); 
+    const ed=editions[R.pool.id],roundLabel=(R.size||R.pool.size)+' 強';
+    const heading=ed?'我的'+R.pool.zone.short+'冠軍 ・ '+roundLabel:champLabel(R.pool);
     const statsLine=(S.tag ? S.tag.text+' · ' : '')+(S.pct===0 ? '不到 1% 的局選它當冠軍' : '有 '+S.pct+'% 的局選它當冠軍');
     const c={pool:R.pool.display_name+(isArena ? '・擂台模式' : ''), champion:R.champion.title, runnerUp:R.runnerUp.title,
       thirdPlace:R.thirdPlace && R.thirdPlace.title, semis:(R.thirdPlace ? [R.thirdPlace,R.fourthPlace] : R.semis).map(e=>e.title), theme:PKVisual.themes[R.pool.id] || PKVisual.themes['boxoffice-32']};
@@ -7041,14 +7904,16 @@ var PKPreferences = (function () {
     return Math.max(0,SHARE_PAGES.findIndex(function (p) { return p.key===key; }));
   }
   function updateShareSelection() {
-    var index=currentShareIndex();
+    sameSlideSync();
+    $('fanEditor').hidden=cardStyle!=='a'||!fanChoices.has(game);
+    var index=currentShareIndex(), count=shareCount();
     var result = resultInfo();
     var names = typeof PK_TAGS !== 'undefined' && PK_TAGS.share_persona && PK_TAGS.share_persona.versions;
     var label=result && result.mode==='arena' && result.persona && names ? names[SHARE_PAGES[index].key] : SHARE_PAGES[index].label;
-    $('styleHint').textContent=(index+1)+' / '+SHARE_PAGES.length+' · '+label;
+    $('styleHint').textContent=(index+1)+' / '+count+' · '+label;
     var dots=$('shareDots');
     if (dots.children) Array.from(dots.children).forEach(function (dot,i) { dot.classList.toggle('on',i===index); });
-    $('sharePrev').disabled=index===0;$('shareNext').disabled=index===SHARE_PAGES.length-1;
+    $('sharePrev').disabled=index===0;$('shareNext').disabled=index===count-1;
   }
   function alignShareCarousel() {
     var rail=$('shareCarousel');
@@ -7102,7 +7967,7 @@ var PKPreferences = (function () {
     cardBlob = null;
     updateShareSelection();
     if (cardPosGame !== g) { cardPosGame = g; cardPosY = 0; }   // 換一局：海報回到靠上
-    $('posAdj').hidden = cardStyle !== 'b';
+    $('posAdj').hidden = cardStyle !== 'b' || marvelCard(R);   // 漫威版海報整張入鏡，沒有可移的空間
     $('kImgBox').classList.remove('on');
     $('kTextBox').classList.remove('on');
     setCardBusy(true);
@@ -7127,7 +7992,7 @@ var PKPreferences = (function () {
   }
   var shareScrollTimer=null;
   function selectSharePage(index) {
-    var p=SHARE_PAGES[Math.max(0,Math.min(SHARE_PAGES.length-1,index))];
+    var p=SHARE_PAGES[Math.max(0,Math.min(shareCount()-1,index))];
     cardStyle=p.key;
     renderCard();
   }
@@ -7141,6 +8006,7 @@ var PKPreferences = (function () {
       var slides=rail.querySelectorAll('.share-slide'),center=rail.scrollLeft+rail.clientWidth/2;
       var nearest=0,distance=Infinity;
       Array.from(slides).forEach(function (s,i) {
+        if(s.hidden)return;
         var d=Math.abs(s.offsetLeft-rail.offsetLeft+s.clientWidth/2-center);
         if (d<distance) { distance=d; nearest=i; }
       });
@@ -7150,10 +8016,10 @@ var PKPreferences = (function () {
   $('shareCarousel').addEventListener('keydown',function (e) {
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
     e.preventDefault();
-    var index=e.key==='Home'?0:e.key==='End'?SHARE_PAGES.length-1:currentShareIndex()+(e.key==='ArrowRight'?1:-1);
+    var index=e.key==='Home'?0:e.key==='End'?shareCount()-1:currentShareIndex()+(e.key==='ArrowRight'?1:-1);
     selectSharePage(index); alignShareCarousel();
   });
-  function stepShare(d){var i=Math.max(0,Math.min(SHARE_PAGES.length-1,currentShareIndex()+d));if(i!==currentShareIndex()){selectSharePage(i);alignShareCarousel();}}
+  function stepShare(d){var i=Math.max(0,Math.min(shareCount()-1,currentShareIndex()+d));if(i!==currentShareIndex()){selectSharePage(i);alignShareCarousel();}}
   $('sharePrev').addEventListener('click',function(){stepShare(-1);});
   $('shareNext').addEventListener('click',function(){stepShare(1);});
   $('shareCarousel').addEventListener('click',function (e) {
@@ -7170,6 +8036,20 @@ var PKPreferences = (function () {
   /* ---------- 7. 分享 ---------- */
   function shareText() {
     var R = resultInfo();
+    if(editions[R.pool.id]){
+      const ed=editions[R.pool.id];
+      const lenParam=R.pool.id==='marvel'?(R.size===32?'&play=32':''):(R.size===8?'&play=8':'');
+      const url=shareUrl(R.pool)+lenParam;
+      if(cardStyle==='a'&&R.fan){
+        if(R.pool.id==='marvel')return '漫威電影二選一：'+q(R.champion.title)+' vs '+q(R.fan.rival.title)+'\n我選'+q(R.champion.title)+'，換你選會翻盤嗎？\n'+url+'&duel='+R.champion.film_id+'.'+R.fan.rival.film_id;
+        const yr=(R.champion.release||'').slice(0,4);
+        const line=yr>='2026'?'一起開啟 '+yr+' 新魔法，看'+q(R.champion.title)+'。':'一起回到 '+yr+' 年，重看'+q(R.champion.title)+'。';
+        return (R.fan.note||'另一張票，留給你。')+'\n'+line+'\n'+ed.ask+'\n'+url;
+      }
+      return R.pool.zone.short+'・'+ed.pk+' '+R.size+' 強\n我的冠軍是'+q(R.champion.title)+
+        '\n決賽擊敗了'+q(R.runnerUp.title)+(R.thirdPlace?'\n季軍 '+q(R.thirdPlace.title)+' ・ 殿軍 '+q(R.fourthPlace.title):'')+
+        '\n'+ed.ask+'\n'+url;
+    }
     if (R.mode === 'arena') return champLabel(R.pool) + '（擂台模式）：' + q(R.champion.title) + (R.persona ? '\n我的觀影人格：' + arenaPersonaLabel(R.persona) : '') + '\n擊敗 ' + R.defeatedCount + ' 部\n你的冠軍是哪一部？ ' + shareUrl(R.pool);
     return (D.is_draft ? '【原型測試・片單暫定】\n' : '') +
       champLabel(R.pool) + '：' + q(R.champion.title) + '\n' +
@@ -7367,7 +8247,7 @@ var PKPreferences = (function () {
       var box=$('statsLive');$('statsPreview').hidden=true;
       preferenceFeedback(box,r);
       sameChamp=(r&&r.ok&&r.stats&&r.stats.status==='ok'&&r.stats.yours)?{game:subject,stats:r.stats}:null;
-      sameSlideSync();
+      updateShareSelection();
     });
   }
   // 停在第幾題：畫面上正在等玩家選的那一題（1 起算）。
@@ -7418,12 +8298,19 @@ var PKPreferences = (function () {
   function tierRenderPending() {
     var pending=PKTier.pending(tierState),term=$('tierSearch').value.trim().toLocaleLowerCase();
     var rs,gs=[];
-    if(tierState.pool.big){
+    if(tierState.pool.zone&&tierState.pool.zone.groups){
+      rs=tierState.pool.zone.groups.slice();
+      $('tierRegionLabel').textContent=tierState.pool.zone.group_label||'系列';
+    } else if(tierState.pool.big){
+      $('tierRegionLabel').textContent='地區';
       // 大池：地區、類型照 data/tags.js 的固定順序，只列這一版有的
       var V=PKBig.vocab(),hr=new Set(),hg=new Set();
       tierState.entries.forEach(function(e){var t=PKBig.tags(e);hr.add(t.region);t.genres.forEach(function(g){hg.add(g);});});
       rs=V.regions.filter(function(x){return hr.has(x);});gs=V.genres.filter(function(x){return hg.has(x);});
-    } else rs=PKTier.regions(tierState);
+    } else {
+      $('tierRegionLabel').textContent='地區';
+      rs=PKTier.regions(tierState);
+    }
     if(rs.indexOf(tierFilter.region)<0)tierFilter.region='all';
     if(gs.indexOf(tierFilter.genre)<0)tierFilter.genre='all';
     tierChips($('tierKindChips'),[['all','全部']].concat(rs.map(function(r){return [r,r];})),'region');
@@ -7438,10 +8325,14 @@ var PKPreferences = (function () {
   /** 分級：直接用這一版的大池（不經過選類型）。同一版回來時保留已排好的結果。 */
   function openTier(category,special){
     if(game)return;
-    if(typeof PKPreferences!=='undefined'&&PKPreferences.enabled(D))PKPreferences.mark(D,{},'visit',special||PKBig.pool(D,category),'category');
+    if(!(special&&special.zone)&&typeof PKPreferences!=='undefined'&&PKPreferences.enabled(D))PKPreferences.mark(D,{},'visit',special||PKBig.pool(D,category),'category');
+    // 專區的分級：正選加候補全部進來，照上映先後排，不露出評分順序
+    if(special&&special.zone)special=Object.assign({},special,{entries:zoneFilms(special),alternates:[]});
     var big=special||PKBig.pool(D,category,{includeAlternates:true});
-    if(!tierState || tierState.pool.id!==big.id)tierState=PKTier.create(big);
-    if(special)tierState.style='zh';
+    if(!tierState || tierState.pool.id!==big.id){
+      tierState=PKTier.create(big);
+      if(special)tierState.style='zh';
+    }
     tierActive=null;$('tierSearch').value='';tierFilter={region:'all',genre:'all'};
     if (!(history.state && history.state.pk)) history.pushState({ pk: 'tier' }, '');
     tierRenderBoard();show('vTier');preferenceTier('started');
@@ -7488,39 +8379,57 @@ var PKPreferences = (function () {
     if(lines.length>maxLines){var t=out[maxLines-1];while(t&&ctx.measureText(t+'…').width>width)t=t.slice(0,-1);out[maxLines-1]=t+'…';}
     return out;
   }
+  // 專區沿用全站同一張五級表，只替換底圖與頁首。
+  function tierBackdrop(cv,pool,heading,headerH,count){
+    const {c,gold,cream,box,text,title}=fanArt(cv);
+    box(0,0,1080,cv.height,'#10203b');
+    c.drawImage(seriesArt(pool),0,0,1080,headerH);
+    box(15,15,1050,cv.height-30,null,24,gold,3);
+    drawRelic(c,'snitch',163,75,200);drawRelic(c,'wand',915,72,161);
+    text('哈利波特  /  分級排行  ·  '+count+' 部',540,72,35,gold,505);
+    title(heading,540,180,940,74,cream);
+  }
   async function tierRenderShare(){
     var seq=++tierRenderSeq;tierBlob=null;$('tierDownload').disabled=true;$('tierNativeShare').disabled=true;$('tierShareImage').hidden=true;$('tierShareStatus').textContent='正在製作分享圖…';
-    var rows=tierState.rows.map(function(r){return r.slice();}),labels=tierLabels().slice(),entries=tierState.entries,title=$('tierTitle').value.trim()||'我的年度分級排行';
+    var edition=editions[tierState.pool.id];
+    $('tierCopy').hidden=!edition;
+    var rows=tierState.rows.map(function(r){return r.slice();}),labels=tierLabels().slice(),entries=tierState.entries,title=$('tierTitle').value.trim()||(edition?edition.tier:'我的年度分級排行');
     try{
       var ids=[].concat.apply([],rows),photos=await Promise.all(ids.map(function(id){return loadCardPoster(entries[id],false);}));
       if(seq!==tierRenderSeq)return;
       var images=new Map();ids.forEach(function(id,i){images.set(id,photos[i]);});
+      var cv=document.createElement('canvas');
+      if(tierState.pool.id==='marvel')MarvelShare.tier(cv,title,rows.map(function(r,i){return {label:labels[i],films:r};}),images,function(id){return entries[id].title;});
+      else{
       var paper='#FBF7F2',ink='#111111',cardTierColors=['#F27A6E','#F6B05B','#F7D548','#8FD19E','#82BDE8'];
       var theme=(typeof PKVisual!=='undefined'&&PKVisual.themes&&(PKVisual.themes[tierState.pool.id]||PKVisual.themes['boxoffice-32']))||{primary:'#2F5BEA',accent:'#F7D548',secondary:'#F4A6C8',text:'#FFFFFF'};
       var pad=40,labelW=128,innerPad=16,gap=12,rowGap=14,cols=Math.min(5,Math.max(4,Math.max.apply(null,rows.map(function(r){return r.length;}))));
       var gridW=1000-labelW-innerPad*2,cw=Math.floor((gridW-(cols-1)*gap)/cols),ph=Math.round(cw*1.45),minRowH=156;
       var rowHeights=rows.map(function(r){var lines=Math.ceil(r.length/cols);return lines?Math.max(minRowH,lines*ph+(lines-1)*gap+innerPad*2):minRowH;});
-      var cv=document.createElement('canvas');cv.width=1080;
+      cv.width=1080;
       var c=cv.getContext('2d');c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
       c.font='900 44px '+FONT;
-      var tLines=tierTitleLines(c,title,840,2),tLineH=54,headerH=tLines.length>1?164:112,footerH=82;
+      var tLines=tierTitleLines(c,title,840,2),tLineH=54,headerH=edition?240:(tLines.length>1?164:112),footerH=82;
       var bodyH=rowHeights.reduce(function(a,b){return a+b;},0)+rowGap*(rows.length-1);
       cv.height=pad+headerH+20+bodyH+footerH;
-      c.fillStyle=theme.primary;c.fillRect(0,0,cv.width,cv.height);
-      if(typeof Grain!=='undefined'){
-        Grain.draw(c,0,0,300,420,theme.accent,101);
-        Grain.draw(c,820,Math.max(0,cv.height-420),260,380,theme.accent,404,{direction:'up',width:160,height:240});
-      }
       function rr(x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);}
-      // Header C1 panel
-      rr(pad,pad,1000,headerH,28);c.fillStyle=paper;c.fill();c.strokeStyle=ink;c.lineWidth=6;c.stroke();
-      var hMid=pad+headerH/2;
-      c.fillStyle=ink;c.textAlign='left';c.textBaseline='middle';c.font='900 44px '+FONT;
-      var tStart=hMid-(tLines.length-1)*tLineH/2;
-      tLines.forEach(function(line,idx){c.fillText(line,pad+36,tStart+idx*tLineH);});
-      // Subtle C1 circle + star ornament
-      c.beginPath();c.arc(984,hMid+6,22,0,Math.PI*2);c.fillStyle=theme.secondary;c.fill();c.strokeStyle=ink;c.lineWidth=4;c.stroke();
-      c.beginPath();for(var si=0;si<24;si++){var ang=si*Math.PI/12-Math.PI/2,sr=si%2?8:16,sx=958+Math.cos(ang)*sr,sy=hMid-10+Math.sin(ang)*sr;if(si)c.lineTo(sx,sy);else c.moveTo(sx,sy);}c.closePath();c.fillStyle=theme.accent;c.fill();c.strokeStyle=ink;c.lineWidth=4;c.stroke();
+      if(edition)tierBackdrop(cv,tierState.pool,title,pad+headerH,ids.length);
+      else{
+        c.fillStyle=theme.primary;c.fillRect(0,0,cv.width,cv.height);
+        if(typeof Grain!=='undefined'){
+          Grain.draw(c,0,0,300,420,theme.accent,101);
+          Grain.draw(c,820,Math.max(0,cv.height-420),260,380,theme.accent,404,{direction:'up',width:160,height:240});
+        }
+        // Header C1 panel
+        rr(pad,pad,1000,headerH,28);c.fillStyle=paper;c.fill();c.strokeStyle=ink;c.lineWidth=6;c.stroke();
+        var hMid=pad+headerH/2;
+        c.fillStyle=ink;c.textAlign='left';c.textBaseline='middle';c.font='900 44px '+FONT;
+        var tStart=hMid-(tLines.length-1)*tLineH/2;
+        tLines.forEach(function(line,idx){c.fillText(line,pad+36,tStart+idx*tLineH);});
+        // Subtle C1 circle + star ornament
+        c.beginPath();c.arc(984,hMid+6,22,0,Math.PI*2);c.fillStyle=theme.secondary;c.fill();c.strokeStyle=ink;c.lineWidth=4;c.stroke();
+        c.beginPath();for(var si=0;si<24;si++){var ang=si*Math.PI/12-Math.PI/2,sr=si%2?8:16,sx=958+Math.cos(ang)*sr,sy=hMid-10+Math.sin(ang)*sr;if(si)c.lineTo(sx,sy);else c.moveTo(sx,sy);}c.closePath();c.fillStyle=theme.accent;c.fill();c.strokeStyle=ink;c.lineWidth=4;c.stroke();
+      }
       // Five rounded tier row cards
       var y=pad+headerH+20;
       rows.forEach(function(row,i){
@@ -7540,30 +8449,45 @@ var PKPreferences = (function () {
           c.save();rr(x,top,cw,ph,10);c.clip();
           c.fillStyle='#E6DFD3';c.fillRect(x,top,cw,ph);
           if(img){var scale=Math.max(cw/img.naturalWidth,ph/img.naturalHeight),sw=cw/scale,sh=ph/scale;c.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,x,top,cw,ph);}
+          else if(edition)fanArt(cv).title(entries[id].title,x+cw/2,top+ph/2,cw-16,28,ink,5);
           c.restore();
           rr(x,top,cw,ph,10);c.strokeStyle=ink;c.lineWidth=2.5;c.stroke();
         });
         y+=h+rowGap;
       });
       c.fillStyle=theme.text;c.textAlign='center';c.textBaseline='middle';c.font='800 22px '+FONT;
-      c.fillText('@tw.binge.lab · pk.binge-lab.com',cv.width/2,y-rowGap+footerH/2);
+      c.fillText('@tw.binge.lab · pk.binge-lab.com'+(edition&&photos.some(Boolean)?' · 海報來源 TMDB':''),cv.width/2,y-rowGap+footerH/2);
+      }
       var blob=await new Promise(function(resolve){cv.toBlob(resolve,'image/png');});if(seq!==tierRenderSeq)return;if(!blob)throw new Error('png');
       tierBlob=blob;if(tierImageUrl)URL.revokeObjectURL(tierImageUrl);tierImageUrl=URL.createObjectURL(blob);$('tierShareImage').src=tierImageUrl;$('tierShareImage').hidden=false;$('tierDownload').disabled=false;
       var file=new File([blob],'my-tier-list.png',{type:'image/png'});$('tierNativeShare').disabled=!(navigator.canShare&&navigator.canShare({files:[file]}));
       $('tierShareStatus').textContent=photos.some(function(p){return !p;})?'圖片已完成；部分海報無法載入。可下載後分享。':'圖片已完成，可以下載或分享。';
     }catch(e){if(seq===tierRenderSeq)$('tierShareStatus').textContent='圖片製作失敗，請修改標題重試，或返回編排後再製作。';}
   }
-  $('tierMake').addEventListener('click',function(){$('tierTitle').value=tierState.pool.special?('我的'+tierState.pool.display_name+'分級'):tierState.pool.big?('我的 2026 '+(tierState.pool.category==='series'?'影集':'電影')+'分級排行'):('我的 2026 年度'+tierState.pool.display_name.replace(/^(?:今年的?|2026\s*全部)/, '')+'分級排行');$('tierCommunity').hidden=true;var sh=!!(PKVote.config(D).stats||isLocalHostEnv());if($('tierHubWrap')){$('tierHubWrap').hidden=!sh;if(sh)$('tierHubBtn').textContent='📊 看大家排的'+(tierState.pool.category==='series'?'影集':'電影')+'分級戰報 →';}renderTierNextFlow(tierState.pool.category==='series'?'series':'film');show('vTierShare');tierRenderShare();preferenceTier('card');});
+  $('tierMake').addEventListener('click',function(){$('tierTitle').value=editions[tierState.pool.id]?.tier||(tierState.pool.special?('我的'+tierState.pool.display_name+'分級'):tierState.pool.big?('我的 2026 '+(tierState.pool.category==='series'?'影集':'電影')+'分級排行'):('我的 2026 年度'+tierState.pool.display_name.replace(/^(?:今年的?|2026\s*全部)/, '')+'分級排行'));$('tierCommunity').hidden=true;var sh=!tierState.pool.special&&!!(PKVote.config(D).stats||isLocalHostEnv());if($('tierHubWrap')){$('tierHubWrap').hidden=!sh;if(sh)$('tierHubBtn').textContent='📊 看大家排的'+(tierState.pool.category==='series'?'影集':'電影')+'分級戰報 →';}renderTierNextFlow(tierState.pool.category==='series'?'series':'film');show('vTierShare');tierRenderShare();preferenceTier('card');});
   $('tierTitle').addEventListener('input',tierRenderShare);
   $('tierShareBack').addEventListener('click',function(){tierRenderSeq++;tierRenderBoard();show('vTier');});
   $('tierDownload').addEventListener('click',function(){if(!tierBlob)return;preferenceTier('download');var a=el('a');a.href=tierImageUrl;a.download='2026-tier-'+tierState.pool.id+'.png';document.body.appendChild(a);a.click();a.remove();});
-  $('tierNativeShare').addEventListener('click',async function(){if(!tierBlob)return;preferenceTier('share');try{await navigator.share({files:[new File([tierBlob],'my-tier-list.png',{type:'image/png'})],title:$('tierTitle').value,text:$('tierTitle').value+'\n你會怎麼排？ '+shareUrl(tierState.pool)});}catch(e){if(e.name!=='AbortError')$('tierShareStatus').textContent='分享未完成，請改用下載圖片。';}});
+  $('tierCopy').addEventListener('click',async function(){
+    const text=tierShareText();
+    try{
+      await navigator.clipboard.writeText(text);
+      $('tierShareStatus').textContent='已複製分級文字和遊戲連結。';
+    }catch(e){window.prompt('請複製分級文字和遊戲連結',text);}
+  });
+  function tierShareText(){
+    const pool=tierState.pool,ed=editions[pool.id],first=tierState.rows[0];
+    const top=ed&&first.length?'\n'+tierLabels()[0]+'：'+first.slice(0,3).map(id=>q(tierState.entries[id].title)).join('、')+(first.length>3?'等 '+first.length+' 部':''):'';
+    const ask='你會怎麼排？';
+    return ($('tierTitle').value.trim()||ed?.tier||'我的年度分級排行')+top+'\n'+ask+' '+shareUrl(pool)+(pool.zone?'&play=tier':'');
+  }
+  $('tierNativeShare').addEventListener('click',async function(){if(!tierBlob)return;preferenceTier('share');try{await navigator.share({files:[new File([tierBlob],'my-tier-list.png',{type:'image/png'})],title:$('tierTitle').value,text:tierShareText()});}catch(e){if(e.name!=='AbortError')$('tierShareStatus').textContent='分享未完成，請改用下載圖片。';}});
 
   $('pPreferenceNotice').hidden=true;
+  renderFooter();
   routeEntry();
   openSharedPool();
   checkTransferHash();
-  renderFooter();
   // 僅本機可用的結果卡預覽。config 已停用所有收票／建議／計數，不會送出測試票。
   if (PK_LOCAL_PREVIEW) {
     var params = new URLSearchParams(window.location.search);
