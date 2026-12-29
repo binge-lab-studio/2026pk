@@ -136,11 +136,13 @@ var PKVote = (function () {
 
   /* 不記名瀏覽計數：只送「站別 pk＋來源分類」。來源只看網址的 ?src=，不在清單裡或沒帶＝direct。
      不送網址、不送來源頁、不帶 cookie、不寫瀏覽器儲存；失敗、逾時都不重試，也不影響遊戲。 */
-  var VIEW_SRCS = ['threads', 'instagram', 'youtube', 'line', 'dashboard', 'share', 'direct'];
+  var VIEW_SRCS = ['threads', 'instagram', 'youtube', 'line', 'dashboard', 'share', 'recap', 'buddy', 'direct'];   // recap＝追劇年報，buddy＝觀影好夥伴
+  var SRC_ALIAS = { ig: 'instagram', yt: 'youtube' };   // 貼文連結和追劇年報共用短寫
   function viewSource(search) {
     var v = '';
     try { v = String(new URLSearchParams(search || '').get('src') || ''); } catch (e) { v = ''; }
     v = v.trim().toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(SRC_ALIAS, v)) v = SRC_ALIAS[v];
     return VIEW_SRCS.indexOf(v) >= 0 ? v : 'direct';
   }
   /** 開關關著回 null（完全不連線）；開著回 Promise（true＝有算到），永遠不丟錯誤。 */
