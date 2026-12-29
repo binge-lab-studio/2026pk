@@ -8384,6 +8384,169 @@ window.PK_TMDB = {
       "kw": [],
       "wp": []
     },
+    "f6448e60c75": {
+      "tmdb": 1205515,
+      "t": "寶貝對不起",
+      "g": [
+        "剧情",
+        "喜剧"
+      ],
+      "c": [
+        "US"
+      ],
+      "pop": 5.6,
+      "vote": 7.0,
+      "votes": 407,
+      "budget": 1500000,
+      "coll": "",
+      "co": [
+        "PASTEL",
+        "Big Beach",
+        "Tango Entertainment",
+        "High Frequency Entertainment"
+      ],
+      "net": [],
+      "cast": [
+        "Eva Victor",
+        "娜歐蜜·艾基",
+        "路易斯·坎瑟米",
+        "Kelly McCormack",
+        "盧卡斯海吉斯"
+      ],
+      "dir": [
+        "Eva Victor"
+      ],
+      "kw": [
+        "rape",
+        "post-traumatic stress disorder (ptsd)",
+        "cat",
+        "professor",
+        "massachusetts",
+        "female friendship",
+        "jury duty",
+        "female protagonist",
+        "pregnant woman",
+        "healing process",
+        "sexual assault",
+        "female teacher"
+      ],
+      "wp": [
+        "Catchplay"
+      ]
+    },
+    "f3847fb17cb": {
+      "tmdb": 1560309,
+      "t": "深夜的戀人們",
+      "g": [
+        "剧情",
+        "爱情"
+      ],
+      "c": [
+        "JP"
+      ],
+      "pop": 3.1,
+      "vote": 6,
+      "votes": 2,
+      "budget": 0,
+      "coll": "",
+      "co": [
+        "Bitters End",
+        "C&I entertainment",
+        "VAP",
+        "Culture Entertainment"
+      ],
+      "net": [],
+      "cast": [
+        "岸井ゆきの",
+        "淺野忠信",
+        "森田望智",
+        "深川麻衣",
+        "塩野瑛久"
+      ],
+      "dir": [
+        "岨手由貴子"
+      ],
+      "kw": [
+        "based on novel or book",
+        "romance",
+        "age-gap relationship",
+        "proofreader"
+      ],
+      "wp": []
+    },
+    "f1b83090864": {
+      "tmdb": 321626,
+      "t": "再見1987",
+      "g": [
+        "剧情"
+      ],
+      "c": [
+        "TW"
+      ],
+      "pop": 2.1,
+      "vote": 0,
+      "votes": 0,
+      "budget": 0,
+      "coll": "",
+      "co": [],
+      "net": [
+        "PTS Taigi"
+      ],
+      "cast": [
+        "方志友",
+        "林哲熹",
+        "禾浩辰",
+        "蘇明明",
+        "李侑菲"
+      ],
+      "dir": [],
+      "kw": [],
+      "wp": []
+    },
+    "f682393bc43": {
+      "tmdb": 288672,
+      "t": "傲慢與偏見",
+      "g": [
+        "剧情"
+      ],
+      "c": [
+        "GB"
+      ],
+      "pop": 22.5,
+      "vote": 6.4,
+      "votes": 62,
+      "budget": 0,
+      "coll": "",
+      "co": [
+        "Lookout Point"
+      ],
+      "net": [
+        "Netflix"
+      ],
+      "cast": [
+        "艾瑪·科林",
+        "傑克·洛登",
+        "Rufus Sewell",
+        "奧莉薇雅柯爾曼",
+        "Freya Mavor"
+      ],
+      "dir": [],
+      "kw": [
+        "based on novel or book",
+        "marriage",
+        "romance",
+        "miniseries",
+        "period drama",
+        "19th century",
+        "social scandal",
+        "historical romance",
+        "romantic drama",
+        "period romance"
+      ],
+      "wp": [
+        "Netflix"
+      ]
+    },
     "fbbe2f451e7": {
       "tmdb": 1255718,
       "t": "臥底情劫",

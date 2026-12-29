@@ -5405,6 +5405,37 @@ window.PK_DATA = {
           "poster_for": "我們，巴黎管弦樂團",
           "seed": null,
           "seed_label": "候補"
+        },
+        {
+          "film_id": "f6448e60c75",
+          "title": "寶貝對不起",
+          "country": "美國",
+          "release": "2026-06-05",
+          "total_tickets": 6304,
+          "tickets_text": "6,304",
+          "wildcard": false,
+          "note": "",
+          "source": "tfai_opendata",
+          "poster": "/mkuD0gGMX4ryGmbvTt4yHxHROsN.jpg",
+          "poster_for": "寶貝對不起",
+          "seed": null,
+          "seed_label": "候補",
+          "total_amounts": 1531810
+        },
+        {
+          "film_id": "f3847fb17cb",
+          "title": "深夜的戀人們",
+          "country": "日本",
+          "release": "2026-12-24",
+          "total_tickets": 0,
+          "tickets_text": "0",
+          "wildcard": false,
+          "note": "",
+          "source": "lineup_review",
+          "poster": "/hu59kewfoT7Brzimj8KOliuh5Ih.jpg",
+          "poster_for": "深夜的戀人們",
+          "seed": null,
+          "seed_label": "候補"
         }
       ]
     },
@@ -6427,6 +6458,15 @@ window.PK_DATA = {
           "poster": "/ykLzvyOfEj1IK9tjJxViYdLEeRw.jpg",
           "seed": null,
           "seed_label": "備選"
+        },
+        {
+          "film_id": "f1b83090864",
+          "title": "再見1987",
+          "country": "台灣",
+          "release": "2026-08-30",
+          "poster": "/vlM88QNy9Yv6yN3fTIwXtzZUWvu.jpg",
+          "seed": null,
+          "seed_label": "備選"
         }
       ]
     },
@@ -6823,6 +6863,15 @@ window.PK_DATA = {
           "country": "美國",
           "release": "2025-04-03",
           "poster": "/6lQMu3OQ1tcB0pDuLCOpb7QFwe2.jpg",
+          "seed": null,
+          "seed_label": "備選"
+        },
+        {
+          "film_id": "f682393bc43",
+          "title": "傲慢與偏見",
+          "country": "英國",
+          "release": "2026-12-03",
+          "poster": "/rWsONSbDfcCe0UhTWgEEzGQtFCg.jpg",
           "seed": null,
           "seed_label": "備選"
         }
