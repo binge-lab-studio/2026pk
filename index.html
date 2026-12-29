@@ -17,7 +17,7 @@
 <!-- 片單資料（換片單只改這個檔）；放在這裡是為了讓下面的連線開關在畫面出現前就決定好 -->
 <!-- 換片單時，data/pools.js 後面的 ?v= 也要一起改（日期＋流水字母就好）。
      沒有它的話，回訪的人會拿到新的 index.html 配快取裡的舊 pools.js，出現新介面配舊資料的混版。 -->
-<script src="data/pools.js?v=20261229hp"></script>
+<script src="data/pools.js?v=20261229hp16"></script>
 <script src="data/tmdb.js?v=20261212top4"></script>
 <!-- 擂台／分級大池用的地區與類型標籤；改標籤時 ?v= 也要改 -->
 <script src="data/tags.js?v=20261215seedsd"></script>
@@ -3060,7 +3060,7 @@ if (typeof module !== 'undefined') module.exports = PKTags;
     'series-anime-16': ['#F7D548','#2F5BEA','#F4A6C8','#111111'],
     'series-disney-16': ['#14224F','#5CB8E6','#F7D548','#FFFFFF'],
     'series-hbo-8': ['#181412','#F7D548','#5CB8E6','#FFFFFF'],
-    'harry-potter-8': ['#14224F','#F7D548','#8E1F2F','#FFFFFF']
+    'harry-potter-16': ['#14224F','#F7D548','#8E1F2F','#FFFFFF']
   };
   const themes = Object.fromEntries(Object.entries(colors).map(([id,c]) => [id, {primary:c[0],accent:c[1],secondary:c[2],text:c[3]}]));
   function luminance(hex) {
@@ -3728,6 +3728,7 @@ var PKPreferences = (function () {
     if (game || PK_LOCAL_PREVIEW || window.location.hash) return;
     var params = new URLSearchParams(window.location.search), id = params.get('go');
     if (!id) return;
+    if (id === 'harry-potter-8') id = 'harry-potter-16';   // 8 部版的舊連結
     var big = { 'film-all': 'film', 'series-all': 'series' }[id];
     var pool = D.pools.find(function (p) { return p.id === id && (p.visible !== false || p.special); });   // special＝只從連結進來的特別場
     var play = params.get('play');
