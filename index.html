@@ -22,6 +22,8 @@
 <!-- 漫威專區的分享圖（無字海報清單＋畫法）；改了 ?v= 也要改 -->
 <script src="data/hp-glyphs.js?v=20261229a"></script>
 <script src="data/zone-art.js?v=20261229b"></script>
+<style>body.playing-marvel > :not(#marvelZone){display:none!important}</style>
+<script src="marvel.js?v=1"></script>
 <script src="zone-share.js?v=20261229c"></script>
 <!-- 擂台／分級大池用的地區與類型標籤；改標籤時 ?v= 也要改 -->
 <script src="data/tags.js?v=20261229wish2"></script>
@@ -3652,7 +3654,11 @@ var PKPreferences = (function () {
   }
   function body(D,subject,kind,pool,event){
     var state=states.get(subject);
-    if(!state){state={id:freshId(),revision:0,events:[],queue:Promise.resolve(),last:null,frozen:false};states.set(subject,state);}
+    if(!state){state={id:freshId(),revision:0,events:[],queue:Promise.resolve(),last:null,frozen:false};const saved=subject.progress?.receipt;
+      if(saved && /^[0-9a-f]{32}$/.test(saved.id) && Number.isInteger(saved.revision) && Array.isArray(saved.events)){
+        state.id=saved.id;state.revision=saved.revision;state.events=saved.events.slice();
+      }
+      states.set(subject,state);}
     if(!state.events.includes(event))state.events.push(event);
     if(event!=='category'&&!state.events.includes('started'))state.events.unshift('started');
     var complete=kind==='tier'?subject.rows.some(function(row){return row.length;}):kind!=='visit'&&subject.done()&&(kind!=='arena'||subject.result().records.length>0);
@@ -3684,7 +3690,8 @@ var PKPreferences = (function () {
           var r=await send(D,pending.payload);
           if(r && r.reason==='rate'){await new Promise(function(resolve){setTimeout(resolve,1600);});r=await send(D,pending.payload);}
           if(!r || r.reason==='unavailable')r=await send(D,pending.payload);
-          if(r && r.ok===true && r.revision===pending.payload.revision){s.revision=pending.payload.revision;s.last=pending.semantic;s.lastResponse=r;s.pending=null;}
+          if(r && r.ok===true && r.revision===pending.payload.revision){s.revision=pending.payload.revision;s.last=pending.semantic;s.lastResponse=r;s.pending=null;
+            if(subject.progress){subject.progress.receipt={id:s.id,revision:s.revision,events:pending.payload.events};subject.persist();}}
           else if(r && (r.reason==='revision'||r.reason==='expired'))s.frozen=true;
           // 停留題數只是附帶資訊：被明確拒收就丟掉，不能擋住後面的完成結果。
           else if(r && pending.payload.left && r.reason!=='unavailable')s.pending=null;
@@ -4203,7 +4210,25 @@ var PKPreferences = (function () {
     if (window.location.hash !== nextHash) window.location.hash = nextHash;
     else routeEntry();
   }
+  let marvelApp;
+  function marvelReport(subject,event,n,champion,ranked) {
+    const pool=subject.pool;
+    if(event==='leave'){PKPreferences.leave(D,subject,pool,subject.progress.w.length+1);return;}
+    if(event==='completed' && !subject.progress.earned){
+      myZoneAch.recordPk({pool,size:n,champion});
+      subject.progress.earned=true;subject.persist();
+    }
+    if(event==='card'&&!n)myZoneAch.recordTier(pool,ranked,64);
+    if(event==='download'||event==='share')trackShareAch(pool);
+    if(PKPreferences.enabled(D))PKPreferences.mark(D,subject,subject.mode,pool,event);
+  }
   function routeEntry() {
+    if(window.createMarvelZone && /^#(marvel|m16|m32|mt|mchart)$/.test(location.hash)){
+      const pool=D.pools.find(p=>p.id==='marvel');
+      zoneVisit(pool);
+      if(!marvelApp)marvelApp=createMarvelZone(pool,marvelReport);
+      if(marvelApp.render())return;
+    }else if(marvelApp)marvelApp.render();
     // 對戰的 pushState 保留原 hash；手動改 hash 時也不切斷正在進行的局。
     if (game) {
       if (categoryFromHash() !== currentCategory) history.replaceState(history.state, '',
@@ -4248,6 +4273,9 @@ var PKPreferences = (function () {
     if (pool.zone) {   // 宣傳連結直接進遊戲；上面的切換列讓人不用退出就能換玩法
       zoneVisit(pool);
       if(pool.id==='marvel'&&duel&&openFriendDuel(pool,duel,play))return;
+      if(pool.id==='marvel'&&window.createMarvelZone){
+        location.hash=play==='zone'?'marvel':play==='tier'?'mt':play==='32'?'m32':'m16';return;
+      }
       if (play === 'zone') { openZone(pool); return; }
       zonePool = pool; PKVisual.apply(document.documentElement, pool.id);
       if (play === 'tier') openTier(pool.category, pool);
@@ -4593,7 +4621,7 @@ var PKPreferences = (function () {
     if(ids.length!==2||ids[0]===ids[1])return false;
     const pair=ids.map(id=>zoneFilms(pool).find(e=>e.film_id===id));
     if(!pair.every(Boolean))return false;
-    openZone(pool);
+    openZone(pool,true);
     $('zoneTitle').textContent='這兩部，你選誰？';
     $('zoneLead').textContent='朋友的漫威對決，點一張海報看你們有沒有選一樣。';
     const wall=$('zoneWall');
@@ -4614,7 +4642,11 @@ var PKPreferences = (function () {
     if(play!=='32')$('zoneQuick').textContent='玩 16 強 →';
     return true;
   }
-  function openZone(pool) {
+  function openZone(pool, legacyDuel) {
+    if(pool.id==='marvel' && !legacyDuel && window.createMarvelZone){
+      game=null;zonePool=null;preSel=preGame=null;tierActive=null;
+      location.hash='marvel';return;
+    }
     $('zoneLead').removeAttribute('aria-live');
     $('zoneWall').classList.remove('friend-duel');$('zoneWall').setAttribute('aria-hidden','true');
     if (zonePool === pool) zoneSave();
@@ -6527,6 +6559,7 @@ var PKPreferences = (function () {
 
   /* 手機的「上一頁」：對戰中先問一次，避免誤觸就整場不見（不存任何資料，只是記憶體裡的狀態） */
   window.addEventListener('popstate', function () {
+    if(document.body.classList.contains('playing-marvel') || /^#(marvel|m16|m32|mt|mchart)$/.test(location.hash))return;
     if (categoryFromHash() !== currentCategory) { routeEntry(); return; }
     if ($('vBattle').classList.contains('on') || $('vArena').classList.contains('on')) {
       if (!quitBattle()) history.pushState({ pk: 'game' }, '');
@@ -8064,6 +8097,7 @@ var PKPreferences = (function () {
   $('collectionShare').addEventListener('click',shareCollection);
   $('collectionClear').addEventListener('click',function () {
     if(!window.confirm('清除這個瀏覽器保存的所有類別冠軍？清除後需要重新玩，已下載的圖片不受影響。')) return;
+    try{localStorage.removeItem('pk.marvel.v1.'+D.pools.find(p=>p.id==='marvel').lineup_version);marvelApp=null;}catch(e){}
     if(!myChampions.clear() || !myAch.clear() || !myZoneAch.clear()) { collectionStatus('目前無法清除保存資料，請稍後重試。',true);return; }
     ++collectionSeq;collectionCanvas=null;collectionPages=[];collectionPage=0;renderHome();show(currentCategory?'vHome':'vEntry');
   });
@@ -8501,6 +8535,7 @@ var PKPreferences = (function () {
 
   /* ---------- 鍵盤（桌機預覽用）：↑／1 選上面，↓／2 選下面，Backspace 退回 ---------- */
   document.addEventListener('keydown', function (e) {
+    if(document.body.classList.contains('playing-marvel'))return;
     if ($('adv').classList.contains('on')) { closeAdvance(); return; }
     if ($('vArena').classList.contains('on')) {
       if (e.key === 'ArrowUp' || e.key === '1') { e.preventDefault(); chooseArena($('arenaA')); }
