@@ -1460,6 +1460,9 @@ body[data-series]{background:linear-gradient(var(--sheet),var(--paper) 75vh)}
 .pk-layout .zone-missing{display:grid;place-items:center;background:#202132;font-size:11px;text-align:center;padding:4px;color:white}
 .pk-layout #zoneResumeRow:not([hidden]){margin-bottom:10px}
 .pk-layout [hidden]{display:none!important}
+.pk-layout.from-recap .intro{padding-right:90px}
+.pk-layout.from-recap .intro h1{font-size:clamp(27px,8vw,37px);line-height:1.18}
+.pk-layout.from-recap .intro p{text-wrap:balance}
 .pk-layout .intro{padding:18px 0;position:relative}.pk-layout .intro h1{font-size:clamp(32px,10vw,43px);line-height:1.15;letter-spacing:-1px}.pk-layout .intro p{margin-top:5px;font-size:14px}
 .pk-layout .vs{position:absolute;right:6px;top:50%;transform:translateY(-50%) rotate(6deg);width:78px;height:70px;border:2px solid;border-radius:50%;background:#f5a8c7;display:grid;place-items:center}
 .pk-layout .vs:before,.pk-layout .vs:after{content:'';position:absolute;left:-3px;top:6px;width:37px;height:55px;border:2px solid;border-radius:7px;background:#ea593a;transform:rotate(-19deg);box-shadow:2px 3px #111}.pk-layout .vs:after{left:36px;background:var(--yellow);transform:rotate(7deg)}.pk-layout .vs b{background:#111;color:white;border-radius:50%;padding:6px;z-index:1;font-size:13px}
@@ -3729,7 +3732,18 @@ var PKPreferences = (function () {
 (function () {
   'use strict';
   var D = window.PK_DATA;
+  // 只看這次入口，不把年報來源存進玩家紀錄或好友連結。
+  var fromRecap = new URLSearchParams(location.search).get('src') === 'recap';
+  function recapAnnual(pool) { return fromRecap && pool && !pool.special && !pool.zone; }
   var $ = function (id) { return document.getElementById(id); };
+  if (fromRecap) {
+    var heading = $('entryTitle');
+    heading.closest('.pk-layout').classList.add('from-recap');
+    heading.textContent = '今年，';
+    heading.append(document.createElement('br'), '你最愛哪一部？');
+    heading.nextElementSibling.textContent = '憑直覺二選一，做出你的年度冠軍圖。';
+    document.querySelectorAll('a[href="https://year.binge-lab.com/?src=pk"]').forEach(function (link) { link.remove(); });
+  }
   var FONT = '"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei",-apple-system,system-ui,sans-serif';
   var game = null, busy = false, lastView = 'vHome', advTimer = null;
   var myChampions = PKChampions.create(D, PK_LOCAL_PREVIEW ? null : PKChampions.browserStore());
@@ -4835,6 +4849,7 @@ var PKPreferences = (function () {
     if (!container) return;
     container.textContent = '';
     items.forEach(function (it) {
+      if (fromRecap && it === RECAP_CARD) return;
       var cls = 'next-card' + (it.zoneCard ? ' next-card-zone' : '') + (it.annualCard ? ' next-card-annual' : '');
       var node = el(it.href ? 'a' : 'button', cls);
       if (it.outside) { node.href = it.href; node.target = '_blank'; node.rel = 'noopener'; node.className += ' next-card-recap'; }
@@ -4926,6 +4941,24 @@ var PKPreferences = (function () {
     routeEntry();
     if (mode === 'pk') setHomeMode('pk');
   }
+  function recapNextCard(pool) {
+    var toSeries = pool.category !== 'series' || pool.id !== 'series-all-32';
+    var target = D.pools.find(function (p) {
+      return p.visible !== false && p.id === (toSeries ? 'series-all-32' : 'boxoffice-32');
+    });
+    if (!target) return null;
+    return {
+      title: toSeries ? '📺 挑戰年度影集總冠軍' : '🎬 選出年度電影冠軍',
+      desc: toSeries ? 'Netflix 影集綜合場，32 部裡你最愛哪一部？' : '換你從今年的票房大片裡選出最愛。',
+      cta: '直接開打 →',
+      track: 'next_pk',
+      onClick: function () {
+        goCategoryMode(target.category, 'pk');
+        preview(target, defaultMode(target));
+        start(preSel.pool, preSel.mode, preGame);
+      }
+    };
+  }
   function renderChampNextFlow(R) {
     var cat = (R.pool && R.pool.category === 'series') ? 'series' : 'film';
     var isSer = cat === 'series';
@@ -4938,10 +4971,12 @@ var PKPreferences = (function () {
         colBar.hidden = false;
         colBar.appendChild(el('span', '', '🏆 你已留下 ' + picked + ' 座年度冠軍，可以打包做成合輯圖卡！'));
         var cb = el('button', 'as-mini-btn', '分享我的冠軍合輯 →');
+        if (recapAnnual(R.pool)) cb.textContent = '分享我的年度冠軍合輯 →';
         cb.type = 'button';
         cb.addEventListener('click', function () {
           trackNav('next_col');
           game = null;
+          if (recapAnnual(R.pool)) return openChampions();
           if ($('homeChampionsOpen') && !$('homeChampionsOpen').disabled) $('homeChampionsOpen').click();
           else if ($('entryChampionsOpen') && !$('entryChampionsOpen').disabled) $('entryChampionsOpen').click();
         });
@@ -5019,6 +5054,10 @@ var PKPreferences = (function () {
         href: 'buddy/'
       }
     ];
+    if (recapAnnual(R.pool) && R.mode !== 'arena') {
+      var next = recapNextCard(R.pool);
+      if (next) cards.unshift(next);
+    }
     var zCards = zoneNextCards(R.pool);
     if (zCards.length) cards.splice.apply(cards, [R.pool && R.pool.zone ? 1 : 2, 0].concat(zCards));
     // Disney+、HBO Max 場的人不一定有 Netflix，不放
@@ -6220,7 +6259,6 @@ var PKPreferences = (function () {
     game = prepared || PKPodium.create(pool, { mode: mode });
     preSel = preGame = null;
     busy = false;preferenceGame('started');
-    $('bPool').textContent = pool.display_name + (mode === 'shuffle' ? '・隨機對陣' : '');
     if (!(history.state && history.state.pk)) history.pushState({ pk: 'game' }, '');
     renderBattle();
     show('vBattle');
@@ -6412,6 +6450,9 @@ var PKPreferences = (function () {
     var c = game.current();
     markMatchShown(game);
     try { FX.battle(c, game); } catch (e) { /* 動態失敗不影響對戰 */ }
+    $('bPool').textContent = recapAnnual(game.pool) && !game.picksCount()
+      ? '選出你的年度冠軍'
+      : game.pool.display_name + (game.mode === 'shuffle' ? '・隨機對陣' : '');
     $('bRound').textContent = c.roundName + ' ' + c.match + '／' + c.matchCount;
     renderMini();
     $('bAsk').textContent = game.picksCount() === 0
@@ -6575,6 +6616,10 @@ var PKPreferences = (function () {
     var adv = $('adv');
     $('advBig').textContent = c.bronze ? '季軍賽！' : c.roundSize === 2 ? '冠軍戰！' : '晉級 ' + c.roundName + '！';
     $('advSub').textContent = c.bronze ? '先選出第三名，接著冠軍戰壓軸' : c.roundSize === 2 ? (game.pool.special ? '最後一場，選出你的冠軍' : '最後一場，選出你的年度冠軍') : '還剩 ' + (game.totalMatches - game.picksCount()) + ' 次選擇';
+    if (recapAnnual(game.pool) && !c.bronze) {
+      var line = { 8: '你的年度八強出爐了', 4: '最難選的時候到了', 2: '今年的第一名，你選誰？' }[c.roundSize];
+      if (line) $('advSub').textContent = line;
+    }
     var chips = $('advChips');
     chips.textContent = '';
     if (c.roundSize <= 8) game.survivors().forEach(function (e) { chips.appendChild(el('span', '', e.title)); });
@@ -6754,6 +6799,7 @@ var PKPreferences = (function () {
       }
     }
     var zoneOne = zoneCard(R);
+    $('kShareImg').textContent = recapAnnual(R.pool) ? '分享我的年度冠軍' : '分享這張圖卡';
     SHARE_PAGES = zoneOne ? ALL_SHARE_PAGES.filter(function (p) { return p.key !== 'd'; }).map(function (p) {
       var i = 'abc'.indexOf(p.key); return i < 0 ? p : { key: p.key, image: p.image, label: ZoneShare.styles(R.pool.id)[i] };
     }) : ALL_SHARE_PAGES;
@@ -7031,7 +7077,7 @@ var PKPreferences = (function () {
     if(document.querySelectorAll)document.querySelectorAll('.share-slide').forEach(function(s){if(s.dataset.share!=='e')s.hidden=!SHARE_PAGES.some(function(p){return p.key===s.dataset.share;});});
     var dots=$('shareDots');
     if(dots&&dots.children){while(dots.children.length<shareCount())dots.appendChild(document.createElement('span'));while(dots.children.length>shareCount())dots.removeChild(dots.lastChild);}
-    var sub=$('cShareSub');if(sub){sub.textContent='左右滑動挑選 '+shareCount()+' 款分享圖，點下方就能分享或下載';}
+    var sub=$('cShareSub');if(sub){sub.textContent=game && recapAnnual(game.pool) ? '這就是你的 2026！左右滑動挑選 '+shareCount()+' 款分享圖' : '左右滑動挑選 '+shareCount()+' 款分享圖，點下方就能分享或下載';}
     if(!on&&cardStyle==='e')cardStyle='a';
   }
   function sameMood(p){return p>=50?'你和多數人站同一邊':p>=20?'你的冠軍很有人氣':p>=5?'你的眼光有點獨特':'你是少數派';}
@@ -8394,6 +8440,9 @@ var PKPreferences = (function () {
       return R.pool.zone.short+'・'+ed.pk+' '+R.size+' 強\n我的冠軍是'+q(R.champion.title)+
         '\n決賽擊敗了'+q(R.runnerUp.title)+(R.thirdPlace?'\n季軍 '+q(R.thirdPlace.title)+' ・ 殿軍 '+q(R.fourthPlace.title):'')+
         '\n'+ed.ask+'\n'+url;
+    }
+    if (recapAnnual(R.pool)) {
+      return '看了這麼多部，最後還是選了' + q(R.champion.title) + '。\n你的第一名是哪部？\n' + shareUrl(R.pool);
     }
     if (R.mode === 'arena') return champLabel(R.pool) + '（擂台模式）：' + q(R.champion.title) + (R.persona ? '\n我的觀影人格：' + arenaPersonaLabel(R.persona) : '') + '\n擊敗 ' + R.defeatedCount + ' 部\n你的冠軍是哪一部？ ' + shareUrl(R.pool);
     return (D.is_draft ? '【原型測試・片單暫定】\n' : '') +
